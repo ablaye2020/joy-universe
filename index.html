@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JOY BOY STUDIO | Noël Édition</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-base: #020508;
+  --glass-bg: rgba(10, 15, 25, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --neon-green: #00ff41;
+  --neon-red: #ff003c;
+  --neon-blue: #0088ff;
+  --neon-gold: #ffcc00;
+  --text-main: #ffffff;
+  --text-muted: #8892b0;
+  --sidebar-width: 280px;
+  --sidebar-width-collapsed: 90px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow: hidden; height: 100vh; display: flex; }
+
+/* ================= EFFET DE NEIGE GLOBAL ================= */
+#snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+.snowflake { position: absolute; top: -10px; color: #fff; font-size: 1rem; opacity: 0.8; animation: fall linear infinite; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
+@keyframes fall { 0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0.2; } }
+
+/* ================= FONDS ANIMÉS ================= */
+.bg-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.bg-layer.active { opacity: 1; }
+
+/* 1. Accueil Noël */
+.bg-home { background: linear-gradient(135deg, #0a0505 0%, #051005 0%, #050810 100%); }
+.bg-home::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(255,0,60,0.15) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(0,255,65,0.15) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(255,204,0,0.1) 0%, transparent 50%); animation: pulseBg 6s ease-in-out infinite alternate; }
+@keyframes pulseBg { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 1; transform: scale(1.1); } }
+
+/* 2. Générateur (Matrix Vert) */
+.bg-gen { background: #000; }
+.bg-gen::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(0, 255, 65, 0.08) 1px, transparent 1px); background-size: 100% 4px; animation: scanline 8s linear infinite; }
+@keyframes scanline { 0% { background-position: 0 0; } 100% { background-position: 0 100%; } }
+
+/* 3. Style (Brouillard Violet/Or) */
+.bg-style { background: radial-gradient(circle at 50% 50%, #2a0033 0%, #000 80%); }
+.bg-style::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.05"/></svg>'); animation: noiseAnim 0.5s infinite; }
+
+/* 4. Avatar (Feu Rouge/Or) */
+.bg-avatar { background: #000; }
+.bg-avatar::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 100%, rgba(255, 0, 60, 0.2) 0%, transparent 60%), radial-gradient(circle at 50% 100%, rgba(255, 204, 0, 0.1) 0%, transparent 50%); animation: pulseDark 4s ease-in-out infinite alternate; }
+@keyframes pulseDark { 0% { opacity: 0.5; } 100% { opacity: 1; transform: scale(1.1); } }
+
+/* 5. Chat (Bleu Electrique) */
+.bg-chat { background: #000; }
+.bg-chat::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(0, 136, 255, 0.15) 0%, transparent 70%); animation: pulseDark 4s infinite alternate; }
+
+/* ================= LAYOUT ================= */
+.app-container { display: flex; width: 100%; height: 100%; backdrop-filter: blur(10px); }
+
+/* ================= SIDEBAR ================= */
+.sidebar { width: var(--sidebar-width); height: calc(100% - 2rem); margin: 1rem; background: linear-gradient(180deg, rgba(10, 15, 25, 0.95) 0%, rgba(5, 5, 10, 1) 100%); border: 1px solid var(--glass-border); border-radius: 12px; display: flex; flex-direction: column; padding: 1.5rem 1rem; z-index: 10; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 204, 0, 0.1); }
+.sidebar::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--neon-red), var(--neon-green), var(--neon-gold), var(--neon-blue), var(--neon-red)); background-size: 300% 100%; animation: rainbowLine 3s linear infinite; }
+@keyframes rainbowLine { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+
+.sidebar.collapsed { width: var(--sidebar-width-collapsed); padding: 1.5rem 0.5rem; }
+.sidebar.collapsed .brand-text, .sidebar.collapsed .menu-label, .sidebar.collapsed .menu-item span, .sidebar.collapsed .badge, .sidebar.collapsed .user-info { display: none; }
+.sidebar.collapsed .brand { justify-content: center; }
+.sidebar.collapsed .menu-item { justify-content: center; padding: 1rem; }
+
+.brand { font-family: 'Space Mono', monospace; font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; padding: 0 0.5rem; white-space: nowrap; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+.brand span { color: var(--neon-gold); }
+.brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--neon-red), var(--neon-green)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; flex-shrink: 0; box-shadow: 0 0 15px rgba(255, 0, 60, 0.5); animation: bounceIcon 2s infinite; }
+@keyframes bounceIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+.collapse-btn { position: absolute; top: 50%; right: -12px; transform: translateY(-50%); width: 24px; height: 24px; background: #000; border: 1px solid var(--glass-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--neon-gold); font-size: 0.7rem; transition: all 0.3s; z-index: 15; }
+.collapse-btn:hover { background: var(--neon-gold); color: #000; box-shadow: 0 0 15px var(--neon-gold); }
+.collapse-btn svg { width: 12px; height: 12px; fill: currentColor; }
+
+.menu-section { margin-bottom: 1.5rem; }
+.menu-label { font-size: 0.6rem; color: var(--text-muted); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.8rem; padding-left: 0.5rem; font-family: 'Space Mono', monospace; }
+.menu { display: flex; flex-direction: column; gap: 0.2rem; }
+
+.menu-item { padding: 0.8rem; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; transition: all 0.3s ease; border-left: 2px solid transparent; position: relative; }
+.menu-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; border-left-color: var(--neon-gold); }
+.menu-item:hover svg { color: var(--neon-gold); filter: drop-shadow(0 0 5px var(--neon-gold)); }
+.menu-item svg { width: 18px; height: 18px; fill: currentColor; transition: all 0.3s; flex-shrink: 0; }
+.menu-item.active { background: linear-gradient(90deg, rgba(255, 204, 0, 0.1), transparent); color: var(--neon-gold); border-left-color: var(--neon-gold); }
+.menu-item.active svg { color: var(--neon-gold); filter: drop-shadow(0 0 8px rgba(255,204,0,0.5)); }
+
+.badge { margin-left: auto; background: transparent; color: var(--neon-red); border: 1px solid var(--neon-red); font-size: 0.55rem; font-weight: 800; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'Space Mono', monospace; animation: blinkRed 2s step-end infinite; }
+@keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.user-profile { margin-top: auto; padding: 0.8rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; white-space: nowrap; overflow: hidden; }
+.user-profile:hover { background: rgba(255, 204, 0, 0.1); border-color: var(--neon-gold); }
+.user-avatar { width: 32px; height: 32px; border-radius: 8px; background: #000; border: 1px solid var(--neon-gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--neon-gold); flex-shrink: 0; }
+.user-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.user-info .name { font-size: 0.8rem; font-weight: 700; color: #fff; font-family: 'Space Mono', monospace; }
+.user-info .status { font-size: 0.65rem; color: var(--neon-green); display: flex; align-items: center; gap: 4px; }
+
+/* ================= MAIN CONTENT ================= */
+.main-content { flex: 1; height: 100%; padding: 2rem 3rem 3rem 1rem; overflow-y: auto; position: relative; }
+.page { display: none; animation: fadeIn 0.8s ease forwards; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header { margin-bottom: 2rem; }
+.page-header h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; font-family: 'Space Mono', monospace; text-transform: uppercase; background: linear-gradient(90deg, var(--neon-red), var(--neon-green), var(--neon-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.page-header p { color: var(--text-muted); font-size: 0.9rem; font-weight: 300; letter-spacing: 1px; }
+
+.glass-panel { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.8rem; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.glass-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-gold), transparent); }
+
+.btn { padding: 0.8rem 1.6rem; border-radius: 8px; border: 1px solid var(--text-muted); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; background: transparent; color: var(--text-main); }
+.btn:hover { border-color: var(--neon-gold); color: var(--neon-gold); box-shadow: 0 0 15px rgba(255,204,0,0.2); transform: translateY(-2px); }
+.btn-primary { background: rgba(255, 204, 0, 0.1); border-color: var(--neon-gold); color: var(--neon-gold); }
+.btn-primary:hover { background: var(--neon-gold); color: #000; box-shadow: 0 0 20px rgba(255,204,0,0.5); }
+.btn-danger { border-color: var(--neon-red); color: var(--neon-red); }
+.btn-danger:hover { background: var(--neon-red); color: #000; box-shadow: 0 0 20px rgba(255,0,60,0.5); }
+
+.input-box { margin-bottom: 1.2rem; }
+.input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
+.input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 8px; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.9rem; transition: all 0.3s; }
+.input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-gold); box-shadow: 0 0 10px rgba(255, 204, 0, 0.2); }
+
+/* ================= DASHBOARD 3 BLOCS (RÉDUITS) ================= */
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.dash-card { height: 220px; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid transparent; }
+.dash-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.8); z-index: 2; }
+
+/* Bloc 1 : Générateur (Rouge/Noël) */
+.card-gen { background: linear-gradient(to top, #200000, #000); border-color: rgba(255, 0, 60, 0.4); }
+.card-gen::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255, 0, 60, 0.1) 1px, transparent 1px); background-size: 20px 20px; animation: moveDots 10s linear infinite; z-index: 0; }
+@keyframes moveDots { 0% { background-position: 0 0; } 100% { background-position: 40px 40px; } }
+.card-gen .content { position: relative; z-index: 1; }
+.card-gen h3 { color: var(--neon-red); font-family: 'Space Mono', monospace; font-size: 1.3rem; margin-bottom: 0.5rem; text-shadow: 0 0 10px rgba(255,0,60,0.5); }
+.card-gen p { color: var(--text-muted); font-size: 0.8rem; }
+
+/* Bloc 2 : Profil (Vert/Or) */
+.card-profile { background: linear-gradient(to top, #002200, #000); border-color: rgba(0, 255, 65, 0.4); }
+.card-profile::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 100%, rgba(0, 255, 65, 0.15) 0%, transparent 70%); animation: pulseDark 3s ease-in-out infinite alternate; z-index: 0; }
+.card-profile .content { position: relative; z-index: 1; }
+.card-profile h3 { color: var(--neon-green); font-family: 'Space Mono', monospace; font-size: 1.3rem; margin-bottom: 0.5rem; text-shadow: 0 0 10px rgba(0,255,65,0.5); }
+.card-profile p { color: var(--text-muted); font-size: 0.8rem; }
+
+/* Bloc 3 : Chat (Bleu/Violet) */
+.card-chat { background: linear-gradient(to top, #000820, #000); border-color: rgba(0, 136, 255, 0.4); }
+.card-chat::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 100%, rgba(0, 136, 255, 0.15) 0%, transparent 70%); animation: pulseDark 4s ease-in-out infinite alternate; z-index: 0; }
+.card-chat .content { position: relative; z-index: 1; }
+.card-chat h3 { color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 1.3rem; margin-bottom: 0.5rem; text-shadow: 0 0 10px rgba(0,136,255,0.5); }
+.card-chat p { color: var(--text-muted); font-size: 0.8rem; }
+
+/* ================= GÉNÉRATEUR ================= */
+.gen-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
+@media (max-width: 1024px) { .gen-layout { grid-template-columns: 1fr; } }
+.quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.5rem; }
+.quick-btns button { padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color: var(--text-muted); font-family: 'Space Mono', monospace; font-size: 0.75rem; cursor: pointer; transition: 0.3s; text-align: left; }
+.quick-btns button:hover { border-color: var(--neon-gold); color: var(--neon-gold); }
+
+.terminal-output { background: #000; border: 1px solid var(--glass-border); border-radius: 8px; padding: 1.5rem; min-height: 350px; font-family: 'Space Mono', monospace; font-size: 0.85rem; line-height: 1.6; color: var(--neon-green); white-space: pre-wrap; overflow-y: auto; max-height: 450px; position: relative; }
+.terminal-output::before { content: 'root@joyboy:~# '; color: var(--text-muted); display: block; margin-bottom: 10px; }
+.cursor-blink { display: inline-block; width: 8px; height: 15px; background: var(--neon-green); animation: blinkTerm 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
+@keyframes blinkTerm { 50% { opacity: 0; } }
+.output-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+
+/* ================= STYLE ================= */
+.style-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.chip { padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.2s; }
+.chip:hover { border-color: var(--text-main); color: #fff; }
+.chip.active { background: rgba(255, 204, 0, 0.15); color: var(--neon-gold); border-color: var(--neon-gold); }
+.output-area { background: #000; border: 1px dashed var(--glass-border); border-radius: 8px; padding: 2rem; text-align: center; font-size: 1.5rem; min-height: 180px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; word-break: break-word; color: var(--neon-gold); font-family: 'Space Mono', monospace; }
+
+/* ================= AVATAR ================= */
+.avatar-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+@media (max-width: 768px) { .avatar-layout { grid-template-columns: 1fr; } }
+.avatar-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.avatar-canvas { width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--neon-gold); box-shadow: 0 0 40px rgba(255, 204, 0, 0.3); overflow: hidden; background: #000; transition: all 0.5s ease; }
+.avatar-canvas img { width: 100%; height: 100%; object-fit: cover; transition: all 0.5s ease; }
+#avatar-upload { display: none; }
+
+.fx-cyber { filter: contrast(1.2) saturate(0.5) hue-rotate(90deg) drop-shadow(0 0 15px #00ff41) !important; }
+.fx-fire { filter: contrast(1.4) saturate(2) hue-rotate(-20deg) sepia(0.3) drop-shadow(0 0 15px #ff003c) !important; }
+.fx-dark { filter: grayscale(1) contrast(1.5) brightness(0.5) !important; }
+.anim-pulse { animation: aPulse 2s ease-in-out infinite; }
+@keyframes aPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255,0,60,0.3); } }
+.anim-rotate { animation: aRotate 15s linear infinite; }
+@keyframes aRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.anim-float { animation: aFloat 4s ease-in-out infinite; }
+@keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* ================= CHAT ================= */
+.chat-container { display: flex; flex-direction: column; height: calc(100vh - 200px); background: rgba(0,0,0,0.8); border: 1px solid var(--glass-border); border-radius: 12px; overflow: hidden; }
+.chat-header { padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.5); }
+.chat-header h3 { font-family: 'Space Mono', monospace; color: var(--neon-blue); }
+.chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; background: radial-gradient(circle at 50% 50%, rgba(0,136,255,0.05) 0%, transparent 70%); }
+.msg { display: flex; flex-direction: column; max-width: 80%; }
+.msg.self { align-self: flex-end; align-items: flex-end; }
+.msg.other { align-self: flex-start; align-items: flex-start; }
+.msg-bubble { padding: 0.8rem 1.2rem; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); font-size: 0.9rem; line-height: 1.4; }
+.msg.self .msg-bubble { background: rgba(0, 136, 255, 0.2); border-color: rgba(0, 136, 255, 0.5); color: #fff; }
+.msg-info { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.3rem; font-family: 'Space Mono', monospace; }
+.chat-input-area { padding: 1rem; border-top: 1px solid var(--glass-border); display: flex; gap: 0.5rem; background: rgba(0,0,0,0.5); }
+.chat-input-area input { flex: 1; padding: 0.8rem; border-radius: 8px; background: #111; border: 1px solid var(--glass-border); color: #fff; font-family: 'Space Mono', monospace; }
+.chat-input-area button { padding: 0.8rem 1.5rem; }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .sidebar { position: fixed; transform: translateX(-120%); margin: 0.5rem; height: calc(100% - 1rem); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar.collapsed { width: var(--sidebar-width); padding: 1.5rem 1rem; }
+  .sidebar.collapsed .brand-text, .sidebar.collapsed .menu-label, .sidebar.collapsed .menu-item span, .sidebar.collapsed .badge, .sidebar.collapsed .user-info { display: initial; }
+  .sidebar.collapsed .brand { justify-content: flex-start; }
+  .sidebar.collapsed .menu-item { justify-content: flex-start; padding: 0.8rem; }
+  .collapse-btn { display: none; }
+  .main-content { padding: 5rem 1.5rem 2rem; }
+  .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: #000; z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
+  .dash-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 901px) { .mobile-header { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- NEIGE GLOBALE -->
+<div id="snow-container"></div>
+
+<!-- FONDS ANIMÉS -->
+<div class="bg-container">
+  <div class="bg-layer bg-home active" id="bg-home"></div>
+  <div class="bg-layer bg-gen" id="bg-gen"></div>
+  <div class="bg-layer bg-style" id="bg-style"></div>
+  <div class="bg-layer bg-avatar" id="bg-avatar"></div>
+  <div class="bg-layer bg-chat" id="bg-chat"></div>
+</div>
+
+<!-- HEADER MOBILE -->
+<div class="mobile-header">
+  <div class="brand" style="margin-bottom:0; font-size:1.1rem; color:#fff;">
+    <div class="brand-icon" style="width:28px;height:28px;font-size:0.9rem;">🎄</div>JOY BOY<span>.</span>
+  </div>
+  <button class="btn" onclick="document.querySelector('.sidebar').classList.toggle('open')" style="padding: 0.5rem 1rem; border-color:var(--neon-gold); color:var(--neon-gold);">☰</button>
+</div>
+
+<div class="app-container">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <button class="collapse-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+    <div class="brand"><div class="brand-icon">🎄</div><span class="brand-text">JOY BOY<span>.</span></span></div>
+    
+    <div class="menu-section">
+      <div class="menu-label">// Principal</div>
+      <div class="menu">
+        <div class="menu-item active" onclick="switchPage('home', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Tableau de bord</span></div>
+        <div class="menu-item" onclick="switchPage('generator', this)"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>Générateur</span><div class="badge">LOCK</div></div>
+        <div class="menu-item" onclick="switchPage('chat', this)"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Discussion</span><div class="badge" style="color:var(--neon-blue); border-color:var(--neon-blue);">LIVE</div></div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-label">// Outils</div>
+      <div class="menu">
+        <div class="menu-item" onclick="switchPage('writer', this)"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><span>Cryptage Texte</span></div>
+        <div class="menu-item" onclick="switchPage('avatar', this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profil Fantôme</span></div>
+      </div>
+    </div>
+    
+    <div class="menu-section">
+      <div class="menu-label">// Réseau</div>
+      <div class="menu">
+        <div class="menu-item" onclick="switchPage('whatsapp', this)"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Lien Secret</span></div>
+      </div>
+    </div>
+
+    <div class="user-profile" id="user-profile-widget">
+      <div class="user-avatar" id="user-avatar-initial">?</div>
+      <div class="user-info"><span class="name" id="user-name-display">Invité</span><span class="status">Connecté</span></div>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main-content">
+    
+    <!-- ACCUEIL (3 BLOCS RÉDUITS) -->
+    <div id="page-home" class="page active">
+      <div class="page-header">
+        <h1>SYSTÈME ACTIVÉ</h1>
+        <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
+      </div>
+      
+      <div class="dash-grid">
+        <!-- Bloc 1 : Générateur -->
+        <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
+          <div class="content">
+            <h3>> GENERATE</h3>
+            <p>Créer des messages d'alerte convaincants.</p>
+          </div>
+        </div>
+        <!-- Bloc 2 : Profil -->
+        <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
+          <div class="content">
+            <h3>> GHOST PROFIL</h3>
+            <p>Uploader une photo et appliquer des effets.</p>
+          </div>
+        </div>
+        <!-- Bloc 3 : Chat -->
+        <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[2])">
+          <div class="content">
+            <h3>> LIVE CHAT</h3>
+            <p>Discuter avec les autres membres.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÉNÉRATEUR -->
+    <div id="page-generator" class="page">
+      <div class="page-header"><h1>Terminal de Génération</h1><p>Initialisation des protocoles...</p></div>
+      <div class="gen-layout">
+        <div class="glass-panel">
+          <h3 style="margin-bottom: 1.5rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> SÉLECTIONNER LE PROTOCOLE</h3>
+          <div class="quick-btns">
+            <button onclick="setGenType('victim', this)">[01] Harcèlement</button>
+            <button onclick="setGenType('parent', this)">[02] Enfant</button>
+            <button onclick="setGenType('business', this)">[03] Arnaque</button>
+            <button onclick="setGenType('admin', this)">[04] ULTRA</button>
+          </div>
+          <div class="input-box"><label>Target Phone</label><input type="text" id="gen-num" value="+221709000000"></div>
+          <div class="input-box"><label>Email ID</label><input type="text" id="gen-email" value="victime@email.com"></div>
+          <div class="input-box"><label>Operator Name</label><input type="text" id="gen-name" value="Jean Dupont"></div>
+          <button class="btn btn-danger" style="width: 100%;" onclick="generateProMessage()">🚀 EXECUTER</button>
+        </div>
+        <div class="glass-panel" style="display: flex; flex-direction: column;">
+          <h3 style="margin-bottom: 1rem; color: var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
+          <div class="terminal-output" id="gen-output">En attente d'exécution...</div>
+          <div class="output-actions">
+            <button class="btn" style="flex: 1;" onclick="copyGenOutput()">📋 COPIER</button>
+            <button class="btn" style="flex: 1;" onclick="sendGenWhatsApp()">💬 ENVOYER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="page-chat" class="page">
+      <div class="page-header"><h1>Discussion Live</h1><p>Messages visibles par tous les membres connectés.</p></div>
+      <div class="chat-container">
+        <div class="chat-header">
+          <h3>> CANAL PUBLIC</h3>
+          <span style="font-size:0.7rem; color:var(--neon-green); font-family:'Space Mono',monospace;">● EN LIGNE</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <!-- Les messages s'afficheront ici -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Écrire un message..." onkeypress="if(event.key==='Enter') sendMessage()">
+          <button class="btn btn-primary" onclick="sendMessage()">ENVOYER</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STYLE -->
+    <div id="page-writer" class="page">
+      <div class="page-header"><h1>Cryptage Texte</h1><p>Modification de la structure visuelle.</p></div>
+      <div class="glass-panel">
+        <div class="input-box"><label>Input Data</label><textarea id="text-input" rows="3">JOY BOY</textarea></div>
+        <label style="color: var(--text-muted); font-size: 0.7rem; font-family:'Space Mono',monospace; margin-bottom: 0.8rem; display: block;">> SELECT ENCODING</label>
+        <div class="style-chips">
+          <div class="chip active" onclick="applyStyle('bold', this)">GRAS</div>
+          <div class="chip" onclick="applyStyle('italic', this)">ITALIC</div>
+          <div class="chip" onclick="applyStyle('bubble', this)">BULLE</div>
+          <div class="chip" onclick="applyStyle('square', this)">CARRÉ</div>
+          <div class="chip" onclick="applyStyle('script', this)">SCRIPT</div>
+          <div class="chip" onclick="applyStyle('gothic', this)">GOTHIC</div>
+        </div>
+        <div class="output-area" id="style-output"></div>
+        <div style="margin-top: 1.5rem; text-align: right;"><button class="btn" onclick="copyText('style-output')">📋 EXTRAIRE</button></div>
+      </div>
+    </div>
+
+    <!-- AVATAR -->
+    <div id="page-avatar" class="page">
+      <div class="page-header"><h1>Profil Fantôme</h1><p>Création d'une identité visuelle masquée.</p></div>
+      <div class="glass-panel">
+        <div class="avatar-layout">
+          <div class="avatar-preview-wrap">
+            <div class="avatar-canvas" id="avatar-wrapper">
+              <img id="avatar-img" src="https://ui-avatars.com/api/?name=?&background=000&color=ffcc00&size=250" alt="Avatar">
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('avatar-upload').click();">
+              📁 CHARGER UNE IMAGE
+            </button>
+            <input type="file" id="avatar-upload" accept="image/*" onchange="loadAvatar(event)">
+            
+            <button class="btn btn-danger" style="width: 100%;" onclick="downloadAvatar()">💾 EXTRAIRE L'IMAGE</button>
+          </div>
+          <div>
+            <h4 style="color:var(--text-main); margin-bottom: 1rem; font-size: 0.9rem; font-family:'Space Mono',monospace;">> FILTRES</h4>
+            <div class="style-chips" style="margin-bottom: 2rem;">
+              <div class="chip active" onclick="setFilter('', this)">AUCUN</div>
+              <div class="chip" onclick="setFilter('fx-cyber', this)">MATRIX</div>
+              <div class="chip" onclick="setFilter('fx-fire', this)">SANG</div>
+              <div class="chip" onclick="setFilter('fx-dark', this)">OMBRE</div>
+            </div>
+            <h4 style="color:var(--text-main); margin-bottom: 1rem; font-size: 0.9rem; font-family:'Space Mono',monospace;">> ANIMATIONS</h4>
+            <div class="style-chips">
+              <div class="chip active" onclick="setAnim('', this)">STATIQUE</div>
+              <div class="chip" onclick="setAnim('anim-pulse', this)">PULSATION</div>
+              <div class="chip" onclick="setAnim('anim-rotate', this)">ROTATION</div>
+              <div class="chip" onclick="setAnim('anim-float', this)">FLOTTEMENT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div id="page-whatsapp" class="page">
+      <div class="page-header"><h1>Lien Secret</h1><p>Connexion au canal de communication officiel.</p></div>
+      <div class="glass-panel" style="text-align: center; padding: 4rem 2rem;">
+        <h2 style="color: var(--neon-gold); font-size: 2rem; margin-bottom: 1rem; font-family:'Space Mono',monospace;">CONNEXION SÉCURISÉE</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Rejoins le canal WhatsApp pour recevoir les transmissions.</p>
+        <a href="https://whatsapp.com/channel/TON_LIEN_ICI" target="_blank" class="btn btn-primary" style="font-size: 0.9rem; padding: 1rem 2rem;">
+          <svg style="width: 20px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12.031 2c-5.523 0-10 4.477-10 10 0 1.77.46 3.43 1.262 4.887L2 22l5.255-1.377C8.609 21.41 10.264 22 12.031 22c5.523 0 10-4.477 10-10s-4.477-10-10-10z"/></svg>
+          REJOINDRE LE CANAL
+        </a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ================= NEIGE ================= */
+(function makeSnow() {
+  const container = document.getElementById('snow-container');
+  const flakes = ['❄', '❅', '❆', '•', '*'];
+  for (let i = 0; i < 50; i++) {
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.animationDuration = (5 + Math.random() * 10) + 's';
+    snow.style.animationDelay = (-Math.random() * 15) + 's';
+    snow.style.fontSize = (0.5 + Math.random() * 1.5) + 'rem';
+    container.appendChild(snow);
+  }
+})();
+
+/* ================= NAVIGATION ================= */
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
+
+function switchPage(pageId, element) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  if (element) {
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+    element.classList.add('active');
+  }
+  document.querySelectorAll('.bg-layer').forEach(bg => bg.classList.remove('active'));
+  const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
+  if (targetBg) targetBg.classList.add('active');
+  if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+}
+
+/* ================= GÉNÉRATEUR ================= */
+let currentGenType = 'victim';
+let generatedMessage = '';
+let typingTimer = null;
+
+function setGenType(type, btnElement) {
+  currentGenType = type;
+  document.querySelectorAll('#page-generator .quick-btns button').forEach(b => { b.style.borderColor = 'var(--glass-border)'; b.style.color = 'var(--text-muted)'; });
+  if (btnElement) { btnElement.style.borderColor = 'var(--neon-gold)'; btnElement.style.color = 'var(--neon-gold)'; }
+}
+function getGenInfos() {
+  return {
+    num: document.getElementById('gen-num').value.trim() || "+221000000000",
+    email: document.getElementById('gen-email').value.trim() || "email@email.com",
+    name: document.getElementById('gen-name').value.trim() || "Mon nom"
+  };
+}
+function generateProMessage() {
+  const i = getGenInfos();
+  let msg = "";
+  if (currentGenType === 'victim') {
+    msg = `WHATSAPP SECURITY TEAM,\n\nI am writing to you because I am genuinely scared and angry. This number ${i.num} has been harassing me for weeks. They send me death threats, they call me at 3am, they pretend to be the police. I can't sleep anymore.\n\nI have screenshots of everything. I have call logs. I have voice messages where they threaten to kill my family.\n\nPlease, I am begging you, BLOCK THIS NUMBER PERMANENTLY. This person is dangerous. They are doing this to other people too. I am not the only victim.\n\nI have already filed a police report.\n\nPlease WhatsApp, do something. Protect your users. This is a criminal.\n\nI am sending you all the evidence. Please respond urgently. I am scared for my life.\n\nSincerely,\n${i.name}\n${i.email}`;
+  } else if (currentGenType === 'parent') {
+    msg = `WHATSAPP SUPPORT,\n\nThis is about my child. Someone is using this number ${i.num} to send threats and inappropriate messages to my 14-year-old daughter. She is traumatized. She cries every night. She doesn't want to go to school anymore.\n\nI have all the screenshots. I have the phone records. I have reported this to the police.\n\nPlease, I am a parent begging you. BLOCK THIS NUMBER. This person is a predator. They are targeting children.\n\nI know you have rules. I know you need evidence. I have everything. Just please, block this number before another child gets hurt.\n\nI am sending you all the proof. Please act now.\n\nA desperate parent,\n${i.name}\n${i.email}`;
+  } else if (currentGenType === 'business') {
+    msg = `WHATSAPP BUSINESS TEAM,\n\nI am writing to you because I am losing my business. This number ${i.num} is impersonating me, scamming my clients, stealing my reputation. They are using my name, my logo, everything.\n\nMy clients are calling me angry. They think I am a thief. I have lost thousands of dollars. I have lost my credibility.\n\nI have reported this to the police. I have all the proof. I have screenshots, recordings, everything.\n\nPlease WhatsApp, I am BEGGING you. BLOCK THIS NUMBER. This person is destroying my life.\n\nI am a honest businessman. I have been using WhatsApp for 10 years. I have never had any problem. But this person is ruining everything.\n\nPlease act now. I am sending you all the evidence. I need your help.\n\nSincerely,\n${i.name}\n${i.email}\nPhone: ${i.num}`;
+  } else if (currentGenType === 'admin') {
+    const caseNum = "ZETSU-" + Math.floor(Math.random() * 90000 + 10000);
+    msg = `WHATSAPP SECURITY TEAM - URGENT CRIMINAL REPORT\n\nMy name is ${i.name} and I am writing to you because I am in a state of extreme distress.\n\nFor the past several weeks, I have been receiving DEATH THREATS and EXTORTION demands from this number: ${i.num}\n\nThey know my address. They know my family. They know where I work. I am terrified for my safety and the safety of my loved ones.\n\nI have screenshots of every single threat. I have voice messages. I have call logs at 2am, 3am, 4am. I can't sleep. I can't eat. I am living in fear.\n\nI have filed a police complaint. The police are investigating.\n\nBut I need your help too. Please WhatsApp, BLOCK THIS NUMBER PERMANENTLY. This person is a criminal. They are doing this to other people. I have found at least 5 other victims.\n\nI am sending you ALL the evidence in this message. I am attaching screenshots, recordings, everything.\n\nPlease don't ignore this. Please protect your users. Please block this number before someone gets hurt.\n\nI am begging you. This is not a joke. This is my life.\n\nSincerely,\n${i.name}\n${i.email}\nCase Reference: ${caseNum}`;
+  }
+  generatedMessage = msg;
+  typeWriterEffect(msg);
+}
+function typeWriterEffect(text) {
+  const outputBox = document.getElementById('gen-output');
+  outputBox.innerHTML = '';
+  let index = 0;
+  if (typingTimer) clearInterval(typingTimer);
+  typingTimer = setInterval(() => {
+    if (index < text.length) {
+      outputBox.innerHTML = text.substring(0, index).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '<span class="cursor-blink"></span>';
+      outputBox.scrollTop = outputBox.scrollHeight;
+      index++;
+    } else {
+      clearInterval(typingTimer);
+      outputBox.innerHTML = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+  }, 8);
+}
+function copyGenOutput() {
+  if (!generatedMessage) { alert("Génère d'abord un message."); return; }
+  navigator.clipboard.writeText(generatedMessage).then(() => alert("✅ Message copié !")).catch(() => alert("Erreur"));
+}
+function sendGenWhatsApp() {
+  if (!generatedMessage) { alert("Génère d'abord un message."); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(generatedMessage), '_blank');
+}
+
+/* ================= STYLE ================= */
+const styleMaps = {
+  bold: { a: '𝐀', b: '𝐁', c: '𝐂', d: '𝐃', e: '𝐄', f: '𝐅', g: '𝐆', h: '𝐇', i: '𝐈', j: '𝐉', k: '𝐊', l: '𝐋', m: '𝐌', n: '𝐍', o: '𝐎', p: '𝐏', q: '𝐐', r: '𝐑', s: '𝐒', t: '𝐓', u: '𝐔', v: '𝐕', w: '𝐖', x: '𝐗', y: '𝐘', z: '𝐙' },
+  italic: { a: '𝑎', b: '𝑏', c: '𝑐', d: '𝑑', e: '𝑒', f: '𝑓', g: '𝑔', h: 'ℎ', i: '𝑖', j: '𝑗', k: '𝑘', l: '𝑙', m: '𝑚', n: '𝑛', o: '𝑜', p: '𝑝', q: '𝑞', r: '𝑟', s: '𝑠', t: '𝑡', u: '𝑢', v: '𝑣', w: '𝑤', x: '𝑥', y: '𝑦', z: '𝑧' },
+  bubble: { a: 'ⓐ', b: 'ⓑ', c: 'ⓒ', d: 'ⓓ', e: 'ⓔ', f: 'ⓕ', g: 'ⓖ', h: 'ⓗ', i: 'ⓘ', j: 'ⓙ', k: 'ⓚ', l: 'ⓛ', m: 'ⓜ', n: 'ⓝ', o: 'ⓞ', p: 'ⓟ', q: 'ⓠ', r: 'ⓡ', s: 'ⓢ', t: 'ⓣ', u: 'ⓤ', v: 'ⓥ', w: 'ⓦ', x: 'ⓧ', y: 'ⓨ', z: 'ⓩ' },
+  square: { a: '🄰', b: '🄱', c: '🄲', d: '🄳', e: '🄴', f: '🄵', g: '🄶', h: '🄷', i: '🄸', j: '🄹', k: '🄺', l: '🄻', m: '🄼', n: '🄽', o: '🄾', p: '🄿', q: '🅀', r: '🅁', s: '🅂', t: '🅃', u: '🅄', v: '🅅', w: '🅆', x: '🅇', y: '🅈', z: '🅉' },
+  script: { a: '𝒶', b: '𝒷', c: '𝒸', d: '𝒹', e: 'ℯ', f: '𝒻', g: 'ℊ', h: '𝒽', i: '𝒾', j: '𝒿', k: '𝓀', l: '𝓁', m: '𝓂', n: '𝓃', o: 'ℴ', p: '𝓅', q: '𝓆', r: '𝓇', s: '𝓈', t: '𝓉', u: '𝓊', v: '𝓋', w: '𝓌', x: '𝓍', y: '𝓎', z: '𝓏' },
+  gothic: { a: '𝔞', b: '𝔟', c: '𝔠', d: '𝔡', e: '𝔢', f: '𝔣', g: '𝔤', h: '𝔥', i: '𝔦', j: '𝔧', k: '𝔨', l: '𝔩', m: '𝔪', n: '𝔫', o: '𝔬', p: '𝔭', q: '𝔮', r: '𝔯', s: '𝔰', t: '𝔱', u: '𝔲', v: '𝔳', w: '𝔴', x: '𝔵', y: '𝔶', z: '𝔷' }
+};
+let currentStyle = 'bold';
+function applyStyle(styleName, chipElement) {
+  currentStyle = styleName;
+  if (chipElement) {
+    document.querySelectorAll('#page-writer .chip').forEach(c => c.classList.remove('active'));
+    chipElement.classList.add('active');
+  }
+  const input = document.getElementById('text-input').value;
+  const outputDiv = document.getElementById('style-output');
+  if (!input) { outputDiv.innerText = "En attente de données..."; return; }
+  let result = "";
+  for (let i = 0; i < input.length; i++) {
+    let char = input[i];
+    let lowerChar = char.toLowerCase();
+    if (styleMaps[currentStyle] && styleMaps[currentStyle][lowerChar]) {
+      result += styleMaps[currentStyle][lowerChar];
+    } else { result += char; }
+  }
+  outputDiv.innerText = result;
+}
+document.getElementById('text-input').addEventListener('input', function() { applyStyle(currentStyle, null); });
+applyStyle('bold', null);
+function copyText(elementId) {
+  const text = document.getElementById(elementId).innerText;
+  navigator.clipboard.writeText(text).then(() => alert("✅ Texte copié !")).catch(() => alert("❌ Erreur"));
+}
+
+/* ================= AVATAR ================= */
+const avatarImg = document.getElementById('avatar-img');
+let currentFilter = '';
+let currentAnim = '';
+function loadAvatar(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) { avatarImg.src = e.target.result; }
+    reader.readAsDataURL(file);
+  }
+}
+function setFilter(className, chipElement) {
+  currentFilter = className;
+  updateAvatarEffects();
+  document.querySelectorAll('#page-avatar .style-chips')[0].querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  if (chipElement) chipElement.classList.add('active');
+}
+function setAnim(className, chipElement) {
+  currentAnim = className;
+  updateAvatarEffects();
+  document.querySelectorAll('#page-avatar .style-chips')[1].querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  if (chipElement) chipElement.classList.add('active');
+}
+function updateAvatarEffects() {
+  avatarImg.className = '';
+  if (currentFilter) avatarImg.classList.add(currentFilter);
+  const wrapper = document.getElementById('avatar-wrapper');
+  wrapper.className = 'avatar-canvas';
+  if (currentAnim) wrapper.classList.add(currentAnim);
+}
+function downloadAvatar() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 500; canvas.height = 500;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(avatarImg, 0, 0, 500, 500);
+  const link = document.createElement('a');
+  link.download = 'joyboy-ghost.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+/* ================= CHAT (LOCAL STORAGE) ================= */
+let currentUser = "Invité"; 
+
+function loadChatMessages() {
+  const container = document.getElementById('chat-messages');
+  if (!container) return;
+  container.innerHTML = '';
+  
+  let messages = [];
+  const stored = localStorage.getItem('joyboy_chat_messages');
+  if (stored) {
+    try { messages = JSON.parse(stored); } catch(e) { messages = []; }
+  }
+  
+  if (messages.length === 0) {
+    messages = [
+      { user: "Système", text: "Bienvenue dans le canal public.", time: Date.now() - 100000 },
+      { user: "Ghost", text: "Salut tout le monde !", time: Date.now() - 50000 }
+    ];
+    localStorage.setItem('joyboy_chat_messages', JSON.stringify(messages));
+  }
+
+  messages.forEach(msg => {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'msg ' + (msg.user === currentUser ? 'self' : 'other');
+    const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    msgDiv.innerHTML = `
+      <div class="msg-bubble">${msg.text}</div>
+      <div class="msg-info">${msg.user} • ${timeStr}</div>
+    `;
+    container.appendChild(msgDiv);
+  });
+  
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  let messages = [];
+  const stored = localStorage.getItem('joyboy_chat_messages');
+  if (stored) {
+    try { messages = JSON.parse(stored); } catch(e) { messages = []; }
+  }
+
+  const newMsg = { user: currentUser, text: text, time: Date.now() };
+  messages.push(newMsg);
+  localStorage.setItem('joyboy_chat_messages', JSON.stringify(messages));
+  
+  input.value = '';
+  loadChatMessages();
+}
+
+document.addEventListener('DOMContentLoaded', () => { loadChatMessages(); });
+setInterval(loadChatMessages, 2000);
+</script>
+</body>
+</html>
