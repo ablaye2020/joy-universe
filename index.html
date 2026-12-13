@@ -23,62 +23,42 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow: hidden; height: 100vh; display: flex; }
 
-/* ================= NEIGE & PARTICULES ================= */
+/* ================= NEIGE ================= */
 #snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
 .snowflake { position: absolute; top: -10px; color: #fff; font-size: 1rem; opacity: 0.8; animation: fall linear infinite; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
 @keyframes fall { 0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0.2; } }
 
 /* ================= FONDS ANIMÉS ================= */
 .bg-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: var(--bg-base); }
-.bg-layer { 
-  position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; 
-  background-position: center center; background-size: cover; background-repeat: no-repeat;
-  will-change: transform, filter;
-}
+.bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; background-position: center center; background-size: cover; background-repeat: no-repeat; will-change: transform, filter; }
 .bg-layer.active { opacity: 1; }
 
-/* 1. Accueil : Luffy natal.jpeg + Particules */
+/* 1. Accueil : Luffy natal.jpeg */
 .bg-home { 
   background-image: url('Luffy natal.jpeg'); 
   filter: brightness(1.2) contrast(1.1) saturate(1.3);
   animation: bgZoomPulse 15s ease-in-out infinite alternate;
 }
-@keyframes bgZoomPulse {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.15) translate(-2%, -2%); }
-}
+@keyframes bgZoomPulse { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.15) translate(-2%, -2%); } }
 
-/* 2. Générateur : VIDÉO ANIMÉE */
+/* 2. Générateur : PHOTO (Remplacé la vidéo) */
 .bg-gen { 
-  background: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); 
+  filter: brightness(0.8) contrast(1.3) hue-rotate(45deg) saturate(1.2);
+  animation: bgGenMovement 10s ease-in-out infinite alternate;
 }
-.bg-gen video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.6) contrast(1.3) saturate(1.5);
-  animation: videoCinematic 25s ease-in-out infinite alternate;
-}
-@keyframes videoCinematic {
-  0% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.1) rotate(0.5deg); }
-  100% { transform: scale(1.2) rotate(-0.5deg); }
+@keyframes bgGenMovement {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.2) translate(-5%, 5%); }
 }
 
-/* 3. Discussion */
+/* 3. Discussion : ccc48ae2... */
 .bg-chat { 
   background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); 
   filter: brightness(1.1) contrast(1.1) saturate(1.2);
   animation: bgFloat 12s ease-in-out infinite;
 }
-@keyframes bgFloat {
-  0%, 100% { transform: translateY(0) scale(1.02); }
-  50% { transform: translateY(-20px) scale(1.08); }
-}
+@keyframes bgFloat { 0%, 100% { transform: translateY(0) scale(1.02); } 50% { transform: translateY(-20px) scale(1.08); } }
 
 /* 4. Cryptage Texte */
 .bg-style { 
@@ -101,7 +81,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   0% { transform: scale(1); filter: brightness(1.1) contrast(1.05) saturate(1.1); }
   100% { transform: scale(1.08); filter: brightness(1.4) contrast(1.0) saturate(1.2); }
 }
-
 .bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 20%, #020508 95%); z-index: -1; pointer-events: none; opacity: 0.4; }
 
 /* ================= LAYOUT ================= */
@@ -117,17 +96,9 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .sidebar.collapsed .brand { justify-content: center; }
 .sidebar.collapsed .menu-item { justify-content: center; padding: 1rem; }
 
-/* Logo avec la photo personnalisée */
 .brand { font-family: 'Space Mono', monospace; font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; padding: 0 0.5rem; white-space: nowrap; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
 .brand span { color: var(--neon-gold); }
-.brand-icon-img { 
-  width: 32px; height: 32px; 
-  border-radius: 50%; 
-  object-fit: cover;
-  border: 2px solid var(--neon-gold);
-  box-shadow: 0 0 15px rgba(255, 204, 0, 0.6); 
-  animation: pulseImg 2s infinite;
-}
+.brand-icon-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon-gold); box-shadow: 0 0 15px rgba(255, 204, 0, 0.6); animation: pulseImg 2s infinite; }
 @keyframes pulseImg { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
 .collapse-btn { position: absolute; top: 50%; right: -12px; transform: translateY(-50%); width: 24px; height: 24px; background: #000; border: 1px solid var(--glass-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--neon-gold); font-size: 0.7rem; transition: all 0.3s; z-index: 15; }
@@ -182,11 +153,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 
 /* ================= DASHBOARD ================= */
 .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-.dash-card { 
-  height: 280px; border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; 
-  position: relative; overflow: hidden; cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s;
-  border: 2px solid transparent; background-size: cover; background-position: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
+.dash-card { height: 250px; border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s; border: 2px solid transparent; background-size: cover; background-position: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .dash-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,0.8); z-index: 2; }
 .dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
 .dash-card:hover::after { opacity: 0.8; }
@@ -204,7 +171,15 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 30px rgba(0, 136, 255, 0.4); }
 .card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,136,255,0.8); }
 
-/* ================= GÉNÉRATEUR & ADMIN ================= */
+/* ================= STYLE D'ECRITURE (ACCUEIL) ================= */
+.home-writer-section { margin-top: 2rem; }
+.style-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; max-height: 120px; overflow-y: auto; padding-right: 5px;}
+.chip { padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.2s; }
+.chip:hover { border-color: var(--text-main); color: #fff; }
+.chip.active { background: rgba(255, 204, 0, 0.15); color: var(--neon-gold); border-color: var(--neon-gold); }
+.output-area { background: rgba(0,0,0,0.8); border: 1px dashed var(--glass-border); border-radius: 8px; padding: 1.5rem; text-align: center; font-size: 1.2rem; min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; word-break: break-word; color: var(--neon-gold); font-family: 'Space Mono', monospace; }
+
+/* ================= GÉNÉRATEUR ================= */
 .gen-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
 @media (max-width: 1024px) { .gen-layout { grid-template-columns: 1fr; } }
 .quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.5rem; }
@@ -216,7 +191,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 @keyframes blinkTerm { 50% { opacity: 0; } }
 .output-actions { display: flex; gap: 1rem; margin-top: 1rem; }
 
-/* Section Admin */
+/* Admin Section */
 .admin-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--neon-red); }
 .admin-lock-box { display: flex; gap: 10px; align-items: center; }
 .admin-lock-box input { flex: 1; padding: 0.8rem; border-radius: 8px; background: rgba(0,0,0,0.8); border: 1px solid var(--neon-red); color: var(--neon-red); font-family: 'Space Mono', monospace; text-align: center; letter-spacing: 5px; }
@@ -224,13 +199,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .admin-panel.active { display: block; animation: fadeIn 0.5s ease; }
 .admin-panel h4 { color: var(--neon-red); margin-bottom: 10px; font-family: 'Space Mono', monospace; }
 .admin-btn { background: var(--neon-red); color: #000; width: 100%; margin-top: 10px; border: none; font-weight: 800; }
-
-/* ================= STYLE D'ECRITURE ================= */
-.style-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; max-height: 150px; overflow-y: auto; padding-right: 5px;}
-.chip { padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.2s; }
-.chip:hover { border-color: var(--text-main); color: #fff; }
-.chip.active { background: rgba(255, 204, 0, 0.15); color: var(--neon-gold); border-color: var(--neon-gold); }
-.output-area { background: rgba(0,0,0,0.8); border: 1px dashed var(--glass-border); border-radius: 8px; padding: 2rem; text-align: center; font-size: 1.5rem; min-height: 180px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; word-break: break-word; color: var(--neon-gold); font-family: 'Space Mono', monospace; }
 
 /* ================= AVATAR ================= */
 .avatar-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
@@ -265,11 +233,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .chat-input-area button { padding: 0.8rem 1.5rem; }
 
 /* ================= MUSIQUE CONTROLS ================= */
-.music-control {
-  position: fixed; bottom: 20px; right: 20px; z-index: 100; background: rgba(0,0,0,0.8);
-  border: 1px solid var(--neon-gold); border-radius: 50px; padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 10px;
-  cursor: pointer; transition: all 0.3s; box-shadow: 0 0 15px rgba(255,204,0,0.3); font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--neon-gold);
-}
+.music-control { position: fixed; bottom: 20px; right: 20px; z-index: 100; background: rgba(0,0,0,0.8); border: 1px solid var(--neon-gold); border-radius: 50px; padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 15px rgba(255,204,0,0.3); font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--neon-gold); }
 .music-control:hover { background: rgba(255,204,0,0.15); transform: scale(1.05); }
 .music-icon { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-green); animation: pulseMusic 1.5s infinite; }
 @keyframes pulseMusic { 0%, 100% { box-shadow: 0 0 5px var(--neon-green); } 50% { box-shadow: 0 0 15px var(--neon-green); } }
@@ -309,9 +273,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 <!-- FONDS ANIMÉS -->
 <div class="bg-container">
   <div class="bg-layer bg-home active" id="bg-home"></div>
-  <div class="bg-layer bg-gen" id="bg-gen">
-    <video id="gen-video" loop muted playsinline><source src="0964fc4df37519306d1d9d238385131a.mp4" type="video/mp4"></video>
-  </div>
+  <div class="bg-layer bg-gen" id="bg-gen"></div>
   <div class="bg-layer bg-style" id="bg-style"></div>
   <div class="bg-layer bg-avatar" id="bg-avatar"></div>
   <div class="bg-layer bg-chat" id="bg-chat"></div>
@@ -332,7 +294,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <aside class="sidebar" id="sidebar">
     <button class="collapse-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
     
-    <!-- LOGO AVEC TA PHOTO -->
     <div class="brand">
       <img src="Luffy natal.jpeg" class="brand-icon-img" alt="Logo">
       <span class="brand-text">JOY BOY<span>.</span></span>
@@ -371,7 +332,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <!-- CONTENU PRINCIPAL -->
   <main class="main-content">
     
-    <!-- ACCUEIL -->
+    <!-- ACCUEIL (AVEC STYLE D'ECRITURE) -->
     <div id="page-home" class="page active">
       <div class="page-header">
         <h1>SYSTÈME ACTIVÉ</h1>
@@ -380,22 +341,35 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       
       <div class="dash-grid">
         <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
-          <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte convaincants.</p></div>
+          <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte.</p></div>
         </div>
         <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
-          <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader une photo et appliquer des effets.</p></div>
+          <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
         </div>
         <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[2])">
-          <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres membres.</p></div>
+          <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres.</p></div>
+        </div>
+      </div>
+
+      <!-- SECTION STYLE D'ECRITURE (DIRECTEMENT SUR L'ACCUEIL) -->
+      <div class="home-writer-section">
+        <div class="glass-panel" style="padding: 1.5rem;">
+          <h3 style="margin-bottom: 1rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:0.9rem;">> TEST RAPIDE DE POLICE</h3>
+          <div class="input-box" style="margin-bottom: 1rem;">
+            <input type="text" id="home-text-input" value="JOY BOY" placeholder="Tape ton texte ici..." onkeyup="applyHomeStyle()">
+          </div>
+          <div class="style-chips" id="home-chips-container" style="max-height: 100px;">
+            <!-- Les puces seront générées par JS -->
+          </div>
+          <div class="output-area" id="home-style-output" style="min-height: 80px; font-size: 1.2rem;">JOY BOY</div>
         </div>
       </div>
     </div>
 
-    <!-- GÉNÉRATEUR (AVEC ADMIN EN BAS) -->
+    <!-- GÉNÉRATEUR (PHOTO AU LIEU DE VIDÉO) -->
     <div id="page-generator" class="page">
       <div class="page-header"><h1>Terminal de Génération</h1><p>Initialisation des protocoles...</p></div>
       <div class="gen-layout">
-        <!-- Formulaire Public -->
         <div class="glass-panel">
           <h3 style="margin-bottom: 1.5rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> SÉLECTIONNER LE PROTOCOLE</h3>
           <div class="quick-btns">
@@ -424,7 +398,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           </div>
         </div>
 
-        <!-- Terminal de Sortie -->
         <div class="glass-panel" style="display: flex; flex-direction: column;">
           <h3 style="margin-bottom: 1rem; color: var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
           <div class="terminal-output" id="gen-output">En attente d'exécution...</div>
@@ -452,28 +425,14 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- STYLE D'ECRITURE (BEAUCOUP DE POLICES) -->
+    <!-- STYLE D'ECRITURE (PAGE DEDIEE) -->
     <div id="page-writer" class="page">
       <div class="page-header"><h1>Cryptage Texte</h1><p>Modification de la structure visuelle.</p></div>
       <div class="glass-panel">
         <div class="input-box"><label>Input Data</label><textarea id="text-input" rows="3">JOY BOY</textarea></div>
         <label style="color: var(--text-muted); font-size: 0.7rem; font-family:'Space Mono',monospace; margin-bottom: 0.8rem; display: block;">> SELECT ENCODING (15+ STYLES)</label>
-        <div class="style-chips">
-          <div class="chip active" onclick="applyStyle('bold', this)">Gras</div>
-          <div class="chip" onclick="applyStyle('italic', this)">Italique</div>
-          <div class="chip" onclick="applyStyle('boldItalic', this)">Gras-Ita</div>
-          <div class="chip" onclick="applyStyle('script', this)">Manuscrite</div>
-          <div class="chip" onclick="applyStyle('boldScript', this)">Manuscrite G.</div>
-          <div class="chip" onclick="applyStyle('gothic', this)">Gothique</div>
-          <div class="chip" onclick="applyStyle('boldGothic', this)">Gothique G.</div>
-          <div class="chip" onclick="applyStyle('doubleStruck', this)">Double Frappe</div>
-          <div class="chip" onclick="applyStyle('sansBold', this)">Sans Gras</div>
-          <div class="chip" onclick="applyStyle('sansItalic', this)">Sans Ita</div>
-          <div class="chip" onclick="applyStyle('mono', this)">Monospace</div>
-          <div class="chip" onclick="applyStyle('bubble', this)">Bulle ⓐ</div>
-          <div class="chip" onclick="applyStyle('square', this)">Carré 🄰</div>
-          <div class="chip" onclick="applyStyle('smallCaps', this)">Petites Caps</div>
-          <div class="chip" onclick="applyStyle('cyber', this)">Cyber Ｃｙｂｅｒ</div>
+        <div class="style-chips" id="page-chips-container">
+          <!-- Les puces seront générées par JS -->
         </div>
         <div class="output-area" id="style-output"></div>
         <div style="margin-top: 1.5rem; text-align: right;"><button class="btn" onclick="copyText('style-output')">📋 EXTRAIRE</button></div>
@@ -533,12 +492,11 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 </div>
 
 <script>
-/* ================= GESTION MUSIQUE & VIDÉO ================= */
+/* ================= GESTION MUSIQUE ================= */
 const musicHome = document.getElementById('bg-music-home');
 const musicGen = document.getElementById('bg-music-gen');
 const musicBtn = document.getElementById('music-btn');
 const musicText = document.getElementById('music-text');
-const genVideo = document.getElementById('gen-video');
 let isMusicPlaying = false;
 let currentPage = 'home';
 
@@ -555,7 +513,6 @@ function updateMusicForPage(pageId) {
   if (pageId === 'generator') {
     musicHome.pause();
     musicGen.play().catch(()=>{});
-    if(genVideo) genVideo.play().catch(()=>{});
   } else {
     musicGen.pause();
     musicHome.play().catch(()=>{});
@@ -641,7 +598,6 @@ function generateProMessage() {
   typeWriterEffect(msg);
 }
 
-/* ADMIN CODE */
 function checkAdminCode() {
   const input = document.getElementById('admin-code-input').value;
   const panel = document.getElementById('admin-panel');
@@ -706,34 +662,83 @@ const styleMaps = {
   smallCaps: { a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ꜰ', g: 'ɢ', h: 'ʜ', i: 'ɪ', j: 'ᴊ', k: 'ᴋ', l: 'ʟ', m: 'ᴍ', n: 'ɴ', o: 'ᴏ', p: 'ᴘ', q: 'ǫ', r: 'ʀ', s: 's', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ' },
   cyber: { a: 'Ａ', b: 'Ｂ', c: 'Ｃ', d: 'Ｄ', e: 'Ｅ', f: 'Ｆ', g: 'Ｇ', h: 'Ｈ', i: 'Ｉ', j: 'Ｊ', k: 'Ｋ', l: 'Ｌ', m: 'Ｍ', n: 'Ｎ', o: 'Ｏ', p: 'Ｐ', q: 'Ｑ', r: 'Ｒ', s: 'Ｓ', t: 'Ｔ', u: 'Ｕ', v: 'Ｖ', w: 'Ｗ', x: 'Ｘ', y: 'Ｙ', z: 'Ｚ' }
 };
-let currentStyle = 'bold';
-function applyStyle(styleName, chipElement) {
-  currentStyle = styleName;
-  if (chipElement) {
-    document.querySelectorAll('#page-writer .chip').forEach(c => c.classList.remove('active'));
-    chipElement.classList.add('active');
-  }
-  const input = document.getElementById('text-input').value;
-  const outputDiv = document.getElementById('style-output');
-  if (!input) { outputDiv.innerText = "En attente de données..."; return; }
-  let result = "";
-  for (let i = 0; i < input.length; i++) {
-    let char = input[i];
-    let lowerChar = char.toLowerCase();
-    if (styleMaps[currentStyle] && styleMaps[currentStyle][lowerChar]) {
-      result += styleMaps[currentStyle][lowerChar];
-    } else { result += char; }
-  }
-  outputDiv.innerText = result;
+
+// Générer les boutons de style pour l'Accueil et la Page Dédiée
+function renderChips(containerId, isHome) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  const styles = [
+    { id: 'bold', label: 'Gras' }, { id: 'italic', label: 'Italique' }, { id: 'boldItalic', label: 'Gras-Ita' },
+    { id: 'script', label: 'Manuscrite' }, { id: 'boldScript', label: 'Manuscrite G.' }, { id: 'gothic', label: 'Gothique' },
+    { id: 'boldGothic', label: 'Gothique G.' }, { id: 'doubleStruck', label: 'Double' }, { id: 'sansBold', label: 'Sans Gras' },
+    { id: 'sansItalic', label: 'Sans Ita' }, { id: 'mono', label: 'Mono' }, { id: 'bubble', label: 'Bulle' },
+    { id: 'square', label: 'Carré' }, { id: 'smallCaps', label: 'Petites Caps' }, { id: 'cyber', label: 'Cyber' }
+  ];
+  
+  styles.forEach((s, index) => {
+    const div = document.createElement('div');
+    div.className = 'chip' + (index === 0 ? ' active' : '');
+    div.textContent = s.label;
+    div.onclick = function() {
+      if (isHome) {
+        document.querySelectorAll('#home-chips-container .chip').forEach(c => c.classList.remove('active'));
+        div.classList.add('active');
+        applyHomeStyle(s.id);
+      } else {
+        document.querySelectorAll('#page-chips-container .chip').forEach(c => c.classList.remove('active'));
+        div.classList.add('active');
+        applyPageStyle(s.id);
+      }
+    };
+    container.appendChild(div);
+  });
 }
-document.getElementById('text-input').addEventListener('input', function() { applyStyle(currentStyle, null); });
-applyStyle('bold', null);
+
+renderChips('home-chips-container', true);
+renderChips('page-chips-container', false);
+
+// Logique d'application du style
+function processStyle(text, styleName) {
+  if (!text) return "En attente de données...";
+  let result = "";
+  for (let i = 0; i < text.length; i++) {
+    let char = text[i];
+    let lowerChar = char.toLowerCase();
+    if (styleMaps[styleName] && styleMaps[styleName][lowerChar]) {
+      result += styleMaps[styleName][lowerChar];
+    } else {
+      result += char;
+    }
+  }
+  return result;
+}
+
+let currentHomeStyle = 'bold';
+function applyHomeStyle(styleId) {
+  if(styleId) currentHomeStyle = styleId;
+  const text = document.getElementById('home-text-input').value;
+  document.getElementById('home-style-output').innerText = processStyle(text, currentHomeStyle);
+}
+
+let currentPageStyle = 'bold';
+function applyPageStyle(styleId) {
+  if(styleId) currentPageStyle = styleId;
+  const text = document.getElementById('text-input').value;
+  document.getElementById('style-output').innerText = processStyle(text, currentPageStyle);
+}
+
+document.getElementById('home-text-input').addEventListener('input', () => applyHomeStyle());
+document.getElementById('text-input').addEventListener('input', () => applyPageStyle());
+
+applyHomeStyle();
+applyPageStyle();
+
 function copyText(elementId) {
   const text = document.getElementById(elementId).innerText;
   navigator.clipboard.writeText(text).then(() => alert("✅ Texte copié !")).catch(() => alert("❌ Erreur"));
 }
 
-/* ================= AVATAR (TÉLÉCHARGEMENT AVEC FILTRES) ================= */
+/* ================= AVATAR ================= */
 const avatarImg = document.getElementById('avatar-img');
 let currentFilter = '';
 let currentAnim = '';
@@ -765,13 +770,11 @@ function updateAvatarEffects() {
   if (currentAnim) wrapper.classList.add(currentAnim);
 }
 
-// FONCTION D'ENREGISTREMENT AVEC FILTRES
 function downloadAvatar() {
   const canvas = document.createElement('canvas');
   canvas.width = 500; canvas.height = 500;
   const ctx = canvas.getContext('2d');
   
-  // Applique le filtre CSS sur le contexte du canvas
   if (currentFilter === 'fx-cyber') ctx.filter = 'contrast(1.2) saturate(0.5) hue-rotate(90deg)';
   else if (currentFilter === 'fx-fire') ctx.filter = 'contrast(1.4) saturate(2) hue-rotate(-20deg) sepia(0.3)';
   else if (currentFilter === 'fx-dark') ctx.filter = 'grayscale(1) contrast(1.5) brightness(0.5)';
