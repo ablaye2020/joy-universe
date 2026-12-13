@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-base: #0a0a10; /* Couleur de secours si image absente */
+  --bg-base: #0a0a10;
   --glass-bg: rgba(10, 15, 25, 0.75);
   --glass-border: rgba(255, 255, 255, 0.15);
   --neon-green: #00ff41;
@@ -23,7 +23,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow: hidden; height: 100vh; display: flex; }
 
-/* ================= NEIGE ================= */
+/* ================= NEIGE & PARTICULES ================= */
 #snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
 .snowflake { position: absolute; top: -10px; color: #fff; font-size: 1rem; opacity: 0.8; animation: fall linear infinite; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
 @keyframes fall { 0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0.2; } }
@@ -37,7 +37,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 }
 .bg-layer.active { opacity: 1; }
 
-/* 1. Accueil : Luffy natal.jpeg */
+/* 1. Accueil : Luffy natal.jpeg + Particules */
 .bg-home { 
   background-image: url('Luffy natal.jpeg'); 
   filter: brightness(1.2) contrast(1.1) saturate(1.3);
@@ -48,9 +48,9 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   100% { transform: scale(1.15) translate(-2%, -2%); }
 }
 
-/* 2. Générateur : VIDÉO */
+/* 2. Générateur : VIDÉO ANIMÉE */
 .bg-gen { 
-  background: transparent;
+  background: #000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,15 +60,16 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.8) contrast(1.2);
-  animation: videoZoom 20s ease-in-out infinite alternate;
+  filter: brightness(0.6) contrast(1.3) saturate(1.5);
+  animation: videoCinematic 25s ease-in-out infinite alternate;
 }
-@keyframes videoZoom {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.1); }
+@keyframes videoCinematic {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(0.5deg); }
+  100% { transform: scale(1.2) rotate(-0.5deg); }
 }
 
-/* 3. Discussion : ccc48ae2... */
+/* 3. Discussion */
 .bg-chat { 
   background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); 
   filter: brightness(1.1) contrast(1.1) saturate(1.2);
@@ -90,7 +91,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   100% { transform: scale(1.12); filter: brightness(1.3) contrast(1.1) hue-rotate(240deg) saturate(1.3); }
 }
 
-/* 5. Profil : LOVE Luffy X Nami.jpeg */
+/* 5. Profil */
 .bg-avatar { 
   background-image: url('LOVE Luffy X Nami.jpeg'); 
   filter: brightness(1.2) contrast(1.05) saturate(1.1);
@@ -101,7 +102,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   100% { transform: scale(1.08); filter: brightness(1.4) contrast(1.0) saturate(1.2); }
 }
 
-.bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 20%, #020508 95%); z-index: -1; pointer-events: none; opacity: 0.3; }
+.bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 20%, #020508 95%); z-index: -1; pointer-events: none; opacity: 0.4; }
 
 /* ================= LAYOUT ================= */
 .app-container { display: flex; width: 100%; height: 100%; backdrop-filter: blur(3px); position: relative; z-index: 1; }
@@ -116,10 +117,18 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .sidebar.collapsed .brand { justify-content: center; }
 .sidebar.collapsed .menu-item { justify-content: center; padding: 1rem; }
 
+/* Logo avec la photo personnalisée */
 .brand { font-family: 'Space Mono', monospace; font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; padding: 0 0.5rem; white-space: nowrap; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
 .brand span { color: var(--neon-gold); }
-.brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--neon-red), var(--neon-green)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; flex-shrink: 0; box-shadow: 0 0 15px rgba(255, 0, 60, 0.5); animation: bounceIcon 2s infinite; }
-@keyframes bounceIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.brand-icon-img { 
+  width: 32px; height: 32px; 
+  border-radius: 50%; 
+  object-fit: cover;
+  border: 2px solid var(--neon-gold);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.6); 
+  animation: pulseImg 2s infinite;
+}
+@keyframes pulseImg { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
 .collapse-btn { position: absolute; top: 50%; right: -12px; transform: translateY(-50%); width: 24px; height: 24px; background: #000; border: 1px solid var(--glass-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--neon-gold); font-size: 0.7rem; transition: all 0.3s; z-index: 15; }
 .collapse-btn:hover { background: var(--neon-gold); color: #000; box-shadow: 0 0 15px var(--neon-gold); }
@@ -171,81 +180,53 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 8px; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.9rem; transition: all 0.3s; }
 .input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-gold); box-shadow: 0 0 10px rgba(255, 204, 0, 0.2); }
 
-/* ================= DASHBOARD AVEC IMAGES DE FOND ================= */
+/* ================= DASHBOARD ================= */
 .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-
 .dash-card { 
-  height: 280px; 
-  border-radius: 16px; 
-  padding: 1.5rem; 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: flex-end; 
-  position: relative; 
-  overflow: hidden; 
-  cursor: pointer; 
-  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s;
-  border: 2px solid transparent;
-  background-size: cover;
-  background-position: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  height: 280px; border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; 
+  position: relative; overflow: hidden; cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s;
+  border: 2px solid transparent; background-size: cover; background-position: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
-
-.dash-card:hover { 
-  transform: translateY(-8px) scale(1.02); 
-  box-shadow: 0 25px 50px rgba(0,0,0,0.8); 
-  z-index: 2; 
-}
-
-.dash-card::after {
-  content: ''; position: absolute; inset: 0; 
-  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
-  z-index: 1; transition: opacity 0.3s;
-}
+.dash-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,0.8); z-index: 2; }
+.dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
 .dash-card:hover::after { opacity: 0.8; }
-
 .dash-card .content { position: relative; z-index: 2; transform: translateY(10px); transition: transform 0.4s ease; }
 .dash-card:hover .content { transform: translateY(0); }
-
 .dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.4rem; margin-bottom: 0.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
 .dash-card p { color: #ddd; font-size: 0.85rem; text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
-
-.card-gen { 
-  background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); 
-  border-color: rgba(255, 0, 60, 0.5);
-}
+.card-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); border-color: rgba(255, 0, 60, 0.5); }
 .card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 30px rgba(255, 0, 60, 0.4); }
 .card-gen h3 { color: var(--neon-red); text-shadow: 0 0 15px rgba(255,0,60,0.8); }
-
-.card-profile { 
-  background-image: url('LOVE Luffy X Nami.jpeg'); 
-  border-color: rgba(0, 255, 65, 0.5);
-}
+.card-profile { background-image: url('LOVE Luffy X Nami.jpeg'); border-color: rgba(0, 255, 65, 0.5); }
 .card-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 30px rgba(0, 255, 65, 0.4); }
 .card-profile h3 { color: var(--neon-green); text-shadow: 0 0 15px rgba(0,255,65,0.8); }
-
-.card-chat { 
-  background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); 
-  border-color: rgba(0, 136, 255, 0.5);
-}
+.card-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); border-color: rgba(0, 136, 255, 0.5); }
 .card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 30px rgba(0, 136, 255, 0.4); }
 .card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,136,255,0.8); }
 
-/* ================= GÉNÉRATEUR ================= */
+/* ================= GÉNÉRATEUR & ADMIN ================= */
 .gen-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
 @media (max-width: 1024px) { .gen-layout { grid-template-columns: 1fr; } }
 .quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.5rem; }
 .quick-btns button { padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color: var(--text-muted); font-family: 'Space Mono', monospace; font-size: 0.75rem; cursor: pointer; transition: 0.3s; text-align: left; }
 .quick-btns button:hover { border-color: var(--neon-gold); color: var(--neon-gold); }
-
 .terminal-output { background: rgba(0,0,0,0.8); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1.5rem; min-height: 350px; font-family: 'Space Mono', monospace; font-size: 0.85rem; line-height: 1.6; color: var(--neon-green); white-space: pre-wrap; overflow-y: auto; max-height: 450px; position: relative; }
 .terminal-output::before { content: 'root@joyboy:~# '; color: var(--text-muted); display: block; margin-bottom: 10px; }
 .cursor-blink { display: inline-block; width: 8px; height: 15px; background: var(--neon-green); animation: blinkTerm 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
 @keyframes blinkTerm { 50% { opacity: 0; } }
 .output-actions { display: flex; gap: 1rem; margin-top: 1rem; }
 
-/* ================= STYLE ================= */
-.style-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+/* Section Admin */
+.admin-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--neon-red); }
+.admin-lock-box { display: flex; gap: 10px; align-items: center; }
+.admin-lock-box input { flex: 1; padding: 0.8rem; border-radius: 8px; background: rgba(0,0,0,0.8); border: 1px solid var(--neon-red); color: var(--neon-red); font-family: 'Space Mono', monospace; text-align: center; letter-spacing: 5px; }
+.admin-panel { display: none; margin-top: 1rem; background: rgba(50, 0, 0, 0.5); border: 1px solid var(--neon-red); border-radius: 8px; padding: 1rem; }
+.admin-panel.active { display: block; animation: fadeIn 0.5s ease; }
+.admin-panel h4 { color: var(--neon-red); margin-bottom: 10px; font-family: 'Space Mono', monospace; }
+.admin-btn { background: var(--neon-red); color: #000; width: 100%; margin-top: 10px; border: none; font-weight: 800; }
+
+/* ================= STYLE D'ECRITURE ================= */
+.style-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; max-height: 150px; overflow-y: auto; padding-right: 5px;}
 .chip { padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.2s; }
 .chip:hover { border-color: var(--text-main); color: #fff; }
 .chip.active { background: rgba(255, 204, 0, 0.15); color: var(--neon-gold); border-color: var(--neon-gold); }
@@ -258,7 +239,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .avatar-canvas { width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--neon-gold); box-shadow: 0 0 40px rgba(255, 204, 0, 0.3); overflow: hidden; background: #000; transition: all 0.5s ease; }
 .avatar-canvas img { width: 100%; height: 100%; object-fit: cover; transition: all 0.5s ease; }
 #avatar-upload { display: none; }
-
 .fx-cyber { filter: contrast(1.2) saturate(0.5) hue-rotate(90deg) drop-shadow(0 0 15px #00ff41) !important; }
 .fx-fire { filter: contrast(1.4) saturate(2) hue-rotate(-20deg) sepia(0.3) drop-shadow(0 0 15px #ff003c) !important; }
 .fx-dark { filter: grayscale(1) contrast(1.5) brightness(0.5) !important; }
@@ -286,29 +266,12 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 
 /* ================= MUSIQUE CONTROLS ================= */
 .music-control {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 100;
-  background: rgba(0,0,0,0.8);
-  border: 1px solid var(--neon-gold);
-  border-radius: 50px;
-  padding: 0.6rem 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 0 0 15px rgba(255,204,0,0.3);
-  font-family: 'Space Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--neon-gold);
+  position: fixed; bottom: 20px; right: 20px; z-index: 100; background: rgba(0,0,0,0.8);
+  border: 1px solid var(--neon-gold); border-radius: 50px; padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 10px;
+  cursor: pointer; transition: all 0.3s; box-shadow: 0 0 15px rgba(255,204,0,0.3); font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--neon-gold);
 }
 .music-control:hover { background: rgba(255,204,0,0.15); transform: scale(1.05); }
-.music-icon {
-  width: 10px; height: 10px; border-radius: 50%; background: var(--neon-green);
-  animation: pulseMusic 1.5s infinite;
-}
+.music-icon { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-green); animation: pulseMusic 1.5s infinite; }
 @keyframes pulseMusic { 0%, 100% { box-shadow: 0 0 5px var(--neon-green); } 50% { box-shadow: 0 0 15px var(--neon-green); } }
 
 /* Mobile */
@@ -330,15 +293,9 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 </head>
 <body>
 
-<!-- MUSIQUE D'ACCUEIL -->
-<audio id="bg-music-home" loop>
-  <source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg">
-</audio>
-
-<!-- MUSIQUE DU GÉNÉRATEUR -->
-<audio id="bg-music-gen" loop>
-  <source src="0964fc4df37519306d1d9d238385131a.mp3" type="audio/mpeg">
-</audio>
+<!-- MUSIQUES -->
+<audio id="bg-music-home" loop><source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg"></audio>
+<audio id="bg-music-gen" loop><source src="0964fc4df37519306d1d9d238385131a.mp3" type="audio/mpeg"></audio>
 
 <!-- CONTRÔLE MUSIQUE -->
 <div class="music-control" id="music-btn" onclick="toggleMusic()">
@@ -346,20 +303,15 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <span id="music-text">MUSIQUE ON</span>
 </div>
 
-<!-- NEIGE GLOBALE -->
+<!-- NEIGE -->
 <div id="snow-container"></div>
 
 <!-- FONDS ANIMÉS -->
 <div class="bg-container">
   <div class="bg-layer bg-home active" id="bg-home"></div>
-  
-  <!-- FOND GÉNÉRATEUR : VIDÉO -->
   <div class="bg-layer bg-gen" id="bg-gen">
-    <video id="gen-video" loop muted playsinline>
-      <source src="0964fc4df37519306d1d9d238385131a.mp4" type="video/mp4">
-    </video>
+    <video id="gen-video" loop muted playsinline><source src="0964fc4df37519306d1d9d238385131a.mp4" type="video/mp4"></video>
   </div>
-
   <div class="bg-layer bg-style" id="bg-style"></div>
   <div class="bg-layer bg-avatar" id="bg-avatar"></div>
   <div class="bg-layer bg-chat" id="bg-chat"></div>
@@ -369,7 +321,8 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 <!-- HEADER MOBILE -->
 <div class="mobile-header">
   <div class="brand" style="margin-bottom:0; font-size:1.1rem; color:#fff;">
-    <div class="brand-icon" style="width:28px;height:28px;font-size:0.9rem;">🎄</div>JOY BOY<span>.</span>
+    <img src="Luffy natal.jpeg" class="brand-icon-img" style="width:28px; height:28px; border-width:1px;">
+    JOY BOY<span>.</span>
   </div>
   <button class="btn" onclick="document.querySelector('.sidebar').classList.toggle('open')" style="padding: 0.5rem 1rem; border-color:var(--neon-gold); color:var(--neon-gold);">☰</button>
 </div>
@@ -378,7 +331,12 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <button class="collapse-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
-    <div class="brand"><div class="brand-icon">🎄</div><span class="brand-text">JOY BOY<span>.</span></span></div>
+    
+    <!-- LOGO AVEC TA PHOTO -->
+    <div class="brand">
+      <img src="Luffy natal.jpeg" class="brand-icon-img" alt="Logo">
+      <span class="brand-text">JOY BOY<span>.</span></span>
+    </div>
     
     <div class="menu-section">
       <div class="menu-label">// Principal</div>
@@ -413,7 +371,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <!-- CONTENU PRINCIPAL -->
   <main class="main-content">
     
-    <!-- ACCUEIL (CARTES AVEC IMAGES DE FOND) -->
+    <!-- ACCUEIL -->
     <div id="page-home" class="page active">
       <div class="page-header">
         <h1>SYSTÈME ACTIVÉ</h1>
@@ -421,34 +379,23 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
       
       <div class="dash-grid">
-        <!-- Bloc 1 : Générateur -->
         <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
-          <div class="content">
-            <h3>> GENERATE</h3>
-            <p>Créer des messages d'alerte convaincants.</p>
-          </div>
+          <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte convaincants.</p></div>
         </div>
-        <!-- Bloc 2 : Profil -->
         <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
-          <div class="content">
-            <h3>> GHOST PROFIL</h3>
-            <p>Uploader une photo et appliquer des effets.</p>
-          </div>
+          <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader une photo et appliquer des effets.</p></div>
         </div>
-        <!-- Bloc 3 : Chat -->
         <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[2])">
-          <div class="content">
-            <h3>> LIVE CHAT</h3>
-            <p>Discuter avec les autres membres.</p>
-          </div>
+          <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres membres.</p></div>
         </div>
       </div>
     </div>
 
-    <!-- GÉNÉRATEUR -->
+    <!-- GÉNÉRATEUR (AVEC ADMIN EN BAS) -->
     <div id="page-generator" class="page">
       <div class="page-header"><h1>Terminal de Génération</h1><p>Initialisation des protocoles...</p></div>
       <div class="gen-layout">
+        <!-- Formulaire Public -->
         <div class="glass-panel">
           <h3 style="margin-bottom: 1.5rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> SÉLECTIONNER LE PROTOCOLE</h3>
           <div class="quick-btns">
@@ -461,7 +408,23 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           <div class="input-box"><label>Email ID</label><input type="text" id="gen-email" value="victime@email.com"></div>
           <div class="input-box"><label>Operator Name</label><input type="text" id="gen-name" value="Jean Dupont"></div>
           <button class="btn btn-danger" style="width: 100%;" onclick="generateProMessage()">🚀 EXECUTER</button>
+
+          <!-- SECTION ADMIN PRIVÉE -->
+          <div class="admin-section">
+            <div class="admin-lock-box">
+              <input type="password" id="admin-code-input" placeholder="CODE D'ACCÈS">
+              <button class="btn btn-danger" onclick="checkAdminCode()" style="padding: 0.8rem;">🔓</button>
+            </div>
+            <div class="admin-panel" id="admin-panel">
+              <h4>⚡ MODE BLACK OPS ACTIVÉ</h4>
+              <p style="font-size: 0.7rem; color: #aaa; margin-bottom: 10px;">Générateur exclusif au créateur.</p>
+              <input type="text" id="blackops-target" placeholder="Cible Spéciale (+221...)" style="width:100%; padding:10px; background:#000; border:1px solid var(--neon-red); color:var(--neon-red); border-radius:8px; margin-bottom:10px;">
+              <button class="btn btn-danger admin-btn" onclick="generateBlackOpsMessage()">EXÉCUTER BLACK OPS</button>
+            </div>
+          </div>
         </div>
+
+        <!-- Terminal de Sortie -->
         <div class="glass-panel" style="display: flex; flex-direction: column;">
           <h3 style="margin-bottom: 1rem; color: var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
           <div class="terminal-output" id="gen-output">En attente d'exécution...</div>
@@ -481,9 +444,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           <h3>> CANAL PUBLIC</h3>
           <span style="font-size:0.7rem; color:var(--neon-green); font-family:'Space Mono',monospace;">● EN LIGNE</span>
         </div>
-        <div class="chat-messages" id="chat-messages">
-          <!-- Les messages s'afficheront ici -->
-        </div>
+        <div class="chat-messages" id="chat-messages"></div>
         <div class="chat-input-area">
           <input type="text" id="chat-input" placeholder="Écrire un message..." onkeypress="if(event.key==='Enter') sendMessage()">
           <button class="btn btn-primary" onclick="sendMessage()">ENVOYER</button>
@@ -491,19 +452,28 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- STYLE -->
+    <!-- STYLE D'ECRITURE (BEAUCOUP DE POLICES) -->
     <div id="page-writer" class="page">
       <div class="page-header"><h1>Cryptage Texte</h1><p>Modification de la structure visuelle.</p></div>
       <div class="glass-panel">
         <div class="input-box"><label>Input Data</label><textarea id="text-input" rows="3">JOY BOY</textarea></div>
-        <label style="color: var(--text-muted); font-size: 0.7rem; font-family:'Space Mono',monospace; margin-bottom: 0.8rem; display: block;">> SELECT ENCODING</label>
+        <label style="color: var(--text-muted); font-size: 0.7rem; font-family:'Space Mono',monospace; margin-bottom: 0.8rem; display: block;">> SELECT ENCODING (15+ STYLES)</label>
         <div class="style-chips">
-          <div class="chip active" onclick="applyStyle('bold', this)">GRAS</div>
-          <div class="chip" onclick="applyStyle('italic', this)">ITALIC</div>
-          <div class="chip" onclick="applyStyle('bubble', this)">BULLE</div>
-          <div class="chip" onclick="applyStyle('square', this)">CARRÉ</div>
-          <div class="chip" onclick="applyStyle('script', this)">SCRIPT</div>
-          <div class="chip" onclick="applyStyle('gothic', this)">GOTHIC</div>
+          <div class="chip active" onclick="applyStyle('bold', this)">Gras</div>
+          <div class="chip" onclick="applyStyle('italic', this)">Italique</div>
+          <div class="chip" onclick="applyStyle('boldItalic', this)">Gras-Ita</div>
+          <div class="chip" onclick="applyStyle('script', this)">Manuscrite</div>
+          <div class="chip" onclick="applyStyle('boldScript', this)">Manuscrite G.</div>
+          <div class="chip" onclick="applyStyle('gothic', this)">Gothique</div>
+          <div class="chip" onclick="applyStyle('boldGothic', this)">Gothique G.</div>
+          <div class="chip" onclick="applyStyle('doubleStruck', this)">Double Frappe</div>
+          <div class="chip" onclick="applyStyle('sansBold', this)">Sans Gras</div>
+          <div class="chip" onclick="applyStyle('sansItalic', this)">Sans Ita</div>
+          <div class="chip" onclick="applyStyle('mono', this)">Monospace</div>
+          <div class="chip" onclick="applyStyle('bubble', this)">Bulle ⓐ</div>
+          <div class="chip" onclick="applyStyle('square', this)">Carré 🄰</div>
+          <div class="chip" onclick="applyStyle('smallCaps', this)">Petites Caps</div>
+          <div class="chip" onclick="applyStyle('cyber', this)">Cyber Ｃｙｂｅｒ</div>
         </div>
         <div class="output-area" id="style-output"></div>
         <div style="margin-top: 1.5rem; text-align: right;"><button class="btn" onclick="copyText('style-output')">📋 EXTRAIRE</button></div>
@@ -517,7 +487,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <div class="avatar-layout">
           <div class="avatar-preview-wrap">
             <div class="avatar-canvas" id="avatar-wrapper">
-              <img id="avatar-img" src="https://ui-avatars.com/api/?name=?&background=000&color=ffcc00&size=250" alt="Avatar">
+              <img id="avatar-img" src="https://ui-avatars.com/api/?name=?&background=000&color=ffcc00&size=250" alt="Avatar" crossorigin="anonymous">
             </div>
             
             <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('avatar-upload').click();">
@@ -525,7 +495,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
             </button>
             <input type="file" id="avatar-upload" accept="image/*" onchange="loadAvatar(event)">
             
-            <button class="btn btn-danger" style="width: 100%;" onclick="downloadAvatar()">💾 EXTRAIRE L'IMAGE</button>
+            <button class="btn btn-danger" style="width: 100%;" onclick="downloadAvatar()">💾 ENREGISTRER</button>
           </div>
           <div>
             <h4 style="color:var(--text-main); margin-bottom: 1rem; font-size: 0.9rem; font-family:'Space Mono',monospace;">> FILTRES</h4>
@@ -559,12 +529,11 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         </a>
       </div>
     </div>
-
   </main>
 </div>
 
 <script>
-/* ================= GESTION DE LA MUSIQUE & VIDÉO ================= */
+/* ================= GESTION MUSIQUE & VIDÉO ================= */
 const musicHome = document.getElementById('bg-music-home');
 const musicGen = document.getElementById('bg-music-gen');
 const musicBtn = document.getElementById('music-btn');
@@ -573,52 +542,35 @@ const genVideo = document.getElementById('gen-video');
 let isMusicPlaying = false;
 let currentPage = 'home';
 
-// Lancer la musique au premier clic
 document.body.addEventListener('click', () => {
   if (!isMusicPlaying) {
-    // Lancer la musique en fonction de la page
-    if (currentPage === 'generator') {
-      musicGen.play().catch(e => console.log("Erreur lecture audio:", e));
-    } else {
-      musicHome.play().catch(e => console.log("Erreur lecture audio:", e));
-    }
+    if (currentPage === 'generator') musicGen.play().catch(()=>{});
+    else musicHome.play().catch(()=>{});
     isMusicPlaying = true;
   }
 }, { once: true });
 
-// Fonction pour changer la musique lors du changement de page
 function updateMusicForPage(pageId) {
   if (!isMusicPlaying) return;
-  
   if (pageId === 'generator') {
     musicHome.pause();
-    musicGen.play().catch(() => {});
-    // Optionnel : relancer la vidéo si elle était en pause
-    if(genVideo) genVideo.play().catch(() => {});
+    musicGen.play().catch(()=>{});
+    if(genVideo) genVideo.play().catch(()=>{});
   } else {
     musicGen.pause();
-    musicHome.play().catch(() => {});
+    musicHome.play().catch(()=>{});
   }
 }
 
 function toggleMusic() {
   if (isMusicPlaying) {
-    musicHome.pause();
-    musicGen.pause();
-    isMusicPlaying = false;
-    musicText.textContent = "MUSIQUE OFF";
-    musicBtn.style.borderColor = '#ff003c';
-    musicBtn.style.color = '#ff003c';
+    musicHome.pause(); musicGen.pause(); isMusicPlaying = false;
+    musicText.textContent = "MUSIQUE OFF"; musicBtn.style.borderColor = '#ff003c'; musicBtn.style.color = '#ff003c';
   } else {
-    if (currentPage === 'generator') {
-      musicGen.play().catch(() => {});
-    } else {
-      musicHome.play().catch(() => {});
-    }
+    if (currentPage === 'generator') musicGen.play().catch(()=>{});
+    else musicHome.play().catch(()=>{});
     isMusicPlaying = true;
-    musicText.textContent = "MUSIQUE ON";
-    musicBtn.style.borderColor = 'var(--neon-gold)';
-    musicBtn.style.color = 'var(--neon-gold)';
+    musicText.textContent = "MUSIQUE ON"; musicBtn.style.borderColor = 'var(--neon-gold)'; musicBtn.style.color = 'var(--neon-gold)';
   }
 }
 
@@ -640,27 +592,22 @@ function toggleMusic() {
 
 /* ================= NAVIGATION ================= */
 function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
-
 function switchPage(pageId, element) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
-  
   if (element) {
     document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
     element.classList.add('active');
   }
-  
   document.querySelectorAll('.bg-layer').forEach(bg => bg.classList.remove('active'));
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
-
   currentPage = pageId;
   updateMusicForPage(pageId);
-
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 }
 
-/* ================= GÉNÉRATEUR ================= */
+/* ================= GÉNÉRATEUR & ADMIN ================= */
 let currentGenType = 'victim';
 let generatedMessage = '';
 let typingTimer = null;
@@ -693,6 +640,29 @@ function generateProMessage() {
   generatedMessage = msg;
   typeWriterEffect(msg);
 }
+
+/* ADMIN CODE */
+function checkAdminCode() {
+  const input = document.getElementById('admin-code-input').value;
+  const panel = document.getElementById('admin-panel');
+  if (input === '222007') {
+    panel.classList.add('active');
+    input.value = '';
+    input.style.borderColor = 'var(--neon-green)';
+  } else {
+    panel.classList.remove('active');
+    alert("Code Admin Incorrect.");
+  }
+}
+
+function generateBlackOpsMessage() {
+  const target = document.getElementById('blackops-target').value || "+221000000000";
+  const caseNum = "BLACKOPS-" + Math.floor(Math.random() * 900000 + 100000);
+  const msg = `WHATSAPP SECURITY - BLACK OPS DIVISION - ULTRA PRIORITY\n\nI am a direct operator of the Zetsu network. I am reporting a severe violation from this number: ${target}\n\nThis individual is involved in highly illegal activities, including cyber harassment and extortion. They are using WhatsApp as a platform for their crimes.\n\nI have all the evidence. This is a direct order for immediate termination of this account. Do not ignore this.\n\nReference: ${caseNum}`;
+  generatedMessage = msg;
+  typeWriterEffect(msg);
+}
+
 function typeWriterEffect(text) {
   const outputBox = document.getElementById('gen-output');
   outputBox.innerHTML = '';
@@ -718,14 +688,23 @@ function sendGenWhatsApp() {
   window.open("https://wa.me/?text=" + encodeURIComponent(generatedMessage), '_blank');
 }
 
-/* ================= STYLE ================= */
+/* ================= STYLE D'ECRITURE (MULTI-POLICES) ================= */
 const styleMaps = {
   bold: { a: '𝐀', b: '𝐁', c: '𝐂', d: '𝐃', e: '𝐄', f: '𝐅', g: '𝐆', h: '𝐇', i: '𝐈', j: '𝐉', k: '𝐊', l: '𝐋', m: '𝐌', n: '𝐍', o: '𝐎', p: '𝐏', q: '𝐐', r: '𝐑', s: '𝐒', t: '𝐓', u: '𝐔', v: '𝐕', w: '𝐖', x: '𝐗', y: '𝐘', z: '𝐙' },
   italic: { a: '𝑎', b: '𝑏', c: '𝑐', d: '𝑑', e: '𝑒', f: '𝑓', g: '𝑔', h: 'ℎ', i: '𝑖', j: '𝑗', k: '𝑘', l: '𝑙', m: '𝑚', n: '𝑛', o: '𝑜', p: '𝑝', q: '𝑞', r: '𝑟', s: '𝑠', t: '𝑡', u: '𝑢', v: '𝑣', w: '𝑤', x: '𝑥', y: '𝑦', z: '𝑧' },
+  boldItalic: { a: '𝒂', b: '𝒃', c: '𝒄', d: '𝒅', e: '𝒆', f: '𝒇', g: '𝒈', h: '𝒉', i: '𝒊', j: '𝒋', k: '𝒌', l: '𝒍', m: '𝒎', n: '𝒏', o: '𝒐', p: '𝒑', q: '𝒒', r: '𝒓', s: '𝒔', t: '𝒕', u: '𝒖', v: '𝒗', w: '𝒘', x: '𝒙', y: '𝒚', z: '𝒛' },
+  script: { a: '𝒶', b: '𝒷', c: '𝒸', d: '𝒹', e: 'ℯ', f: '𝒻', g: 'ℊ', h: '𝒽', i: '𝒾', j: '𝒿', k: '𝓀', l: '𝓁', m: '𝓂', n: '𝓃', o: 'ℴ', p: '𝓅', q: '𝓆', r: '𝓇', s: '𝓈', t: '𝓉', u: '𝓊', v: '𝓋', w: '𝓌', x: '𝓍', y: '𝓎', z: '𝓏' },
+  boldScript: { a: '𝓪', b: '𝓫', c: '𝓬', d: '𝓭', e: '𝓮', f: '𝓯', g: '𝓰', h: '𝓱', i: '𝓲', j: '𝓳', k: '𝓴', l: '𝓵', m: '𝓶', n: '𝓷', o: '𝓸', p: '𝓹', q: '𝓺', r: '𝓻', s: '𝓼', t: '𝓽', u: '𝓾', v: '𝓿', w: '𝔀', x: '𝔁', y: '𝔂', z: '𝔃' },
+  gothic: { a: '𝔞', b: '𝔟', c: '𝔠', d: '𝔡', e: '𝔢', f: '𝔣', g: '𝔤', h: '𝔥', i: '𝔦', j: '𝔧', k: '𝔨', l: '𝔩', m: '𝔪', n: '𝔫', o: '𝔬', p: '𝔭', q: '𝔮', r: '𝔯', s: '𝔰', t: '𝔱', u: '𝔲', v: '𝔳', w: '𝔴', x: '𝔵', y: '𝔶', z: '𝔷' },
+  boldGothic: { a: '𝕬', b: '𝕭', c: '𝕮', d: '𝕯', e: '𝕰', f: '𝕱', g: '𝕲', h: '𝕳', i: '𝕴', j: '𝕵', k: '𝕶', l: '𝕷', m: '𝕸', n: '𝕹', o: '𝕺', p: '𝕻', q: '𝕼', r: '𝕽', s: '𝕾', t: '𝕿', u: '𝖀', v: '𝖁', w: '𝖂', x: '𝖃', y: '𝖄', z: '𝖅' },
+  doubleStruck: { a: '𝕒', b: '𝕓', c: '𝕔', d: '𝕕', e: '𝕖', f: '𝕗', g: '𝕘', h: '𝕙', i: '𝕚', j: '𝕛', k: '𝕜', l: '𝕝', m: '𝕞', n: '𝕟', o: '𝕠', p: '𝕡', q: '𝕢', r: '𝕣', s: '𝕤', t: '𝕥', u: '𝕦', v: '𝕧', w: '𝕨', x: '𝕩', y: '𝕪', z: '𝕫' },
+  sansBold: { a: '𝗔', b: '𝗕', c: '𝗖', d: '𝗗', e: '𝗘', f: '𝗙', g: '𝗚', h: '𝗛', i: '𝗜', j: '𝗝', k: '𝗞', l: '𝗟', m: '𝗠', n: '𝗡', o: '𝗢', p: '𝗣', q: '𝗤', r: '𝗥', s: '𝗦', t: '𝗧', u: '𝗨', v: '𝗩', w: '𝗪', x: '𝗫', y: '𝗬', z: '𝗭' },
+  sansItalic: { a: '𝘢', b: '𝘣', c: '𝘤', d: '𝘥', e: '𝘦', f: '𝘧', g: '𝘨', h: '𝘩', i: '𝘪', j: '𝘫', k: '𝘬', l: '𝘭', m: '𝘮', n: '𝘯', o: '𝘰', p: '𝘱', q: '𝘲', r: '𝘳', s: '𝘴', t: '𝘵', u: '𝘶', v: '𝘷', w: '𝘸', x: '𝘹', y: '𝘺', z: '𝘻' },
+  mono: { a: '𝚊', b: '𝚋', c: '𝚌', d: '𝚍', e: '𝚎', f: '𝚏', g: '𝚐', h: '𝚑', i: '𝚒', j: '𝚓', k: '𝚔', l: '𝚕', m: '𝚖', n: '𝚗', o: '𝚘', p: '𝚙', q: '𝚚', r: '𝚛', s: '𝚜', t: '𝚝', u: '𝚞', v: '𝚟', w: '𝚠', x: '𝚡', y: '𝚢', z: '𝚣' },
   bubble: { a: 'ⓐ', b: 'ⓑ', c: 'ⓒ', d: 'ⓓ', e: 'ⓔ', f: 'ⓕ', g: 'ⓖ', h: 'ⓗ', i: 'ⓘ', j: 'ⓙ', k: 'ⓚ', l: 'ⓛ', m: 'ⓜ', n: 'ⓝ', o: 'ⓞ', p: 'ⓟ', q: 'ⓠ', r: 'ⓡ', s: 'ⓢ', t: 'ⓣ', u: 'ⓤ', v: 'ⓥ', w: 'ⓦ', x: 'ⓧ', y: 'ⓨ', z: 'ⓩ' },
   square: { a: '🄰', b: '🄱', c: '🄲', d: '🄳', e: '🄴', f: '🄵', g: '🄶', h: '🄷', i: '🄸', j: '🄹', k: '🄺', l: '🄻', m: '🄼', n: '🄽', o: '🄾', p: '🄿', q: '🅀', r: '🅁', s: '🅂', t: '🅃', u: '🅄', v: '🅅', w: '🅆', x: '🅇', y: '🅈', z: '🅉' },
-  script: { a: '𝒶', b: '𝒷', c: '𝒸', d: '𝒹', e: 'ℯ', f: '𝒻', g: 'ℊ', h: '𝒽', i: '𝒾', j: '𝒿', k: '𝓀', l: '𝓁', m: '𝓂', n: '𝓃', o: 'ℴ', p: '𝓅', q: '𝓆', r: '𝓇', s: '𝓈', t: '𝓉', u: '𝓊', v: '𝓋', w: '𝓌', x: '𝓍', y: '𝓎', z: '𝓏' },
-  gothic: { a: '𝔞', b: '𝔟', c: '𝔠', d: '𝔡', e: '𝔢', f: '𝔣', g: '𝔤', h: '𝔥', i: '𝔦', j: '𝔧', k: '𝔨', l: '𝔩', m: '𝔪', n: '𝔫', o: '𝔬', p: '𝔭', q: '𝔮', r: '𝔯', s: '𝔰', t: '𝔱', u: '𝔲', v: '𝔳', w: '𝔴', x: '𝔵', y: '𝔶', z: '𝔷' }
+  smallCaps: { a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ꜰ', g: 'ɢ', h: 'ʜ', i: 'ɪ', j: 'ᴊ', k: 'ᴋ', l: 'ʟ', m: 'ᴍ', n: 'ɴ', o: 'ᴏ', p: 'ᴘ', q: 'ǫ', r: 'ʀ', s: 's', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ' },
+  cyber: { a: 'Ａ', b: 'Ｂ', c: 'Ｃ', d: 'Ｄ', e: 'Ｅ', f: 'Ｆ', g: 'Ｇ', h: 'Ｈ', i: 'Ｉ', j: 'Ｊ', k: 'Ｋ', l: 'Ｌ', m: 'Ｍ', n: 'Ｎ', o: 'Ｏ', p: 'Ｐ', q: 'Ｑ', r: 'Ｒ', s: 'Ｓ', t: 'Ｔ', u: 'Ｕ', v: 'Ｖ', w: 'Ｗ', x: 'Ｘ', y: 'Ｙ', z: 'Ｚ' }
 };
 let currentStyle = 'bold';
 function applyStyle(styleName, chipElement) {
@@ -754,7 +733,7 @@ function copyText(elementId) {
   navigator.clipboard.writeText(text).then(() => alert("✅ Texte copié !")).catch(() => alert("❌ Erreur"));
 }
 
-/* ================= AVATAR ================= */
+/* ================= AVATAR (TÉLÉCHARGEMENT AVEC FILTRES) ================= */
 const avatarImg = document.getElementById('avatar-img');
 let currentFilter = '';
 let currentAnim = '';
@@ -785,11 +764,21 @@ function updateAvatarEffects() {
   wrapper.className = 'avatar-canvas';
   if (currentAnim) wrapper.classList.add(currentAnim);
 }
+
+// FONCTION D'ENREGISTREMENT AVEC FILTRES
 function downloadAvatar() {
   const canvas = document.createElement('canvas');
   canvas.width = 500; canvas.height = 500;
   const ctx = canvas.getContext('2d');
+  
+  // Applique le filtre CSS sur le contexte du canvas
+  if (currentFilter === 'fx-cyber') ctx.filter = 'contrast(1.2) saturate(0.5) hue-rotate(90deg)';
+  else if (currentFilter === 'fx-fire') ctx.filter = 'contrast(1.4) saturate(2) hue-rotate(-20deg) sepia(0.3)';
+  else if (currentFilter === 'fx-dark') ctx.filter = 'grayscale(1) contrast(1.5) brightness(0.5)';
+  else ctx.filter = 'none';
+
   ctx.drawImage(avatarImg, 0, 0, 500, 500);
+  
   const link = document.createElement('a');
   link.download = 'joyboy-ghost.png';
   link.href = canvas.toDataURL('image/png');
@@ -798,18 +787,13 @@ function downloadAvatar() {
 
 /* ================= CHAT ================= */
 let currentUser = "Invité"; 
-
 function loadChatMessages() {
   const container = document.getElementById('chat-messages');
   if (!container) return;
   container.innerHTML = '';
-  
   let messages = [];
   const stored = localStorage.getItem('joyboy_chat_messages');
-  if (stored) {
-    try { messages = JSON.parse(stored); } catch(e) { messages = []; }
-  }
-  
+  if (stored) { try { messages = JSON.parse(stored); } catch(e) { messages = []; } }
   if (messages.length === 0) {
     messages = [
       { user: "Système", text: "Bienvenue dans le canal public.", time: Date.now() - 100000 },
@@ -817,40 +801,27 @@ function loadChatMessages() {
     ];
     localStorage.setItem('joyboy_chat_messages', JSON.stringify(messages));
   }
-
   messages.forEach(msg => {
     const msgDiv = document.createElement('div');
     msgDiv.className = 'msg ' + (msg.user === currentUser ? 'self' : 'other');
     const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    msgDiv.innerHTML = `
-      <div class="msg-bubble">${msg.text}</div>
-      <div class="msg-info">${msg.user} • ${timeStr}</div>
-    `;
+    msgDiv.innerHTML = `<div class="msg-bubble">${msg.text}</div><div class="msg-info">${msg.user} • ${timeStr}</div>`;
     container.appendChild(msgDiv);
   });
-  
   container.scrollTop = container.scrollHeight;
 }
-
 function sendMessage() {
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
   if (!text) return;
-
   let messages = [];
   const stored = localStorage.getItem('joyboy_chat_messages');
-  if (stored) {
-    try { messages = JSON.parse(stored); } catch(e) { messages = []; }
-  }
-
-  const newMsg = { user: currentUser, text: text, time: Date.now() };
-  messages.push(newMsg);
+  if (stored) { try { messages = JSON.parse(stored); } catch(e) { messages = []; } }
+  messages.push({ user: currentUser, text: text, time: Date.now() });
   localStorage.setItem('joyboy_chat_messages', JSON.stringify(messages));
-  
   input.value = '';
   loadChatMessages();
 }
-
 document.addEventListener('DOMContentLoaded', () => { loadChatMessages(); });
 setInterval(loadChatMessages, 2000);
 </script>
