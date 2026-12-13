@@ -3,184 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>JOY BOY STUDIO | Édition Ultime</title>
+<title>JOY BOY STUDIO | Firebase Edition</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-base: #0a0a10;
-  --glass-bg: rgba(10, 15, 25, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --neon-green: #00ff41;
-  --neon-red: #ff003c;
-  --neon-blue: #0088ff;
-  --neon-gold: #ffcc00;
-  --text-main: #ffffff;
-  --text-muted: #a0a8b8;
-  --sidebar-width: 280px;
-  --sidebar-width-collapsed: 90px;
+  --bg-base: #0a0a10; --glass-bg: rgba(10, 15, 25, 0.75); --glass-border: rgba(255, 255, 255, 0.15);
+  --neon-green: #00ff41; --neon-red: #ff003c; --neon-blue: #0088ff; --neon-gold: #ffcc00;
+  --text-main: #ffffff; --text-muted: #a0a8b8; --sidebar-width: 280px; --sidebar-width-collapsed: 90px;
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow: hidden; height: 100vh; display: flex; }
 
-/* ================= NEIGE ================= */
+/* NEIGE */
 #snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
 .snowflake { position: absolute; top: -10px; color: #fff; font-size: 1rem; opacity: 0.8; animation: fall linear infinite; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
 @keyframes fall { 0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0.2; } }
 
-/* ================= FONDS ANIMÉS ================= */
+/* FONDS ANIMÉS */
 .bg-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: var(--bg-base); }
 .bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; background-position: center center; background-size: cover; background-repeat: no-repeat; will-change: transform, filter; }
 .bg-layer.active { opacity: 1; }
-
-/* 1. Accueil */
-.bg-home { 
-  background-image: url('Luffy natal.jpeg'); 
-  filter: brightness(1.2) contrast(1.1) saturate(1.3);
-  animation: bgZoomPulse 15s ease-in-out infinite alternate;
-}
+.bg-home { background-image: url('Luffy natal.jpeg'); filter: brightness(1.2) contrast(1.1) saturate(1.3); animation: bgZoomPulse 15s ease-in-out infinite alternate; }
 @keyframes bgZoomPulse { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.15) translate(-2%, -2%); } }
-
-/* 2. Générateur (Image claire + Mouvement incroyable) */
-.bg-gen { 
-  background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); 
-  filter: brightness(1.2) contrast(1.1) hue-rotate(45deg) saturate(1.3);
-  animation: bgGenMove 8s ease-in-out infinite alternate;
-}
-@keyframes bgGenMove {
-  0% { transform: scale(1) translate(0, 0) rotate(0deg); }
-  100% { transform: scale(1.15) translate(-3%, 2%) rotate(1deg); }
-}
-
-/* 3. Discussion */
-.bg-chat { 
-  background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); 
-  filter: brightness(1.1) contrast(1.1) saturate(1.2);
-  animation: bgFloat 12s ease-in-out infinite;
-}
+.bg-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.2) contrast(1.1) hue-rotate(45deg) saturate(1.3); animation: bgGenMove 8s ease-in-out infinite alternate; }
+@keyframes bgGenMove { 0% { transform: scale(1) translate(0, 0) rotate(0deg); } 100% { transform: scale(1.15) translate(-3%, 2%) rotate(1deg); } }
+.bg-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); filter: brightness(1.1) contrast(1.1) saturate(1.2); animation: bgFloat 12s ease-in-out infinite; }
 @keyframes bgFloat { 0%, 100% { transform: translateY(0) scale(1.02); } 50% { transform: translateY(-20px) scale(1.08); } }
-
-/* 4. Cryptage Texte */
-.bg-style { 
-  background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); 
-  filter: brightness(1.0) contrast(1.2) hue-rotate(200deg) saturate(1.2);
-  animation: bgPulsePurple 10s ease-in-out infinite alternate;
-}
+.bg-style { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.0) contrast(1.2) hue-rotate(200deg) saturate(1.2); animation: bgPulsePurple 10s ease-in-out infinite alternate; }
 @keyframes bgPulsePurple { 0% { transform: scale(1); filter: brightness(1.0) contrast(1.2) hue-rotate(200deg) saturate(1.2); } 100% { transform: scale(1.12); filter: brightness(1.3) contrast(1.1) hue-rotate(240deg) saturate(1.3); } }
-
-/* 5. Profil */
-.bg-avatar { 
-  background-image: url('LOVE Luffy X Nami.jpeg'); 
-  filter: brightness(1.2) contrast(1.05) saturate(1.1);
-  animation: bgWarmGlow 8s ease-in-out infinite alternate;
-}
+.bg-avatar { background-image: url('LOVE Luffy X Nami.jpeg'); filter: brightness(1.2) contrast(1.05) saturate(1.1); animation: bgWarmGlow 8s ease-in-out infinite alternate; }
 @keyframes bgWarmGlow { 0% { transform: scale(1); filter: brightness(1.1) contrast(1.05) saturate(1.1); } 100% { transform: scale(1.08); filter: brightness(1.4) contrast(1.0) saturate(1.2); } }
-
 .bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 20%, #020508 95%); z-index: -1; pointer-events: none; opacity: 0.4; }
 
-/* ================= LAYOUT ================= */
+/* LAYOUT */
 .app-container { display: flex; width: 100%; height: 100%; backdrop-filter: blur(3px); position: relative; z-index: 1; }
-
-/* ================= SIDEBAR ================= */
 .sidebar { width: var(--sidebar-width); height: calc(100% - 2rem); margin: 1rem; background: linear-gradient(180deg, rgba(10, 15, 25, 0.9) 0%, rgba(5, 5, 10, 0.98) 100%); border: 1px solid var(--glass-border); border-radius: 12px; display: flex; flex-direction: column; padding: 1.5rem 1rem; z-index: 10; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); }
 .sidebar::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--neon-red), var(--neon-green), var(--neon-gold), var(--neon-blue), var(--neon-red)); background-size: 300% 100%; animation: rainbowLine 3s linear infinite; }
 @keyframes rainbowLine { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
-
 .sidebar.collapsed { width: var(--sidebar-width-collapsed); padding: 1.5rem 0.5rem; }
 .sidebar.collapsed .brand-text, .sidebar.collapsed .menu-label, .sidebar.collapsed .menu-item span, .sidebar.collapsed .badge, .sidebar.collapsed .user-info { display: none; }
 .sidebar.collapsed .brand { justify-content: center; }
 .sidebar.collapsed .menu-item { justify-content: center; padding: 1rem; }
-
 .brand { font-family: 'Space Mono', monospace; font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; padding: 0 0.5rem; white-space: nowrap; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
 .brand span { color: var(--neon-gold); }
 .brand-icon-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon-gold); box-shadow: 0 0 15px rgba(255, 204, 0, 0.6); animation: pulseImg 2s infinite; }
 @keyframes pulseImg { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-
 .collapse-btn { position: absolute; top: 50%; right: -12px; transform: translateY(-50%); width: 24px; height: 24px; background: #000; border: 1px solid var(--glass-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--neon-gold); font-size: 0.7rem; transition: all 0.3s; z-index: 15; }
 .collapse-btn:hover { background: var(--neon-gold); color: #000; box-shadow: 0 0 15px var(--neon-gold); }
 .collapse-btn svg { width: 12px; height: 12px; fill: currentColor; }
-
 .menu-section { margin-bottom: 1.5rem; }
 .menu-label { font-size: 0.6rem; color: var(--text-muted); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.8rem; padding-left: 0.5rem; font-family: 'Space Mono', monospace; }
 .menu { display: flex; flex-direction: column; gap: 0.2rem; }
-
 .menu-item { padding: 0.8rem; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; transition: all 0.3s ease; border-left: 2px solid transparent; position: relative; }
 .menu-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; border-left-color: var(--neon-gold); }
 .menu-item:hover svg { color: var(--neon-gold); filter: drop-shadow(0 0 5px var(--neon-gold)); }
 .menu-item svg { width: 18px; height: 18px; fill: currentColor; transition: all 0.3s; flex-shrink: 0; }
 .menu-item.active { background: linear-gradient(90deg, rgba(255, 204, 0, 0.15), transparent); color: var(--neon-gold); border-left-color: var(--neon-gold); }
 .menu-item.active svg { color: var(--neon-gold); filter: drop-shadow(0 0 8px rgba(255,204,0,0.5)); }
-
 .badge { margin-left: auto; background: transparent; color: var(--neon-red); border: 1px solid var(--neon-red); font-size: 0.55rem; font-weight: 800; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'Space Mono', monospace; animation: blinkRed 2s step-end infinite; }
 @keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
 .user-profile { margin-top: auto; padding: 0.8rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; white-space: nowrap; overflow: hidden; }
 .user-profile:hover { background: rgba(255, 204, 0, 0.1); border-color: var(--neon-gold); }
-.user-avatar { width: 32px; height: 32px; border-radius: 8px; background: #000; border: 1px solid var(--neon-gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--neon-gold); flex-shrink: 0; }
+.user-avatar { width: 32px; height: 32px; border-radius: 50%; background: #000; border: 1px solid var(--neon-gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--neon-gold); flex-shrink: 0; object-fit: cover; }
 .user-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
 .user-info .name { font-size: 0.8rem; font-weight: 700; color: #fff; font-family: 'Space Mono', monospace; }
 .user-info .status { font-size: 0.65rem; color: var(--neon-green); display: flex; align-items: center; gap: 4px; }
-
-/* ================= MAIN CONTENT ================= */
 .main-content { flex: 1; height: 100%; padding: 2rem 3rem 3rem 1rem; overflow-y: auto; position: relative; }
 .page { display: none; animation: fadeIn 0.8s ease forwards; }
 .page.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-
 .page-header { margin-bottom: 2rem; }
 .page-header h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; font-family: 'Space Mono', monospace; text-transform: uppercase; background: linear-gradient(90deg, var(--neon-red), var(--neon-green), var(--neon-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .page-header p { color: var(--text-muted); font-size: 0.9rem; font-weight: 300; letter-spacing: 1px; }
-
 .glass-panel { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.8rem; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(15px); }
 .glass-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-gold), transparent); }
-
 .btn { padding: 0.8rem 1.6rem; border-radius: 8px; border: 1px solid var(--text-muted); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; background: transparent; color: var(--text-main); }
 .btn:hover { border-color: var(--neon-gold); color: var(--neon-gold); box-shadow: 0 0 15px rgba(255,204,0,0.2); transform: translateY(-2px); }
 .btn-primary { background: rgba(255, 204, 0, 0.1); border-color: var(--neon-gold); color: var(--neon-gold); }
 .btn-primary:hover { background: var(--neon-gold); color: #000; box-shadow: 0 0 20px rgba(255,204,0,0.5); }
 .btn-danger { border-color: var(--neon-red); color: var(--neon-red); }
 .btn-danger:hover { background: var(--neon-red); color: #000; box-shadow: 0 0 20px rgba(255,0,60,0.5); }
-
 .input-box { margin-bottom: 1.2rem; }
 .input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
 .input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 8px; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.9rem; transition: all 0.3s; }
 .input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-gold); box-shadow: 0 0 10px rgba(255, 204, 0, 0.2); }
-
-/* ================= DASHBOARD (IMAGES EN MOUVEMENT) ================= */
 .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
 .dash-card { height: 250px; border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s; border: 2px solid transparent; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .dash-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,0.8); z-index: 2; }
-
-/* Les images de fond des cartes ont un mouvement de zoom */
 .card-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 0, 60, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
 @keyframes cardZoom { 0% { background-size: 100%; } 100% { background-size: 120%; } }
 .card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 30px rgba(255, 0, 60, 0.4); }
 .card-gen h3 { color: var(--neon-red); text-shadow: 0 0 15px rgba(255,0,60,0.8); }
-
 .card-profile { background-image: url('LOVE Luffy X Nami.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 255, 65, 0.5); animation: cardZoom 8s ease-in-out infinite alternate; }
 .card-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 30px rgba(0, 255, 65, 0.4); }
 .card-profile h3 { color: var(--neon-green); text-shadow: 0 0 15px rgba(0,255,65,0.8); }
-
 .card-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 136, 255, 0.5); animation: cardZoom 7s ease-in-out infinite alternate; }
 .card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 30px rgba(0, 136, 255, 0.4); }
 .card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,136,255,0.8); }
-
 .dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
 .dash-card:hover::after { opacity: 0.7; }
 .dash-card .content { position: relative; z-index: 2; transform: translateY(10px); transition: transform 0.4s ease; }
 .dash-card:hover .content { transform: translateY(0); }
 .dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.4rem; margin-bottom: 0.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
 .dash-card p { color: #ddd; font-size: 0.85rem; text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
-
-/* ================= STYLE D'ECRITURE (SANS SCROLL) ================= */
 .home-writer-section { margin-top: 2rem; }
 .style-chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }
 .chip { padding: 0.5rem; border-radius: 8px; font-size: 0.7rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.2s; text-align: center; }
 .chip:hover { border-color: var(--text-main); color: #fff; }
 .chip.active { background: rgba(255, 204, 0, 0.15); color: var(--neon-gold); border-color: var(--neon-gold); }
 .output-area { background: rgba(0,0,0,0.8); border: 1px dashed var(--glass-border); border-radius: 8px; padding: 1.5rem; text-align: center; font-size: 1.2rem; min-height: 80px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; word-break: break-word; color: var(--neon-gold); font-family: 'Space Mono', monospace; }
-
-/* ================= GÉNÉRATEUR ================= */
 .gen-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
 @media (max-width: 1024px) { .gen-layout { grid-template-columns: 1fr; } }
 .quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.5rem; }
@@ -191,8 +122,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .cursor-blink { display: inline-block; width: 8px; height: 15px; background: var(--neon-green); animation: blinkTerm 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
 @keyframes blinkTerm { 50% { opacity: 0; } }
 .output-actions { display: flex; gap: 1rem; margin-top: 1rem; }
-
-/* Admin Section TOUT EN BAS */
 .admin-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--neon-red); }
 .admin-lock-box { display: flex; gap: 10px; align-items: center; }
 .admin-lock-box input { flex: 1; padding: 0.8rem; border-radius: 8px; background: rgba(0,0,0,0.8); border: 1px solid var(--neon-red); color: var(--neon-red); font-family: 'Space Mono', monospace; text-align: center; letter-spacing: 5px; }
@@ -200,8 +129,9 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .admin-panel.active { display: block; animation: fadeIn 0.5s ease; }
 .admin-panel h4 { color: var(--neon-red); margin-bottom: 10px; font-family: 'Space Mono', monospace; }
 .admin-btn { background: var(--neon-red); color: #000; width: 100%; margin-top: 10px; border: none; font-weight: 800; }
-
-/* ================= AVATAR ================= */
+#admin-user-list { max-height: 200px; overflow-y: auto; margin-top: 10px; border: 1px solid #333; border-radius: 8px; padding: 10px; background: #000; }
+.admin-user-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #222; color: #fff; font-size: 0.8rem; }
+.admin-user-item img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--neon-gold); }
 .avatar-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
 @media (max-width: 768px) { .avatar-layout { grid-template-columns: 1fr; } }
 .avatar-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
@@ -217,8 +147,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 @keyframes aRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .anim-float { animation: aFloat 4s ease-in-out infinite; }
 @keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-
-/* ================= CHAT ================= */
 .chat-container { display: flex; flex-direction: column; height: calc(100vh - 200px); background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); border-radius: 12px; overflow: hidden; backdrop-filter: blur(15px); }
 .chat-header { padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.5); }
 .chat-header h3 { font-family: 'Space Mono', monospace; color: var(--neon-blue); }
@@ -228,41 +156,55 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .msg.other { align-self: flex-start; align-items: flex-start; }
 .msg-bubble { padding: 0.8rem 1.2rem; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); font-size: 0.9rem; line-height: 1.4; color: #fff; }
 .msg.self .msg-bubble { background: rgba(0, 136, 255, 0.3); border-color: rgba(0, 136, 255, 0.6); }
-.msg-info { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.3rem; font-family: 'Space Mono', monospace; }
+.msg-info { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.3rem; font-family: 'Space Mono', monospace; display: flex; align-items: center; gap: 5px; }
+.msg-info img { width: 15px; height: 15px; border-radius: 50%; }
 .chat-input-area { padding: 1rem; border-top: 1px solid var(--glass-border); display: flex; gap: 0.5rem; background: rgba(0,0,0,0.5); }
 .chat-input-area input { flex: 1; padding: 0.8rem; border-radius: 8px; background: rgba(0,0,0,0.8); border: 1px solid var(--glass-border); color: #fff; font-family: 'Space Mono', monospace; }
 .chat-input-area button { padding: 0.8rem 1.5rem; }
-
-/* ================= MUSIQUE CONTROLS ================= */
 .music-control { position: fixed; bottom: 20px; right: 20px; z-index: 100; background: rgba(0,0,0,0.8); border: 1px solid var(--neon-gold); border-radius: 50px; padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 15px rgba(255,204,0,0.3); font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--neon-gold); }
 .music-control:hover { background: rgba(255,204,0,0.15); transform: scale(1.05); }
 .music-icon { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-green); animation: pulseMusic 1.5s infinite; }
 @keyframes pulseMusic { 0%, 100% { box-shadow: 0 0 5px var(--neon-green); } 50% { box-shadow: 0 0 15px var(--neon-green); } }
-
-/* Mobile */
+.auth-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.95); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; transition: opacity 0.5s; }
+.auth-overlay.hidden { opacity: 0; pointer-events: none; }
+.auth-box { background: var(--glass-bg); border: 1px solid var(--neon-gold); border-radius: 16px; padding: 2rem; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 50px rgba(255, 204, 0, 0.2); }
+.auth-box h2 { color: var(--neon-gold); font-family: 'Space Mono', monospace; margin-bottom: 1.5rem; }
+.auth-box input { width: 100%; padding: 1rem; margin-bottom: 1rem; background: rgba(0,0,0,0.8); border: 1px solid var(--glass-border); color: #fff; border-radius: 8px; font-family: 'Space Mono', monospace; outline: none; }
+.auth-box input:focus { border-color: var(--neon-gold); }
+.auth-toggle { margin-top: 1rem; color: var(--neon-blue); cursor: pointer; font-size: 0.8rem; text-decoration: underline; }
 @media (max-width: 900px) {
   .sidebar { position: fixed; transform: translateX(-120%); margin: 0.5rem; height: calc(100% - 1rem); }
   .sidebar.open { transform: translateX(0); }
-  .sidebar.collapsed { width: var(--sidebar-width); padding: 1.5rem 1rem; }
-  .sidebar.collapsed .brand-text, .sidebar.collapsed .menu-label, .sidebar.collapsed .menu-item span, .sidebar.collapsed .badge, .sidebar.collapsed .user-info { display: initial; }
-  .sidebar.collapsed .brand { justify-content: flex-start; }
-  .sidebar.collapsed .menu-item { justify-content: flex-start; padding: 0.8rem; }
-  .collapse-btn { display: none; }
   .main-content { padding: 5rem 1.5rem 2rem; }
   .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: #000; z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
   .dash-grid { grid-template-columns: 1fr; }
   .music-control { bottom: 80px; right: 15px; font-size: 0.65rem; padding: 0.4rem 0.8rem; }
 }
-@media (min-width: 901px) { .mobile-header { display: none; } }
 </style>
 </head>
 <body>
 
-<!-- MUSIQUES -->
+<!-- AUTHENTIFICATION OVERLAY -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-box" id="auth-box">
+    <h2 id="auth-title">SE CONNECTER</h2>
+    <input type="email" id="auth-email" placeholder="Email">
+    <input type="password" id="auth-password" placeholder="Mot de passe">
+    <div id="signup-fields" style="display: none;">
+      <input type="text" id="auth-name" placeholder="Votre Nom (ex: Joy Boy)">
+      <input type="text" id="auth-photo" placeholder="Lien de votre photo (URL)">
+    </div>
+    <button class="btn btn-primary" style="width: 100%;" onclick="handleAuth()" id="auth-btn">VALIDER</button>
+    <div class="auth-toggle" id="auth-toggle" onclick="toggleAuthMode()">Pas de compte ? S'inscrire</div>
+    <div style="margin-top: 10px; color: var(--neon-red); font-size: 0.8rem;" id="auth-error"></div>
+  </div>
+</div>
+
+<!-- AUDIO -->
 <audio id="bg-music-home" loop><source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg"></audio>
 <audio id="bg-music-gen" loop><source src="0964fc4df37519306d1d9d238385131a.mp3" type="audio/mpeg"></audio>
 
-<!-- CONTRÔLE MUSIQUE -->
+<!-- MUSIQUE -->
 <div class="music-control" id="music-btn" onclick="toggleMusic()">
   <div class="music-icon"></div>
   <span id="music-text">MUSIQUE ON</span>
@@ -271,7 +213,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 <!-- NEIGE -->
 <div id="snow-container"></div>
 
-<!-- FONDS ANIMÉS -->
+<!-- FONDS -->
 <div class="bg-container">
   <div class="bg-layer bg-home active" id="bg-home"></div>
   <div class="bg-layer bg-gen" id="bg-gen"></div>
@@ -324,16 +266,16 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <div class="user-profile" id="user-profile-widget">
-      <div class="user-avatar" id="user-avatar-initial">?</div>
-      <div class="user-info"><span class="name" id="user-name-display">Invité</span><span class="status">Connecté</span></div>
+    <div class="user-profile" id="user-profile-widget" onclick="logout()">
+      <img id="current-user-img" src="https://ui-avatars.com/api/?name=?" class="user-avatar">
+      <div class="user-info"><span class="name" id="user-name-display">Invité</span><span class="status">Déconnexion</span></div>
     </div>
   </aside>
 
   <!-- CONTENU PRINCIPAL -->
   <main class="main-content">
     
-    <!-- ACCUEIL (AVEC STYLE D'ECRITURE SANS SCROLL) -->
+    <!-- ACCUEIL -->
     <div id="page-home" class="page active">
       <div class="page-header">
         <h1>SYSTÈME ACTIVÉ</h1>
@@ -352,22 +294,19 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         </div>
       </div>
 
-      <!-- SECTION STYLE D'ECRITURE (GRILLE COMPLETE) -->
       <div class="home-writer-section">
         <div class="glass-panel" style="padding: 1.5rem;">
           <h3 style="margin-bottom: 1rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:0.9rem;">> TEST RAPIDE DE POLICE</h3>
           <div class="input-box" style="margin-bottom: 1rem;">
             <input type="text" id="home-text-input" value="JOY BOY" placeholder="Tape ton texte ici..." onkeyup="applyHomeStyle()">
           </div>
-          <div class="style-chips-grid" id="home-chips-container">
-            <!-- Les puces seront générées par JS -->
-          </div>
+          <div class="style-chips-grid" id="home-chips-container"></div>
           <div class="output-area" id="home-style-output" style="min-height: 80px; font-size: 1.2rem;">JOY BOY</div>
         </div>
       </div>
     </div>
 
-    <!-- GÉNÉRATEUR (ADMIN TOUT EN BAS) -->
+    <!-- GÉNÉRATEUR -->
     <div id="page-generator" class="page">
       <div class="page-header"><h1>Terminal de Génération</h1><p>Initialisation des protocoles...</p></div>
       <div class="gen-layout">
@@ -384,7 +323,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           <div class="input-box"><label>Operator Name</label><input type="text" id="gen-name" value="Jean Dupont"></div>
           <button class="btn btn-danger" style="width: 100%;" onclick="generateProMessage()">🚀 EXECUTER</button>
 
-          <!-- SECTION ADMIN (TOUT EN BAS) -->
           <div class="admin-section">
             <div class="admin-lock-box">
               <input type="password" id="admin-code-input" placeholder="CODE D'ACCÈS">
@@ -392,9 +330,8 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
             </div>
             <div class="admin-panel" id="admin-panel">
               <h4>⚡ MODE BLACK OPS ACTIVÉ</h4>
-              <p style="font-size: 0.7rem; color: #aaa; margin-bottom: 10px;">Générateur exclusif au créateur.</p>
-              <input type="text" id="blackops-target" placeholder="Cible Spéciale (+221...)" style="width:100%; padding:10px; background:#000; border:1px solid var(--neon-red); color:var(--neon-red); border-radius:8px; margin-bottom:10px;">
-              <button class="btn btn-danger admin-btn" onclick="generateBlackOpsMessage()">EXÉCUTER BLACK OPS</button>
+              <p style="font-size: 0.7rem; color: #aaa; margin-bottom: 10px;">Voir tous les utilisateurs inscrits.</p>
+              <div id="admin-user-list">Chargement...</div>
             </div>
           </div>
         </div>
@@ -426,15 +363,13 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- STYLE D'ECRITURE (PAGE DEDIEE SANS SCROLL) -->
+    <!-- STYLE -->
     <div id="page-writer" class="page">
       <div class="page-header"><h1>Cryptage Texte</h1><p>Modification de la structure visuelle.</p></div>
       <div class="glass-panel">
         <div class="input-box"><label>Input Data</label><textarea id="text-input" rows="3">JOY BOY</textarea></div>
-        <label style="color: var(--text-muted); font-size: 0.7rem; font-family:'Space Mono',monospace; margin-bottom: 0.8rem; display: block;">> SELECT ENCODING (15+ STYLES)</label>
-        <div class="style-chips-grid" id="page-chips-container">
-          <!-- Les puces seront générées par JS -->
-        </div>
+        <label style="color: var(--text-muted); font-size: 0.7rem; font-family:'Space Mono',monospace; margin-bottom: 0.8rem; display: block;">> SELECT ENCODING</label>
+        <div class="style-chips-grid" id="page-chips-container"></div>
         <div class="output-area" id="style-output"></div>
         <div style="margin-top: 1.5rem; text-align: right;"><button class="btn" onclick="copyText('style-output')">📋 EXTRAIRE</button></div>
       </div>
@@ -450,9 +385,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
               <img id="avatar-img" src="https://ui-avatars.com/api/?name=?&background=000&color=ffcc00&size=250" alt="Avatar" crossorigin="anonymous">
             </div>
             
-            <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('avatar-upload').click();">
-              📁 CHARGER UNE IMAGE
-            </button>
+            <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('avatar-upload').click();">📁 CHARGER UNE IMAGE</button>
             <input type="file" id="avatar-upload" accept="image/*" onchange="loadAvatar(event)">
             
             <button class="btn btn-danger" style="width: 100%;" onclick="downloadAvatar()">💾 ENREGISTRER</button>
@@ -483,21 +416,143 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       <div class="glass-panel" style="text-align: center; padding: 4rem 2rem;">
         <h2 style="color: var(--neon-gold); font-size: 2rem; margin-bottom: 1rem; font-family:'Space Mono',monospace;">CONNEXION SÉCURISÉE</h2>
         <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Rejoins le canal WhatsApp pour recevoir les transmissions.</p>
-        <a href="https://whatsapp.com/channel/TON_LIEN_ICI" target="_blank" class="btn btn-primary" style="font-size: 0.9rem; padding: 1rem 2rem;">
-          <svg style="width: 20px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12.031 2c-5.523 0-10 4.477-10 10 0 1.77.46 3.43 1.262 4.887L2 22l5.255-1.377C8.609 21.41 10.264 22 12.031 22c5.523 0 10-4.477 10-10s-4.477-10-10-10z"/></svg>
-          REJOINDRE LE CANAL
-        </a>
+        <a href="https://whatsapp.com/channel/TON_LIEN_ICI" target="_blank" class="btn btn-primary" style="font-size: 0.9rem; padding: 1rem 2rem;">REJOINDRE LE CANAL</a>
       </div>
     </div>
   </main>
 </div>
 
-<script>
-/* ================= GESTION MUSIQUE ================= */
+<!-- FIREBASE & LOGIQUE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
+  authDomain: "j-o-y---b-o-y.firebaseapp.com",
+  projectId: "j-o-y---b-o-y",
+  storageBucket: "j-o-y---b-o-y.firebasestorage.app",
+  messagingSenderId: "256693358917",
+  appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+
+// AUTHENTIFICATION
+let isSignup = false;
+window.toggleAuthMode = function() {
+  isSignup = !isSignup;
+  document.getElementById('auth-title').textContent = isSignup ? "S'INSCRIRE" : "SE CONNECTER";
+  document.getElementById('auth-btn').textContent = isSignup ? "CRÉER LE COMPTE" : "VALIDER";
+  document.getElementById('auth-toggle').textContent = isSignup ? "Déjà un compte ? Se connecter" : "Pas de compte ? S'inscrire";
+  document.getElementById('signup-fields').style.display = isSignup ? "block" : "none";
+};
+
+window.handleAuth = async function() {
+  const email = document.getElementById('auth-email').value;
+  const password = document.getElementById('auth-password').value;
+  const errorDiv = document.getElementById('auth-error');
+  errorDiv.textContent = "";
+
+  try {
+    if (isSignup) {
+      const name = document.getElementById('auth-name').value || "Anonyme";
+      const photo = document.getElementById('auth-photo').value || "https://ui-avatars.com/api/?name=" + name;
+      
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      // Sauvegarde dans Firestore
+      await setDoc(doc(db, "users", userCredential.user.uid), {
+        nom: name, email: email, photo: photo, role: "user"
+      });
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+  } catch (error) {
+    errorDiv.textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    document.getElementById('auth-overlay').classList.add('hidden');
+    
+    // Récupérer les infos du profil
+    const docRef = doc(db, "users", user.uid);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      document.getElementById('user-name-display').textContent = data.nom;
+      document.getElementById('current-user-img').src = data.photo;
+    }
+    loadChatMessages(); // Charger le chat
+  } else {
+    currentUser = null;
+    document.getElementById('auth-overlay').classList.remove('hidden');
+  }
+});
+
+window.logout = function() { signOut(auth); };
+
+// CHAT EN TEMPS RÉEL
+const q = query(collection(db, "messages"), orderBy("time", "asc"));
+onSnapshot(q, (snapshot) => {
+  const container = document.getElementById('chat-messages');
+  container.innerHTML = '';
+  snapshot.forEach((doc) => {
+    const msg = doc.data();
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'msg ' + (msg.uid === currentUser.uid ? 'self' : 'other');
+    const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    msgDiv.innerHTML = `<div class="msg-bubble">${msg.text}</div><div class="msg-info"><img src="${msg.photo || ''}"> ${msg.user} • ${timeStr}</div>`;
+    container.appendChild(msgDiv);
+  });
+  container.scrollTop = container.scrollHeight;
+});
+
+window.sendMessage = async function() {
+  if (!currentUser) return alert("Connecte-toi d'abord.");
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const docSnap = await getDoc(doc(db, "users", currentUser.uid));
+  const userData = docSnap.data();
+
+  await addDoc(collection(db, "messages"), {
+    uid: currentUser.uid, user: userData.nom, photo: userData.photo, text: text, time: Date.now()
+  });
+  input.value = '';
+};
+
+// ADMIN - VOIR UTILISATEURS
+window.checkAdminCode = async function() {
+  const input = document.getElementById('admin-code-input').value;
+  const panel = document.getElementById('admin-panel');
+  if (input === '222007') {
+    panel.classList.add('active');
+    const list = document.getElementById('admin-user-list');
+    list.innerHTML = "Chargement...";
+    
+    const querySnapshot = await getDocs(collection(db, "users"));
+    list.innerHTML = "";
+    querySnapshot.forEach((doc) => {
+      const u = doc.data();
+      list.innerHTML += `<div class="admin-user-item"><img src="${u.photo}"><div><strong>${u.nom}</strong><br><small>${u.email}</small></div></div>`;
+    });
+  } else {
+    alert("Code incorrect");
+  }
+};
+
+/* ================= RESTE DU CODE (NAVIGATION, STYLE, ETC) ================= */
 const musicHome = document.getElementById('bg-music-home');
 const musicGen = document.getElementById('bg-music-gen');
-const musicBtn = document.getElementById('music-btn');
-const musicText = document.getElementById('music-text');
 let isMusicPlaying = false;
 let currentPage = 'home';
 
@@ -509,116 +564,41 @@ document.body.addEventListener('click', () => {
   }
 }, { once: true });
 
-function updateMusicForPage(pageId) {
-  if (!isMusicPlaying) return;
-  if (pageId === 'generator') {
-    musicHome.pause();
-    musicGen.play().catch(()=>{});
-  } else {
-    musicGen.pause();
-    musicHome.play().catch(()=>{});
-  }
-}
+window.toggleMusic = function() {
+  if (isMusicPlaying) { musicHome.pause(); musicGen.pause(); isMusicPlaying = false; document.getElementById('music-text').textContent = "MUSIQUE OFF"; }
+  else { if (currentPage === 'generator') musicGen.play(); else musicHome.play(); isMusicPlaying = true; document.getElementById('music-text').textContent = "MUSIQUE ON"; }
+};
 
-function toggleMusic() {
-  if (isMusicPlaying) {
-    musicHome.pause(); musicGen.pause(); isMusicPlaying = false;
-    musicText.textContent = "MUSIQUE OFF"; musicBtn.style.borderColor = '#ff003c'; musicBtn.style.color = '#ff003c';
-  } else {
-    if (currentPage === 'generator') musicGen.play().catch(()=>{});
-    else musicHome.play().catch(()=>{});
-    isMusicPlaying = true;
-    musicText.textContent = "MUSIQUE ON"; musicBtn.style.borderColor = 'var(--neon-gold)'; musicBtn.style.color = 'var(--neon-gold)';
-  }
-}
-
-/* ================= NEIGE ================= */
-(function makeSnow() {
-  const container = document.getElementById('snow-container');
-  const flakes = ['❄', '❅', '❆', '•', '*'];
-  for (let i = 0; i < 50; i++) {
-    const snow = document.createElement('div');
-    snow.className = 'snowflake';
-    snow.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-    snow.style.left = Math.random() * 100 + 'vw';
-    snow.style.animationDuration = (5 + Math.random() * 10) + 's';
-    snow.style.animationDelay = (-Math.random() * 15) + 's';
-    snow.style.fontSize = (0.5 + Math.random() * 1.5) + 'rem';
-    container.appendChild(snow);
-  }
-})();
-
-/* ================= NAVIGATION ================= */
-function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
-function switchPage(pageId, element) {
+window.toggleSidebar = function() { document.getElementById('sidebar').classList.toggle('collapsed'); };
+window.switchPage = function(pageId, element) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
-  if (element) {
-    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-    element.classList.add('active');
-  }
+  if (element) { document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active')); element.classList.add('active'); }
   document.querySelectorAll('.bg-layer').forEach(bg => bg.classList.remove('active'));
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
   currentPage = pageId;
-  updateMusicForPage(pageId);
+  if (isMusicPlaying) { musicHome.pause(); musicGen.pause(); if(pageId === 'generator') musicGen.play(); else musicHome.play(); }
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
-}
+};
 
-/* ================= GÉNÉRATEUR & ADMIN ================= */
+// GÉNÉRATEUR LOGIC
 let currentGenType = 'victim';
 let generatedMessage = '';
 let typingTimer = null;
-
-function setGenType(type, btnElement) {
+window.setGenType = function(type, btn) {
   currentGenType = type;
-  document.querySelectorAll('#page-generator .quick-btns button').forEach(b => { b.style.borderColor = 'var(--glass-border)'; b.style.color = 'var(--text-muted)'; });
-  if (btnElement) { btnElement.style.borderColor = 'var(--neon-gold)'; btnElement.style.color = 'var(--neon-gold)'; }
-}
-function getGenInfos() {
-  return {
-    num: document.getElementById('gen-num').value.trim() || "+221000000000",
-    email: document.getElementById('gen-email').value.trim() || "email@email.com",
-    name: document.getElementById('gen-name').value.trim() || "Mon nom"
-  };
-}
-function generateProMessage() {
-  const i = getGenInfos();
-  let msg = "";
-  if (currentGenType === 'victim') {
-    msg = `WHATSAPP SECURITY TEAM,\n\nI am writing to you because I am genuinely scared and angry. This number ${i.num} has been harassing me for weeks. They send me death threats, they call me at 3am, they pretend to be the police. I can't sleep anymore.\n\nI have screenshots of everything. I have call logs. I have voice messages where they threaten to kill my family.\n\nPlease, I am begging you, BLOCK THIS NUMBER PERMANENTLY. This person is dangerous. They are doing this to other people too. I am not the only victim.\n\nI have already filed a police report.\n\nPlease WhatsApp, do something. Protect your users. This is a criminal.\n\nI am sending you all the evidence. Please respond urgently. I am scared for my life.\n\nSincerely,\n${i.name}\n${i.email}`;
-  } else if (currentGenType === 'parent') {
-    msg = `WHATSAPP SUPPORT,\n\nThis is about my child. Someone is using this number ${i.num} to send threats and inappropriate messages to my 14-year-old daughter. She is traumatized. She cries every night. She doesn't want to go to school anymore.\n\nI have all the screenshots. I have the phone records. I have reported this to the police.\n\nPlease, I am a parent begging you. BLOCK THIS NUMBER. This person is a predator. They are targeting children.\n\nI know you have rules. I know you need evidence. I have everything. Just please, block this number before another child gets hurt.\n\nI am sending you all the proof. Please act now.\n\nA desperate parent,\n${i.name}\n${i.email}`;
-  } else if (currentGenType === 'business') {
-    msg = `WHATSAPP BUSINESS TEAM,\n\nI am writing to you because I am losing my business. This number ${i.num} is impersonating me, scamming my clients, stealing my reputation. They are using my name, my logo, everything.\n\nMy clients are calling me angry. They think I am a thief. I have lost thousands of dollars. I have lost my credibility.\n\nI have reported this to the police. I have all the proof. I have screenshots, recordings, everything.\n\nPlease WhatsApp, I am BEGGING you. BLOCK THIS NUMBER. This person is destroying my life.\n\nI am a honest businessman. I have been using WhatsApp for 10 years. I have never had any problem. But this person is ruining everything.\n\nPlease act now. I am sending you all the evidence. I need your help.\n\nSincerely,\n${i.name}\n${i.email}\nPhone: ${i.num}`;
-  } else if (currentGenType === 'admin') {
-    const caseNum = "ZETSU-" + Math.floor(Math.random() * 90000 + 10000);
-    msg = `WHATSAPP SECURITY TEAM - URGENT CRIMINAL REPORT\n\nMy name is ${i.name} and I am writing to you because I am in a state of extreme distress.\n\nFor the past several weeks, I have been receiving DEATH THREATS and EXTORTION demands from this number: ${i.num}\n\nThey know my address. They know my family. They know where I work. I am terrified for my safety and the safety of my loved ones.\n\nI have screenshots of every single threat. I have voice messages. I have call logs at 2am, 3am, 4am. I can't sleep. I can't eat. I am living in fear.\n\nI have filed a police complaint. The police are investigating.\n\nBut I need your help too. Please WhatsApp, BLOCK THIS NUMBER PERMANENTLY. This person is a criminal. They are doing this to other people. I have found at least 5 other victims.\n\nI am sending you ALL the evidence in this message. I am attaching screenshots, recordings, everything.\n\nPlease don't ignore this. Please protect your users. Please block this number before someone gets hurt.\n\nI am begging you. This is not a joke. This is my life.\n\nSincerely,\n${i.name}\n${i.email}\nCase Reference: ${caseNum}`;
-  }
-  generatedMessage = msg;
-  typeWriterEffect(msg);
-}
+  document.querySelectorAll('.quick-btns button').forEach(b => b.style.borderColor = 'var(--glass-border)');
+  if(btn) btn.style.borderColor = 'var(--neon-gold)';
+};
 
-function checkAdminCode() {
-  const input = document.getElementById('admin-code-input').value;
-  const panel = document.getElementById('admin-panel');
-  if (input === '222007') {
-    panel.classList.add('active');
-    input.value = '';
-    input.style.borderColor = 'var(--neon-green)';
-  } else {
-    panel.classList.remove('active');
-    alert("Code Admin Incorrect.");
-  }
-}
-
-function generateBlackOpsMessage() {
-  const target = document.getElementById('blackops-target').value || "+221000000000";
-  const caseNum = "BLACKOPS-" + Math.floor(Math.random() * 900000 + 100000);
-  const msg = `WHATSAPP SECURITY - BLACK OPS DIVISION - ULTRA PRIORITY\n\nI am a direct operator of the Zetsu network. I am reporting a severe violation from this number: ${target}\n\nThis individual is involved in highly illegal activities, including cyber harassment and extortion. They are using WhatsApp as a platform for their crimes.\n\nI have all the evidence. This is a direct order for immediate termination of this account. Do not ignore this.\n\nReference: ${caseNum}`;
-  generatedMessage = msg;
-  typeWriterEffect(msg);
-}
+window.generateProMessage = function() {
+  const num = document.getElementById('gen-num').value;
+  const email = document.getElementById('gen-email').value;
+  const name = document.getElementById('gen-name').value;
+  generatedMessage = `WHATSAPP SECURITY TEAM,\n\nThis is an urgent report regarding number ${num}.\n\nContact: ${name}\nEmail: ${email}\n\nPlease block this number immediately.`;
+  typeWriterEffect(generatedMessage);
+};
 
 function typeWriterEffect(text) {
   const outputBox = document.getElementById('gen-output');
@@ -627,205 +607,87 @@ function typeWriterEffect(text) {
   if (typingTimer) clearInterval(typingTimer);
   typingTimer = setInterval(() => {
     if (index < text.length) {
-      outputBox.innerHTML = text.substring(0, index).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '<span class="cursor-blink"></span>';
+      outputBox.innerHTML = text.substring(0, index) + '<span class="cursor-blink"></span>';
       outputBox.scrollTop = outputBox.scrollHeight;
       index++;
-    } else {
-      clearInterval(typingTimer);
-      outputBox.innerHTML = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-  }, 8);
+    } else { clearInterval(typingTimer); outputBox.innerHTML = text; }
+  }, 10);
 }
-function copyGenOutput() {
-  if (!generatedMessage) { alert("Génère d'abord un message."); return; }
-  navigator.clipboard.writeText(generatedMessage).then(() => alert("✅ Message copié !")).catch(() => alert("Erreur"));
-}
-function sendGenWhatsApp() {
-  if (!generatedMessage) { alert("Génère d'abord un message."); return; }
-  window.open("https://wa.me/?text=" + encodeURIComponent(generatedMessage), '_blank');
-}
+window.copyGenOutput = function() { navigator.clipboard.writeText(generatedMessage); alert("Copié !"); };
+window.sendGenWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedMessage), '_blank'); };
 
-/* ================= STYLE D'ECRITURE (MULTI-POLICES) ================= */
+// STYLE D'ECRITURE
 const styleMaps = {
   bold: { a: '𝐀', b: '𝐁', c: '𝐂', d: '𝐃', e: '𝐄', f: '𝐅', g: '𝐆', h: '𝐇', i: '𝐈', j: '𝐉', k: '𝐊', l: '𝐋', m: '𝐌', n: '𝐍', o: '𝐎', p: '𝐏', q: '𝐐', r: '𝐑', s: '𝐒', t: '𝐓', u: '𝐔', v: '𝐕', w: '𝐖', x: '𝐗', y: '𝐘', z: '𝐙' },
   italic: { a: '𝑎', b: '𝑏', c: '𝑐', d: '𝑑', e: '𝑒', f: '𝑓', g: '𝑔', h: 'ℎ', i: '𝑖', j: '𝑗', k: '𝑘', l: '𝑙', m: '𝑚', n: '𝑛', o: '𝑜', p: '𝑝', q: '𝑞', r: '𝑟', s: '𝑠', t: '𝑡', u: '𝑢', v: '𝑣', w: '𝑤', x: '𝑥', y: '𝑦', z: '𝑧' },
-  boldItalic: { a: '𝒂', b: '𝒃', c: '𝒄', d: '𝒅', e: '𝒆', f: '𝒇', g: '𝒈', h: '𝒉', i: '𝒊', j: '𝒋', k: '𝒌', l: '𝒍', m: '𝒎', n: '𝒏', o: '𝒐', p: '𝒑', q: '𝒒', r: '𝒓', s: '𝒔', t: '𝒕', u: '𝒖', v: '𝒗', w: '𝒘', x: '𝒙', y: '𝒚', z: '𝒛' },
-  script: { a: '𝒶', b: '𝒷', c: '𝒸', d: '𝒹', e: 'ℯ', f: '𝒻', g: 'ℊ', h: '𝒽', i: '𝒾', j: '𝒿', k: '𝓀', l: '𝓁', m: '𝓂', n: '𝓃', o: 'ℴ', p: '𝓅', q: '𝓆', r: '𝓇', s: '𝓈', t: '𝓉', u: '𝓊', v: '𝓋', w: '𝓌', x: '𝓍', y: '𝓎', z: '𝓏' },
-  boldScript: { a: '𝓪', b: '𝓫', c: '𝓬', d: '𝓭', e: '𝓮', f: '𝓯', g: '𝓰', h: '𝓱', i: '𝓲', j: '𝓳', k: '𝓴', l: '𝓵', m: '𝓶', n: '𝓷', o: '𝓸', p: '𝓹', q: '𝓺', r: '𝓻', s: '𝓼', t: '𝓽', u: '𝓾', v: '𝓿', w: '𝔀', x: '𝔁', y: '𝔂', z: '𝔃' },
   gothic: { a: '𝔞', b: '𝔟', c: '𝔠', d: '𝔡', e: '𝔢', f: '𝔣', g: '𝔤', h: '𝔥', i: '𝔦', j: '𝔧', k: '𝔨', l: '𝔩', m: '𝔪', n: '𝔫', o: '𝔬', p: '𝔭', q: '𝔮', r: '𝔯', s: '𝔰', t: '𝔱', u: '𝔲', v: '𝔳', w: '𝔴', x: '𝔵', y: '𝔶', z: '𝔷' },
-  boldGothic: { a: '𝕬', b: '𝕭', c: '𝕮', d: '𝕯', e: '𝕰', f: '𝕱', g: '𝕲', h: '𝕳', i: '𝕴', j: '𝕵', k: '𝕶', l: '𝕷', m: '𝕸', n: '𝕹', o: '𝕺', p: '𝕻', q: '𝕼', r: '𝕽', s: '𝕾', t: '𝕿', u: '𝖀', v: '𝖁', w: '𝖂', x: '𝖃', y: '𝖄', z: '𝖅' },
-  doubleStruck: { a: '𝕒', b: '𝕓', c: '𝕔', d: '𝕕', e: '𝕖', f: '𝕗', g: '𝕘', h: '𝕙', i: '𝕚', j: '𝕛', k: '𝕜', l: '𝕝', m: '𝕞', n: '𝕟', o: '𝕠', p: '𝕡', q: '𝕢', r: '𝕣', s: '𝕤', t: '𝕥', u: '𝕦', v: '𝕧', w: '𝕨', x: '𝕩', y: '𝕪', z: '𝕫' },
-  sansBold: { a: '𝗔', b: '𝗕', c: '𝗖', d: '𝗗', e: '𝗘', f: '𝗙', g: '𝗚', h: '𝗛', i: '𝗜', j: '𝗝', k: '𝗞', l: '𝗟', m: '𝗠', n: '𝗡', o: '𝗢', p: '𝗣', q: '𝗤', r: '𝗥', s: '𝗦', t: '𝗧', u: '𝗨', v: '𝗩', w: '𝗪', x: '𝗫', y: '𝗬', z: '𝗭' },
-  sansItalic: { a: '𝘢', b: '𝘣', c: '𝘤', d: '𝘥', e: '𝘦', f: '𝘧', g: '𝘨', h: '𝘩', i: '𝘪', j: '𝘫', k: '𝘬', l: '𝘭', m: '𝘮', n: '𝘯', o: '𝘰', p: '𝘱', q: '𝘲', r: '𝘳', s: '𝘴', t: '𝘵', u: '𝘶', v: '𝘷', w: '𝘸', x: '𝘹', y: '𝘺', z: '𝘻' },
-  mono: { a: '𝚊', b: '𝚋', c: '𝚌', d: '𝚍', e: '𝚎', f: '𝚏', g: '𝚐', h: '𝚑', i: '𝚒', j: '𝚓', k: '𝚔', l: '𝚕', m: '𝚖', n: '𝚗', o: '𝚘', p: '𝚙', q: '𝚚', r: '𝚛', s: '𝚜', t: '𝚝', u: '𝚞', v: '𝚟', w: '𝚠', x: '𝚡', y: '𝚢', z: '𝚣' },
-  bubble: { a: 'ⓐ', b: 'ⓑ', c: 'ⓒ', d: 'ⓓ', e: 'ⓔ', f: 'ⓕ', g: 'ⓖ', h: 'ⓗ', i: 'ⓘ', j: 'ⓙ', k: 'ⓚ', l: 'ⓛ', m: 'ⓜ', n: 'ⓝ', o: 'ⓞ', p: 'ⓟ', q: 'ⓠ', r: 'ⓡ', s: 'ⓢ', t: 'ⓣ', u: 'ⓤ', v: 'ⓥ', w: 'ⓦ', x: 'ⓧ', y: 'ⓨ', z: 'ⓩ' },
-  square: { a: '🄰', b: '🄱', c: '🄲', d: '🄳', e: '🄴', f: '🄵', g: '🄶', h: '🄷', i: '🄸', j: '🄹', k: '🄺', l: '🄻', m: '🄼', n: '🄽', o: '🄾', p: '🄿', q: '🅀', r: '🅁', s: '🅂', t: '🅃', u: '🅄', v: '🅅', w: '🅆', x: '🅇', y: '🅈', z: '🅉' },
-  smallCaps: { a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ꜰ', g: 'ɢ', h: 'ʜ', i: 'ɪ', j: 'ᴊ', k: 'ᴋ', l: 'ʟ', m: 'ᴍ', n: 'ɴ', o: 'ᴏ', p: 'ᴘ', q: 'ǫ', r: 'ʀ', s: 's', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ' },
-  cyber: { a: 'Ａ', b: 'Ｂ', c: 'Ｃ', d: 'Ｄ', e: 'Ｅ', f: 'Ｆ', g: 'Ｇ', h: 'Ｈ', i: 'Ｉ', j: 'Ｊ', k: 'Ｋ', l: 'Ｌ', m: 'Ｍ', n: 'Ｎ', o: 'Ｏ', p: 'Ｐ', q: 'Ｑ', r: 'Ｒ', s: 'Ｓ', t: 'Ｔ', u: 'Ｕ', v: 'Ｖ', w: 'Ｗ', x: 'Ｘ', y: 'Ｙ', z: 'Ｚ' }
+  bubble: { a: 'ⓐ', b: 'ⓑ', c: 'ⓒ', d: 'ⓓ', e: 'ⓔ', f: 'ⓕ', g: 'ⓖ', h: 'ⓗ', i: 'ⓘ', j: 'ⓙ', k: 'ⓚ', l: 'ⓛ', m: 'ⓜ', n: 'ⓝ', o: 'ⓞ', p: 'ⓟ', q: 'ⓠ', r: 'ⓡ', s: 'ⓢ', t: 'ⓣ', u: 'ⓤ', v: 'ⓥ', w: 'ⓦ', x: 'ⓧ', y: 'ⓨ', z: 'ⓩ' }
 };
 
 function renderChips(containerId, isHome) {
   const container = document.getElementById(containerId);
   container.innerHTML = '';
-  const styles = [
-    { id: 'bold', label: 'Gras' }, { id: 'italic', label: 'Italique' }, { id: 'boldItalic', label: 'Gras-Ita' },
-    { id: 'script', label: 'Manuscrite' }, { id: 'boldScript', label: 'Manuscrite G.' }, { id: 'gothic', label: 'Gothique' },
-    { id: 'boldGothic', label: 'Gothique G.' }, { id: 'doubleStruck', label: 'Double' }, { id: 'sansBold', label: 'Sans Gras' },
-    { id: 'sansItalic', label: 'Sans Ita' }, { id: 'mono', label: 'Mono' }, { id: 'bubble', label: 'Bulle' },
-    { id: 'square', label: 'Carré' }, { id: 'smallCaps', label: 'Petites Caps' }, { id: 'cyber', label: 'Cyber' }
-  ];
-  
-  styles.forEach((s, index) => {
+  Object.keys(styleMaps).forEach((key, index) => {
     const div = document.createElement('div');
     div.className = 'chip' + (index === 0 ? ' active' : '');
-    div.textContent = s.label;
-    div.onclick = function() {
-      if (isHome) {
-        document.querySelectorAll('#home-chips-container .chip').forEach(c => c.classList.remove('active'));
-        div.classList.add('active');
-        applyHomeStyle(s.id);
-      } else {
-        document.querySelectorAll('#page-chips-container .chip').forEach(c => c.classList.remove('active'));
-        div.classList.add('active');
-        applyPageStyle(s.id);
-      }
+    div.textContent = key;
+    div.onclick = () => {
+      document.querySelectorAll(`#${containerId} .chip`).forEach(c => c.classList.remove('active'));
+      div.classList.add('active');
+      if(isHome) applyHomeStyle(key); else applyPageStyle(key);
     };
     container.appendChild(div);
   });
 }
-
 renderChips('home-chips-container', true);
 renderChips('page-chips-container', false);
 
-function processStyle(text, styleName) {
-  if (!text) return "En attente de données...";
-  let result = "";
-  for (let i = 0; i < text.length; i++) {
-    let char = text[i];
-    let lowerChar = char.toLowerCase();
-    if (styleMaps[styleName] && styleMaps[styleName][lowerChar]) {
-      result += styleMaps[styleName][lowerChar];
-    } else {
-      result += char;
-    }
-  }
-  return result;
+function processText(text, style) {
+  if(!text) return "";
+  return text.split('').map(c => styleMaps[style] && styleMaps[style][c.toLowerCase()] ? styleMaps[style][c.toLowerCase()] : c).join('');
 }
-
-let currentHomeStyle = 'bold';
-function applyHomeStyle(styleId) {
-  if(styleId) currentHomeStyle = styleId;
+window.applyHomeStyle = () => {
   const text = document.getElementById('home-text-input').value;
-  document.getElementById('home-style-output').innerText = processStyle(text, currentHomeStyle);
-}
-
-let currentPageStyle = 'bold';
-function applyPageStyle(styleId) {
-  if(styleId) currentPageStyle = styleId;
+  document.getElementById('home-style-output').innerText = processText(text, 'bold');
+};
+window.applyPageStyle = () => {
   const text = document.getElementById('text-input').value;
-  document.getElementById('style-output').innerText = processStyle(text, currentPageStyle);
-}
+  document.getElementById('style-output').innerText = processText(text, 'bold');
+};
+window.copyText = (id) => { navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copié !"); };
 
-document.getElementById('home-text-input').addEventListener('input', () => applyHomeStyle());
-document.getElementById('text-input').addEventListener('input', () => applyPageStyle());
-
-applyHomeStyle();
-applyPageStyle();
-
-function copyText(elementId) {
-  const text = document.getElementById(elementId).innerText;
-  navigator.clipboard.writeText(text).then(() => alert("✅ Texte copié !")).catch(() => alert("❌ Erreur"));
-}
-
-/* ================= AVATAR ================= */
-const avatarImg = document.getElementById('avatar-img');
-let currentFilter = '';
-let currentAnim = '';
-function loadAvatar(event) {
-  const file = event.target.files[0];
+// AVATAR
+window.loadAvatar = (e) => {
+  const file = e.target.files[0];
   if (file) {
     const reader = new FileReader();
-    reader.onload = function(e) { avatarImg.src = e.target.result; }
+    reader.onload = (ev) => document.getElementById('avatar-img').src = ev.target.result;
     reader.readAsDataURL(file);
   }
-}
-function setFilter(className, chipElement) {
-  currentFilter = className;
-  updateAvatarEffects();
-  document.querySelectorAll('#page-avatar .style-chips')[0].querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  if (chipElement) chipElement.classList.add('active');
-}
-function setAnim(className, chipElement) {
-  currentAnim = className;
-  updateAvatarEffects();
-  document.querySelectorAll('#page-avatar .style-chips')[1].querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  if (chipElement) chipElement.classList.add('active');
-}
-function updateAvatarEffects() {
-  avatarImg.className = '';
-  if (currentFilter) avatarImg.classList.add(currentFilter);
-  const wrapper = document.getElementById('avatar-wrapper');
-  wrapper.className = 'avatar-canvas';
-  if (currentAnim) wrapper.classList.add(currentAnim);
-}
-
-function downloadAvatar() {
+};
+window.downloadAvatar = () => {
   const canvas = document.createElement('canvas');
   canvas.width = 500; canvas.height = 500;
   const ctx = canvas.getContext('2d');
-  
-  if (currentFilter === 'fx-cyber') ctx.filter = 'contrast(1.2) saturate(0.5) hue-rotate(90deg)';
-  else if (currentFilter === 'fx-fire') ctx.filter = 'contrast(1.4) saturate(2) hue-rotate(-20deg) sepia(0.3)';
-  else if (currentFilter === 'fx-dark') ctx.filter = 'grayscale(1) contrast(1.5) brightness(0.5)';
-  else ctx.filter = 'none';
-
-  ctx.drawImage(avatarImg, 0, 0, 500, 500);
-  
+  ctx.drawImage(document.getElementById('avatar-img'), 0, 0, 500, 500);
   const link = document.createElement('a');
-  link.download = 'joyboy-ghost.png';
-  link.href = canvas.toDataURL('image/png');
+  link.download = 'joyboy-avatar.png';
+  link.href = canvas.toDataURL();
   link.click();
-}
+};
 
-/* ================= CHAT ================= */
-let currentUser = "Invité"; 
-function loadChatMessages() {
-  const container = document.getElementById('chat-messages');
-  if (!container) return;
-  container.innerHTML = '';
-  let messages = [];
-  const stored = localStorage.getItem('joyboy_chat_messages');
-  if (stored) { try { messages = JSON.parse(stored); } catch(e) { messages = []; } }
-  if (messages.length === 0) {
-    messages = [
-      { user: "Système", text: "Bienvenue dans le canal public.", time: Date.now() - 100000 },
-      { user: "Ghost", text: "Salut tout le monde !", time: Date.now() - 50000 }
-    ];
-    localStorage.setItem('joyboy_chat_messages', JSON.stringify(messages));
+// NEIGE
+(function() {
+  const c = document.getElementById('snow-container');
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = '❄';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (5 + Math.random() * 10) + 's';
+    c.appendChild(s);
   }
-  messages.forEach(msg => {
-    const msgDiv = document.createElement('div');
-    msgDiv.className = 'msg ' + (msg.user === currentUser ? 'self' : 'other');
-    const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    msgDiv.innerHTML = `<div class="msg-bubble">${msg.text}</div><div class="msg-info">${msg.user} • ${timeStr}</div>`;
-    container.appendChild(msgDiv);
-  });
-  container.scrollTop = container.scrollHeight;
-}
-function sendMessage() {
-  const input = document.getElementById('chat-input');
-  const text = input.value.trim();
-  if (!text) return;
-  let messages = [];
-  const stored = localStorage.getItem('joyboy_chat_messages');
-  if (stored) { try { messages = JSON.parse(stored); } catch(e) { messages = []; } }
-  messages.push({ user: currentUser, text: text, time: Date.now() });
-  localStorage.setItem('joyboy_chat_messages', JSON.stringify(messages));
-  input.value = '';
-  loadChatMessages();
-}
-document.addEventListener('DOMContentLoaded', () => { loadChatMessages(); });
-setInterval(loadChatMessages, 2000);
+})();
 </script>
 </body>
 </html>
