@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>JOY BOY STUDIO | Édition Noël</title>
+<title>JOY BOY STUDIO | Édition Noël Ultime</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg-base: #020508;
-  --glass-bg: rgba(10, 15, 25, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(10, 15, 25, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.15);
   --neon-green: #00ff41;
   --neon-red: #ff003c;
   --neon-blue: #0088ff;
   --neon-gold: #ffcc00;
   --text-main: #ffffff;
-  --text-muted: #8892b0;
+  --text-muted: #a0a8b8;
   --sidebar-width: 280px;
   --sidebar-width-collapsed: 90px;
 }
@@ -23,12 +23,12 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow: hidden; height: 100vh; display: flex; }
 
-/* ================= EFFET DE NEIGE GLOBAL ================= */
+/* ================= NEIGE ================= */
 #snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
 .snowflake { position: absolute; top: -10px; color: #fff; font-size: 1rem; opacity: 0.8; animation: fall linear infinite; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
 @keyframes fall { 0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0.2; } }
 
-/* ================= FONDS ANIMÉS (TES IMAGES) ================= */
+/* ================= FONDS ANIMÉS (BIEN VISIBLES) ================= */
 .bg-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: #000; }
 .bg-layer { 
   position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; 
@@ -37,79 +37,78 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 }
 .bg-layer.active { opacity: 1; }
 
-/* 1. Accueil : Luffy natal.jpeg (Effet Neige & Zoom) */
+/* 1. Accueil : Luffy natal.jpeg (Zoom lent) */
 .bg-home { 
   background-image: url('Luffy natal.jpeg'); 
-  filter: brightness(0.6) contrast(1.2) saturate(1.3);
-  animation: bgZoomPulse 12s ease-in-out infinite alternate;
+  filter: brightness(1.3) contrast(1.1) saturate(1.3);
+  animation: bgZoomPulse 15s ease-in-out infinite alternate;
 }
 @keyframes bgZoomPulse {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.15); }
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.15) translate(-2%, -2%); }
 }
 
-/* 2. Générateur : 321dc2b9... (Effet Hacker / Glitch) */
+/* 2. Générateur : 321dc2b9... (Matrix vert) */
 .bg-gen { 
   background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); 
-  filter: brightness(0.4) contrast(1.5) hue-rotate(90deg);
+  filter: brightness(1.1) contrast(1.2) hue-rotate(45deg) saturate(1.2);
   animation: bgGlitch 5s infinite;
 }
 @keyframes bgGlitch {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  20% { transform: translate(-2px, 2px) scale(1.02); }
-  40% { transform: translate(2px, -2px) scale(1.01); }
-  60% { transform: translate(-1px, 1px) scale(1.03); }
-  80% { transform: translate(1px, -1px) scale(1); }
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  20% { transform: translate(-3px, 3px) scale(1.06); }
+  40% { transform: translate(3px, -3px) scale(1.04); }
+  60% { transform: translate(-2px, 2px) scale(1.07); }
+  80% { transform: translate(2px, -2px) scale(1.05); }
 }
-/* Lignes de scan par-dessus le générateur */
 .bg-gen::after {
   content: ''; position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(0, 255, 65, 0.15) 1px, transparent 1px);
   background-size: 100% 4px; animation: scanline 8s linear infinite;
 }
 @keyframes scanline { 0% { background-position: 0 0; } 100% { background-position: 0 100%; } }
 
-/* 3. Discussion : ccc48ae2... (Effet Rêve / Flottement) */
+/* 3. Discussion : ccc48ae2... (Flottement) */
 .bg-chat { 
   background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); 
-  filter: brightness(0.5) contrast(1.2) blur(2px);
-  animation: bgFloat 10s ease-in-out infinite;
+  filter: brightness(1.1) contrast(1.1) saturate(1.2);
+  animation: bgFloat 12s ease-in-out infinite;
 }
 @keyframes bgFloat {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-20px) scale(1.05); }
+  0%, 100% { transform: translateY(0) scale(1.02); }
+  50% { transform: translateY(-20px) scale(1.08); }
 }
 
-/* 4. Cryptage Texte : (Utilisation de l'image 1 par défaut, change si besoin) */
+/* 4. Cryptage Texte : (Image 2 avec filtre violet) */
 .bg-style { 
   background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); 
-  filter: brightness(0.3) contrast(1.5) hue-rotate(240deg) blur(3px);
-  animation: bgPulsePurple 8s ease-in-out infinite alternate;
+  filter: brightness(1.0) contrast(1.2) hue-rotate(200deg) saturate(1.2);
+  animation: bgPulsePurple 10s ease-in-out infinite alternate;
 }
 @keyframes bgPulsePurple {
-  0% { transform: scale(1); filter: brightness(0.3) contrast(1.5) hue-rotate(240deg) blur(3px); }
-  100% { transform: scale(1.1); filter: brightness(0.5) contrast(1.2) hue-rotate(270deg) blur(1px); }
+  0% { transform: scale(1); filter: brightness(1.0) contrast(1.2) hue-rotate(200deg) saturate(1.2); }
+  100% { transform: scale(1.12); filter: brightness(1.3) contrast(1.1) hue-rotate(240deg) saturate(1.3); }
 }
 
-/* 5. Profil : LOVE Luffy X Nami.jpeg (Effet Romance / Chaleur) */
+/* 5. Profil : LOVE Luffy X Nami.jpeg (Chaleur) */
 .bg-avatar { 
   background-image: url('LOVE Luffy X Nami.jpeg'); 
-  filter: brightness(0.6) contrast(1.1) sepia(0.3) hue-rotate(-10deg);
-  animation: bgWarmGlow 6s ease-in-out infinite alternate;
+  filter: brightness(1.2) contrast(1.05) saturate(1.1);
+  animation: bgWarmGlow 8s ease-in-out infinite alternate;
 }
 @keyframes bgWarmGlow {
-  0% { transform: scale(1); filter: brightness(0.5) contrast(1.1) sepia(0.3) hue-rotate(-10deg); }
-  100% { transform: scale(1.05); filter: brightness(0.8) contrast(1) sepia(0.1) hue-rotate(0deg); }
+  0% { transform: scale(1); filter: brightness(1.1) contrast(1.05) saturate(1.1); }
+  100% { transform: scale(1.08); filter: brightness(1.4) contrast(1.0) saturate(1.2); }
 }
 
-/* Overlay sombre pour la lisibilité */
-.bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 20%, #020508 100%); z-index: -1; pointer-events: none; }
+/* Overlay très léger pour la lisibilité */
+.bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 20%, #020508 95%); z-index: -1; pointer-events: none; opacity: 0.3; }
 
 /* ================= LAYOUT ================= */
-.app-container { display: flex; width: 100%; height: 100%; backdrop-filter: blur(10px); position: relative; z-index: 1; }
+.app-container { display: flex; width: 100%; height: 100%; backdrop-filter: blur(3px); position: relative; z-index: 1; }
 
 /* ================= SIDEBAR ================= */
-.sidebar { width: var(--sidebar-width); height: calc(100% - 2rem); margin: 1rem; background: linear-gradient(180deg, rgba(10, 15, 25, 0.95) 0%, rgba(5, 5, 10, 1) 100%); border: 1px solid var(--glass-border); border-radius: 12px; display: flex; flex-direction: column; padding: 1.5rem 1rem; z-index: 10; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 204, 0, 0.1); }
+.sidebar { width: var(--sidebar-width); height: calc(100% - 2rem); margin: 1rem; background: linear-gradient(180deg, rgba(10, 15, 25, 0.85) 0%, rgba(5, 5, 10, 0.95) 100%); border: 1px solid var(--glass-border); border-radius: 12px; display: flex; flex-direction: column; padding: 1.5rem 1rem; z-index: 10; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); }
 .sidebar::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--neon-red), var(--neon-green), var(--neon-gold), var(--neon-blue), var(--neon-red)); background-size: 300% 100%; animation: rainbowLine 3s linear infinite; }
 @keyframes rainbowLine { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
 
@@ -132,16 +131,16 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .menu { display: flex; flex-direction: column; gap: 0.2rem; }
 
 .menu-item { padding: 0.8rem; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; transition: all 0.3s ease; border-left: 2px solid transparent; position: relative; }
-.menu-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; border-left-color: var(--neon-gold); }
+.menu-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; border-left-color: var(--neon-gold); }
 .menu-item:hover svg { color: var(--neon-gold); filter: drop-shadow(0 0 5px var(--neon-gold)); }
 .menu-item svg { width: 18px; height: 18px; fill: currentColor; transition: all 0.3s; flex-shrink: 0; }
-.menu-item.active { background: linear-gradient(90deg, rgba(255, 204, 0, 0.1), transparent); color: var(--neon-gold); border-left-color: var(--neon-gold); }
+.menu-item.active { background: linear-gradient(90deg, rgba(255, 204, 0, 0.15), transparent); color: var(--neon-gold); border-left-color: var(--neon-gold); }
 .menu-item.active svg { color: var(--neon-gold); filter: drop-shadow(0 0 8px rgba(255,204,0,0.5)); }
 
 .badge { margin-left: auto; background: transparent; color: var(--neon-red); border: 1px solid var(--neon-red); font-size: 0.55rem; font-weight: 800; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'Space Mono', monospace; animation: blinkRed 2s step-end infinite; }
 @keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-.user-profile { margin-top: auto; padding: 0.8rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; white-space: nowrap; overflow: hidden; }
+.user-profile { margin-top: auto; padding: 0.8rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; white-space: nowrap; overflow: hidden; }
 .user-profile:hover { background: rgba(255, 204, 0, 0.1); border-color: var(--neon-gold); }
 .user-avatar { width: 32px; height: 32px; border-radius: 8px; background: #000; border: 1px solid var(--neon-gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--neon-gold); flex-shrink: 0; }
 .user-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
@@ -173,13 +172,13 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 8px; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.9rem; transition: all 0.3s; }
 .input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-gold); box-shadow: 0 0 10px rgba(255, 204, 0, 0.2); }
 
-/* ================= DASHBOARD 3 BLOCS (RÉDUITS) ================= */
+/* ================= DASHBOARD ================= */
 .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .dash-card { height: 220px; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid transparent; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); }
 .dash-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.8); z-index: 2; }
 
 .card-gen { border-color: rgba(255, 0, 60, 0.4); }
-.card-gen::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255, 0, 60, 0.1) 1px, transparent 1px); background-size: 20px 20px; animation: moveDots 10s linear infinite; z-index: 0; }
+.card-gen::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255, 0, 60, 0.15) 1px, transparent 1px); background-size: 20px 20px; animation: moveDots 10s linear infinite; z-index: 0; }
 @keyframes moveDots { 0% { background-position: 0 0; } 100% { background-position: 40px 40px; } }
 .card-gen .content { position: relative; z-index: 1; }
 .card-gen h3 { color: var(--neon-red); font-family: 'Space Mono', monospace; font-size: 1.3rem; margin-bottom: 0.5rem; text-shadow: 0 0 10px rgba(255,0,60,0.5); }
@@ -196,6 +195,58 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .card-chat .content { position: relative; z-index: 1; }
 .card-chat h3 { color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 1.3rem; margin-bottom: 0.5rem; text-shadow: 0 0 10px rgba(0,136,255,0.5); }
 .card-chat p { color: var(--text-muted); font-size: 0.8rem; }
+
+/* ================= CARROUSEL 3D (ACCUEIL) ================= */
+.carousel-container {
+  width: 100%;
+  height: 300px;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 2rem;
+  position: relative;
+}
+.carousel {
+  width: 200px;
+  height: 260px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spinCarousel 20s linear infinite;
+}
+@keyframes spinCarousel {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+.carousel-item {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--neon-gold);
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+  backface-visibility: hidden;
+  transition: all 0.5s ease;
+}
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.2) contrast(1.1);
+}
+/* Positionnement 3D des 5 images */
+.carousel-item:nth-child(1) { transform: rotateY(0deg) translateZ(250px); }
+.carousel-item:nth-child(2) { transform: rotateY(72deg) translateZ(250px); }
+.carousel-item:nth-child(3) { transform: rotateY(144deg) translateZ(250px); }
+.carousel-item:nth-child(4) { transform: rotateY(216deg) translateZ(250px); }
+.carousel-item:nth-child(5) { transform: rotateY(288deg) translateZ(250px); }
+
+/* Effet de survol pour arrêter la rotation */
+.carousel-container:hover .carousel {
+  animation-play-state: paused;
+}
 
 /* ================= GÉNÉRATEUR ================= */
 .gen-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
@@ -262,6 +313,13 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   .main-content { padding: 5rem 1.5rem 2rem; }
   .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: #000; z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
   .dash-grid { grid-template-columns: 1fr; }
+  .carousel-container { height: 200px; }
+  .carousel { width: 120px; height: 160px; }
+  .carousel-item:nth-child(1) { transform: rotateY(0deg) translateZ(150px); }
+  .carousel-item:nth-child(2) { transform: rotateY(72deg) translateZ(150px); }
+  .carousel-item:nth-child(3) { transform: rotateY(144deg) translateZ(150px); }
+  .carousel-item:nth-child(4) { transform: rotateY(216deg) translateZ(150px); }
+  .carousel-item:nth-child(5) { transform: rotateY(288deg) translateZ(150px); }
 }
 @media (min-width: 901px) { .mobile-header { display: none; } }
 </style>
@@ -328,29 +386,37 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <!-- CONTENU PRINCIPAL -->
   <main class="main-content">
     
-    <!-- ACCUEIL (3 BLOCS RÉDUITS) -->
+    <!-- ACCUEIL (CARROUSEL 3D + CARTES) -->
     <div id="page-home" class="page active">
       <div class="page-header">
         <h1>SYSTÈME ACTIVÉ</h1>
         <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
       </div>
+
+      <!-- LE CARROUSEL 3D AVEC TOUTES TES IMAGES -->
+      <div class="carousel-container">
+        <div class="carousel">
+          <div class="carousel-item"><img src="Luffy natal.jpeg" alt="Noël"></div>
+          <div class="carousel-item"><img src="321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg" alt="Image 2"></div>
+          <div class="carousel-item"><img src="ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg" alt="Image 3"></div>
+          <div class="carousel-item"><img src="LOVE Luffy X Nami.jpeg" alt="Romance"></div>
+          <div class="carousel-item"><img src="Luffy natal.jpeg" alt="Noël 2"></div>
+        </div>
+      </div>
       
       <div class="dash-grid">
-        <!-- Bloc 1 : Générateur -->
         <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
           <div class="content">
             <h3>> GENERATE</h3>
             <p>Créer des messages d'alerte convaincants.</p>
           </div>
         </div>
-        <!-- Bloc 2 : Profil -->
         <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
           <div class="content">
             <h3>> GHOST PROFIL</h3>
             <p>Uploader une photo et appliquer des effets.</p>
           </div>
         </div>
-        <!-- Bloc 3 : Chat -->
         <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[2])">
           <div class="content">
             <h3>> LIVE CHAT</h3>
@@ -647,7 +713,7 @@ function downloadAvatar() {
   link.click();
 }
 
-/* ================= CHAT (LOCAL STORAGE) ================= */
+/* ================= CHAT ================= */
 let currentUser = "Invité"; 
 
 function loadChatMessages() {
