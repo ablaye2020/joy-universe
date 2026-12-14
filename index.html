@@ -39,6 +39,8 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 @keyframes bgWarmGlow { 0% { transform: scale(1); filter: brightness(1.1) contrast(1.05) saturate(1.2); } 100% { transform: scale(1.08); filter: brightness(1.4) contrast(1.0) saturate(1.3); } }
 .bg-purge { background-image: url('IMG-20261213-WA0120.jpg'); filter: brightness(0.8) contrast(1.3) hue-rotate(320deg) saturate(1.5); animation: bgPurgeMove 8s ease-in-out infinite alternate; }
 @keyframes bgPurgeMove { 0% { transform: scale(1) rotate(0deg); filter: brightness(0.8) contrast(1.3) hue-rotate(320deg) saturate(1.5); } 100% { transform: scale(1.15) rotate(2deg); filter: brightness(1.1) contrast(1.2) hue-rotate(340deg) saturate(1.6); } }
+.bg-unban { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.1) contrast(1.2) hue-rotate(-30deg) saturate(1.5); animation: bgUnbanMove 10s ease-in-out infinite alternate; }
+@keyframes bgUnbanMove { 0% { transform: scale(1) translate(0, 0); filter: brightness(1.1) contrast(1.2) hue-rotate(-30deg) saturate(1.5); } 100% { transform: scale(1.15) translate(2%, -2%); filter: brightness(1.3) contrast(1.1) hue-rotate(-50deg) saturate(1.6); } }
 .bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 10%, #050508 95%); z-index: -1; pointer-events: none; opacity: 0.6; }
 
 /* LAYOUT */
@@ -99,11 +101,12 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.95rem; transition: all 0.3s; }
 .input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); background: rgba(0,0,0,0.8); }
 
-/* DASHBOARD 2x2 */
+/* DASHBOARD 2x2 + 1 */
 .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
 @media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
 .dash-card { height: 180px; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1.5px solid transparent; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
 .dash-card:hover { transform: translateY(-5px) scale(1.02); z-index: 2; }
+.dash-card.full-width { grid-column: 1 / -1; height: 120px; }
 .card-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 0, 60, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
 @keyframes cardZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
 .card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 25px rgba(255, 0, 60, 0.5); }
@@ -117,6 +120,9 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .card-purge { background-image: url('IMG-20261213-WA0120.jpg'); background-size: cover; background-position: center; border-color: rgba(176, 0, 255, 0.5); animation: cardZoom 5s ease-in-out infinite alternate; }
 .card-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 25px rgba(176, 0, 255, 0.5); }
 .card-purge h3 { color: #fff; text-shadow: 0 0 15px rgba(176, 0, 255, 0.8); font-size: 0.9rem; }
+.card-unban { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 204, 0, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
+.card-unban:hover { border-color: var(--neon-gold); box-shadow: 0 0 25px rgba(255, 204, 0, 0.5); }
+.card-unban h3 { color: var(--neon-gold); text-shadow: 0 0 15px rgba(255,204,0,0.8); }
 .dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
 .dash-card:hover::after { opacity: 0.7; }
 .dash-card .content { position: relative; z-index: 2; transform: translateY(5px); transition: transform 0.3s; }
@@ -197,12 +203,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .btn-wa-community { background: linear-gradient(90deg, #25D366, #128C7E); color: #fff; border: none; font-size: 1.1rem; padding: 1.2rem 2.5rem; box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
 .btn-wa-community:hover { box-shadow: 0 15px 40px rgba(37,211,102,0.6); transform: translateY(-3px); color: #fff; }
 
-/* MUSIQUE */
-.music-control { position: fixed; bottom: 20px; right: 20px; z-index: 100; background: rgba(0,0,0,0.8); border: 1px solid var(--neon-blue); border-radius: 50px; padding: 0.7rem 1.3rem; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--neon-blue); backdrop-filter: blur(10px); }
-.music-control:hover { background: rgba(0, 212, 255, 0.15); transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
-.music-icon { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-green); animation: pulseMusic 1.5s infinite; }
-@keyframes pulseMusic { 0%, 100% { box-shadow: 0 0 5px var(--neon-green); } 50% { box-shadow: 0 0 15px var(--neon-green); } }
-
 /* AUTH OVERLAY */
 .auth-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.98); backdrop-filter: blur(25px); display: flex; align-items: center; justify-content: center; transition: opacity 0.5s; }
 .auth-overlay.hidden { opacity: 0; pointer-events: none; }
@@ -219,7 +219,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   .sidebar.open { transform: translateX(0); }
   .main-content { padding: 5rem 1.5rem 2rem; }
   .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: rgba(3, 3, 6, 0.95); backdrop-filter: blur(20px); z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
-  .music-control { bottom: 80px; right: 15px; font-size: 0.7rem; padding: 0.5rem 0.9rem; }
 }
 </style>
 </head>
@@ -251,12 +250,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 <audio id="bg-music-home" loop><source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg"></audio>
 <audio id="bg-music-gen" loop><source src="0964fc4df37519306d1d9d238385131a.mp3" type="audio/mpeg"></audio>
 
-<!-- MUSIQUE -->
-<div class="music-control" id="music-btn" onclick="toggleMusic()">
-  <div class="music-icon"></div>
-  <span id="music-text">MUSIQUE ON</span>
-</div>
-
 <!-- NEIGE -->
 <div id="snow-container"></div>
 
@@ -268,6 +261,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <div class="bg-layer bg-avatar" id="bg-avatar"></div>
   <div class="bg-layer bg-chat" id="bg-chat"></div>
   <div class="bg-layer bg-purge" id="bg-purge"></div>
+  <div class="bg-layer bg-unban" id="bg-unban"></div>
   <div class="bg-overlay"></div>
 </div>
 
@@ -295,6 +289,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       <div class="menu">
         <div class="menu-item active" onclick="switchPage('home', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Tableau de bord</span></div>
         <div class="menu-item" onclick="switchPage('generator', this)"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>Générateur</span><div class="badge">LOCK</div></div>
+        <div class="menu-item" onclick="switchPage('unban', this)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span>Générateur Script Unban</span><div class="badge" style="color:var(--neon-gold); border-color:var(--neon-gold);">NEW</div></div>
         <div class="menu-item" onclick="switchPage('chat', this)"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Discussion</span><div class="badge" style="color:var(--neon-blue); border-color:var(--neon-blue);">LIVE</div></div>
       </div>
     </div>
@@ -327,11 +322,11 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
     <!-- ACCUEIL -->
     <div id="page-home" class="page active">
       <div class="page-header">
-        <h1>SYSTÈME ACTIVÉ</h1>
+        <h1>SYSTÈME UNIVERS</h1>
         <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
       </div>
       
-      <!-- GRILLE 2x2 -->
+      <!-- GRILLE 2x2 + 1 -->
       <div class="dash-grid">
         <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
           <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte.</p></div>
@@ -339,11 +334,14 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
           <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
         </div>
-        <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[2])">
+        <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
           <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres.</p></div>
         </div>
         <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
           <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
+        </div>
+        <div class="dash-card card-unban full-width" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
+          <div class="content"><h3>> GÉNÉRATEUR SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
         </div>
       </div>
 
@@ -359,7 +357,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- GÉNÉRATEUR -->
+    <!-- GÉNÉRATEUR CLASSIQUE -->
     <div id="page-generator" class="page">
       <div class="page-header"><h1>Terminal de Génération</h1><p>Initialisation des protocoles...</p></div>
       <div class="gen-layout">
@@ -395,6 +393,35 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           <div class="output-actions">
             <button class="btn" style="flex: 1;" onclick="copyGenOutput()">📋 COPIER</button>
             <button class="btn" style="flex: 1;" onclick="sendGenWhatsApp()">💬 ENVOYER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÉNÉRATEUR UNBAN -->
+    <div id="page-unban" class="page">
+      <div class="page-header"><h1>Générateur Script Unban</h1><p>Récupère ton compte WhatsApp banni par erreur.</p></div>
+      <div class="gen-layout">
+        <div class="glass-panel">
+          <h3 style="margin-bottom: 1.5rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> TYPE DE BAN</h3>
+          <div class="quick-btns">
+            <button onclick="setUnbanType('erreur', this)">[01] Erreur de système</button>
+            <button onclick="setUnbanType('harcelement', this)">[02] Faux signalement</button>
+            <button onclick="setUnbanType('piratage', this)">[03] Compte piraté</button>
+            <button onclick="setUnbanType('business', this)">[04] Erreur Business</button>
+          </div>
+          <div class="input-box"><label>Ton Numéro (banni)</label><input type="text" id="unban-num" value="+221709000000"></div>
+          <div class="input-box"><label>Ton Email</label><input type="text" id="unban-email" value="victime@email.com"></div>
+          <div class="input-box"><label>Ton Nom</label><input type="text" id="unban-name" value="Jean Dupont"></div>
+          <button class="btn btn-danger" style="width: 100%;" onclick="generateUnbanMessage()">🔓 GÉNÉRER L'APPEL</button>
+        </div>
+
+        <div class="glass-panel" style="display: flex; flex-direction: column;">
+          <h3 style="margin-bottom: 1rem; color: var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
+          <div class="terminal-output" id="unban-output">En attente d'exécution...</div>
+          <div class="output-actions">
+            <button class="btn" style="flex: 1;" onclick="copyUnbanOutput()">📋 COPIER</button>
+            <button class="btn" style="flex: 1;" onclick="sendUnbanWhatsApp()">💬 ENVOYER</button>
           </div>
         </div>
       </div>
@@ -625,24 +652,6 @@ window.checkAdminCode = async function() {
 };
 
 /* ================= RESTE DU CODE ================= */
-const musicHome = document.getElementById('bg-music-home');
-const musicGen = document.getElementById('bg-music-gen');
-let isMusicPlaying = false;
-let currentPage = 'home';
-
-document.body.addEventListener('click', () => {
-  if (!isMusicPlaying) {
-    if (currentPage === 'generator') musicGen.play().catch(()=>{});
-    else musicHome.play().catch(()=>{});
-    isMusicPlaying = true;
-  }
-}, { once: true });
-
-window.toggleMusic = function() {
-  if (isMusicPlaying) { musicHome.pause(); musicGen.pause(); isMusicPlaying = false; document.getElementById('music-text').textContent = "MUSIQUE OFF"; }
-  else { if (currentPage === 'generator') musicGen.play(); else musicHome.play(); isMusicPlaying = true; document.getElementById('music-text').textContent = "MUSIQUE ON"; }
-};
-
 window.toggleSidebar = function() { document.getElementById('sidebar').classList.toggle('collapsed'); };
 window.switchPage = function(pageId, element) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -651,12 +660,10 @@ window.switchPage = function(pageId, element) {
   document.querySelectorAll('.bg-layer').forEach(bg => bg.classList.remove('active'));
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
-  currentPage = pageId;
-  if (isMusicPlaying) { musicHome.pause(); musicGen.pause(); if(pageId === 'generator') musicGen.play(); else musicHome.play(); }
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
 
-// GÉNÉRATEUR ULTRA-RÉALISTE AVEC VARIABLES
+// GÉNÉRATEUR CLASSIQUE
 let currentGenType = 'victim';
 let generatedMessage = '';
 let typingTimer = null;
@@ -667,7 +674,6 @@ window.setGenType = function(type, btn) {
   if(btn) btn.style.borderColor = 'var(--neon-blue)';
 };
 
-// Générateur de phrases aléatoires
 const phrases = {
   victim: {
     intro: ["I am writing to you because I am genuinely scared.", "I am in a state of panic as I write this.", "I need to report a very serious situation immediately.", "I am begging you to read this message."],
@@ -691,16 +697,13 @@ const phrases = {
   }
 };
 
-function getRandom(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
+function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
 window.generateProMessage = function() {
   const num = document.getElementById('gen-num').value;
   const email = document.getElementById('gen-email').value;
   const name = document.getElementById('gen-name').value;
   
-  // Construction du message avec des blocs aléatoires
   let msg = `WHATSAPP SECURITY TEAM,\n\n`;
   msg += getRandom(phrases[currentGenType].intro) + "\n\n";
   msg += getRandom(phrases[currentGenType].middle) + "\n\n";
@@ -711,24 +714,88 @@ window.generateProMessage = function() {
   msg += `Sincerely,\n${name}\n${email}`;
 
   generatedMessage = msg;
-  typeWriterEffect(msg);
+  typeWriterEffect(msg, 'gen-output');
 };
 
-function typeWriterEffect(text) {
-  const outputBox = document.getElementById('gen-output');
+// GÉNÉRATEUR UNBAN
+let currentUnbanType = 'erreur';
+let generatedUnbanMessage = '';
+let unbanTypingTimer = null;
+
+window.setUnbanType = function(type, btn) {
+  currentUnbanType = type;
+  document.querySelectorAll('#page-unban .quick-btns button').forEach(b => b.style.borderColor = 'var(--glass-border)');
+  if(btn) btn.style.borderColor = 'var(--neon-blue)';
+};
+
+const unbanPhrases = {
+  erreur: {
+    intro: ["I am writing to appeal a ban that I believe was a mistake.", "My account has been suspended in error.", "I am a legitimate user and my account was banned by mistake.", "I need help recovering my account which was wrongly banned."],
+    middle: ["I have never violated any of WhatsApp's terms of service.", "I use my account strictly for family, friends, and legitimate business.", "I have been a loyal WhatsApp user for years, and I am shocked by this ban.", "I believe an automated system falsely flagged my account."],
+    outro: ["Please review my case and restore my account. I can provide ID if needed.", "I am asking for a human review of my account. Thank you.", "Please unban my account. I am losing contact with my loved ones.", "I am begging you to fix this mistake. Thank you for your time."]
+  },
+  harcelement: {
+    intro: ["I am the victim of a false report and I am now banned.", "Someone is targeting me and got my account banned.", "I have been maliciously reported by a group of people.", "My account was banned after a coordinated attack against me."],
+    middle: ["I am the one being harassed, not the harasser.", "These people are falsely reporting me to get me silenced.", "I have screenshots of the harassment directed at me.", "I have done nothing wrong. I am the victim here."],
+    outro: ["Please unban my account and review the false reports.", "I am asking for a fair review of my account activity.", "Do not let the bullies win. Please restore my account.", "I need my account back to contact my family. Thank you."]
+  },
+  piratage: {
+    intro: ["My account was hacked and used for spam. I am now banned.", "My WhatsApp was stolen and I need help recovering it.", "I lost access to my account and now it is banned.", "My account was compromised by a hacker."],
+    middle: ["The hacker sent messages I did not write. I am a victim.", "I have changed my passwords but I am still banned.", "The hacker used my account to scam my contacts.", "I have proof that I am the real owner of this account."],
+    outro: ["Please help me recover my account and unban it.", "I am the legitimate owner. Please restore my account.", "I need my account back urgently. Thank you.", "Please review the suspicious activity and unban me."]
+  },
+  business: {
+    intro: ["My business account was wrongly banned and my income is gone.", "I am losing clients because my WhatsApp Business is banned.", "My company account was banned by mistake.", "I am a small business owner and I need my account back."],
+    middle: ["I use WhatsApp Business to serve my customers every day.", "I have all the legal documents to prove my business is legitimate.", "This ban is hurting my family and my employees.", "I have never scammed anyone. My clients love my service."],
+    outro: ["Please unban my business account. I can provide documents.", "I am asking for a review of my business account.", "Please restore my account. My business depends on it.", "Thank you for your help. I am waiting for your response."]
+  }
+};
+
+window.generateUnbanMessage = function() {
+  const num = document.getElementById('unban-num').value;
+  const email = document.getElementById('unban-email').value;
+  const name = document.getElementById('unban-name').value;
+  
+  let msg = `WHATSAPP SUPPORT / APPEAL TEAM,\n\n`;
+  msg += getRandom(unbanPhrases[currentUnbanType].intro) + "\n\n";
+  msg += getRandom(unbanPhrases[currentUnbanType].middle) + "\n\n";
+  msg += getRandom(unbanPhrases[currentUnbanType].outro) + "\n\n";
+  
+  msg += `Phone Number: ${num}\n`;
+  msg += `Case Reference: UNBAN-${Math.floor(Math.random()*90000+10000)}\n`;
+  msg += `Sincerely,\n${name}\n${email}`;
+
+  generatedUnbanMessage = msg;
+  typeWriterEffect(msg, 'unban-output');
+};
+
+// EFFET MACHINE A ECRIRE
+function typeWriterEffect(text, outputId) {
+  const outputBox = document.getElementById(outputId);
   outputBox.innerHTML = '';
   let index = 0;
-  if (typingTimer) clearInterval(typingTimer);
-  typingTimer = setInterval(() => {
+  if (outputId === 'gen-output' && typingTimer) clearInterval(typingTimer);
+  if (outputId === 'unban-output' && unbanTypingTimer) clearInterval(unbanTypingTimer);
+  
+  const timer = setInterval(() => {
     if (index < text.length) {
       outputBox.innerHTML = text.substring(0, index) + '<span class="cursor-blink"></span>';
       outputBox.scrollTop = outputBox.scrollHeight;
       index++;
-    } else { clearInterval(typingTimer); outputBox.innerHTML = text; }
+    } else { 
+      clearInterval(timer); 
+      outputBox.innerHTML = text; 
+    }
   }, 10);
+  
+  if (outputId === 'gen-output') typingTimer = timer;
+  if (outputId === 'unban-output') unbanTypingTimer = timer;
 }
+
 window.copyGenOutput = function() { navigator.clipboard.writeText(generatedMessage); alert("Copié !"); };
 window.sendGenWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedMessage), '_blank'); };
+window.copyUnbanOutput = function() { navigator.clipboard.writeText(generatedUnbanMessage); alert("Copié !"); };
+window.sendUnbanWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedUnbanMessage), '_blank'); };
 
 // STYLES
 const styleMaps = {
