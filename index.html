@@ -93,37 +93,37 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .btn-primary:hover { background: linear-gradient(90deg, rgba(0, 212, 255, 0.3), rgba(176, 0, 255, 0.3)); color: #fff; box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
 .btn-danger { border-color: var(--neon-red); color: var(--neon-red); background: rgba(255, 0, 60, 0.05); }
 .btn-danger:hover { background: var(--neon-red); color: #000; box-shadow: 0 0 25px rgba(255, 0, 60, 0.6); }
-.btn-purple { border-color: var(--neon-purple); color: #fff; background: linear-gradient(90deg, rgba(176,0,255,0.2), rgba(0,212,255,0.2)); box-shadow: 0 0 20px rgba(176,0,255,0.3); }
-.btn-purple:hover { background: linear-gradient(90deg, rgba(176,0,255,0.5), rgba(0,212,255,0.5)); box-shadow: 0 0 30px rgba(176,0,255,0.6); }
 
 .input-box { margin-bottom: 1.2rem; }
 .input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
 .input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.95rem; transition: all 0.3s; }
 .input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); background: rgba(0,0,0,0.8); }
 
-/* DASHBOARD */
-.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-.dash-card { height: 260px; border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.4s; border: 2px solid transparent; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-.dash-card:hover { transform: translateY(-8px) scale(1.02); z-index: 2; }
+/* DASHBOARD 2x2 */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
+@media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
+.dash-card { height: 180px; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1.5px solid transparent; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+.dash-card:hover { transform: translateY(-5px) scale(1.02); z-index: 2; }
 .card-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 0, 60, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
 @keyframes cardZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
-.card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 40px rgba(255, 0, 60, 0.5); }
-.card-gen h3 { color: var(--neon-red); text-shadow: 0 0 20px rgba(255,0,60,0.8); }
+.card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 25px rgba(255, 0, 60, 0.5); }
+.card-gen h3 { color: var(--neon-red); text-shadow: 0 0 15px rgba(255,0,60,0.8); }
 .card-profile { background-image: url('LOVE Luffy X Nami.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 255, 65, 0.5); animation: cardZoom 8s ease-in-out infinite alternate; }
-.card-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 40px rgba(0, 255, 65, 0.5); }
-.card-profile h3 { color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,65,0.8); }
+.card-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 25px rgba(0, 255, 65, 0.5); }
+.card-profile h3 { color: var(--neon-green); text-shadow: 0 0 15px rgba(0,255,65,0.8); }
 .card-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 212, 255, 0.5); animation: cardZoom 7s ease-in-out infinite alternate; }
-.card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 40px rgba(0, 212, 255, 0.5); }
-.card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 20px rgba(0,212,255,0.8); }
+.card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0, 212, 255, 0.5); }
+.card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,212,255,0.8); }
 .card-purge { background-image: url('IMG-20261213-WA0120.jpg'); background-size: cover; background-position: center; border-color: rgba(176, 0, 255, 0.5); animation: cardZoom 5s ease-in-out infinite alternate; }
-.card-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 40px rgba(176, 0, 255, 0.5); }
-.card-purge h3 { color: #fff; text-shadow: 0 0 20px rgba(176, 0, 255, 0.8); font-size: 1.2rem; }
+.card-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 25px rgba(176, 0, 255, 0.5); }
+.card-purge h3 { color: #fff; text-shadow: 0 0 15px rgba(176, 0, 255, 0.8); font-size: 0.9rem; }
+
 .dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
 .dash-card:hover::after { opacity: 0.7; }
-.dash-card .content { position: relative; z-index: 2; transform: translateY(10px); transition: transform 0.4s; }
+.dash-card .content { position: relative; z-index: 2; transform: translateY(5px); transition: transform 0.3s; }
 .dash-card:hover .content { transform: translateY(0); }
-.dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.5rem; margin-bottom: 0.5rem; }
-.dash-card p { color: #ccc; font-size: 0.85rem; text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
+.dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
+.dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 
 /* STYLE D'ECRITURE */
 .style-chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
@@ -220,7 +220,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   .sidebar.open { transform: translateX(0); }
   .main-content { padding: 5rem 1.5rem 2rem; }
   .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: rgba(3, 3, 6, 0.95); backdrop-filter: blur(20px); z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
-  .dash-grid { grid-template-columns: 1fr; }
   .music-control { bottom: 80px; right: 15px; font-size: 0.7rem; padding: 0.5rem 0.9rem; }
 }
 </style>
@@ -333,6 +332,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
       </div>
       
+      <!-- GRILLE 2x2 -->
       <div class="dash-grid">
         <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
           <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte.</p></div>
@@ -343,13 +343,12 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[2])">
           <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres.</p></div>
         </div>
-        <!-- Nouvelle carte A+PURGE sur l'accueil -->
         <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
           <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
         </div>
       </div>
 
-      <div class="home-writer-section">
+      <div class="home-writer-section" style="margin-top: 1.5rem;">
         <div class="glass-panel" style="padding: 1.5rem;">
           <h3 style="margin-bottom: 1rem; color: var(--neon-blue); font-family:'Space Mono',monospace; font-size:0.9rem;">> TEST RAPIDE DE POLICE</h3>
           <div class="input-box" style="margin-bottom: 1rem;">
@@ -562,8 +561,6 @@ onAuthStateChanged(auth, async (user) => {
     loadChatMessages();
   } else {
     currentUser = null;
-    // Si l'utilisateur ferme l'overlay sans se connecter, on le laisse en mode invité
-    // Ne pas remettre l'overlay tout de suite si on a déjà cliqué sur "Mode invité"
   }
 });
 
