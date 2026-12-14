@@ -117,7 +117,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .card-purge { background-image: url('IMG-20261213-WA0120.jpg'); background-size: cover; background-position: center; border-color: rgba(176, 0, 255, 0.5); animation: cardZoom 5s ease-in-out infinite alternate; }
 .card-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 25px rgba(176, 0, 255, 0.5); }
 .card-purge h3 { color: #fff; text-shadow: 0 0 15px rgba(176, 0, 255, 0.8); font-size: 0.9rem; }
-
 .dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
 .dash-card:hover::after { opacity: 0.7; }
 .dash-card .content { position: relative; z-index: 2; transform: translateY(5px); transition: transform 0.3s; }
@@ -657,22 +656,62 @@ window.switchPage = function(pageId, element) {
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
 
-// GÉNÉRATEUR
+// GÉNÉRATEUR ULTRA-RÉALISTE AVEC VARIABLES
 let currentGenType = 'victim';
 let generatedMessage = '';
 let typingTimer = null;
+
 window.setGenType = function(type, btn) {
   currentGenType = type;
   document.querySelectorAll('.quick-btns button').forEach(b => b.style.borderColor = 'var(--glass-border)');
   if(btn) btn.style.borderColor = 'var(--neon-blue)';
 };
 
+// Générateur de phrases aléatoires
+const phrases = {
+  victim: {
+    intro: ["I am writing to you because I am genuinely scared.", "I am in a state of panic as I write this.", "I need to report a very serious situation immediately.", "I am begging you to read this message."],
+    middle: ["This number has been harassing me for weeks. They send me death threats.", "They call me at 3am, pretending to be the police.", "They are sending me horrible messages and pictures.", "They found my address and they are threatening my family."],
+    outro: ["Please, BLOCK THIS NUMBER PERMANENTLY. I have filed a police report.", "I have screenshots of everything. Please protect me.", "I am terrified for my life. Do something urgently.", "I am not the only victim. Please block this number."]
+  },
+  parent: {
+    intro: ["I am writing to you as a desperate parent.", "This is about my 14-year-old daughter.", "My child is being harassed on your platform.", "I am furious and terrified for my child."],
+    middle: ["Someone is using this number to send threats and inappropriate messages to her.", "She is traumatized. She cries every night.", "She doesn't want to go to school anymore.", "This person is a predator targeting children."],
+    outro: ["Please BLOCK THIS NUMBER before another child gets hurt.", "I have all the screenshots and the police report.", "I am begging you. Please act now.", "Do not ignore this message. This is an emergency."]
+  },
+  business: {
+    intro: ["I am writing to you because I am losing my business.", "This is an urgent business dispute.", "I am facing a major scam attempt.", "I need your help to protect my company."],
+    middle: ["This number is impersonating me, scamming my clients, stealing my reputation.", "My clients are calling me angry. They think I am a thief.", "I have lost thousands of dollars.", "They are using my name and my logo to scam people."],
+    outro: ["Please WhatsApp, I am BEGGING you. BLOCK THIS NUMBER.", "I have reported this to the police and I have all the proof.", "Act now before they ruin my entire life.", "I need your help. I am sending you all the evidence."]
+  },
+  admin: {
+    intro: ["WHATSAPP SECURITY TEAM - URGENT CRIMINAL REPORT.", "This is a priority alert from an administrator.", "I am reporting a severe violation of WhatsApp terms.", "This is a high-level security intervention."],
+    middle: ["This number is associated with a dangerous criminal network.", "They are involved in death threats, extortion, and cyber harassment.", "I have been monitoring this number for weeks.", "This person is a known predator and a scammer."],
+    outro: ["I demand an immediate and permanent ban.", "This is a direct order for termination of this account.", "Do not ignore this. This is not a joke.", "Case Reference: ZETSU-2027. Act immediately."]
+  }
+};
+
+function getRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
 window.generateProMessage = function() {
   const num = document.getElementById('gen-num').value;
   const email = document.getElementById('gen-email').value;
   const name = document.getElementById('gen-name').value;
-  generatedMessage = `WHATSAPP SECURITY TEAM,\n\nThis is an urgent report regarding number ${num}.\n\nContact: ${name}\nEmail: ${email}\n\nPlease block this number immediately.`;
-  typeWriterEffect(generatedMessage);
+  
+  // Construction du message avec des blocs aléatoires
+  let msg = `WHATSAPP SECURITY TEAM,\n\n`;
+  msg += getRandom(phrases[currentGenType].intro) + "\n\n";
+  msg += getRandom(phrases[currentGenType].middle) + "\n\n";
+  msg += getRandom(phrases[currentGenType].outro) + "\n\n";
+  
+  msg += `Target Number: ${num}\n`;
+  msg += `Case Reference: ZETSU-${Math.floor(Math.random()*90000+10000)}\n`;
+  msg += `Sincerely,\n${name}\n${email}`;
+
+  generatedMessage = msg;
+  typeWriterEffect(msg);
 };
 
 function typeWriterEffect(text) {
