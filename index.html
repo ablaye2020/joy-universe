@@ -266,6 +266,14 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 
 <div class="glow-overlay"></div>
 
+<!-- 🎵 AUDIO : 2 pistes (accueil + autres pages) -->
+<audio id="music-home" loop preload="auto">
+  <source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg">
+</audio>
+<audio id="music-other" loop preload="auto">
+  <source src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" type="audio/mpeg">
+</audio>
+
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box" id="auth-box">
     <h2 id="auth-title">SYSTÈME D'ACCÈS</h2>
@@ -284,9 +292,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
     <div id="auth-error"></div>
   </div>
 </div>
-
-<audio id="bg-music-home" loop><source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg"></audio>
-<audio id="bg-music-gen" loop><source src="0964fc4df37519306d1d9d238385131a.mp3" type="audio/mpeg"></audio>
 
 <div class="bg-container">
   <div class="bg-layer bg-home active" id="bg-home"></div>
@@ -602,7 +607,7 @@ const db = getFirestore(app);
 
 let currentUser = null;
 
-// AUTH
+// ===== AUTH =====
 let isSignup = false;
 window.toggleAuthMode = function() {
   isSignup = !isSignup;
@@ -635,9 +640,11 @@ window.handleAuth = async function() {
   }
 };
 
-// MODE INVITÉ - incrémente le compteur dans Firestore
+// ===== MODE INVITÉ (compteur Firestore + fallback local) =====
 window.enterGuestMode = async function() {
   document.getElementById('auth-overlay').classList.add('hidden');
+  // Lancer la musique d'accueil au clic (déblocage navigateur)
+  startMusic('music-home');
   try {
     const statsRef = doc(db, "stats", "guests");
     const statsSnap = await getDoc(statsRef);
@@ -648,7 +655,6 @@ window.enterGuestMode = async function() {
     }
   } catch (error) {
     console.log("Compteur invité (offline):", error);
-    // Fallback local
     let local = parseInt(localStorage.getItem('joyboy_guest_count') || '0') + 1;
     localStorage.setItem('joyboy_guest_count', local);
   }
@@ -686,22 +692,67 @@ window.logout = function() {
   });
 };
 
-// CHAT
-const q = query(collection(db, "messages"), orderBy("time", "asc"));
-onSnapshot(q, (snapshot) => {
-  const container = document.getElementById('chat-messages');
-  if (!container) return;
-  container.innerHTML = '';
-  snapshot.forEach((doc) => {
-    const msg = doc.data();
-    const msgDiv = document.createElement('div');
-    msgDiv.className = 'msg ' + (msg.uid === (currentUser ? currentUser.uid : "") ? 'self' : 'other');
-    const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    msgDiv.innerHTML = `<div class="msg-bubble">${msg.text}</div><div class="msg-info"><img src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}"> ${msg.user} • ${timeStr}</div>`;
-    container.appendChild(msgDiv);
-  });
-  container.scrollTop = container.scrollHeight;
+// ===== 🎵 SYSTÈME AUDIO (2 pistes : accueil vs autres pages) =====
+let currentMusicId = null;
+
+function startMusic(id) {
+  const home = document.getElementById('music-home');
+  const other = document.getElementById('music-other');
+  const target = (id === 'music-home') ? home : other;
+  
+  if (currentMusicId === id && !target.paused) return;
+  
+  // Stop l'autre
+  if (id === 'music-home') { other.pause(); other.currentTime = 0; }
+  else { home.pause(); home.currentTime = 0; }
+  
+  target.volume = 0.4;
+  target.play()
+    .then(() => { currentMusicId = id; })
+    .catch(e => console.log("Autoplay bloqué :", e));
+}
+
+window.playMusicFor = function(pageId) {
+  const id = (pageId === 'home') ? 'music-home' : 'music-other';
+  startMusic(id);
+};
+
+// Déblocage audio au premier clic (règle navigateur)
+let audioUnlocked = false;
+document.addEventListener('click', function unlockAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  const activePage = document.querySelector('.page.active');
+  if (activePage) {
+    playMusicFor(activePage.id.replace('page-', ''));
+  }
 });
+
+// Tentative de démarrage automatique au chargement
+window.addEventListener('load', () => {
+  const homeMusic = document.getElementById('music-home');
+  homeMusic.volume = 0.4;
+  homeMusic.play().catch(e => console.log("Autoplay bloqué, attendre un clic :", e));
+});
+
+// ===== CHAT =====
+function loadChatMessages() {
+  const q = query(collection(db, "messages"), orderBy("time", "asc"));
+  onSnapshot(q, (snapshot) => {
+    const container = document.getElementById('chat-messages');
+    if (!container) return;
+    container.innerHTML = '';
+    snapshot.forEach((docSnap) => {
+      const msg = docSnap.data();
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'msg ' + (msg.uid === (currentUser ? currentUser.uid : "") ? 'self' : 'other');
+      const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      msgDiv.innerHTML = `<div class="msg-bubble">${msg.text}</div><div class="msg-info"><img src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}"> ${msg.user} • ${timeStr}</div>`;
+      container.appendChild(msgDiv);
+    });
+    container.scrollTop = container.scrollHeight;
+  });
+}
 
 window.sendMessage = async function() {
   if (!currentUser) return alert("Connecte-toi d'abord pour envoyer un message (bouton en bas à gauche).");
@@ -718,7 +769,7 @@ window.sendMessage = async function() {
   input.value = '';
 };
 
-// ADMIN - avec stats comptes + invités
+// ===== ADMIN (code 222007) =====
 window.checkAdminCode = async function() {
   const input = document.getElementById('admin-code-input').value;
   const panel = document.getElementById('admin-panel');
@@ -731,11 +782,11 @@ window.checkAdminCode = async function() {
     
     const querySnapshot = await getDocs(collection(db, "users"));
     const users = [];
-    querySnapshot.forEach((doc) => {
-      users.push({ id: doc.id, ...doc.data() });
+    querySnapshot.forEach((docSnap) => {
+      users.push({ id: docSnap.id, ...docSnap.data() });
     });
     
-    // Compteur invités (Firestore + fallback local)
+    // Compteur invités
     let guestTotal = 0;
     try {
       const guestSnap = await getDoc(doc(db, "stats", "guests"));
@@ -776,7 +827,7 @@ window.checkAdminCode = async function() {
   }
 };
 
-// UPLOAD PHOTO DE PROFIL
+// ===== UPLOAD PHOTO DE PROFIL =====
 window.uploadProfilePic = function(e) {
   const file = e.target.files[0];
   if (!file) return;
@@ -794,14 +845,11 @@ window.uploadProfilePic = function(e) {
   const reader = new FileReader();
   reader.onload = async (ev) => {
     const base64Image = ev.target.result;
-    
     document.getElementById('avatar-img').src = base64Image;
     document.getElementById('current-user-img').src = base64Image;
     
     try {
-      await setDoc(doc(db, "users", currentUser.uid), {
-        photo: base64Image
-      }, { merge: true });
+      await setDoc(doc(db, "users", currentUser.uid), { photo: base64Image }, { merge: true });
       alert("Photo de profil mise à jour avec succès !");
     } catch (error) {
       console.error("Erreur:", error);
@@ -811,19 +859,26 @@ window.uploadProfilePic = function(e) {
   reader.readAsDataURL(file);
 };
 
-/* ================= RESTE DU CODE ================= */
+// ===== NAVIGATION =====
 window.toggleSidebar = function() { document.getElementById('sidebar').classList.toggle('collapsed'); };
 window.switchPage = function(pageId, element) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
-  if (element) { document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active')); element.classList.add('active'); }
+  if (element) { 
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active')); 
+    element.classList.add('active'); 
+  }
   document.querySelectorAll('.bg-layer').forEach(bg => bg.classList.remove('active'));
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
+  
+  // 🎵 Musique selon la page
+  playMusicFor(pageId);
+  
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
 
-// GÉNÉRATEUR CLASSIQUE
+// ===== GÉNÉRATEUR CLASSIQUE =====
 let currentGenType = 'victim';
 let generatedMessage = '';
 let typingTimer = null;
@@ -877,7 +932,7 @@ window.generateProMessage = function() {
   typeWriterEffect(msg, 'gen-output');
 };
 
-// GÉNÉRATEUR UNBAN
+// ===== GÉNÉRATEUR UNBAN =====
 let currentUnbanType = 'erreur';
 let generatedUnbanMessage = '';
 let unbanTypingTimer = null;
@@ -956,7 +1011,7 @@ window.sendGenWhatsApp = function() { window.open("https://wa.me/?text=" + encod
 window.copyUnbanOutput = function() { navigator.clipboard.writeText(generatedUnbanMessage); alert("Copié !"); };
 window.sendUnbanWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedUnbanMessage), '_blank'); };
 
-// STYLES
+// ===== STYLES =====
 const styleMaps = {
   bold: { a: '𝐀', b: '𝐁', c: '𝐂', d: '𝐃', e: '𝐄', f: '𝐅', g: '𝐆', h: '𝐇', i: '𝐈', j: '𝐉', k: '𝐊', l: '𝐋', m: '𝐌', n: '𝐍', o: '𝐎', p: '𝐏', q: '𝐐', r: '𝐑', s: '𝐒', t: '𝐓', u: '𝐔', v: '𝐕', w: '𝐖', x: '𝐗', y: '𝐘', z: '𝐙' },
   italic: { a: '𝑎', b: '𝑏', c: '𝑐', d: '𝑑', e: '𝑒', f: '𝑓', g: '𝑔', h: 'ℎ', i: '𝑖', j: '𝑗', k: '𝑘', l: '𝑙', m: '𝑚', n: '𝑛', o: '𝑜', p: '𝑝', q: '𝑞', r: '𝑟', s: '𝑠', t: '𝑡', u: '𝑢', v: '𝑣', w: '𝑤', x: '𝑥', y: '𝑦', z: '𝑧' },
@@ -974,6 +1029,7 @@ const styleMaps = {
 
 function renderChips(containerId, isHome) {
   const container = document.getElementById(containerId);
+  if (!container) return;
   container.innerHTML = '';
   Object.keys(styleMaps).forEach((key, index) => {
     const div = document.createElement('div');
@@ -1004,7 +1060,7 @@ window.applyPageStyle = (style) => {
 };
 window.copyText = (id) => { navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copié !"); };
 
-// AVATAR
+// ===== AVATAR =====
 window.loadAvatar = (e) => {
   const file = e.target.files[0];
   if (file) {
@@ -1024,7 +1080,6 @@ window.downloadAvatar = () => {
   link.click();
 };
 
-// Filtres / Animations avatar
 window.setFilter = (cls, el) => {
   document.querySelectorAll('#page-avatar .style-chips .chip').forEach(c => c.classList.remove('active'));
   if(el) el.classList.add('active');
