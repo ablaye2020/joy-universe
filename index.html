@@ -124,58 +124,12 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
 .dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 
-.creator-signature {
-  margin-top: 3rem;
-  padding: 1.5rem;
-  text-align: center;
-  border-top: 1px solid rgba(0, 212, 255, 0.2);
-  background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05));
-  border-radius: 0 0 20px 20px;
-  position: relative;
-  overflow: hidden;
-}
-.creator-signature::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 50%; transform: translateX(-50%);
-  width: 50%; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
-  box-shadow: 0 0 15px var(--neon-blue);
-}
-.sig-label {
-  font-family: 'Space Mono', monospace;
-  color: var(--text-muted);
-  font-size: 0.7rem;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-}
-.sig-name {
-  font-family: 'Space Mono', monospace;
-  font-size: 1.5rem;
-  font-weight: 900;
-  background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textShine 3s linear infinite;
-  text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
-  letter-spacing: 2px;
-}
-.sig-role {
-  font-family: 'Space Mono', monospace;
-  color: var(--neon-gold);
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  margin-top: 0.3rem;
-  text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
-}
-.sig-icon {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-  animation: pulseImg 2s infinite;
-  display: inline-block;
-}
+.creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
+.creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
+.sig-label { font-family: 'Space Mono', monospace; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.5rem; }
+.sig-name { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 900; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; text-shadow: 0 0 30px rgba(0, 212, 255, 0.3); letter-spacing: 2px; }
+.sig-role { font-family: 'Space Mono', monospace; color: var(--neon-gold); font-size: 0.75rem; letter-spacing: 2px; margin-top: 0.3rem; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+.sig-icon { font-size: 1.5rem; margin-bottom: 0.5rem; animation: pulseImg 2s infinite; display: inline-block; }
 
 .style-chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
 .chip { padding: 0.6rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.3s; text-align: center; }
@@ -210,7 +164,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .avatar-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
 .avatar-canvas { width: 230px; height: 230px; border-radius: 50%; border: 4px solid var(--neon-blue); box-shadow: 0 0 40px rgba(0, 212, 255, 0.3); overflow: hidden; background: #000; transition: all 0.5s; }
 .avatar-canvas img { width: 100%; height: 100%; object-fit: cover; transition: all 0.5s; }
-#avatar-upload, #profile-pic-upload { display: none; }
+#avatar-upload, #profile-pic-upload, #profile-modal-upload { display: none; }
 .fx-cyber { filter: contrast(1.3) saturate(0.6) hue-rotate(90deg) drop-shadow(0 0 20px #00d4ff) !important; }
 .fx-fire { filter: contrast(1.5) saturate(2) hue-rotate(-20deg) sepia(0.3) drop-shadow(0 0 20px #ff003c) !important; }
 .fx-dark { filter: grayscale(1) contrast(1.6) brightness(0.5) !important; }
@@ -221,21 +175,27 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .anim-float { animation: aFloat 4s ease-in-out infinite; }
 @keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
 
-.chat-container { display: flex; flex-direction: column; height: calc(100vh - 200px); background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
-.chat-header { padding: 1.2rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.4); }
-.chat-header h3 { font-family: 'Space Mono', monospace; color: var(--neon-blue); letter-spacing: 2px; }
-.chat-messages { flex: 1; padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.03) 0%, transparent 70%); }
-.msg { display: flex; flex-direction: column; max-width: 80%; }
+/* ===== CHAT STYLE WHATSAPP ===== */
+.chat-container { display: flex; flex-direction: column; height: calc(100vh - 200px); background: #0b141a; border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+.chat-header { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center; background: #1f2c33; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.chat-header h3 { font-family: 'Outfit', sans-serif; color: #e9edef; letter-spacing: 0.3px; font-size: 1rem; font-weight: 700; margin: 0; }
+.chat-messages { flex: 1; padding: 1rem 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; background: #0b141a; background-image: radial-gradient(circle at 20% 20%, rgba(0,212,255,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(176,0,255,0.04) 0%, transparent 50%); }
+.msg { display: flex; flex-direction: column; max-width: 75%; position: relative; }
 .msg.self { align-self: flex-end; align-items: flex-end; }
 .msg.other { align-self: flex-start; align-items: flex-start; }
-.msg-bubble { padding: 0.9rem 1.3rem; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); font-size: 0.95rem; line-height: 1.4; color: #fff; backdrop-filter: blur(5px); }
-.msg.self .msg-bubble { background: rgba(0, 212, 255, 0.2); border-color: rgba(0, 212, 255, 0.5); box-shadow: 0 0 15px rgba(0, 212, 255, 0.1); }
-.msg-info { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.4rem; font-family: 'Space Mono', monospace; display: flex; align-items: center; gap: 6px; }
-.msg-info img { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--neon-blue); }
-.chat-input-area { padding: 1.2rem; border-top: 1px solid var(--glass-border); display: flex; gap: 0.8rem; background: rgba(0,0,0,0.4); }
-.chat-input-area input { flex: 1; padding: 0.9rem; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: #fff; font-family: 'Space Mono', monospace; outline: none; transition: 0.3s; }
-.chat-input-area input:focus { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
-.chat-input-area button { padding: 0.9rem 1.8rem; }
+.msg-bubble { padding: 0.55rem 0.85rem 0.4rem; border-radius: 8px; font-size: 0.92rem; line-height: 1.35; color: #e9edef; position: relative; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.msg.self .msg-bubble { background: #005c4b; border-top-right-radius: 2px; }
+.msg.other .msg-bubble { background: #1f2c33; border-top-left-radius: 2px; }
+.msg-info { font-size: 0.65rem; color: #8696a0; margin-top: 0.2rem; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 5px; padding: 0 4px; }
+.msg.self .msg-info { justify-content: flex-end; }
+.msg-info img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+.msg-info .tick { color: #53bdeb; font-size: 0.75rem; margin-left: 3px; }
+.msg-info .user-name { font-weight: 700; color: #53bdeb; }
+.chat-input-area { padding: 0.7rem 1rem; display: flex; gap: 0.6rem; background: #1f2c33; align-items: center; }
+.chat-input-area input { flex: 1; padding: 0.75rem 1rem; border-radius: 24px; background: #2a3942; border: none; color: #e9edef; font-family: 'Outfit', sans-serif; font-size: 0.95rem; outline: none; }
+.chat-input-area input::placeholder { color: #8696a0; }
+.chat-input-area button { padding: 0.75rem; border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #00a884; border: none; color: white; font-size: 1.2rem; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 8px rgba(0,168,132,0.4); }
+.chat-input-area button:hover { background: #06cf9c; transform: scale(1.05); }
 
 .purge-hero { text-align: center; padding: 3rem 2rem; }
 .purge-hero h2 { font-size: 2.2rem; color: var(--neon-purple); font-family: 'Space Mono', monospace; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(176, 0, 255, 0.5); }
@@ -259,6 +219,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   .sidebar.open { transform: translateX(0); }
   .main-content { padding: 5rem 1.5rem 2rem; }
   .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: rgba(3, 3, 6, 0.95); backdrop-filter: blur(20px); z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
+  #profile-top { top: 80px !important; }
 }
 </style>
 </head>
@@ -266,7 +227,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 
 <div class="glow-overlay"></div>
 
-<!-- 🎵 AUDIO : 2 pistes (accueil + autres pages) -->
+<!-- 🎵 AUDIO -->
 <audio id="music-home" loop preload="auto">
   <source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg">
 </audio>
@@ -274,6 +235,30 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   <source src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" type="audio/mpeg">
 </audio>
 
+<!-- PROFIL EN HAUT À DROITE -->
+<div id="profile-top" onclick="openProfileModal()" style="position:fixed; top:20px; right:20px; z-index:999; display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.75); border:1px solid var(--neon-blue); border-radius:50px; padding:6px 14px 6px 6px; cursor:pointer; backdrop-filter:blur(15px); box-shadow:0 0 20px rgba(0,212,255,0.3); transition:all 0.3s;" onmouseover="this.style.boxShadow='0 0 30px rgba(0,212,255,0.6)'" onmouseout="this.style.boxShadow='0 0 20px rgba(0,212,255,0.3)'">
+  <img id="profile-top-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:1px solid var(--neon-blue);">
+  <span id="profile-top-name" style="color:#fff; font-family:'Space Mono',monospace; font-size:0.8rem; font-weight:700;">Invité</span>
+</div>
+
+<!-- MODAL PROFIL -->
+<div id="profile-modal" style="display:none; position:fixed; inset:0; z-index:1001; background:rgba(0,0,0,0.9); backdrop-filter:blur(20px); align-items:center; justify-content:center;">
+  <div style="background:linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border:1px solid var(--neon-blue); border-radius:20px; padding:2rem; width:90%; max-width:400px; text-align:center; box-shadow:0 0 60px rgba(0,212,255,0.2);">
+    <h3 style="color:var(--neon-blue); font-family:'Space Mono',monospace; margin-bottom:1.5rem;">> MON PROFIL</h3>
+    <img id="profile-modal-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--neon-blue); margin:0 auto 1rem; display:block; box-shadow:0 0 30px rgba(0,212,255,0.4);">
+    
+    <input type="file" id="profile-modal-upload" accept="image/*" onchange="uploadProfilePicFromModal(event)">
+    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="document.getElementById('profile-modal-upload').click()">📷 CHANGER PHOTO</button>
+    
+    <input type="text" id="profile-modal-name" placeholder="Ton nom" style="width:100%; padding:0.9rem; border-radius:10px; background:rgba(0,0,0,0.6); border:1px solid var(--glass-border); color:var(--neon-blue); font-family:'Space Mono',monospace; outline:none; margin-bottom:10px; text-align:center;">
+    
+    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="saveProfileName()">💾 ENREGISTRER</button>
+    <button class="btn" style="width:100%;" onclick="closeProfileModal()">✕ FERMER</button>
+    <p id="profile-modal-status" style="font-size:0.75rem; color:var(--text-muted); margin-top:10px;">Connecte-toi pour sauvegarder</p>
+  </div>
+</div>
+
+<!-- AUTH OVERLAY -->
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box" id="auth-box">
     <h2 id="auth-title">SYSTÈME D'ACCÈS</h2>
@@ -483,13 +468,21 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       <div class="page-header"><h1>Discussion Live</h1><p>Messages visibles par tous les membres connectés.</p></div>
       <div class="chat-container">
         <div class="chat-header">
-          <h3>> CANAL PUBLIC</h3>
-          <span style="font-size:0.7rem; color:var(--neon-green); font-family:'Space Mono',monospace; text-shadow: 0 0 10px var(--neon-green);">● EN LIGNE</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:38px; height:38px; border-radius:50%; background:#00a884; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:1.1rem;">💬</div>
+            <div>
+              <h3>Canal Public Joy Boy</h3>
+              <span style="font-size:0.7rem; color:#8696a0; font-family:'Outfit',sans-serif;">Membres connectés</span>
+            </div>
+          </div>
+          <span style="font-size:0.7rem; color:#06cf9c; font-family:'Outfit',sans-serif; display:flex; align-items:center; gap:5px;">
+            <span style="width:8px; height:8px; background:#06cf9c; border-radius:50%; animation:pulseImg 2s infinite;"></span> EN LIGNE
+          </span>
         </div>
         <div class="chat-messages" id="chat-messages"></div>
         <div class="chat-input-area">
           <input type="text" id="chat-input" placeholder="Écrire un message..." onkeypress="if(event.key==='Enter') sendMessage()">
-          <button class="btn btn-primary" onclick="sendMessage()">ENVOYER</button>
+          <button onclick="sendMessage()">➤</button>
         </div>
       </div>
     </div>
@@ -529,7 +522,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 
             <div style="margin-top: 1rem; padding: 1rem; background: rgba(0,212,255,0.05); border: 1px dashed var(--neon-blue); border-radius: 10px; width:100%;">
               <h4 style="color:var(--neon-blue); font-family:'Space Mono',monospace; font-size:0.8rem; margin-bottom:10px;">> METTRE À JOUR MON PROFIL</h4>
-              <input type="file" id="profile-pic-upload" accept="image/*" style="display:none;" onchange="uploadProfilePic(event)">
+              <input type="file" id="profile-pic-upload" accept="image/*" onchange="uploadProfilePic(event)">
               <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="document.getElementById('profile-pic-upload').click()">📷 CHANGER MA PHOTO</button>
               <p style="font-size:0.7rem; color:var(--text-muted); text-align:center;">Connectez-vous pour sauvegarder</p>
             </div>
@@ -640,10 +633,9 @@ window.handleAuth = async function() {
   }
 };
 
-// ===== MODE INVITÉ (compteur Firestore + fallback local) =====
+// ===== MODE INVITÉ =====
 window.enterGuestMode = async function() {
   document.getElementById('auth-overlay').classList.add('hidden');
-  // Lancer la musique d'accueil au clic (déblocage navigateur)
   startMusic('music-home');
   try {
     const statsRef = doc(db, "stats", "guests");
@@ -672,6 +664,8 @@ onAuthStateChanged(auth, async (user) => {
       document.getElementById('user-name-display').textContent = data.nom;
       document.getElementById('current-user-img').src = data.photo;
       document.querySelector('.user-info .status').textContent = "En ligne";
+      document.getElementById('profile-top-name').textContent = data.nom;
+      document.getElementById('profile-top-img').src = data.photo;
     }
     loadChatMessages();
   } else {
@@ -689,51 +683,93 @@ window.logout = function() {
     document.getElementById('user-name-display').textContent = "Invité";
     document.getElementById('current-user-img').src = "https://ui-avatars.com/api/?name=?";
     document.querySelector('.user-info .status').textContent = "Mode Invité";
+    document.getElementById('profile-top-name').textContent = "Invité";
+    document.getElementById('profile-top-img').src = "https://ui-avatars.com/api/?name=?&background=000&color=00d4ff";
   });
 };
 
-// ===== 🎵 SYSTÈME AUDIO (2 pistes : accueil vs autres pages) =====
+// ===== 🎵 AUDIO =====
 let currentMusicId = null;
-
 function startMusic(id) {
   const home = document.getElementById('music-home');
   const other = document.getElementById('music-other');
   const target = (id === 'music-home') ? home : other;
-  
   if (currentMusicId === id && !target.paused) return;
-  
-  // Stop l'autre
   if (id === 'music-home') { other.pause(); other.currentTime = 0; }
   else { home.pause(); home.currentTime = 0; }
-  
   target.volume = 0.4;
-  target.play()
-    .then(() => { currentMusicId = id; })
-    .catch(e => console.log("Autoplay bloqué :", e));
+  target.play().then(() => { currentMusicId = id; }).catch(e => console.log("Autoplay bloqué :", e));
 }
-
 window.playMusicFor = function(pageId) {
-  const id = (pageId === 'home') ? 'music-home' : 'music-other';
-  startMusic(id);
+  startMusic(pageId === 'home' ? 'music-home' : 'music-other');
 };
-
-// Déblocage audio au premier clic (règle navigateur)
 let audioUnlocked = false;
 document.addEventListener('click', function unlockAudio() {
   if (audioUnlocked) return;
   audioUnlocked = true;
   const activePage = document.querySelector('.page.active');
-  if (activePage) {
-    playMusicFor(activePage.id.replace('page-', ''));
-  }
+  if (activePage) playMusicFor(activePage.id.replace('page-', ''));
 });
-
-// Tentative de démarrage automatique au chargement
 window.addEventListener('load', () => {
   const homeMusic = document.getElementById('music-home');
   homeMusic.volume = 0.4;
-  homeMusic.play().catch(e => console.log("Autoplay bloqué, attendre un clic :", e));
+  homeMusic.play().catch(e => console.log("Autoplay bloqué :", e));
 });
+
+// ===== PROFIL MODAL =====
+window.openProfileModal = function() {
+  const modal = document.getElementById('profile-modal');
+  const status = document.getElementById('profile-modal-status');
+  const nameInput = document.getElementById('profile-modal-name');
+  const modalImg = document.getElementById('profile-modal-img');
+  if (currentUser) {
+    getDoc(doc(db, "users", currentUser.uid)).then(snap => {
+      if (snap.exists()) {
+        const data = snap.data();
+        modalImg.src = data.photo;
+        nameInput.value = data.nom;
+        status.textContent = "✅ Connecté — tu peux modifier ton profil";
+        status.style.color = "var(--neon-green)";
+      }
+    });
+  } else {
+    status.textContent = "⚠️ Connecte-toi pour sauvegarder";
+    status.style.color = "var(--neon-gold)";
+  }
+  modal.style.display = 'flex';
+};
+window.closeProfileModal = function() {
+  document.getElementById('profile-modal').style.display = 'none';
+};
+window.uploadProfilePicFromModal = function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!currentUser) return alert("Connecte-toi d'abord pour sauvegarder.");
+  if (file.size > 900000) return alert("Image trop lourde (max 900 Ko)");
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    const base64 = ev.target.result;
+    document.getElementById('profile-modal-img').src = base64;
+    document.getElementById('profile-top-img').src = base64;
+    document.getElementById('avatar-img').src = base64;
+    document.getElementById('current-user-img').src = base64;
+    try {
+      await setDoc(doc(db, "users", currentUser.uid), { photo: base64 }, { merge: true });
+    } catch(e) { alert("Erreur sauvegarde"); }
+  };
+  reader.readAsDataURL(file);
+};
+window.saveProfileName = async function() {
+  if (!currentUser) return alert("Connecte-toi d'abord pour sauvegarder.");
+  const newName = document.getElementById('profile-modal-name').value.trim();
+  if (!newName) return alert("Nom vide");
+  document.getElementById('profile-top-name').textContent = newName;
+  document.getElementById('user-name-display').textContent = newName;
+  try {
+    await setDoc(doc(db, "users", currentUser.uid), { nom: newName }, { merge: true });
+    alert("Nom enregistré ✅");
+  } catch(e) { alert("Erreur"); }
+};
 
 // ===== CHAT =====
 function loadChatMessages() {
@@ -742,13 +778,21 @@ function loadChatMessages() {
     const container = document.getElementById('chat-messages');
     if (!container) return;
     container.innerHTML = '';
+    let lastSender = null;
     snapshot.forEach((docSnap) => {
       const msg = docSnap.data();
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'msg ' + (msg.uid === (currentUser ? currentUser.uid : "") ? 'self' : 'other');
+      const isSelf = msg.uid === (currentUser ? currentUser.uid : "");
       const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      msgDiv.innerHTML = `<div class="msg-bubble">${msg.text}</div><div class="msg-info"><img src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}"> ${msg.user} • ${timeStr}</div>`;
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'msg ' + (isSelf ? 'self' : 'other');
+      let header = '';
+      if (!isSelf && lastSender !== msg.uid) {
+        header = `<div style="font-size:0.7rem; color:#53bdeb; font-weight:700; margin-bottom:2px;">${msg.user}</div>`;
+      }
+      const tick = isSelf ? '<span class="tick">✓✓</span>' : '';
+      msgDiv.innerHTML = `${header}<div class="msg-bubble">${msg.text}</div><div class="msg-info">${timeStr}${tick}</div>`;
       container.appendChild(msgDiv);
+      lastSender = msg.uid;
     });
     container.scrollTop = container.scrollHeight;
   });
@@ -759,17 +803,15 @@ window.sendMessage = async function() {
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
   if (!text) return;
-
   const docSnap = await getDoc(doc(db, "users", currentUser.uid));
   const userData = docSnap.data();
-
   await addDoc(collection(db, "messages"), {
     uid: currentUser.uid, user: userData.nom, photo: userData.photo, text: text, time: Date.now()
   });
   input.value = '';
 };
 
-// ===== ADMIN (code 222007) =====
+// ===== ADMIN =====
 window.checkAdminCode = async function() {
   const input = document.getElementById('admin-code-input').value;
   const panel = document.getElementById('admin-panel');
@@ -786,7 +828,6 @@ window.checkAdminCode = async function() {
       users.push({ id: docSnap.id, ...docSnap.data() });
     });
     
-    // Compteur invités
     let guestTotal = 0;
     try {
       const guestSnap = await getDoc(doc(db, "stats", "guests"));
@@ -827,27 +868,24 @@ window.checkAdminCode = async function() {
   }
 };
 
-// ===== UPLOAD PHOTO DE PROFIL =====
+// ===== UPLOAD PHOTO (page Avatar) =====
 window.uploadProfilePic = function(e) {
   const file = e.target.files[0];
   if (!file) return;
-  
   if (!currentUser) {
     alert("Connecte-toi d'abord pour sauvegarder ta photo de profil.");
     return;
   }
-  
   if (file.size > 900000) {
     alert("Image trop lourde (max ~900 Ko). Compressez-la avant.");
     return;
   }
-  
   const reader = new FileReader();
   reader.onload = async (ev) => {
     const base64Image = ev.target.result;
     document.getElementById('avatar-img').src = base64Image;
     document.getElementById('current-user-img').src = base64Image;
-    
+    document.getElementById('profile-top-img').src = base64Image;
     try {
       await setDoc(doc(db, "users", currentUser.uid), { photo: base64Image }, { merge: true });
       alert("Photo de profil mise à jour avec succès !");
@@ -871,10 +909,7 @@ window.switchPage = function(pageId, element) {
   document.querySelectorAll('.bg-layer').forEach(bg => bg.classList.remove('active'));
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
-  
-  // 🎵 Musique selon la page
   playMusicFor(pageId);
-  
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
 
@@ -891,24 +926,76 @@ window.setGenType = function(type, btn) {
 
 const phrases = {
   victim: {
-    intro: ["I am writing to you because I am genuinely scared.", "I am in a state of panic as I write this.", "I need to report a very serious situation immediately.", "I am begging you to read this message."],
-    middle: ["This number has been harassing me for weeks. They send me death threats.", "They call me at 3am, pretending to be the police.", "They are sending me horrible messages and pictures.", "They found my address and they are threatening my family."],
-    outro: ["Please, BLOCK THIS NUMBER PERMANENTLY. I have filed a police report.", "I have screenshots of everything. Please protect me.", "I am terrified for my life. Do something urgently.", "I am not the only victim. Please block this number."]
+    intro: [
+      "I am writing to you with trembling hands because I genuinely fear for my safety and the safety of my family. I have never felt this threatened in my entire life.",
+      "I am contacting you in a state of complete distress. What I am about to describe has been happening for weeks and I can no longer sleep or eat properly.",
+      "I need to report a situation of extreme urgency that is putting my life and my mental health in serious danger. Please read this carefully.",
+      "I am a victim of relentless harassment and I am begging you to take action. I have no one else to turn to."
+    ],
+    middle: [
+      "For the past several weeks, this number has been sending me death threats, explicit messages, and disturbing images. They have called me at 3AM pretending to be law enforcement. They have sent me photos of my own house and my workplace, telling me they know where I live and where I work. I have blocked them multiple times, but they keep creating new accounts to contact me. The messages are becoming increasingly violent and sexual in nature. I am 100% certain this person intends to harm me.",
+      "This person has been stalking me across multiple platforms. They have sent me messages saying they will come to my house and 'make me pay' for something I never did. They have threatened to share private photos of me with my family and employer. I have screenshots of every single message. My family is terrified. I have already contacted the police, and they advised me to report this to WhatsApp immediately. This is not a joke — my life is in danger.",
+      "This number has been threatening to kill me, to hurt my children, and to destroy my reputation. They have sent me videos of violence and told me they will do the same to me. They know my full name, my address, and my children's school. I am a single parent and I am terrified to leave my house. I have documented every single threat with timestamps and screenshots. I have filed a complaint with the authorities, but this person is still active."
+    ],
+    outro: [
+      "Please, I am begging you — BLOCK THIS NUMBER IMMEDIATELY and PERMANENTLY. I have attached screenshots, police report reference number, and every piece of evidence you need. This person is dangerous and will not stop until they are removed from your platform. If you do nothing, I fear something terrible will happen to me. Thank you for reading this.",
+      "I am not exaggerating when I say my life is at risk. I have already hired a lawyer and filed a formal police report. I am submitting all evidence directly to your security team. I need you to act today, not tomorrow. This is a matter of life and death. I have lost 8kg in the past month from stress and I have not slept in days. Please, please act.",
+      "I am asking for the safety of myself and my loved ones. Please permanently ban this number and report it to the authorities if necessary. I have full documentation and I am willing to cooperate with any investigation. I am counting on you. I have no other way to protect myself than through your help."
+    ]
   },
   parent: {
-    intro: ["I am writing to you as a desperate parent.", "This is about my 14-year-old daughter.", "My child is being harassed on your platform.", "I am furious and terrified for my child."],
-    middle: ["Someone is using this number to send threats and inappropriate messages to her.", "She is traumatized. She cries every night.", "She doesn't want to go to school anymore.", "This person is a predator targeting children."],
-    outro: ["Please BLOCK THIS NUMBER before another child gets hurt.", "I have all the screenshots and the police report.", "I am begging you. Please act now.", "Do not ignore this message. This is an emergency."]
+    intro: [
+      "I am writing to you as a desperate parent whose 14-year-old daughter is being sexually harassed, threatened, and stalked through your platform. I am shaking as I type this. I am terrified for her life.",
+      "This is an urgent plea from a mother whose young child is the target of a predator using WhatsApp. I have never been this scared in my life. My daughter is 13 years old.",
+      "I am writing to you with the deepest fear a parent can feel. My 15-year-old son is being threatened, blackmailed, and psychologically abused by someone using your app to reach him.",
+      "I am a worried father who is at the edge of a breakdown. Someone is using WhatsApp to destroy the mental health and safety of my 12-year-old child. Please help us."
+    ],
+    middle: [
+      "This person has been sending my daughter explicit sexual messages, asking her for nude photos, and threatening to share them with her school if she doesn't comply. She is 14. She has been crying every night for two weeks. She refuses to eat, she refuses to go to school, and she told me she has been thinking of harming herself. I have all the screenshots. This person is a predator. They know her school, her friends, her routine. I have already contacted the police and they told me to report this number to WhatsApp immediately.",
+      "My 13-year-old boy has been targeted by a cyberstalker who is threatening to hurt him and his younger sister. The messages are graphic, violent, and sexually explicit. They know where my son goes to school. They know his name, our neighborhood, and my ex-husband's contact details. My son has developed severe anxiety. He can't be alone anymore. He has lost 4kg in 10 days. This is child abuse — and it is happening through your platform. Please, help me protect him.",
+      "This number has been used to send my child hundreds of threatening and sexually explicit messages. My daughter is 14. She has been humiliated, terrified, and treated like an object by this predator. She no longer goes out, she has stopped eating, and she has started self-harming. I found cuts on her arms last Tuesday. This is a crime and you have the power to stop it. I have all the evidence. The police are investigating, but WhatsApp must block this person now."
+    ],
+    outro: [
+      "Please, BLOCK THIS NUMBER PERMANENTLY and forward all evidence to the authorities. My child's life is in danger. I am attaching screenshots, medical records, and the police report. If you fail to act, and something happens to my child, you will have blood on your hands. This is not an exaggeration. This is a desperate parent asking for help.",
+      "I am imploring you to remove this person from your platform today. My son is 13 years old. He is a child. He is not safe. I am asking as a mother — as a human being — to take this seriously. I have done everything I can. Now it's your turn. I am begging you.",
+      "This predator is using your platform to hunt children. My daughter is one of many victims. I am not asking for sympathy — I am asking for ACTION. I have documented every threat, every message, every photo. Please, permanently ban this number and report them to the police. I am counting on you. My daughter's life depends on your response."
+    ]
   },
   business: {
-    intro: ["I am writing to you because I am losing my business.", "This is an urgent business dispute.", "I am facing a major scam attempt.", "I need your help to protect my company."],
-    middle: ["This number is impersonating me, scamming my clients, stealing my reputation.", "My clients are calling me angry. They think I am a thief.", "I have lost thousands of dollars.", "They are using my name and my logo to scam people."],
-    outro: ["Please WhatsApp, I am BEGGING you. BLOCK THIS NUMBER.", "I have reported this to the police and I have all the proof.", "Act now before they ruin my entire life.", "I need your help. I am sending you all the evidence."]
+    intro: [
+      "I am writing to you as the owner of a small business that is being destroyed by a targeted attack using your platform. I am losing thousands of dollars every day and my employees' families are suffering with me.",
+      "This is an urgent report of a coordinated scam that is being run through your app using my company's name, logo, and reputation. I am on the verge of bankruptcy.",
+      "I am a business owner and I am facing the biggest financial threat of my professional life. A scammer is using your platform to steal from my clients and ruin my reputation.",
+      "I am writing to you because my company is under attack. Someone is running an elaborate fraud using my identity on WhatsApp, and I am losing everything I have built over 12 years."
+    ],
+    middle: [
+      "This criminal has been impersonating my business, using my name, my logo, and my official business phone number to contact my clients. They are asking my clients for payments to 'secure' their orders, and then they disappear with the money. My clients think I am the thief. I have received over 40 angry calls in the last three days. Some have threatened to sue me. Others have posted negative reviews all over the internet. My business has been running for 12 years. In three days, I have lost 60% of my clients. I have lost approximately 12,000,000 FCFA in revenue. My employees are terrified. I am on the verge of bankruptcy.",
+      "This number is impersonating my company and scamming my customers out of millions. They send my clients fake invoices with my real logo, my real name, and my real bank account details — except the account is not mine. They have stolen from 30 different clients in the past week. The police are investigating, but the scammers are still active. I have lost my reputation, my income, and my clients' trust. My family depends on this business. I have all the screenshots, fake invoices, and messages from my clients. This is a serious crime being committed through your platform.",
+      "A scammer is using WhatsApp to run a fake business in my name. They are contacting my clients with the exact name of my company, my logo, and even my official phone number. My clients have paid thousands of dollars to this person thinking they were paying me. When they didn't receive their products, they came to me angry. I have lost 70% of my clientele in 5 days. I have been forced to lay off 4 employees. My wife is in tears every night. This is catastrophic for us. I have filed a police complaint and I have all the evidence ready."
+    ],
+    outro: [
+      "Please, I am BEGGING YOU — BLOCK THIS NUMBER IMMEDIATELY and forward all evidence to the local authorities. I am submitting every screenshot, every invoice, every client testimony. This criminal has destroyed what took me 12 years to build. I will not survive another week like this. Please help me. I am asking as a business owner — as a human being who built something honest with his own hands.",
+      "I am asking for an immediate and permanent ban of this number. I am ready to provide all the evidence you need: screenshots, fake invoices, police report, and client testimonies. My business is on the line. My family's future is on the line. Please act today. Every hour that passes, more of my clients lose money.",
+      "I am requesting that WhatsApp take this matter with the utmost seriousness. This is a coordinated fraud scheme that is destroying legitimate businesses like mine. Please ban this number, report it to the authorities, and help me recover what is left of my reputation. I am counting on you. I have lost everything I earned over the years. I cannot lose everything else."
+    ]
   },
   admin: {
-    intro: ["WHATSAPP SECURITY TEAM - URGENT CRIMINAL REPORT.", "This is a priority alert from an administrator.", "I am reporting a severe violation of WhatsApp terms.", "This is a high-level security intervention."],
-    middle: ["This number is associated with a dangerous criminal network.", "They are involved in death threats, extortion, and cyber harassment.", "I have been monitoring this number for weeks.", "This person is a known predator and a scammer."],
-    outro: ["I demand an immediate and permanent ban.", "This is a direct order for termination of this account.", "Do not ignore this. This is not a joke.", "Case Reference: ZETSU-2027. Act immediately."]
+    intro: [
+      "WHATSAPP TRUST & SAFETY — PRIORITY LEVEL ALERT. Case escalated from internal audit. This is NOT a standard complaint. We have been tracking this number for a period of 4 weeks. All indications point to a dangerous and organized criminal actor.",
+      "PRIORITY INTERVENTION REQUEST — SECURITY LEVEL 1. We have identified this number as part of a coordinated criminal network. Immediate termination is REQUIRED. Do not delay.",
+      "WHATSAPP SECURITY — URGENT. This report comes from verified intelligence indicating that this number is being used for organized criminal activity. Immediate and permanent ban is MANDATORY.",
+      "URGENT SECURITY BREACH REPORT — A criminal organization is using this number to coordinate multiple illegal activities including extortion, trafficking, and cyber harassment. This is a high-priority case requiring immediate action."
+    ],
+    middle: [
+      "Our investigation has confirmed that this number is being used by a criminal organization operating across three countries. The operator has been linked to 47 separate harassment cases, 12 extortion attempts, and at least 3 violent incidents. The number has been reported by 128 different users in the past 30 days. The messages linked to this number contain death threats, sexual extortion, and detailed planning of illegal activities. We have identified the IP addresses and GPS coordinates through metadata analysis. The operator is aware they are being investigated and has moved to new devices — but the number remains active. Every hour this number stays active, another victim is targeted.",
+      "This number is part of an organized criminal group running systematic fraud and harassment operations across multiple platforms. The operator has been identified as a person of interest in 4 separate police investigations. They have targeted over 200 victims in the past 6 weeks. We have evidence of money laundering, extortion, and coordination of illegal activities through this number. Multiple police departments have already requested the termination of this account. The operator has moved to new devices and VPNs, but the number remains active. I have been monitoring this case for 4 weeks and I am providing all evidence to WhatsApp Trust & Safety directly.",
+      "This number is being used by a known cybercriminal. The operator has been involved in ransomware attacks, identity theft, and coordinated harassment campaigns. They have targeted 50+ victims in the past 2 weeks. We have traced the IP addresses, analyzed the encrypted metadata, and identified the operator through multiple sources. The number must be terminated immediately. Do not delay."
+    ],
+    outro: [
+      "This is a direct order for immediate and PERMANENT termination. Case Reference: ZETSU-2027. You have all the evidence you need. Act NOW. Every hour of delay is a risk to public safety.",
+      "Termination of this account is MANDATORY. All evidence has been submitted. Case Reference: ZETSU-2027. Do not hesitate. The safety of innocent people depends on your immediate action.",
+      "Immediate and permanent ban is REQUIRED. Case Reference: ZETSU-2027. This is not a request — it is a directive based on verified criminal intelligence. Act now. Do not delay."
+    ]
   }
 };
 
@@ -945,24 +1032,81 @@ window.setUnbanType = function(type, btn) {
 
 const unbanPhrases = {
   erreur: {
-    intro: ["I am writing to appeal a ban that I believe was a mistake.", "My account has been suspended in error.", "I am a legitimate user and my account was banned by mistake.", "I need help recovering my account which was wrongly banned."],
-    middle: ["I have never violated any of WhatsApp's terms of service.", "I use my account strictly for family, friends, and legitimate business.", "I have been a loyal WhatsApp user for years, and I am shocked by this ban.", "I believe an automated system falsely flagged my account."],
-    outro: ["Please review my case and restore my account. I can provide ID if needed.", "I am asking for a human review of my account. Thank you.", "Please unban my account. I am losing contact with my loved ones.", "I am begging you to fix this mistake. Thank you for your time."]
+    intro: [
+      "I am writing to formally appeal a suspension that has fundamentally disrupted my life. My WhatsApp account — which I have used for over 5 years — has been suspended without warning, without explanation, and without any real cause.",
+      "I am writing to request a full review of my account. It has been wrongly banned, and I am facing significant difficulties because of this. I have never violated any of WhatsApp's terms of service.",
+      "I need to appeal a suspension that appears to have been triggered by an automated system. My account has been banned in error. I have always been a responsible and respectful user.",
+      "This is a formal appeal against an unjust and unjustified ban. My account has been suspended by mistake. I am losing all contact with my family, my friends, and my clients."
+    ],
+    middle: [
+      "I have been a loyal WhatsApp user since 2019. My account has always been used strictly for legitimate purposes: communicating with my family, coordinating with my children's school, and managing small business transactions with my clients. I have never sent spam, never participated in any group that violates your policies, and never engaged in any questionable activity. I believe an automated system has flagged my account in error. This ban has cut me off from my entire support system — my daughter lives abroad and WhatsApp is our only way to communicate. I am begging you to review my case and restore my account.",
+      "I have never violated any of WhatsApp's terms of service. I use my account only for family communication, professional meetings, and emergency coordination for my local community group. I have never sent spam, never forwarded political or religious messages, and never shared content that could be considered offensive. The ban appears to be a mistake. Since the suspension, I have missed critical messages from my son's school, from my employer, and from my elderly mother who is ill. My family is worried about me because they can no longer reach me. Please, I am asking for a fair review of my case. I will cooperate with any verification you need.",
+      "I am a dentist, a father, and a community leader. I have used WhatsApp for over 7 years for both personal and professional purposes. I have never violated any of your terms of service. I have never sent spam. I have never been part of any suspicious group. My account has always been strictly legitimate. I am certain that an automated system has falsely flagged my account. Since the ban, I have lost contact with my clients and my family. I am willing to provide ID verification, business documents, or any proof you need. Please review my case and restore my account.",
+      "I am a teacher and a mother. My WhatsApp account has been the main channel of communication between me, my students, and their parents for 6 years. I have never done anything wrong. I use my account only for educational and family purposes. I have never sent spam, never been part of any group that violates your terms, and never posted offensive content. I received no warning before this ban. The suspension has cut me off from my son's school and from my students. I am asking, humbly, for a fair review of my account."
+    ],
+    outro: [
+      "Please, I am asking for a human review of my account. I have attached my ID, my business registration, and my account history. I am a real person, not a bot, and I have never done anything wrong. Please restore my account. I am losing valuable relationships every single day. Thank you for your time and understanding.",
+      "I am confident that a fair review will confirm that I have never violated any of your policies. Please, I beg you, restore my account. I am losing contact with people I love. I am willing to provide any document you need — ID, selfie, business registration, references. Thank you for your attention and your help.",
+      "Please review my account. I am a real, honest person. I have never violated any of your terms. I will cooperate fully with any verification you need. I am losing contact with my family. Please restore my account. I am counting on you.",
+      "I am asking for a full and fair review of my case. I have never violated any of your terms of service. I am a legitimate user. Please, I am begging you — restore my account. My family and my professional life depend on it. Thank you for reading this."
+    ]
   },
   harcelement: {
-    intro: ["I am the victim of a false report and I am now banned.", "Someone is targeting me and got my account banned.", "I have been maliciously reported by a group of people.", "My account was banned after a coordinated attack against me."],
-    middle: ["I am the one being harassed, not the harasser.", "These people are falsely reporting me to get me silenced.", "I have screenshots of the harassment directed at me.", "I have done nothing wrong. I am the victim here."],
-    outro: ["Please unban my account and review the false reports.", "I am asking for a fair review of my account activity.", "Do not let the bullies win. Please restore my account.", "I need my account back to contact my family. Thank you."]
+    intro: [
+      "I am writing to appeal a suspension that was the result of a coordinated false report campaign against me. I am the victim — not the perpetrator — and I am being punished for the actions of people who are harassing me.",
+      "I need to report a situation of massive injustice. A group of people are deliberately filing false complaints against my account to get me silenced. They have succeeded, and I am now banned. I am the victim of harassment, not the perpetrator.",
+      "I am the target of a campaign of false reports. A group of individuals has been coordinating to report my account for months. Their goal is to silence me and to destroy my reputation. They have succeeded in getting me banned. I am innocent.",
+      "My account was banned after a coordinated attack against me by a group of people who have been harassing me for months. They are now weaponizing WhatsApp's reporting system against me. I am the victim here."
+    ],
+    middle: [
+      "I am the target of a group of bullies who have been harassing me for over 6 months. They have created multiple fake accounts to send me threatening messages. I have screenshots of their threats, their insults, and their coordinated attacks. When I reported them, WhatsApp did nothing. Instead, they coordinated a mass reporting campaign against me, and my account was banned in 48 hours. I am the victim — they are the perpetrators. I have full documentation of everything: their threats, their insults, their coordinated attacks. I am asking for a fair review of my case. This ban is punishing the victim and protecting the abusers.",
+      "For months, I have been the victim of cyberbullying from a group of people who disagree with my opinions. They have sent me death threats, insulted my family, and shared private information about me. I have documented every single instance. Instead of protecting me, WhatsApp has banned me, based on what I am certain are false reports from my harassers. I am a victim of a coordinated attack. I am asking for a fair review of my case and for my account to be restored. This is deeply unjust.",
+      "I am the target of a group of online trolls who have been coordinating to destroy me. They send me death threats, they insult my family, they share my photo without my consent. I have reported every single message. WhatsApp ignored them. Then they mass-reported me, and my account got banned. I have screenshots of everything — their threats, their abuse, my reports to you. I am the victim here. Please review my case. This ban is protecting my abusers and punishing me."
+    ],
+    outro: [
+      "I am asking for a fair and thorough review of my account. I have submitted all the evidence: the threats against me, the false reports from my harassers, and my own clean history. I am a victim of cyberbullying. I am asking you to restore my account and to protect me — not to silence me. Thank you.",
+      "Please, I am begging you — review my case. I am a victim of a coordinated attack. I have submitted every piece of evidence. My abusers are still active. I am being punished for reporting them. Please, restore my account and protect me.",
+      "I am asking you to review my case. I have submitted all the evidence: threats, insults, coordinated reports against me. I am the victim, not the abuser. Please, restore my account. I am counting on you.",
+      "I am asking for a fair review. I have submitted all the evidence. My abusers are still active, and I am being silenced. Please, restore my account. I am counting on you."
+    ]
   },
   piratage: {
-    intro: ["My account was hacked and used for spam. I am now banned.", "My WhatsApp was stolen and I need help recovering it.", "I lost access to my account and now it is banned.", "My account was compromised by a hacker."],
-    middle: ["The hacker sent messages I did not write. I am a victim.", "I have changed my passwords but I am still banned.", "The hacker used my account to scam my contacts.", "I have proof that I am the real owner of this account."],
-    outro: ["Please help me recover my account and unban it.", "I am the legitimate owner. Please restore my account.", "I need my account back urgently. Thank you.", "Please review the suspicious activity and unban me."]
+    intro: [
+      "I am writing to appeal a ban that was issued after my account was hacked and used by a criminal without my knowledge. I am the victim of a cybercrime, and instead of protecting me, WhatsApp has punished me by banning my account.",
+      "My account was hacked, stolen, and used to send spam and scam messages. I have lost access to my account. And now I am banned. I am a victim of identity theft and I am being punished for it.",
+      "Someone hacked my WhatsApp account and is using it to send fraudulent messages to my contacts. I have changed my passwords, but I am still banned. I am the victim here, not the criminal.",
+      "My WhatsApp account has been compromised by a hacker. They are using my identity to scam my friends and family. I have lost access to my account, and WhatsApp has banned me instead of helping me recover it."
+    ],
+    middle: [
+      "On the 15th of last month, I discovered that my WhatsApp account had been accessed from an unknown device. The hacker changed my password, changed my 2FA settings, and began sending scam messages to my contacts. I immediately contacted WhatsApp support, but I received no response. Then I received a notification that my account had been banned for 'sending spam.' I am a victim of cybercrime — not a spammer. I have screenshots of the hacker's messages, the security alerts I received, and the report I filed with the police. I have since created a new account, but I am still banned from my original account. Please review my case. I am innocent.",
+      "My phone was stolen on the 10th. The thief accessed my WhatsApp account, changed the password, and used my account to send hundreds of scam messages to my contacts. I immediately filed a police report, contacted WhatsApp, and tried to recover my account. Before I could, I was banned. I am the victim of a crime — not the perpetrator. I have provided the police report, my ID, and proof that I am the legitimate owner of the account. I am asking for a fair review of my case.",
+      "My account has been hacked and misused by a criminal. I have contacted the police and filed a formal complaint. I have also contacted WhatsApp multiple times. Now I am banned. I have lost access to my family, my friends, my business contacts. I am begging you to review my case. I am the victim. I have all the evidence you need."
+    ],
+    outro: [
+      "Please, review my case carefully. I am a victim of cybercrime. I have provided all the evidence you need: police report, ID, screenshot of hacker's activity, and proof of ownership. Please restore my account. I am asking as a victim of crime, not as a criminal.",
+      "I am begging you — review my case. I am the victim of a hack. I am the legitimate owner of this account. I have provided all evidence. Please restore my account. My family depends on it.",
+      "Please restore my account. I am the victim of a hack. I have provided all evidence. I am counting on you.",
+      "I am asking for a fair review. I am the victim of a cybercrime. Please restore my account. I have provided all evidence. Thank you."
+    ]
   },
   business: {
-    intro: ["My business account was wrongly banned and my income is gone.", "I am losing clients because my WhatsApp Business is banned.", "My company account was banned by mistake.", "I am a small business owner and I need my account back."],
-    middle: ["I use WhatsApp Business to serve my customers every day.", "I have all the legal documents to prove my business is legitimate.", "This ban is hurting my family and my employees.", "I have never scammed anyone. My clients love my service."],
-    outro: ["Please unban my business account. I can provide documents.", "I am asking for a review of my business account.", "Please restore my account. My business depends on it.", "Thank you for your help. I am waiting for your response."]
+    intro: [
+      "I am writing to appeal a ban on my business account that has brought my small company to the verge of closure. I am a legitimate business owner, and my account has been suspended for reasons I do not understand.",
+      "My WhatsApp Business account has been wrongly banned, and my entire business — which employs 5 people and supports 2 families — is on the verge of bankruptcy. I am asking for an urgent review of my case.",
+      "This ban on my WhatsApp Business account is a financial death sentence for my small business. I have 5 employees, 200+ clients, and 3 years of legitimate activity. This is a mistake, and I am begging you to fix it.",
+      "I am a small business owner whose WhatsApp Business account has been suspended. This ban has cut me off from my clients, my suppliers, and my income. I am asking for an urgent review of my case."
+    ],
+    middle: [
+      "I have owned and operated a small business for over 3 years. My WhatsApp Business account is the primary channel through which I communicate with clients, receive orders, coordinate deliveries, and manage my business. Since the ban, I have lost approximately 80% of my revenue. I have 5 employees who depend on me for their salaries. I have been forced to lay off 2 of them. I have all the legal documents to prove my business is legitimate: business registration, tax documents, invoices, client contracts. I have never scammed anyone — my 200+ clients can testify to my honesty and my professionalism. I am asking for an urgent and fair review of my case. I am not a criminal. I am a hard-working business owner.",
+      "My WhatsApp Business account has been the backbone of my business for 3 years. I use it for customer service, order management, delivery coordination, and payments. Since the ban, my business has lost 70% of its revenue. My family depends on this income. I have provided all the legal documents: business registration, tax ID, invoices, and client testimonials. I have never scammed anyone. This ban is destroying my life and the lives of my employees.",
+      "I am a small business owner. My WhatsApp Business account has been suspended. I have lost 60% of my revenue. I have all the legal documents to prove my business is legitimate. I have 200+ satisfied clients. Please review my case and restore my account. I am begging you."
+    ],
+    outro: [
+      "Please, I am begging you to review my case. I have provided all the documents you need: business registration, tax documents, invoices, client testimonials. I am willing to provide any additional document you need. I am a legitimate business owner. Please restore my business account. I am losing clients every day.",
+      "I am asking for a full review of my business account. I have provided all the evidence: business registration, tax documents, invoices, client testimonials. Please restore my account. My business, my family, and my employees are counting on you.",
+      "Please restore my business account. I have provided all the evidence. I am a legitimate business owner. I am counting on you.",
+      "I am asking for a fair review. I am a legitimate business owner. Please restore my account. Thank you."
+    ]
   }
 };
 
@@ -1079,7 +1223,6 @@ window.downloadAvatar = () => {
   link.href = canvas.toDataURL();
   link.click();
 };
-
 window.setFilter = (cls, el) => {
   document.querySelectorAll('#page-avatar .style-chips .chip').forEach(c => c.classList.remove('active'));
   if(el) el.classList.add('active');
