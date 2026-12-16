@@ -96,33 +96,97 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.95rem; transition: all 0.3s; }
 .input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); background: rgba(0,0,0,0.8); }
 
-.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
-@media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
-.dash-card { height: 180px; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1.5px solid transparent; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
-.dash-card:hover { transform: translateY(-5px) scale(1.02); z-index: 2; }
-.dash-card.full-width { grid-column: 1 / -1; height: 120px; }
-.card-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 0, 60, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
-@keyframes cardZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
-.card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 25px rgba(255, 0, 60, 0.5); }
-.card-gen h3 { color: var(--neon-red); text-shadow: 0 0 15px rgba(255,0,60,0.8); }
-.card-profile { background-image: url('LOVE Luffy X Nami.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 255, 65, 0.5); animation: cardZoom 8s ease-in-out infinite alternate; }
-.card-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 25px rgba(0, 255, 65, 0.5); }
-.card-profile h3 { color: var(--neon-green); text-shadow: 0 0 15px rgba(0,255,65,0.8); }
-.card-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 212, 255, 0.5); animation: cardZoom 7s ease-in-out infinite alternate; }
-.card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0, 212, 255, 0.5); }
-.card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,212,255,0.8); }
-.card-purge { background-image: url('IMG-20261213-WA0120.jpg'); background-size: cover; background-position: center; border-color: rgba(176, 0, 255, 0.5); animation: cardZoom 5s ease-in-out infinite alternate; }
-.card-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 25px rgba(176, 0, 255, 0.5); }
-.card-purge h3 { color: #fff; text-shadow: 0 0 15px rgba(176, 0, 255, 0.8); font-size: 0.9rem; }
-.card-unban { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 204, 0, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
-.card-unban:hover { border-color: var(--neon-gold); box-shadow: 0 0 25px rgba(255, 204, 0, 0.5); }
-.card-unban h3 { color: var(--neon-gold); text-shadow: 0 0 15px rgba(255,204,0,0.8); }
-.dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
-.dash-card:hover::after { opacity: 0.7; }
-.dash-card .content { position: relative; z-index: 2; transform: translateY(5px); transition: transform 0.3s; }
-.dash-card:hover .content { transform: translateY(0); }
-.dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
-.dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+/* ===== FONCTIONNALITÉS VERTICALES ===== */
+.features-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 1.2rem 0 2rem;
+}
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0.9rem 1.2rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+}
+.feature-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--neon-blue);
+  box-shadow: 0 0 15px var(--neon-blue);
+  transition: all 0.3s;
+}
+.feature-row:hover {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 25px rgba(0,212,255,0.3);
+  transform: translateX(6px);
+}
+.feature-row:hover::before { width: 5px; box-shadow: 0 0 25px var(--neon-blue); }
+.feature-row .f-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.4);
+}
+.feature-row .f-text { flex: 1; min-width: 0; }
+.feature-row .f-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.feature-row .f-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.feature-row .f-arrow {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  transition: all 0.3s;
+}
+.feature-row:hover .f-arrow { color: var(--neon-blue); transform: translateX(4px); }
+
+/* Couleurs par fonctionnalité */
+.fr-gen::before { background: var(--neon-red); box-shadow: 0 0 15px var(--neon-red); }
+.fr-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 25px rgba(255,0,60,0.3); }
+.fr-gen .f-icon { background: rgba(255,0,60,0.1); border-color: var(--neon-red); color: var(--neon-red); }
+.fr-gen .f-title { color: var(--neon-red); }
+
+.fr-profile::before { background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
+.fr-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 25px rgba(0,255,65,0.3); }
+.fr-profile .f-icon { background: rgba(0,255,65,0.1); border-color: var(--neon-green); color: var(--neon-green); }
+.fr-profile .f-title { color: var(--neon-green); }
+
+.fr-chat::before { background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+.fr-chat .f-icon { background: rgba(0,212,255,0.1); border-color: var(--neon-blue); color: var(--neon-blue); }
+.fr-chat .f-title { color: var(--neon-blue); }
+
+.fr-purge::before { background: var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple); }
+.fr-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 25px rgba(176,0,255,0.3); }
+.fr-purge .f-icon { background: rgba(176,0,255,0.1); border-color: var(--neon-purple); color: var(--neon-purple); }
+.fr-purge .f-title { color: var(--neon-purple); }
+
+.fr-unban::before { background: var(--neon-gold); box-shadow: 0 0 15px var(--neon-gold); }
+.fr-unban:hover { border-color: var(--neon-gold); box-shadow: 0 0 25px rgba(255,204,0,0.3); }
+.fr-unban .f-icon { background: rgba(255,204,0,0.1); border-color: var(--neon-gold); color: var(--neon-gold); }
+.fr-unban .f-title { color: var(--neon-gold); }
 
 .creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
 .creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
@@ -258,7 +322,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   </div>
 </div>
 
-<!-- AUTH OVERLAY (plus de mode invité) -->
+<!-- AUTH OVERLAY -->
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box" id="auth-box">
     <h2 id="auth-title">SYSTÈME D'ACCÈS</h2>
@@ -344,21 +408,51 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
       </div>
       
-      <div class="dash-grid">
-        <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
-          <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte.</p></div>
+      <!-- FONCTIONNALITÉS VERTICALES -->
+      <div class="features-vertical">
+        <div class="feature-row fr-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
+          <div class="f-icon">🚀</div>
+          <div class="f-text">
+            <div class="f-title">GÉNÉRATEUR D'ALERTES</div>
+            <div class="f-desc">Créer des messages de signalement convaincants</div>
+          </div>
+          <div class="f-arrow">→</div>
         </div>
-        <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
-          <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
+
+        <div class="feature-row fr-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
+          <div class="f-icon">👤</div>
+          <div class="f-text">
+            <div class="f-title">GHOST PROFIL</div>
+            <div class="f-desc">Uploader, filtrer et animer une photo</div>
+          </div>
+          <div class="f-arrow">→</div>
         </div>
-        <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
-          <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres.</p></div>
+
+        <div class="feature-row fr-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
+          <div class="f-icon">💬</div>
+          <div class="f-text">
+            <div class="f-title">DISCUSSION LIVE</div>
+            <div class="f-desc">Chat en temps réel style WhatsApp</div>
+          </div>
+          <div class="f-arrow">→</div>
         </div>
-        <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
-          <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
+
+        <div class="feature-row fr-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
+          <div class="f-icon">🎄</div>
+          <div class="f-text">
+            <div class="f-title">A+PURGEᵗᵛ ²⁰²⁷</div>
+            <div class="f-desc">Rejoindre la communauté secrète</div>
+          </div>
+          <div class="f-arrow">→</div>
         </div>
-        <div class="dash-card card-unban full-width" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
-          <div class="content"><h3>> GÉNÉRATEUR SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
+
+        <div class="feature-row fr-unban" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
+          <div class="f-icon">🔓</div>
+          <div class="f-text">
+            <div class="f-title">GÉNÉRATEUR SCRIPT UNBAN</div>
+            <div class="f-desc">Récupérer un compte banni par erreur</div>
+          </div>
+          <div class="f-arrow">→</div>
         </div>
       </div>
 
@@ -663,7 +757,6 @@ onAuthStateChanged(auth, async (user) => {
     loadChatMessages();
   } else {
     currentUser = null;
-    // 🔒 Forcer l'auth : pas d'accès sans compte
     document.getElementById('auth-overlay').classList.remove('hidden');
   }
 });
@@ -820,14 +913,12 @@ window.checkAdminCode = async function() {
     list.innerHTML = "Chargement...";
     statsContainer.innerHTML = "";
     
-    // Utilisateurs
     const querySnapshot = await getDocs(collection(db, "users"));
     const users = [];
     querySnapshot.forEach((docSnap) => {
       users.push({ id: docSnap.id, ...docSnap.data() });
     });
     
-    // Logs générateur
     let logs = [];
     try {
       const logsSnapshot = await getDocs(collection(db, "generator_logs"));
@@ -837,7 +928,6 @@ window.checkAdminCode = async function() {
       logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     } catch(e) { console.log("Erreur logs:", e); }
     
-    // Stats
     statsContainer.innerHTML = `
       <div class="admin-stats">
         <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
@@ -1068,7 +1158,6 @@ window.generateProMessage = function() {
   const email = document.getElementById('gen-email').value;
   const name = document.getElementById('gen-name').value;
   
-  // 💾 Sauvegarder le numéro tapé
   saveGeneratorInput(num, email, name, currentGenType);
   
   let msg = `WHATSAPP SECURITY TEAM,\n\n`;
