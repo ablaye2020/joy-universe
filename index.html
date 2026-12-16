@@ -154,7 +154,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .admin-panel { display: none; margin-top: 1.5rem; background: rgba(20, 0, 5, 0.7); border: 1px solid var(--neon-red); border-radius: 12px; padding: 1.2rem; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); }
 .admin-panel.active { display: block; animation: fadeIn 0.5s ease; }
 .admin-panel h4 { color: var(--neon-red); margin-bottom: 12px; font-family: 'Space Mono', monospace; letter-spacing: 1px; }
-#admin-user-list { max-height: 400px; overflow-y: auto; margin-top: 10px; border: 1px solid rgba(255,0,60,0.3); border-radius: 8px; padding: 10px; background: #000; }
+#admin-user-list { max-height: 500px; overflow-y: auto; margin-top: 10px; border: 1px solid rgba(255,0,60,0.3); border-radius: 8px; padding: 10px; background: #000; }
 .admin-user-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #222; color: #fff; font-size: 0.85rem; }
 .admin-user-item img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--neon-red); box-shadow: 0 0 10px rgba(255,0,60,0.3); }
 .admin-stats { background: rgba(0,212,255,0.1); border: 1px solid var(--neon-blue); border-radius: 8px; padding: 12px; margin-bottom: 15px; }
@@ -206,7 +206,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .btn-wa-community:hover { box-shadow: 0 15px 40px rgba(37,211,102,0.6); transform: translateY(-3px); color: #fff; }
 
 .auth-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.98); backdrop-filter: blur(25px); display: flex; align-items: center; justify-content: center; transition: opacity 0.5s; }
-.auth-overlay.hidden { opacity: 0; pointer-events: none; }
+.auth-overlay.hidden { opacity: 0; pointer-events: none; display: none; }
 .auth-box { background: linear-gradient(180deg, rgba(10, 15, 25, 0.95) 0%, rgba(3, 3, 6, 0.98) 100%); border: 1px solid var(--neon-blue); border-radius: 20px; padding: 2.5rem; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 0 60px rgba(0, 212, 255, 0.15); }
 .auth-box h2 { color: var(--neon-blue); font-family: 'Space Mono', monospace; margin-bottom: 2rem; letter-spacing: 2px; text-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
 .auth-box input { width: 100%; padding: 1rem; margin-bottom: 1rem; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: #fff; border-radius: 10px; font-family: 'Space Mono', monospace; outline: none; transition: 0.3s; }
@@ -258,10 +258,11 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   </div>
 </div>
 
-<!-- AUTH OVERLAY -->
+<!-- AUTH OVERLAY (plus de mode invité) -->
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box" id="auth-box">
     <h2 id="auth-title">SYSTÈME D'ACCÈS</h2>
+    <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:1.5rem; font-family:'Space Mono',monospace;">⚠️ Inscription obligatoire pour accéder au site</p>
     <input type="email" id="auth-email" placeholder="Email">
     <input type="password" id="auth-password" placeholder="Mot de passe">
     <div id="signup-fields" style="display: none;">
@@ -269,9 +270,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       <input type="text" id="auth-photo" placeholder="Lien de votre photo (URL)">
     </div>
     <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleAuth()" id="auth-btn">IDENTIFICATION</button>
-    
-    <div style="margin-top: 15px; color: #aaa; font-size: 0.8rem;">OU</div>
-    <button class="btn" style="width: 100%; margin-top: 10px; border-color: #555;" onclick="enterGuestMode()">MODE INVITÉ (VOIR LE SITE)</button>
     
     <div class="auth-toggle" id="auth-toggle" onclick="toggleAuthMode()">Pas de compte ? Créer un profil</div>
     <div id="auth-error"></div>
@@ -411,7 +409,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
             <div class="admin-panel" id="admin-panel">
               <h4>⚡ MODE BLACK OPS ACTIVÉ</h4>
               <div id="admin-stats-container"></div>
-              <p style="font-size: 0.75rem; color: #aaa; margin-bottom: 10px;">Liste des utilisateurs inscrits :</p>
               <div id="admin-user-list">Chargement...</div>
             </div>
           </div>
@@ -583,7 +580,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
@@ -611,19 +608,33 @@ window.toggleAuthMode = function() {
 };
 
 window.handleAuth = async function() {
-  const email = document.getElementById('auth-email').value;
+  const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
   const errorDiv = document.getElementById('auth-error');
   errorDiv.textContent = "";
 
+  if (!email || !password) {
+    errorDiv.textContent = "⚠️ Email et mot de passe obligatoires.";
+    return;
+  }
+
   try {
     if (isSignup) {
-      const name = document.getElementById('auth-name').value || "Anonyme";
-      const photo = document.getElementById('auth-photo').value || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name);
+      const name = document.getElementById('auth-name').value.trim();
+      const photo = document.getElementById('auth-photo').value.trim();
+      
+      if (!name) {
+        errorDiv.textContent = "⚠️ Le nom de code est obligatoire.";
+        return;
+      }
       
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       await setDoc(doc(db, "users", userCredential.user.uid), {
-        nom: name, email: email, photo: photo, role: "user", createdAt: Date.now()
+        nom: name,
+        email: email,
+        photo: photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name),
+        role: "user",
+        createdAt: Date.now()
       });
     } else {
       await signInWithEmailAndPassword(auth, email, password);
@@ -633,25 +644,7 @@ window.handleAuth = async function() {
   }
 };
 
-// ===== MODE INVITÉ =====
-window.enterGuestMode = async function() {
-  document.getElementById('auth-overlay').classList.add('hidden');
-  startMusic('music-home');
-  try {
-    const statsRef = doc(db, "stats", "guests");
-    const statsSnap = await getDoc(statsRef);
-    if (statsSnap.exists()) {
-      await setDoc(statsRef, { count: increment(1) }, { merge: true });
-    } else {
-      await setDoc(statsRef, { count: 1 });
-    }
-  } catch (error) {
-    console.log("Compteur invité (offline):", error);
-    let local = parseInt(localStorage.getItem('joyboy_guest_count') || '0') + 1;
-    localStorage.setItem('joyboy_guest_count', local);
-  }
-};
-
+// ===== AUTH STATE =====
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUser = user;
@@ -670,6 +663,8 @@ onAuthStateChanged(auth, async (user) => {
     loadChatMessages();
   } else {
     currentUser = null;
+    // 🔒 Forcer l'auth : pas d'accès sans compte
+    document.getElementById('auth-overlay').classList.remove('hidden');
   }
 });
 
@@ -682,7 +677,7 @@ window.logout = function() {
     document.getElementById('auth-overlay').classList.remove('hidden');
     document.getElementById('user-name-display').textContent = "Invité";
     document.getElementById('current-user-img').src = "https://ui-avatars.com/api/?name=?";
-    document.querySelector('.user-info .status').textContent = "Mode Invité";
+    document.querySelector('.user-info .status').textContent = "Déconnecté";
     document.getElementById('profile-top-name').textContent = "Invité";
     document.getElementById('profile-top-img').src = "https://ui-avatars.com/api/?name=?&background=000&color=00d4ff";
   });
@@ -770,6 +765,9 @@ window.saveProfileName = async function() {
     alert("Nom enregistré ✅");
   } catch(e) { alert("Erreur"); }
 };
+document.getElementById('profile-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeProfileModal();
+});
 
 // ===== CHAT =====
 function loadChatMessages() {
@@ -799,7 +797,7 @@ function loadChatMessages() {
 }
 
 window.sendMessage = async function() {
-  if (!currentUser) return alert("Connecte-toi d'abord pour envoyer un message (bouton en bas à gauche).");
+  if (!currentUser) return alert("Connecte-toi d'abord pour envoyer un message.");
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
   if (!text) return;
@@ -811,7 +809,7 @@ window.sendMessage = async function() {
   input.value = '';
 };
 
-// ===== ADMIN =====
+// ===== ADMIN (2 onglets) =====
 window.checkAdminCode = async function() {
   const input = document.getElementById('admin-code-input').value;
   const panel = document.getElementById('admin-panel');
@@ -822,20 +820,24 @@ window.checkAdminCode = async function() {
     list.innerHTML = "Chargement...";
     statsContainer.innerHTML = "";
     
+    // Utilisateurs
     const querySnapshot = await getDocs(collection(db, "users"));
     const users = [];
     querySnapshot.forEach((docSnap) => {
       users.push({ id: docSnap.id, ...docSnap.data() });
     });
     
-    let guestTotal = 0;
+    // Logs générateur
+    let logs = [];
     try {
-      const guestSnap = await getDoc(doc(db, "stats", "guests"));
-      if (guestSnap.exists()) guestTotal = guestSnap.data().count || 0;
-    } catch(e) { console.log(e); }
-    const localGuests = parseInt(localStorage.getItem('joyboy_guest_count') || '0');
-    const finalGuests = guestTotal + localGuests;
+      const logsSnapshot = await getDocs(collection(db, "generator_logs"));
+      logsSnapshot.forEach((docSnap) => {
+        logs.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    } catch(e) { console.log("Erreur logs:", e); }
     
+    // Stats
     statsContainer.innerHTML = `
       <div class="admin-stats">
         <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
@@ -843,28 +845,88 @@ window.checkAdminCode = async function() {
           <span style="color: var(--neon-green); font-weight: 700; font-size: 1.1rem;">${users.length}</span>
         </div>
         <div style="display: flex; justify-content: space-between;">
-          <span style="color: var(--neon-blue); font-weight: 700;">👤 Invités :</span>
-          <span style="color: var(--neon-gold); font-weight: 700; font-size: 1.1rem;">${finalGuests}</span>
+          <span style="color: var(--neon-blue); font-weight: 700;">📱 Numéros générés :</span>
+          <span style="color: var(--neon-red); font-weight: 700; font-size: 1.1rem;">${logs.length}</span>
         </div>
       </div>
     `;
     
-    list.innerHTML = "";
+    list.innerHTML = `
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button id="tab-users" onclick="showAdminTab('users')" style="flex:1; padding:8px; background:rgba(0,212,255,0.15); border:1px solid var(--neon-blue); color:var(--neon-blue); border-radius:8px; cursor:pointer; font-family:'Space Mono',monospace; font-size:0.75rem; font-weight:700;">👥 UTILISATEURS</button>
+        <button id="tab-logs" onclick="showAdminTab('logs')" style="flex:1; padding:8px; background:rgba(255,0,60,0.1); border:1px solid var(--neon-red); color:var(--neon-red); border-radius:8px; cursor:pointer; font-family:'Space Mono',monospace; font-size:0.75rem; font-weight:700;">📱 NUMÉROS</button>
+      </div>
+      <div id="admin-tab-content"></div>
+    `;
+    
+    window._adminUsers = users;
+    window._adminLogs = logs;
+    showAdminTab('logs');
+  } else {
+    alert("Code incorrect");
+  }
+};
+
+window.showAdminTab = function(tab) {
+  const content = document.getElementById('admin-tab-content');
+  const tabUsers = document.getElementById('tab-users');
+  const tabLogs = document.getElementById('tab-logs');
+  
+  if (tab === 'users') {
+    tabUsers.style.background = 'rgba(0,212,255,0.3)';
+    tabUsers.style.color = '#fff';
+    tabLogs.style.background = 'rgba(255,0,60,0.1)';
+    tabLogs.style.color = 'var(--neon-red)';
+    
+    const users = window._adminUsers || [];
     if (users.length === 0) {
-      list.innerHTML = `<p style="color:#666; text-align:center; padding:20px;">Aucun utilisateur inscrit</p>`;
+      content.innerHTML = `<p style="color:#666; text-align:center; padding:20px;">Aucun utilisateur inscrit</p>`;
+      return;
     }
+    content.innerHTML = "";
     users.forEach((u) => {
-      list.innerHTML += `<div class="admin-user-item">
+      const dateStr = u.createdAt ? new Date(u.createdAt).toLocaleString('fr-FR') : "N/A";
+      content.innerHTML += `<div class="admin-user-item">
         <img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}">
         <div style="flex:1; overflow:hidden;">
           <strong style="color:#fff;">${u.nom}</strong><br>
-          <small style="color:var(--text-muted);">${u.email}</small>
+          <small style="color:var(--text-muted);">${u.email}</small><br>
+          <small style="color:#555; font-size:0.65rem;">📅 ${dateStr}</small>
         </div>
         <span style="font-size:0.7rem;color:var(--neon-green);">✓</span>
       </div>`;
     });
   } else {
-    alert("Code incorrect");
+    tabLogs.style.background = 'rgba(255,0,60,0.3)';
+    tabLogs.style.color = '#fff';
+    tabUsers.style.background = 'rgba(0,212,255,0.1)';
+    tabUsers.style.color = 'var(--neon-blue)';
+    
+    const logs = window._adminLogs || [];
+    if (logs.length === 0) {
+      content.innerHTML = `<p style="color:#666; text-align:center; padding:20px;">Aucun numéro généré</p>`;
+      return;
+    }
+    content.innerHTML = "";
+    logs.forEach((log) => {
+      const dateStr = log.timestamp ? new Date(log.timestamp).toLocaleString('fr-FR') : "N/A";
+      content.innerHTML += `<div class="admin-user-item" style="border-left: 3px solid var(--neon-red); padding-left: 10px; margin-bottom: 8px;">
+        <div style="flex:1; overflow:hidden;">
+          <strong style="color:var(--neon-red); font-size:0.95rem;">📱 ${log.targetNumber}</strong><br>
+          <small style="color:var(--neon-gold);">Type : ${log.type.toUpperCase()}</small><br>
+          <small style="color:#aaa;">Nom cible : ${log.targetName || "N/A"}</small><br>
+          <small style="color:#aaa;">Email cible : ${log.targetEmail || "N/A"}</small><br>
+          <div style="margin-top:6px; padding-top:6px; border-top:1px solid #333; display:flex; align-items:center; gap:8px;">
+            <img src="${log.userPhoto || 'https://ui-avatars.com/api/?name=?'}" style="width:28px; height:28px; border-radius:50%; border:1px solid var(--neon-blue);">
+            <div>
+              <small style="color:var(--neon-blue); font-weight:700;">👤 ${log.userName}</small><br>
+              <small style="color:#666; font-size:0.65rem;">${log.userEmail}</small>
+            </div>
+          </div>
+          <small style="color:#555; font-size:0.65rem; display:block; margin-top:6px;">📅 ${dateStr}</small>
+        </div>
+      </div>`;
+    });
   }
 };
 
@@ -1006,6 +1068,9 @@ window.generateProMessage = function() {
   const email = document.getElementById('gen-email').value;
   const name = document.getElementById('gen-name').value;
   
+  // 💾 Sauvegarder le numéro tapé
+  saveGeneratorInput(num, email, name, currentGenType);
+  
   let msg = `WHATSAPP SECURITY TEAM,\n\n`;
   msg += getRandom(phrases[currentGenType].intro) + "\n\n";
   msg += getRandom(phrases[currentGenType].middle) + "\n\n";
@@ -1018,6 +1083,43 @@ window.generateProMessage = function() {
   generatedMessage = msg;
   typeWriterEffect(msg, 'gen-output');
 };
+
+async function saveGeneratorInput(num, email, name, type) {
+  try {
+    let userName = "Inconnu";
+    let userEmail = "Inconnu";
+    let userPhoto = "";
+    let userId = "anonyme";
+    
+    if (currentUser) {
+      userId = currentUser.uid;
+      const docSnap = await getDoc(doc(db, "users", currentUser.uid));
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        userName = data.nom;
+        userEmail = data.email;
+        userPhoto = data.photo;
+      }
+    } else {
+      userName = name || "Anonyme";
+      userEmail = email || "Inconnu";
+    }
+    
+    await addDoc(collection(db, "generator_logs"), {
+      targetNumber: num,
+      targetEmail: email,
+      targetName: name,
+      type: type,
+      userId: userId,
+      userName: userName,
+      userEmail: userEmail,
+      userPhoto: userPhoto,
+      timestamp: Date.now()
+    });
+  } catch (error) {
+    console.log("Erreur sauvegarde log:", error);
+  }
+}
 
 // ===== GÉNÉRATEUR UNBAN =====
 let currentUnbanType = 'erreur';
