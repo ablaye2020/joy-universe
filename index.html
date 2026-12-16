@@ -77,38 +77,105 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 @keyframes textShine { to { background-position: 200% center; } }
 .page-header p { color: #b0b8d0; font-size: 1.05rem; font-weight: 400; letter-spacing: 1px; text-shadow: 0 0 10px rgba(255,255,255,0.1); }
 
-/* ===== ONGLETS VERTICAUX FONCTIONNALITÉS ===== */
-.feature-tabs { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.5rem; }
-.feature-tab {
-  display: flex; align-items: center; gap: 14px;
-  padding: 0.9rem 1.2rem;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s;
+/* ===== ONGLETS FAÇON GITHUB AMÉLIORÉS ===== */
+.feature-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 1.8rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 0 0 0;
   position: relative;
-  backdrop-filter: blur(15px);
 }
-.feature-tab::before {
+.feature-tabs::-webkit-scrollbar { display: none; }
+
+.feature-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.95rem 1.5rem;
+  color: var(--text-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
+  background: transparent;
+  letter-spacing: 0.5px;
+}
+.feature-tab::after {
   content: '';
   position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--neon-blue);
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 90%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  border-radius: 2px;
+  transition: transform 0.4s ease;
   box-shadow: 0 0 15px var(--neon-blue);
+}
+.feature-tab:hover {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0,212,255,0.05), transparent);
+}
+.feature-tab:hover::after {
+  transform: translateX(-50%) scaleX(0.5);
+  opacity: 0.5;
+}
+.feature-tab.active {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0,212,255,0.12), rgba(0,212,255,0.02));
+}
+.feature-tab.active::after {
+  transform: translateX(-50%) scaleX(1);
+  opacity: 1;
+}
+.feature-tab.active .ft-icon {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px var(--neon-blue));
+}
+.feature-tab .ft-icon {
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+.feature-tab .ft-label {
+  font-size: 0.85rem;
   transition: all 0.3s;
 }
-.feature-tab:hover { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0,212,255,0.25); transform: translateX(6px); }
-.feature-tab:hover::before { width: 5px; box-shadow: 0 0 25px var(--neon-blue); }
-.feature-tab.active { border-color: var(--neon-blue); background: linear-gradient(90deg, rgba(0,212,255,0.15), rgba(176,0,255,0.05)); box-shadow: 0 0 30px rgba(0,212,255,0.4); }
-.feature-tab .ft-icon { font-size: 1.4rem; }
-.feature-tab .ft-label { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: #fff; flex: 1; }
-.feature-tab .ft-badge { background: var(--neon-blue); color: #000; font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 800; padding: 2px 8px; border-radius: 10px; }
+.feature-tab.active .ft-label {
+  text-shadow: 0 0 15px rgba(0,212,255,0.6);
+}
+.feature-tab .ft-badge {
+  background: rgba(0,212,255,0.15);
+  color: var(--neon-blue);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-left: 4px;
+  border: 1px solid rgba(0,212,255,0.3);
+  transition: all 0.3s;
+}
+.feature-tab.active .ft-badge {
+  background: var(--neon-blue);
+  color: #000;
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
 .feature-content { display: none; animation: fadeIn 0.5s ease; }
 .feature-content.active { display: block; }
 
-/* ===== GRILLE 2x2 STYLE ANCIEN ===== */
+/* ===== GRILLE 2x2 ===== */
 .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
 @media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
 .dash-card { height: 180px; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1.5px solid transparent; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
@@ -282,6 +349,8 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   .main-content { padding: 5rem 1.5rem 2rem; }
   .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: rgba(3, 3, 6, 0.95); backdrop-filter: blur(20px); z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
   #profile-top { top: 80px !important; }
+  .feature-tab { padding: 0.8rem 1rem; font-size: 0.78rem; }
+  .feature-tab .ft-label { font-size: 0.78rem; }
 }
 </style>
 </head>
@@ -407,7 +476,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
       </div>
 
-      <!-- ONGLETS VERTICAUX -->
+      <!-- ONGLETS HORIZONTAUX FAÇON GITHUB -->
       <div class="feature-tabs">
         <div class="feature-tab active" onclick="openFeature('generator', this)">
           <span class="ft-icon">🚀</span><span class="ft-label">Générateur</span><span class="ft-badge">2</span>
@@ -423,7 +492,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         </div>
       </div>
 
-      <!-- GÉNÉRATEUR -->
       <div id="feature-generator" class="feature-content active">
         <div class="dash-grid">
           <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
@@ -435,7 +503,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         </div>
       </div>
 
-      <!-- CHAT -->
       <div id="feature-chat" class="feature-content">
         <div class="dash-grid">
           <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3]); openConversation('public','Canal Public Joy Boy',document.getElementById('dm-public'))">
@@ -447,7 +514,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         </div>
       </div>
 
-      <!-- OUTILS -->
       <div id="feature-tools" class="feature-content">
         <div class="dash-grid">
           <div class="dash-card card-writer" onclick="switchPage('writer', document.querySelectorAll('.menu-item')[4])">
@@ -459,7 +525,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         </div>
       </div>
 
-      <!-- RÉSEAU -->
       <div id="feature-network" class="feature-content">
         <div class="dash-grid">
           <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[6])">
@@ -490,7 +555,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- GÉNÉRATEUR PAGE -->
     <div id="page-generator" class="page">
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
@@ -537,7 +601,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- UNBAN PAGE -->
     <div id="page-unban" class="page">
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
@@ -568,7 +631,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- CHAT PAGE -->
     <div id="page-chat" class="page">
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
@@ -613,7 +675,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- WRITER PAGE -->
     <div id="page-writer" class="page">
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
@@ -628,7 +689,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- AVATAR PAGE -->
     <div id="page-avatar" class="page">
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
@@ -669,7 +729,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- PURGE PAGE -->
     <div id="page-purge" class="page">
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
@@ -683,7 +742,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       </div>
     </div>
 
-    <!-- WHATSAPP PAGE -->
     <div id="page-whatsapp" class="page">
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
@@ -1171,7 +1229,6 @@ window.banUser = async function(uid, name) {
   try {
     await updateDoc(doc(db, "users", uid), { banned: true, banEnd, banReason: reason || "Violation" });
     alert(`✅ ${name} suspendu pour ${hours}h`);
-    // Refresh users
     const snap = await getDocs(collection(db, "users"));
     window._adminUsers = [];
     snap.forEach(d => window._adminUsers.push({ id: d.id, ...d.data() }));
