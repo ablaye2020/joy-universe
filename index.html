@@ -20,8 +20,9 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .bg-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: var(--bg-base); }
 .bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; background-position: center center; background-size: cover; background-repeat: no-repeat; will-change: transform, filter; }
 .bg-layer.active { opacity: 1; }
-.bg-home { background-image: url('Luffy natal.jpeg'); filter: brightness(1.1) contrast(1.1) saturate(1.4); animation: bgZoomPulse 15s ease-in-out infinite alternate; }
-@keyframes bgZoomPulse { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.12) translate(-2%, -2%); } }
+.bg-home { background-image: url('Luffy natal.jpeg'); filter: brightness(1.1) contrast(1.1) saturate(1.4); }
+.bg-home video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.85) contrast(1.1) saturate(1.3); }
+.bg-home::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.35) 0%, rgba(5,5,8,0.75) 100%); z-index: 1; pointer-events: none; }
 .bg-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.2) contrast(1.2) hue-rotate(45deg) saturate(1.4); animation: bgGenMove 10s ease-in-out infinite alternate; }
 @keyframes bgGenMove { 0% { transform: scale(1) translate(0, 0) rotate(0deg); } 100% { transform: scale(1.15) translate(-3%, 2%) rotate(1deg); } }
 .bg-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); filter: brightness(1.1) contrast(1.1) saturate(1.3); animation: bgFloat 12s ease-in-out infinite; }
@@ -105,6 +106,106 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .dash-card:hover .content { transform: translateY(0); }
 .dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
 .dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+
+/* ===== CARTE CHAT AVEC APERÇU ===== */
+.card-chat-preview {
+  background: linear-gradient(135deg, rgba(11,20,26,0.95), rgba(31,44,51,0.95));
+  border: 1.5px solid rgba(0,212,255,0.5);
+  border-radius: 14px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  grid-column: 1 / -1;
+  backdrop-filter: blur(20px);
+}
+.card-chat-preview:hover {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 30px rgba(0,212,255,0.5);
+  transform: translateY(-3px);
+}
+.card-chat-preview .cp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.card-chat-preview .cp-icon {
+  width: 40px; height: 40px;
+  background: #00a884; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.card-chat-preview .cp-title {
+  font-family: 'Space Mono', monospace;
+  color: var(--neon-blue);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.card-chat-preview .cp-sub {
+  font-size: 0.7rem;
+  color: #8696a0;
+}
+.card-chat-preview .cp-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.card-chat-preview .cp-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.5rem 0.7rem;
+  background: rgba(0,0,0,0.35);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.card-chat-preview .cp-line:hover {
+  background: rgba(0,212,255,0.1);
+}
+.card-chat-preview .cp-line-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #00a884;
+  flex-shrink: 0;
+}
+.card-chat-preview .cp-line-body {
+  flex: 1; min-width: 0;
+}
+.card-chat-preview .cp-line-name {
+  font-size: 0.82rem;
+  color: #e9edef;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-chat-preview .cp-line-name .dot-online {
+  width: 8px; height: 8px;
+  background: #06cf9c;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #06cf9c;
+}
+.card-chat-preview .cp-line-name .dot-offline {
+  width: 8px; height: 8px;
+  background: #555;
+  border-radius: 50%;
+}
+.card-chat-preview .cp-line-preview {
+  font-size: 0.72rem;
+  color: #8696a0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-chat-preview .cp-line-time {
+  font-size: 0.65rem;
+  color: #8696a0;
+  flex-shrink: 0;
+}
 
 .creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
 .creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
@@ -253,12 +354,10 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .chat-input-area button.send { padding: 0.7rem; border-radius: 50%; width: 44px; height: 44px; background: #00a884; border: none; color: white; font-size: 1.1rem; cursor: pointer; }
 .chat-input-area button.send:hover { background: #06cf9c; }
 
-/* Empty state */
 .chat-empty { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: #8696a0; text-align: center; padding: 2rem; }
 .chat-empty .icon { font-size: 3rem; opacity: 0.4; }
 .chat-empty p { font-size: 0.85rem; max-width: 240px; line-height: 1.5; }
 
-/* Modal nouveau groupe */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(15px); z-index: 1005; display: flex; align-items: center; justify-content: center; }
 .modal-box { background: linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border: 1px solid var(--neon-blue); border-radius: 20px; padding: 1.8rem; width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto; box-shadow: 0 0 60px rgba(0,212,255,0.25); }
 .modal-box h3 { color: var(--neon-blue); font-family: 'Space Mono', monospace; margin-bottom: 1rem; text-align: center; }
@@ -370,7 +469,11 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 </div>
 
 <div class="bg-container">
-  <div class="bg-layer bg-home active" id="bg-home"></div>
+  <div class="bg-layer bg-home active" id="bg-home">
+    <video autoplay loop muted playsinline preload="auto">
+      <source src="0964fc4df37519306d1d9d238385131a.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="bg-layer bg-gen" id="bg-gen"></div>
   <div class="bg-layer bg-style" id="bg-style"></div>
   <div class="bg-layer bg-avatar" id="bg-avatar"></div>
@@ -439,12 +542,27 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
           <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
         </div>
-        <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
-          <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres.</p></div>
-        </div>
         <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
           <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
         </div>
+        <div class="dash-card card-chat" onclick="switchPage('writer', document.querySelectorAll('.menu-item')[4])">
+          <div class="content"><h3>> CRYPTAGE</h3><p>13 polices stylées.</p></div>
+        </div>
+
+        <!-- CARTE CHAT AVEC APERÇU EN TEMPS RÉEL -->
+        <div class="card-chat-preview" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
+          <div class="cp-header">
+            <div class="cp-icon">💬</div>
+            <div>
+              <div class="cp-title">LIVE CHAT</div>
+              <div class="cp-sub">Discussions en temps réel</div>
+            </div>
+          </div>
+          <div class="cp-lines" id="home-chat-preview">
+            <div style="text-align:center;color:#8696a0;padding:1rem;font-size:0.8rem;">Chargement des discussions...</div>
+          </div>
+        </div>
+
         <div class="dash-card card-unban full-width" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
           <div class="content"><h3>> GÉNÉRATEUR SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
         </div>
@@ -552,7 +670,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       <div class="page-header"><h1>Discussion Live</h1><p>Messagerie temps réel · Public · Privé · Groupes</p></div>
 
       <div class="chat-wrapper">
-        <!-- SIDEBAR CHATS -->
         <div class="chat-sidebar">
           <div class="chat-sidebar-header">
             <h3>Discussions</h3>
@@ -569,7 +686,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           <div class="chat-list" id="chat-list"></div>
         </div>
 
-        <!-- ZONE CONVERSATION -->
         <div class="chat-main" id="chat-main">
           <div class="chat-empty" id="chat-empty-state">
             <div class="icon">💬</div>
@@ -686,7 +802,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
@@ -707,10 +823,9 @@ let allUsers = [];
 let allGroups = [];
 let onlineUsers = new Set();
 let currentChatTab = 'public';
-let currentChat = null; // {type:'public'|'private'|'group', id, name, members, otherUid}
+let currentChat = null;
 let replyTo = null;
 let chatUnsub = null;
-let onlineUnsub = null;
 let allUsersUnsub = null;
 let groupsUnsub = null;
 
@@ -750,18 +865,13 @@ window.handleAuth = async function() {
   } catch (error) { errorDiv.textContent = error.message; }
 };
 
-// ===== PRESENCE ONLINE/OFFLINE =====
 async function setOnlineStatus(status) {
   if (!currentUser) return;
-  try {
-    await updateDoc(doc(db, "users", currentUser.uid), {
-      online: status,
-      lastSeen: Date.now()
-    });
-  } catch(e) { console.log("presence err:", e); }
+  try { await updateDoc(doc(db, "users", currentUser.uid), { online: status, lastSeen: Date.now() }); }
+  catch(e) { console.log("presence err:", e); }
 }
 
-// ===== QUOTA & ÉTOILES =====
+// ===== QUOTA =====
 function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0'); }
 
 async function checkAndUpdateDailyQuota() {
@@ -806,7 +916,7 @@ async function consumeRun() {
   return true;
 }
 
-// ===== VÉRIFICATION BAN =====
+// ===== BAN CHECK =====
 async function checkIfBanned() {
   if (!currentUser) return false;
   const snap = await getDoc(doc(db, "users", currentUser.uid));
@@ -855,10 +965,8 @@ onAuthStateChanged(auth, async (user) => {
     const isBanned = await checkIfBanned();
     if (isBanned) return;
 
-    // 🟢 Marquer en ligne
     await setOnlineStatus(true);
 
-    // Quitter la page = hors ligne
     window.addEventListener('beforeunload', () => {
       updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
     });
@@ -869,6 +977,7 @@ onAuthStateChanged(auth, async (user) => {
 
     await checkAndUpdateDailyQuota();
     startRealtimeListeners();
+    updateHomeChatPreview();
   } else {
     currentUser = null;
     document.getElementById('auth-overlay').classList.remove('hidden');
@@ -947,7 +1056,6 @@ document.getElementById('profile-modal').addEventListener('click', function(e) {
 
 // ===== REALTIME LISTENERS =====
 function startRealtimeListeners() {
-  // Tous les utilisateurs (pour DM + statut en ligne)
   if (allUsersUnsub) allUsersUnsub();
   allUsersUnsub = onSnapshot(collection(db, "users"), (snap) => {
     allUsers = [];
@@ -958,11 +1066,9 @@ function startRealtimeListeners() {
       if (u.online === true && d.id !== currentUser.uid) onlineUsers.add(d.id);
     });
     if (currentChatTab === 'private' || currentChatTab === 'groups') renderChatList();
-    // Mettre à jour le statut du chat actif
     if (currentChat && currentChat.type === 'private') updateActiveChatStatus();
   });
 
-  // Groupes où je suis membre
   if (groupsUnsub) groupsUnsub();
   groupsUnsub = onSnapshot(collection(db, "groups"), (snap) => {
     allGroups = [];
@@ -972,6 +1078,8 @@ function startRealtimeListeners() {
     });
     if (currentChatTab === 'groups') renderChatList();
   });
+
+  setTimeout(updateHomeChatPreview, 1500);
 }
 
 // ===== CHAT LIST =====
@@ -982,9 +1090,7 @@ window.switchChatTab = function(tab, el) {
   renderChatList();
 };
 
-window.filterChatList = function() {
-  renderChatList();
-};
+window.filterChatList = function() { renderChatList(); };
 
 function renderChatList() {
   const container = document.getElementById('chat-list');
@@ -1228,9 +1334,7 @@ window.openGroupModal = function() {
   renderMemberSelectList();
   document.getElementById('group-modal').style.display = 'flex';
 };
-window.closeGroupModal = function() {
-  document.getElementById('group-modal').style.display = 'none';
-};
+window.closeGroupModal = function() { document.getElementById('group-modal').style.display = 'none'; };
 
 let selectedMembers = new Set();
 function renderMemberSelectList() {
@@ -1272,37 +1376,26 @@ window.createGroup = async function() {
   const members = [currentUser.uid, ...Array.from(selectedMembers)];
   try {
     const groupRef = await addDoc(collection(db, "groups"), {
-      name: name,
-      members: members,
-      createdBy: currentUser.uid,
-      createdByName: currentUserData.nom,
+      name: name, members: members,
+      createdBy: currentUser.uid, createdByName: currentUserData.nom,
       createdAt: Date.now()
     });
-    // Créer la collection de messages
     await addDoc(collection(db, "group_" + groupRef.id), {
-      uid: "system",
-      user: "Système",
+      uid: "system", user: "Système",
       photo: "https://ui-avatars.com/api/?name=S&background=00a884&color=fff",
       text: `📢 ${currentUserData.nom} a créé le groupe "${name}"`,
-      time: Date.now(),
-      replyTo: null
+      time: Date.now(), replyTo: null
     });
     alert(`✅ Groupe "${name}" créé avec ${members.length} membres`);
     closeGroupModal();
-    // Ouvrir le groupe
     setTimeout(() => {
       switchChatTab('groups', document.querySelector('.chat-tab[data-tab="groups"]'));
       openGroupChat(groupRef.id);
     }, 300);
-  } catch(e) {
-    console.error(e);
-    alert("Erreur lors de la création du groupe");
-  }
+  } catch(e) { console.error(e); alert("Erreur lors de la création du groupe"); }
 };
 
-document.getElementById('group-modal').addEventListener('click', function(e) {
-  if (e.target === this) closeGroupModal();
-});
+document.getElementById('group-modal').addEventListener('click', function(e) { if (e.target === this) closeGroupModal(); });
 
 // ===== SIGNALEMENT =====
 window.openReportModal = function() {
@@ -1328,8 +1421,7 @@ window.submitReport = async function() {
       reporterName: currentUserData.nom,
       reporterPhoto: currentUserData.photo,
       reason, details,
-      timestamp: Date.now(),
-      status: "pending"
+      timestamp: Date.now(), status: "pending"
     });
     alert("✅ Signalement envoyé. L'admin va vérifier.");
     closeReportModal();
@@ -1358,10 +1450,7 @@ window.checkAdminCode = async function() {
       logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     } catch(e) {}
     let reportsCount = 0;
-    try {
-      const reportsSnap = await getDocs(collection(db, "reports"));
-      reportsCount = reportsSnap.size;
-    } catch(e) {}
+    try { const reportsSnap = await getDocs(collection(db, "reports")); reportsCount = reportsSnap.size; } catch(e) {}
     statsContainer.innerHTML = `<div class="admin-stats"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--neon-blue);font-weight:700;">👥 Comptes :</span><span style="color:var(--neon-green);font-weight:700;font-size:1.1rem;">${users.length}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--neon-blue);font-weight:700;">📱 Numéros générés :</span><span style="color:var(--neon-red);font-weight:700;font-size:1.1rem;">${logs.length}</span></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--neon-blue);font-weight:700;">🚩 Signalements :</span><span style="color:var(--neon-gold);font-weight:700;font-size:1.1rem;">${reportsCount}</span></div></div>`;
     list.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;"><button id="tab-users" onclick="showAdminTab('users')" style="flex:1;min-width:100px;padding:8px;background:rgba(0,212,255,0.15);border:1px solid var(--neon-blue);color:var(--neon-blue);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">👥 UTILISATEURS</button><button id="tab-logs" onclick="showAdminTab('logs')" style="flex:1;min-width:100px;padding:8px;background:rgba(255,0,60,0.1);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">📱 NUMÉROS</button><button id="tab-reports" onclick="showAdminTab('reports')" style="flex:1;min-width:100px;padding:8px;background:rgba(255,204,0,0.1);border:1px solid var(--neon-gold);color:var(--neon-gold);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">🚩 SIGNALEMENTS</button></div><div id="admin-tab-content"></div>`;
     window._adminUsers = users;
@@ -1461,7 +1550,7 @@ window.uploadProfilePic = function(e) {
   reader.readAsDataURL(file);
 };
 
-// ===== NAVIGATION PAGES =====
+// ===== NAVIGATION =====
 window.toggleSidebar = function() { document.getElementById('sidebar').classList.toggle('collapsed'); };
 window.switchPage = function(pageId, element) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1475,8 +1564,123 @@ window.switchPage = function(pageId, element) {
     if (currentChatTab === 'public') openPublicChat();
     else renderChatList();
   }
+  if (pageId === 'home' && currentUser) {
+    setTimeout(updateHomeChatPreview, 500);
+  }
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
+
+// ===== APERÇU DES DISCUSSIONS SUR L'ACCUEIL =====
+async function updateHomeChatPreview() {
+  if (!currentUser) return;
+  const container = document.getElementById('home-chat-preview');
+  if (!container) return;
+
+  try {
+    let publicLast = null;
+    try {
+      const pubSnap = await getDocs(query(collection(db, "messages"), orderBy("time", "desc")));
+      pubSnap.forEach(d => { if (!publicLast) publicLast = d.data(); });
+    } catch(e) {}
+
+    const dmList = [];
+    for (const u of allUsers) {
+      if (u.id === currentUser.uid) continue;
+      const convId = [currentUser.uid, u.id].sort().join('_');
+      try {
+        const dmSnap = await getDocs(query(collection(db, "dm_" + convId), orderBy("time", "desc")));
+        let lastMsg = null;
+        dmSnap.forEach(d => { if (!lastMsg) lastMsg = d.data(); });
+        if (lastMsg) dmList.push({ user: u, msg: lastMsg });
+      } catch(e) {}
+    }
+    dmList.sort((a, b) => (b.msg.time || 0) - (a.msg.time || 0));
+
+    const groupList = [];
+    for (const g of allGroups) {
+      try {
+        const gSnap = await getDocs(query(collection(db, "group_" + g.id), orderBy("time", "desc")));
+        let lastMsg = null;
+        gSnap.forEach(d => { if (!lastMsg) lastMsg = d.data(); });
+        if (lastMsg) groupList.push({ group: g, msg: lastMsg });
+      } catch(e) {}
+    }
+    groupList.sort((a, b) => (b.msg.time || 0) - (a.msg.time || 0));
+
+    let html = '';
+
+    html += `
+      <div class="cp-line" onclick="event.stopPropagation(); openPublicChatAndGo();">
+        <div style="width:28px;height:28px;background:#00a884;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">🌐</div>
+        <div class="cp-line-body">
+          <div class="cp-line-name">Canal Public <span class="dot-online"></span></div>
+          <div class="cp-line-preview">${publicLast ? (publicLast.user + ': ' + publicLast.text) : 'Aucun message'}</div>
+        </div>
+        ${publicLast ? `<div class="cp-line-time">${new Date(publicLast.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>` : ''}
+      </div>`;
+
+    dmList.slice(0, 2).forEach(d => {
+      const isOnline = d.user.online === true;
+      html += `
+        <div class="cp-line" onclick="event.stopPropagation(); openPrivateChatAndGo('${d.user.id}');">
+          <img class="cp-line-avatar" src="${d.user.photo || 'https://ui-avatars.com/api/?name=?'}">
+          <div class="cp-line-body">
+            <div class="cp-line-name">${d.user.nom} <span class="${isOnline ? 'dot-online' : 'dot-offline'}"></span></div>
+            <div class="cp-line-preview">${d.msg.text}</div>
+          </div>
+          <div class="cp-line-time">${new Date(d.msg.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+        </div>`;
+    });
+
+    groupList.slice(0, 1).forEach(g => {
+      html += `
+        <div class="cp-line" onclick="event.stopPropagation(); openGroupChatAndGo('${g.group.id}');">
+          <img class="cp-line-avatar" src="${g.group.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.group.name) + '&background=00a884&color=fff'}">
+          <div class="cp-line-body">
+            <div class="cp-line-name">${g.group.name} <span class="dot-online"></span></div>
+            <div class="cp-line-preview">${g.msg.user}: ${g.msg.text}</div>
+          </div>
+          <div class="cp-line-time">${new Date(g.msg.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+        </div>`;
+    });
+
+    if (dmList.length === 0 && groupList.length === 0) {
+      html += `<div style="text-align:center;color:#8696a0;padding:0.8rem;font-size:0.75rem;">Aucune conversation privée pour le moment</div>`;
+    }
+
+    container.innerHTML = html;
+  } catch(e) {
+    container.innerHTML = `<div style="text-align:center;color:#8696a0;padding:1rem;font-size:0.8rem;">Aucune discussion récente</div>`;
+  }
+}
+
+window.openPublicChatAndGo = function() {
+  switchPage('chat', document.querySelectorAll('.menu-item')[3]);
+  setTimeout(() => openPublicChat(), 300);
+};
+window.openPrivateChatAndGo = function(uid) {
+  switchPage('chat', document.querySelectorAll('.menu-item')[3]);
+  setTimeout(() => {
+    const tab = document.querySelector('.chat-tab[data-tab="private"]');
+    if (tab) switchChatTab('private', tab);
+    openPrivateChat(uid);
+  }, 300);
+};
+window.openGroupChatAndGo = function(gid) {
+  switchPage('chat', document.querySelectorAll('.menu-item')[3]);
+  setTimeout(() => {
+    const tab = document.querySelector('.chat-tab[data-tab="groups"]');
+    if (tab) switchChatTab('groups', tab);
+    openGroupChat(gid);
+  }, 300);
+};
+
+// Refresh toutes les 5 secondes quand sur home
+setInterval(() => {
+  if (currentUser && document.getElementById('page-home').classList.contains('active')) {
+    updateHomeChatPreview();
+  }
+}, 5000);
 
 // ===== GÉNÉRATEUR =====
 let currentGenType = 'victim';
