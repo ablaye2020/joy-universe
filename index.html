@@ -72,150 +72,52 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .page { display: none; animation: fadeIn 0.8s ease forwards; }
 .page.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.page-header { margin-bottom: 1.5rem; position: relative; }
+.page-header { margin-bottom: 2rem; position: relative; }
 .page-header h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 0.5rem; font-family: 'Space Mono', monospace; text-transform: uppercase; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; text-shadow: 0 0 30px rgba(0, 212, 255, 0.3); }
 @keyframes textShine { to { background-position: 200% center; } }
 .page-header p { color: #b0b8d0; font-size: 1.05rem; font-weight: 400; letter-spacing: 1px; text-shadow: 0 0 10px rgba(255,255,255,0.1); }
 
-/* ===== ONGLETS FAÇON GITHUB AMÉLIORÉS ===== */
-.feature-tabs {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  margin-bottom: 1.8rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 0 0 0 0;
-  position: relative;
-}
-.feature-tabs::-webkit-scrollbar { display: none; }
-
-.feature-tab {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0.95rem 1.5rem;
-  color: var(--text-muted);
-  font-family: 'Space Mono', monospace;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-  position: relative;
-  background: transparent;
-  letter-spacing: 0.5px;
-}
-.feature-tab::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 50%;
-  transform: translateX(-50%) scaleX(0);
-  width: 90%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
-  border-radius: 2px;
-  transition: transform 0.4s ease;
-  box-shadow: 0 0 15px var(--neon-blue);
-}
-.feature-tab:hover {
-  color: #fff;
-  background: linear-gradient(180deg, rgba(0,212,255,0.05), transparent);
-}
-.feature-tab:hover::after {
-  transform: translateX(-50%) scaleX(0.5);
-  opacity: 0.5;
-}
-.feature-tab.active {
-  color: #fff;
-  background: linear-gradient(180deg, rgba(0,212,255,0.12), rgba(0,212,255,0.02));
-}
-.feature-tab.active::after {
-  transform: translateX(-50%) scaleX(1);
-  opacity: 1;
-}
-.feature-tab.active .ft-icon {
-  transform: scale(1.2);
-  filter: drop-shadow(0 0 10px var(--neon-blue));
-}
-.feature-tab .ft-icon {
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
-}
-.feature-tab .ft-label {
-  font-size: 0.85rem;
-  transition: all 0.3s;
-}
-.feature-tab.active .ft-label {
-  text-shadow: 0 0 15px rgba(0,212,255,0.6);
-}
-.feature-tab .ft-badge {
-  background: rgba(0,212,255,0.15);
-  color: var(--neon-blue);
-  font-family: 'Space Mono', monospace;
-  font-size: 0.6rem;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 10px;
-  margin-left: 4px;
-  border: 1px solid rgba(0,212,255,0.3);
-  transition: all 0.3s;
-}
-.feature-tab.active .ft-badge {
-  background: var(--neon-blue);
-  color: #000;
-  border-color: var(--neon-blue);
-  box-shadow: 0 0 10px var(--neon-blue);
-}
-
-.feature-content { display: none; animation: fadeIn 0.5s ease; }
-.feature-content.active { display: block; }
-
-/* ===== GRILLE 2x2 ===== */
-.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
+/* ===== GRILLE 2x2 ACCUEIL ===== */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
 @media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
 .dash-card { height: 180px; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1.5px solid transparent; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
 .dash-card:hover { transform: translateY(-5px) scale(1.02); z-index: 2; }
-.dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
-.dash-card:hover::after { opacity: 0.7; }
-.dash-card .content { position: relative; z-index: 2; transform: translateY(5px); transition: transform 0.3s; }
-.dash-card:hover .content { transform: translateY(0); }
-.dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.05rem; margin-bottom: 0.2rem; }
-.dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
-
+.dash-card.full-width { grid-column: 1 / -1; height: 120px; }
 .card-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 0, 60, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
 @keyframes cardZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
 .card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 25px rgba(255, 0, 60, 0.5); }
 .card-gen h3 { color: var(--neon-red); text-shadow: 0 0 15px rgba(255,0,60,0.8); }
-.card-unban { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 204, 0, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
-.card-unban:hover { border-color: var(--neon-gold); box-shadow: 0 0 25px rgba(255, 204, 0, 0.5); }
-.card-unban h3 { color: var(--neon-gold); text-shadow: 0 0 15px rgba(255,204,0,0.8); }
-.card-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 212, 255, 0.5); animation: cardZoom 7s ease-in-out infinite alternate; }
-.card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0, 212, 255, 0.5); }
-.card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,212,255,0.8); }
 .card-profile { background-image: url('LOVE Luffy X Nami.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 255, 65, 0.5); animation: cardZoom 8s ease-in-out infinite alternate; }
 .card-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 25px rgba(0, 255, 65, 0.5); }
 .card-profile h3 { color: var(--neon-green); text-shadow: 0 0 15px rgba(0,255,65,0.8); }
+.card-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 212, 255, 0.5); animation: cardZoom 7s ease-in-out infinite alternate; }
+.card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0, 212, 255, 0.5); }
+.card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,212,255,0.8); }
 .card-purge { background-image: url('IMG-20261213-WA0120.jpg'); background-size: cover; background-position: center; border-color: rgba(176, 0, 255, 0.5); animation: cardZoom 5s ease-in-out infinite alternate; }
 .card-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 25px rgba(176, 0, 255, 0.5); }
-.card-purge h3 { color: #fff; text-shadow: 0 0 15px rgba(176, 0, 255, 0.8); }
-.card-writer { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 212, 255, 0.5); animation: cardZoom 9s ease-in-out infinite alternate; filter: hue-rotate(120deg); }
-.card-writer:hover { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0, 212, 255, 0.5); }
-.card-writer h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,212,255,0.8); }
+.card-purge h3 { color: #fff; text-shadow: 0 0 15px rgba(176, 0, 255, 0.8); font-size: 0.9rem; }
+.card-unban { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 204, 0, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
+.card-unban:hover { border-color: var(--neon-gold); box-shadow: 0 0 25px rgba(255, 204, 0, 0.5); }
+.card-unban h3 { color: var(--neon-gold); text-shadow: 0 0 15px rgba(255,204,0,0.8); }
+.dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
+.dash-card:hover::after { opacity: 0.7; }
+.dash-card .content { position: relative; z-index: 2; transform: translateY(5px); transition: transform 0.3s; }
+.dash-card:hover .content { transform: translateY(0); }
+.dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
+.dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 
-/* ===== CONTACTS WHATSAPP ===== */
-.contact-list { display: flex; flex-direction: column; gap: 6px; }
-.contact-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: #111b21; border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; cursor: pointer; transition: all 0.2s; }
-.contact-item:hover { background: #202c33; border-color: rgba(0,168,132,0.4); }
-.contact-item.active { background: linear-gradient(90deg, rgba(0,168,132,0.25), rgba(0,92,75,0.15)); border-color: #00a884; }
-.contact-item img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #00a884; flex-shrink: 0; }
-.contact-item .c-name { font-size: 0.9rem; font-weight: 700; color: #e9edef; }
-.contact-item .c-sub { font-size: 0.7rem; color: #8696a0; }
-.contact-item .c-status { width: 10px; height: 10px; border-radius: 50%; background: #06cf9c; margin-left: auto; box-shadow: 0 0 8px #06cf9c; }
+.creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
+.creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
+.sig-label { font-family: 'Space Mono', monospace; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.5rem; }
+.sig-name { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 900; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; letter-spacing: 2px; }
+.sig-role { font-family: 'Space Mono', monospace; color: var(--neon-gold); font-size: 0.75rem; letter-spacing: 2px; margin-top: 0.3rem; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+.sig-icon { font-size: 1.5rem; margin-bottom: 0.5rem; animation: pulseImg 2s infinite; display: inline-block; }
+
+.style-chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+.chip { padding: 0.6rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.3s; text-align: center; }
+.chip:hover { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 10px rgba(0, 212, 255, 0.2); }
+.chip.active { background: rgba(0, 212, 255, 0.15); color: var(--neon-blue); border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+.output-area { background: rgba(0,0,0,0.7); border: 1px dashed var(--glass-border); border-radius: 10px; padding: 1.5rem; text-align: center; font-size: 1.3rem; min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; word-break: break-word; color: var(--neon-blue); font-family: 'Space Mono', monospace; text-shadow: 0 0 10px rgba(0, 212, 255, 0.3); }
 
 .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.6rem 1.2rem; background: rgba(0, 212, 255, 0.1); border: 1px solid var(--neon-blue); border-radius: 8px; color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px; }
 .back-btn:hover { background: rgba(0, 212, 255, 0.25); box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateX(-5px); }
@@ -235,19 +137,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
 .input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.95rem; transition: all 0.3s; }
 .input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); background: rgba(0,0,0,0.8); }
-
-.creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
-.creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
-.sig-label { font-family: 'Space Mono', monospace; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.5rem; }
-.sig-name { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 900; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; letter-spacing: 2px; }
-.sig-role { font-family: 'Space Mono', monospace; color: var(--neon-gold); font-size: 0.75rem; letter-spacing: 2px; margin-top: 0.3rem; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
-.sig-icon { font-size: 1.5rem; margin-bottom: 0.5rem; animation: pulseImg 2s infinite; display: inline-block; }
-
-.style-chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
-.chip { padding: 0.6rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.3s; text-align: center; }
-.chip:hover { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 10px rgba(0, 212, 255, 0.2); }
-.chip.active { background: rgba(0, 212, 255, 0.15); color: var(--neon-blue); border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
-.output-area { background: rgba(0,0,0,0.7); border: 1px dashed var(--glass-border); border-radius: 10px; padding: 1.5rem; text-align: center; font-size: 1.3rem; min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; word-break: break-word; color: var(--neon-blue); font-family: 'Space Mono', monospace; text-shadow: 0 0 10px rgba(0, 212, 255, 0.3); }
 
 .gen-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
 @media (max-width: 1024px) { .gen-layout { grid-template-columns: 1fr; } }
@@ -291,40 +180,97 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .anim-float { animation: aFloat 4s ease-in-out infinite; }
 @keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
 
-/* ===== CHAT ===== */
-.chat-wrapper { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; height: calc(100vh - 260px); }
+/* ===== CHAT STYLE WHATSAPP ===== */
+.chat-wrapper { display: grid; grid-template-columns: 320px 1fr; gap: 0; height: calc(100vh - 220px); background: #0b141a; border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
 @media (max-width: 900px) { .chat-wrapper { grid-template-columns: 1fr; height: auto; } }
-.dm-list { background: #0b141a; border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem; overflow-y: auto; }
-.dm-list-title { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: #00a884; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.8rem; font-weight: 700; }
-.chat-container { display: flex; flex-direction: column; height: 100%; background: #0b141a; border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
-.chat-header { padding: 0.9rem 1.1rem; display: flex; justify-content: space-between; align-items: center; background: #1f2c33; }
-.chat-header h3 { font-family: 'Outfit', sans-serif; color: #e9edef; font-size: 0.95rem; font-weight: 700; margin: 0; }
-.chat-messages { flex: 1; padding: 1rem 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem; background: #0b141a; }
-.msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 85%; }
+.chat-sidebar { background: #111b21; border-right: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; overflow: hidden; }
+.chat-sidebar-header { padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+.chat-sidebar-header h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: #e9edef; font-weight: 700; }
+.chat-sidebar-tabs { display: flex; background: #111b21; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.chat-tab { flex: 1; padding: 0.7rem 0.4rem; text-align: center; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; color: #8696a0; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.chat-tab:hover { color: #e9edef; background: rgba(255,255,255,0.03); }
+.chat-tab.active { color: #00a884; border-bottom-color: #00a884; }
+.chat-search { padding: 0.6rem 1rem; background: #111b21; }
+.chat-search input { width: 100%; padding: 0.55rem 0.9rem; background: #202c33; border: none; border-radius: 8px; color: #e9edef; font-family: 'Outfit', sans-serif; font-size: 0.85rem; outline: none; }
+.chat-list { flex: 1; overflow-y: auto; }
+.chat-item { display: flex; align-items: center; gap: 12px; padding: 0.75rem 1rem; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.03); transition: background 0.15s; }
+.chat-item:hover { background: #202c33; }
+.chat-item.active { background: #2a3942; }
+.chat-item .ci-avatar-wrap { position: relative; flex-shrink: 0; }
+.chat-item .ci-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.chat-item .ci-status-dot { position: absolute; bottom: 0; right: 0; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #111b21; }
+.ci-status-dot.online { background: #06cf9c; box-shadow: 0 0 8px #06cf9c; }
+.ci-status-dot.offline { background: #555; }
+.chat-item .ci-body { flex: 1; min-width: 0; }
+.chat-item .ci-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.chat-item .ci-name { font-weight: 700; color: #e9edef; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-item .ci-time { font-size: 0.68rem; color: #8696a0; flex-shrink: 0; margin-left: 6px; }
+.chat-item .ci-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.chat-item .ci-preview { font-size: 0.78rem; color: #8696a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-item .ci-unread { background: #00a884; color: #fff; font-size: 0.65rem; font-weight: 800; min-width: 18px; text-align: center; padding: 2px 6px; border-radius: 10px; }
+
+.chat-main { display: flex; flex-direction: column; overflow: hidden; background: #0b141a; }
+.chat-header { padding: 0.7rem 1rem; display: flex; justify-content: space-between; align-items: center; background: #1f2c33; flex-shrink: 0; }
+.chat-header .ch-left { display: flex; align-items: center; gap: 10px; }
+.chat-header .ch-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.chat-header .ch-name { font-weight: 700; color: #e9edef; font-size: 0.95rem; }
+.chat-header .ch-status { font-size: 0.72rem; color: #06cf9c; display: flex; align-items: center; gap: 5px; }
+.chat-header .ch-status.offline { color: #8696a0; }
+.chat-header .ch-status .dot { width: 8px; height: 8px; border-radius: 50%; background: #06cf9c; }
+.chat-header .ch-status.offline .dot { background: #555; }
+.chat-header .ch-actions { display: flex; gap: 8px; }
+.chat-header .ch-btn { padding: 0.45rem 0.8rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #aebac1; border-radius: 8px; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.chat-header .ch-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.chat-header .ch-btn.report { background: rgba(255,0,60,0.12); border-color: rgba(255,0,60,0.4); color: var(--neon-red); }
+
+.chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; background: #0b141a; }
+.msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 80%; }
 .msg-row.self { align-self: flex-end; flex-direction: row-reverse; }
 .msg-row.other { align-self: flex-start; }
-.msg-row .m-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid #00a884; flex-shrink: 0; }
+.msg-row .m-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .msg-col { display: flex; flex-direction: column; }
 .msg-row.self .msg-col { align-items: flex-end; }
 .msg-row.other .msg-col { align-items: flex-start; }
-.msg-sender { font-size: 0.7rem; color: #53bdeb; font-weight: 700; margin-bottom: 2px; }
-.msg-bubble { padding: 0.55rem 0.85rem 0.4rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.35; color: #e9edef; position: relative; word-wrap: break-word; }
+.msg-sender { font-size: 0.68rem; color: #53bdeb; font-weight: 700; margin-bottom: 2px; }
+.msg-bubble { padding: 0.55rem 0.85rem 0.4rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.35; color: #e9edef; word-wrap: break-word; }
 .msg-row.self .msg-bubble { background: #005c4b; border-top-right-radius: 2px; }
 .msg-row.other .msg-bubble { background: #1f2c33; border-top-left-radius: 2px; }
 .msg-reply-quote { background: rgba(0,0,0,0.35); border-left: 3px solid #53bdeb; padding: 4px 8px; border-radius: 5px; font-size: 0.72rem; color: #aebac1; margin-bottom: 4px; }
 .msg-reply-quote strong { color: #53bdeb; }
-.msg-info { font-size: 0.63rem; color: #8696a0; margin-top: 0.2rem; display: flex; align-items: center; gap: 5px; }
+.msg-info { font-size: 0.62rem; color: #8696a0; margin-top: 0.2rem; display: flex; align-items: center; gap: 5px; }
 .msg-row.self .msg-info { justify-content: flex-end; }
 .msg-info .tick { color: #53bdeb; margin-left: 3px; }
-.msg-reply-btn { font-size: 0.65rem; color: #8696a0; cursor: pointer; margin-top: 3px; background: none; border: none; padding: 0; }
+.msg-reply-btn { font-size: 0.65rem; color: #8696a0; cursor: pointer; margin-top: 3px; background: none; border: none; padding: 0; display: none; }
+.msg-row:hover .msg-reply-btn { display: inline-block; }
 .msg-reply-btn:hover { color: #53bdeb; text-decoration: underline; }
-.chat-input-area { padding: 0.65rem 0.9rem; display: flex; gap: 0.5rem; background: #1f2c33; align-items: center; }
-.chat-input-area input[type="text"] { flex: 1; padding: 0.7rem 1rem; border-radius: 24px; background: #2a3942; border: none; color: #e9edef; font-family: 'Outfit', sans-serif; font-size: 0.92rem; outline: none; }
-.chat-input-area button.send { padding: 0.7rem; border-radius: 50%; width: 44px; height: 44px; background: #00a884; border: none; color: white; font-size: 1.1rem; cursor: pointer; }
-.chat-input-area button.send:hover { background: #06cf9c; }
+
 .reply-banner { display: none; padding: 6px 12px; background: #202c33; border-left: 3px solid #00a884; font-size: 0.75rem; color: #aebac1; justify-content: space-between; align-items: center; }
 .reply-banner.active { display: flex; }
 .reply-banner .close-reply { cursor: pointer; color: #ff5b5b; font-weight: 700; }
+
+.chat-input-area { padding: 0.7rem 0.9rem; display: flex; gap: 0.5rem; background: #1f2c33; align-items: center; }
+.chat-input-area input[type="text"] { flex: 1; padding: 0.7rem 1rem; border-radius: 24px; background: #2a3942; border: none; color: #e9edef; font-family: 'Outfit', sans-serif; font-size: 0.92rem; outline: none; }
+.chat-input-area button.send { padding: 0.7rem; border-radius: 50%; width: 44px; height: 44px; background: #00a884; border: none; color: white; font-size: 1.1rem; cursor: pointer; }
+.chat-input-area button.send:hover { background: #06cf9c; }
+
+/* Empty state */
+.chat-empty { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: #8696a0; text-align: center; padding: 2rem; }
+.chat-empty .icon { font-size: 3rem; opacity: 0.4; }
+.chat-empty p { font-size: 0.85rem; max-width: 240px; line-height: 1.5; }
+
+/* Modal nouveau groupe */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(15px); z-index: 1005; display: flex; align-items: center; justify-content: center; }
+.modal-box { background: linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border: 1px solid var(--neon-blue); border-radius: 20px; padding: 1.8rem; width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto; box-shadow: 0 0 60px rgba(0,212,255,0.25); }
+.modal-box h3 { color: var(--neon-blue); font-family: 'Space Mono', monospace; margin-bottom: 1rem; text-align: center; }
+.modal-box label { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-family: 'Space Mono', monospace; }
+.modal-box input[type="text"] { width: 100%; padding: 0.85rem; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.9rem; outline: none; margin-bottom: 1rem; }
+.member-select-list { max-height: 280px; overflow-y: auto; background: #111b21; border: 1px solid var(--glass-border); border-radius: 10px; padding: 8px; margin-bottom: 1rem; }
+.member-select-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: background 0.15s; }
+.member-select-item:hover { background: #202c33; }
+.member-select-item.selected { background: rgba(0,168,132,0.2); border: 1px solid #00a884; }
+.member-select-item img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.member-select-item .name { font-size: 0.85rem; color: #e9edef; font-weight: 600; flex: 1; }
+.member-select-item .check { color: #00a884; font-size: 1rem; }
 
 .purge-hero { text-align: center; padding: 3rem 2rem; }
 .purge-hero h2 { font-size: 2.2rem; color: var(--neon-purple); font-family: 'Space Mono', monospace; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(176, 0, 255, 0.5); }
@@ -349,8 +295,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   .main-content { padding: 5rem 1.5rem 2rem; }
   .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: rgba(3, 3, 6, 0.95); backdrop-filter: blur(20px); z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
   #profile-top { top: 80px !important; }
-  .feature-tab { padding: 0.8rem 1rem; font-size: 0.78rem; }
-  .feature-tab .ft-label { font-size: 0.78rem; }
 }
 </style>
 </head>
@@ -394,6 +338,18 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
     <textarea id="report-details" placeholder="Détails (optionnel)..." rows="3" style="width:100%;padding:0.9rem;border-radius:10px;background:rgba(0,0,0,0.6);border:1px solid var(--glass-border);color:#fff;font-family:'Outfit',sans-serif;font-size:0.85rem;margin-bottom:10px;outline:none;resize:vertical;"></textarea>
     <button class="btn btn-danger" style="width:100%;margin-bottom:10px;" onclick="submitReport()">📨 ENVOYER LE SIGNALEMENT</button>
     <button class="btn" style="width:100%;" onclick="closeReportModal()">✕ ANNULER</button>
+  </div>
+</div>
+
+<div id="group-modal" class="modal-overlay" style="display:none;">
+  <div class="modal-box">
+    <h3>👥 NOUVEAU GROUPE</h3>
+    <label>Nom du groupe</label>
+    <input type="text" id="group-name-input" placeholder="Ex: Les Guerriers">
+    <label>Ajouter des membres</label>
+    <div class="member-select-list" id="group-member-list"></div>
+    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="createGroup()">✅ CRÉER LE GROUPE</button>
+    <button class="btn" style="width:100%;" onclick="closeGroupModal()">✕ ANNULER</button>
   </div>
 </div>
 
@@ -476,63 +432,21 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
       </div>
 
-      <!-- ONGLETS HORIZONTAUX FAÇON GITHUB -->
-      <div class="feature-tabs">
-        <div class="feature-tab active" onclick="openFeature('generator', this)">
-          <span class="ft-icon">🚀</span><span class="ft-label">Générateur</span><span class="ft-badge">2</span>
+      <div class="dash-grid">
+        <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
+          <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte.</p></div>
         </div>
-        <div class="feature-tab" onclick="openFeature('chat', this)">
-          <span class="ft-icon">💬</span><span class="ft-label">Chat</span><span class="ft-badge">2</span>
+        <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
+          <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
         </div>
-        <div class="feature-tab" onclick="openFeature('tools', this)">
-          <span class="ft-icon">🛠️</span><span class="ft-label">Outils</span><span class="ft-badge">2</span>
+        <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
+          <div class="content"><h3>> LIVE CHAT</h3><p>Discuter avec les autres.</p></div>
         </div>
-        <div class="feature-tab" onclick="openFeature('network', this)">
-          <span class="ft-icon">🌐</span><span class="ft-label">Réseau</span><span class="ft-badge">2</span>
+        <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
+          <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
         </div>
-      </div>
-
-      <div id="feature-generator" class="feature-content active">
-        <div class="dash-grid">
-          <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
-            <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte.</p></div>
-          </div>
-          <div class="dash-card card-unban" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
-            <div class="content"><h3>> SCRIPT UNBAN</h3><p>Récupérer un compte banni.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="feature-chat" class="feature-content">
-        <div class="dash-grid">
-          <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3]); openConversation('public','Canal Public Joy Boy',document.getElementById('dm-public'))">
-            <div class="content"><h3>> CANAL PUBLIC</h3><p>Discuter avec tous les membres.</p></div>
-          </div>
-          <div class="dash-card card-chat" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
-            <div class="content"><h3>> MESSAGES PRIVÉS</h3><p>Discuter en privé (DM).</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="feature-tools" class="feature-content">
-        <div class="dash-grid">
-          <div class="dash-card card-writer" onclick="switchPage('writer', document.querySelectorAll('.menu-item')[4])">
-            <div class="content"><h3>> CRYPTAGE TEXTE</h3><p>13 polices stylées.</p></div>
-          </div>
-          <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[5])">
-            <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="feature-network" class="feature-content">
-        <div class="dash-grid">
-          <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[6])">
-            <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷</h3><p>Rejoindre la communauté.</p></div>
-          </div>
-          <div class="dash-card card-chat" onclick="switchPage('whatsapp', document.querySelectorAll('.menu-item')[7])">
-            <div class="content"><h3>> LIEN SECRET</h3><p>Canal WhatsApp officiel.</p></div>
-          </div>
+        <div class="dash-card card-unban full-width" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
+          <div class="content"><h3>> GÉNÉRATEUR SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
         </div>
       </div>
 
@@ -635,41 +549,54 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
       <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
         <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
       </button>
-      <div class="page-header"><h1>Discussion Live</h1><p>Canal public + messages privés entre membres.</p></div>
-      <div class="chat-wrapper">
-        <div class="dm-list">
-          <div class="dm-list-title">💬 CANAL PUBLIC</div>
-          <div class="contact-item active" id="dm-public" onclick="openConversation('public','Canal Public Joy Boy',this)">
-            <div style="width:44px;height:44px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🌐</div>
-            <div><div class="c-name">Canal Public</div><div class="c-sub">Tous les membres</div></div>
-          </div>
+      <div class="page-header"><h1>Discussion Live</h1><p>Messagerie temps réel · Public · Privé · Groupes</p></div>
 
-          <div class="dm-list-title" style="margin-top:1.2rem;">🔒 MESSAGES PRIVÉS</div>
-          <input type="text" id="dm-search" placeholder="🔎 Rechercher un contact..." onkeyup="filterContacts()" style="width:100%;padding:0.6rem;border-radius:8px;background:#202c33;border:1px solid #2a3942;color:#e9edef;font-family:'Outfit',sans-serif;font-size:0.82rem;outline:none;margin-bottom:0.8rem;">
-          <div class="contact-list" id="dm-users-list"></div>
+      <div class="chat-wrapper">
+        <!-- SIDEBAR CHATS -->
+        <div class="chat-sidebar">
+          <div class="chat-sidebar-header">
+            <h3>Discussions</h3>
+            <button onclick="openGroupModal()" style="background:#00a884;border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;" title="Nouveau groupe">👥</button>
+          </div>
+          <div class="chat-sidebar-tabs">
+            <div class="chat-tab active" data-tab="public" onclick="switchChatTab('public', this)">🌐 Public</div>
+            <div class="chat-tab" data-tab="private" onclick="switchChatTab('private', this)">🔒 Privés</div>
+            <div class="chat-tab" data-tab="groups" onclick="switchChatTab('groups', this)">👥 Groupes</div>
+          </div>
+          <div class="chat-search">
+            <input type="text" id="chat-search-input" placeholder="🔎 Rechercher..." onkeyup="filterChatList()">
+          </div>
+          <div class="chat-list" id="chat-list"></div>
         </div>
 
-        <div class="chat-container" id="chat-zone">
-          <div class="chat-header">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <img id="chat-header-avatar" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #00a884;">
-              <div>
-                <h3 id="chat-current-title">Canal Public Joy Boy</h3>
-                <span style="font-size:0.7rem;color:#06cf9c;display:flex;align-items:center;gap:5px;">
-                  <span style="width:8px;height:8px;background:#06cf9c;border-radius:50%;"></span> EN LIGNE
-                </span>
+        <!-- ZONE CONVERSATION -->
+        <div class="chat-main" id="chat-main">
+          <div class="chat-empty" id="chat-empty-state">
+            <div class="icon">💬</div>
+            <p>Sélectionne une discussion à gauche pour commencer à discuter.</p>
+          </div>
+          <div id="chat-active-zone" style="display:none; flex-direction:column; height:100%;">
+            <div class="chat-header">
+              <div class="ch-left">
+                <img id="chat-header-avatar" class="ch-avatar" src="https://ui-avatars.com/api/?name=?" alt="">
+                <div>
+                  <div class="ch-name" id="chat-current-title">-</div>
+                  <div class="ch-status" id="chat-current-status"><span class="dot"></span> en ligne</div>
+                </div>
+              </div>
+              <div class="ch-actions">
+                <button id="report-user-btn" class="ch-btn report" onclick="openReportModal()" style="display:none;">🚩 Signaler</button>
               </div>
             </div>
-            <button id="report-user-btn" onclick="openReportModal()" style="display:none;padding:0.5rem 0.9rem;background:rgba(255,0,60,0.15);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:8px;font-family:'Space Mono',monospace;font-size:0.7rem;font-weight:700;cursor:pointer;">🚩 SIGNALER</button>
-          </div>
-          <div class="reply-banner" id="reply-banner">
-            <span id="reply-banner-text"></span>
-            <span class="close-reply" onclick="cancelReply()">✕</span>
-          </div>
-          <div class="chat-messages" id="chat-messages"></div>
-          <div class="chat-input-area">
-            <input type="text" id="chat-input" placeholder="Écrire un message..." onkeypress="if(event.key==='Enter') sendMessage()">
-            <button class="send" onclick="sendMessage()">➤</button>
+            <div class="reply-banner" id="reply-banner">
+              <span id="reply-banner-text"></span>
+              <span class="close-reply" onclick="cancelReply()">✕</span>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-area">
+              <input type="text" id="chat-input" placeholder="Écrire un message..." onkeypress="if(event.key==='Enter') sendMessage()">
+              <button class="send" onclick="sendMessage()">➤</button>
+            </div>
           </div>
         </div>
       </div>
@@ -759,7 +686,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
@@ -777,6 +704,15 @@ const db = getFirestore(app);
 let currentUser = null;
 let currentUserData = null;
 let allUsers = [];
+let allGroups = [];
+let onlineUsers = new Set();
+let currentChatTab = 'public';
+let currentChat = null; // {type:'public'|'private'|'group', id, name, members, otherUid}
+let replyTo = null;
+let chatUnsub = null;
+let onlineUnsub = null;
+let allUsersUnsub = null;
+let groupsUnsub = null;
 
 // ===== AUTH =====
 let isSignup = false;
@@ -805,6 +741,7 @@ window.handleAuth = async function() {
         photo: photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name),
         role: "user", stars: 0, runsToday: 0, lastRunDate: "", lastStarDate: "",
         banned: false, banEnd: 0, banReason: "",
+        online: true, lastSeen: Date.now(),
         createdAt: Date.now()
       });
     } else {
@@ -812,6 +749,17 @@ window.handleAuth = async function() {
     }
   } catch (error) { errorDiv.textContent = error.message; }
 };
+
+// ===== PRESENCE ONLINE/OFFLINE =====
+async function setOnlineStatus(status) {
+  if (!currentUser) return;
+  try {
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      online: status,
+      lastSeen: Date.now()
+    });
+  } catch(e) { console.log("presence err:", e); }
+}
 
 // ===== QUOTA & ÉTOILES =====
 function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0'); }
@@ -906,17 +854,30 @@ onAuthStateChanged(auth, async (user) => {
     }
     const isBanned = await checkIfBanned();
     if (isBanned) return;
+
+    // 🟢 Marquer en ligne
+    await setOnlineStatus(true);
+
+    // Quitter la page = hors ligne
+    window.addEventListener('beforeunload', () => {
+      updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) setOnlineStatus(false);
+      else setOnlineStatus(true);
+    });
+
     await checkAndUpdateDailyQuota();
-    loadChatMessages();
-    loadAllUsersForDM();
+    startRealtimeListeners();
   } else {
     currentUser = null;
     document.getElementById('auth-overlay').classList.remove('hidden');
   }
 });
 
-window.logout = function() {
+window.logout = async function() {
   if (!currentUser) { document.getElementById('auth-overlay').classList.remove('hidden'); return; }
+  await setOnlineStatus(false);
   signOut(auth).then(() => {
     document.getElementById('auth-overlay').classList.remove('hidden');
     document.getElementById('user-name-display').textContent = "Invité";
@@ -947,15 +908,6 @@ document.addEventListener('click', function unlockAudio() {
   if (activePage) playMusicFor(activePage.id.replace('page-', ''));
 });
 window.addEventListener('load', () => { const hm = document.getElementById('music-home'); hm.volume = 0.4; hm.play().catch(e => console.log("Autoplay bloqué :", e)); });
-
-// ===== ONGLETS PRINCIPAUX =====
-window.openFeature = function(feature, el) {
-  document.querySelectorAll('.feature-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  document.querySelectorAll('.feature-content').forEach(c => c.classList.remove('active'));
-  const target = document.getElementById('feature-' + feature);
-  if (target) target.classList.add('active');
-};
 
 // ===== PROFIL MODAL =====
 window.openProfileModal = function() {
@@ -993,97 +945,242 @@ window.saveProfileName = async function() {
 };
 document.getElementById('profile-modal').addEventListener('click', function(e) { if (e.target === this) closeProfileModal(); });
 
-// ===== CHAT =====
-let currentChatMode = 'public';
-let replyTo = null;
-let chatUnsub = null;
-
-async function loadAllUsersForDM() {
-  try {
-    const snap = await getDocs(collection(db, "users"));
+// ===== REALTIME LISTENERS =====
+function startRealtimeListeners() {
+  // Tous les utilisateurs (pour DM + statut en ligne)
+  if (allUsersUnsub) allUsersUnsub();
+  allUsersUnsub = onSnapshot(collection(db, "users"), (snap) => {
     allUsers = [];
-    snap.forEach(d => { if (d.id !== currentUser.uid) allUsers.push({ id: d.id, ...d.data() }); });
-    renderContacts(allUsers);
-  } catch(e) { console.log("DM users error:", e); }
-}
+    onlineUsers = new Set();
+    snap.forEach(d => {
+      const u = { id: d.id, ...d.data() };
+      allUsers.push(u);
+      if (u.online === true && d.id !== currentUser.uid) onlineUsers.add(d.id);
+    });
+    if (currentChatTab === 'private' || currentChatTab === 'groups') renderChatList();
+    // Mettre à jour le statut du chat actif
+    if (currentChat && currentChat.type === 'private') updateActiveChatStatus();
+  });
 
-function renderContacts(list) {
-  const container = document.getElementById('dm-users-list');
-  if (!container) return;
-  container.innerHTML = '';
-  if (!list.length) { container.innerHTML = `<p style="color:#666;text-align:center;font-size:0.8rem;padding:15px;">Aucun autre utilisateur</p>`; return; }
-  list.forEach(u => {
-    const banned = u.banned === true;
-    container.innerHTML += `<div class="contact-item" onclick="${banned ? '' : `openConversation('dm:${u.id}', '${u.nom.replace(/'/g,'&#39;')}', this)`}" style="${banned ? 'opacity:0.5;cursor:not-allowed;' : ''}"><img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}"><div style="flex:1;min-width:0;"><div class="c-name">${u.nom}</div><div class="c-sub">${banned ? '🚫 Compte suspendu' : 'Message privé'}</div></div>${banned ? '' : '<div class="c-status"></div>'}</div>`;
+  // Groupes où je suis membre
+  if (groupsUnsub) groupsUnsub();
+  groupsUnsub = onSnapshot(collection(db, "groups"), (snap) => {
+    allGroups = [];
+    snap.forEach(d => {
+      const g = { id: d.id, ...d.data() };
+      if (g.members && g.members.includes(currentUser.uid)) allGroups.push(g);
+    });
+    if (currentChatTab === 'groups') renderChatList();
   });
 }
 
-window.filterContacts = function() {
-  const q = document.getElementById('dm-search').value.toLowerCase();
-  const filtered = allUsers.filter(u => (u.nom || '').toLowerCase().includes(q));
-  renderContacts(filtered);
+// ===== CHAT LIST =====
+window.switchChatTab = function(tab, el) {
+  currentChatTab = tab;
+  document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderChatList();
 };
 
-window.openConversation = function(mode, title, el) {
-  currentChatMode = mode;
-  document.querySelectorAll('.contact-item').forEach(d => d.classList.remove('active'));
-  if (el) el.classList.add('active');
-  document.getElementById('chat-current-title').textContent = title;
-  replyTo = null; cancelReply();
-  const headerAvatar = document.getElementById('chat-header-avatar');
-  const reportBtn = document.getElementById('report-user-btn');
-  if (mode === 'public') {
-    headerAvatar.src = "https://ui-avatars.com/api/?name=🌐&background=000&color=00a884";
-    reportBtn.style.display = 'none';
-  } else {
-    const otherUid = mode.split(':')[1];
-    const otherUser = allUsers.find(u => u.id === otherUid);
-    if (otherUser) {
-      headerAvatar.src = otherUser.photo || 'https://ui-avatars.com/api/?name=?';
-      reportBtn.style.display = 'block';
-      reportBtn.dataset.targetUid = otherUid;
-      reportBtn.dataset.targetName = otherUser.nom;
-    }
-  }
-  loadChatMessages();
+window.filterChatList = function() {
+  renderChatList();
 };
 
-function loadChatMessages() {
-  const container = document.getElementById('chat-messages');
+function renderChatList() {
+  const container = document.getElementById('chat-list');
   if (!container) return;
+  const search = (document.getElementById('chat-search-input')?.value || '').toLowerCase();
+  container.innerHTML = '';
+
+  if (currentChatTab === 'public') {
+    container.innerHTML = `
+      <div class="chat-item ${currentChat && currentChat.type === 'public' ? 'active' : ''}" onclick="openPublicChat()">
+        <div class="ci-avatar-wrap">
+          <div class="ci-avatar" style="background:#00a884;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🌐</div>
+          <div class="ci-status-dot online"></div>
+        </div>
+        <div class="ci-body">
+          <div class="ci-top"><div class="ci-name">Canal Public Joy Boy</div><div class="ci-time">now</div></div>
+          <div class="ci-bottom"><div class="ci-preview">Tous les membres connectés</div></div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (currentChatTab === 'private') {
+    const list = allUsers.filter(u => u.id !== currentUser.uid && (!search || (u.nom || '').toLowerCase().includes(search)));
+    if (!list.length) {
+      container.innerHTML = `<div style="padding:2rem;text-align:center;color:#8696a0;font-size:0.85rem;">Aucun contact trouvé</div>`;
+      return;
+    }
+    list.forEach(u => {
+      const isOnline = u.online === true;
+      const banned = u.banned === true;
+      const isActive = currentChat && currentChat.type === 'private' && currentChat.otherUid === u.id;
+      container.innerHTML += `
+        <div class="chat-item ${isActive ? 'active' : ''}" onclick="${banned ? '' : `openPrivateChat('${u.id}')`}" style="${banned ? 'opacity:0.4;cursor:not-allowed;' : ''}">
+          <div class="ci-avatar-wrap">
+            <img class="ci-avatar" src="${u.photo || 'https://ui-avatars.com/api/?name=?'}">
+            <div class="ci-status-dot ${isOnline ? 'online' : 'offline'}"></div>
+          </div>
+          <div class="ci-body">
+            <div class="ci-top">
+              <div class="ci-name">${u.nom}</div>
+              <div class="ci-time">${isOnline ? 'en ligne' : lastSeenText(u.lastSeen)}</div>
+            </div>
+            <div class="ci-bottom">
+              <div class="ci-preview">${banned ? '🚫 Compte suspendu' : 'Message privé'}</div>
+            </div>
+          </div>
+        </div>`;
+    });
+    return;
+  }
+
+  if (currentChatTab === 'groups') {
+    const list = allGroups.filter(g => !search || (g.name || '').toLowerCase().includes(search));
+    if (!list.length) {
+      container.innerHTML = `<div style="padding:2rem;text-align:center;color:#8696a0;font-size:0.85rem;">Aucun groupe. Clique sur 👥 pour en créer un.</div>`;
+      return;
+    }
+    list.forEach(g => {
+      const isActive = currentChat && currentChat.type === 'group' && currentChat.id === g.id;
+      const membersCount = (g.members || []).length;
+      container.innerHTML += `
+        <div class="chat-item ${isActive ? 'active' : ''}" onclick="openGroupChat('${g.id}')">
+          <div class="ci-avatar-wrap">
+            <img class="ci-avatar" src="${g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name || 'G') + '&background=00a884&color=fff'}">
+            <div class="ci-status-dot online"></div>
+          </div>
+          <div class="ci-body">
+            <div class="ci-top"><div class="ci-name">${g.name}</div><div class="ci-time">${membersCount} 👥</div></div>
+            <div class="ci-bottom"><div class="ci-preview">Groupe</div></div>
+          </div>
+        </div>`;
+    });
+    return;
+  }
+}
+
+function lastSeenText(ts) {
+  if (!ts) return "hors ligne";
+  const diff = Date.now() - ts;
+  const min = Math.floor(diff / 60000);
+  if (min < 1) return "à l'instant";
+  if (min < 60) return `vu il y a ${min} min`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `vu il y a ${h}h`;
+  return "hors ligne";
+}
+
+// ===== OPEN CHAT =====
+window.openPublicChat = function() {
+  currentChat = { type: 'public', name: 'Canal Public Joy Boy' };
+  showActiveChat();
+  const avatar = document.getElementById('chat-header-avatar');
+  avatar.src = "https://ui-avatars.com/api/?name=🌐&background=00a884&color=fff";
+  document.getElementById('chat-current-title').textContent = 'Canal Public Joy Boy';
+  const status = document.getElementById('chat-current-status');
+  status.innerHTML = `<span class="dot"></span> ${onlineUsers.size + 1} en ligne`;
+  status.classList.remove('offline');
+  document.getElementById('report-user-btn').style.display = 'none';
+  loadMessages();
+  renderChatList();
+};
+
+window.openPrivateChat = function(uid) {
+  const u = allUsers.find(x => x.id === uid);
+  if (!u) return;
+  currentChat = { type: 'private', otherUid: uid, name: u.nom, otherUser: u };
+  showActiveChat();
+  const avatar = document.getElementById('chat-header-avatar');
+  avatar.src = u.photo || 'https://ui-avatars.com/api/?name=?';
+  document.getElementById('chat-current-title').textContent = u.nom;
+  updateActiveChatStatus();
+  const reportBtn = document.getElementById('report-user-btn');
+  reportBtn.style.display = 'block';
+  reportBtn.dataset.targetUid = uid;
+  reportBtn.dataset.targetName = u.nom;
+  loadMessages();
+  renderChatList();
+};
+
+window.openGroupChat = function(gid) {
+  const g = allGroups.find(x => x.id === gid);
+  if (!g) return;
+  currentChat = { type: 'group', id: gid, name: g.name, members: g.members || [], group: g };
+  showActiveChat();
+  const avatar = document.getElementById('chat-header-avatar');
+  avatar.src = g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name) + '&background=00a884&color=fff';
+  document.getElementById('chat-current-title').textContent = g.name;
+  const status = document.getElementById('chat-current-status');
+  const onlineInGroup = (g.members || []).filter(m => m === currentUser.uid || onlineUsers.has(m)).length;
+  status.innerHTML = `<span class="dot"></span> ${onlineInGroup}/${(g.members||[]).length} en ligne`;
+  status.classList.remove('offline');
+  document.getElementById('report-user-btn').style.display = 'none';
+  loadMessages();
+  renderChatList();
+};
+
+function updateActiveChatStatus() {
+  if (!currentChat || currentChat.type !== 'private') return;
+  const u = allUsers.find(x => x.id === currentChat.otherUid);
+  if (!u) return;
+  const status = document.getElementById('chat-current-status');
+  if (u.online) {
+    status.innerHTML = `<span class="dot"></span> en ligne`;
+    status.classList.remove('offline');
+  } else {
+    status.innerHTML = `<span class="dot"></span> ${lastSeenText(u.lastSeen)}`;
+    status.classList.add('offline');
+  }
+}
+
+function showActiveChat() {
+  document.getElementById('chat-empty-state').style.display = 'none';
+  document.getElementById('chat-active-zone').style.display = 'flex';
+  replyTo = null;
+  document.getElementById('reply-banner').classList.remove('active');
+}
+
+// ===== LOAD MESSAGES =====
+function loadMessages() {
+  const container = document.getElementById('chat-messages');
+  if (!container || !currentChat) return;
   if (chatUnsub) { chatUnsub(); chatUnsub = null; }
   container.innerHTML = '';
-  if (currentChatMode === 'public') {
-    const q = query(collection(db, "messages"), orderBy("time", "asc"));
-    chatUnsub = onSnapshot(q, (snapshot) => renderMessages(snapshot, container));
-  } else {
-    const otherUid = currentChatMode.split(':')[1];
-    const convId = [currentUser.uid, otherUid].sort().join('_');
-    const q = query(collection(db, "dm_" + convId), orderBy("time", "asc"));
-    chatUnsub = onSnapshot(q, (snapshot) => renderMessages(snapshot, container));
-  }
-}
 
-function renderMessages(snapshot, container) {
-  container.innerHTML = '';
-  snapshot.forEach((docSnap) => {
-    const msg = docSnap.data();
-    const isSelf = msg.uid === (currentUser ? currentUser.uid : "");
-    const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    const row = document.createElement('div');
-    row.className = 'msg-row ' + (isSelf ? 'self' : 'other');
-    const avatar = `<img class="m-avatar" src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}" alt="avatar">`;
-    const sender = isSelf ? '' : `<div class="msg-sender">${msg.user}</div>`;
-    const replyQuote = msg.replyTo ? `<div class="msg-reply-quote"><strong>↩ ${msg.replyTo.user}</strong><br>${msg.replyTo.text}</div>` : '';
-    const tick = isSelf ? '<span class="tick">✓✓</span>' : '';
-    const replyBtn = `<button class="msg-reply-btn" onclick="replyToMessage('${docSnap.id}')">↩ Répondre</button>`;
-    row.innerHTML = `${avatar}<div class="msg-col">${sender}<div class="msg-bubble">${replyQuote}${msg.text}</div><div class="msg-info">${timeStr}${tick}</div>${replyBtn}</div>`;
-    row.dataset.msgid = docSnap.id;
-    row.dataset.msgtext = msg.text;
-    row.dataset.msgsender = msg.user;
-    container.appendChild(row);
+  let collPath = '';
+  if (currentChat.type === 'public') collPath = 'messages';
+  else if (currentChat.type === 'private') {
+    const convId = [currentUser.uid, currentChat.otherUid].sort().join('_');
+    collPath = 'dm_' + convId;
+  } else if (currentChat.type === 'group') {
+    collPath = 'group_' + currentChat.id;
+  }
+
+  const q = query(collection(db, collPath), orderBy("time", "asc"));
+  chatUnsub = onSnapshot(q, (snapshot) => {
+    container.innerHTML = '';
+    snapshot.forEach((docSnap) => {
+      const msg = docSnap.data();
+      const isSelf = msg.uid === currentUser.uid;
+      const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      const row = document.createElement('div');
+      row.className = 'msg-row ' + (isSelf ? 'self' : 'other');
+      const avatar = `<img class="m-avatar" src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}" alt="avatar">`;
+      const sender = (isSelf || currentChat.type === 'private') ? '' : `<div class="msg-sender">${msg.user}</div>`;
+      const replyQuote = msg.replyTo ? `<div class="msg-reply-quote"><strong>↩ ${msg.replyTo.user}</strong><br>${msg.replyTo.text}</div>` : '';
+      const tick = isSelf ? '<span class="tick">✓✓</span>' : '';
+      const replyBtn = `<button class="msg-reply-btn" onclick="replyToMessage('${docSnap.id}')">↩ Répondre</button>`;
+      row.innerHTML = `${avatar}<div class="msg-col">${sender}<div class="msg-bubble">${replyQuote}${msg.text}</div><div class="msg-info">${timeStr}${tick}</div>${replyBtn}</div>`;
+      row.dataset.msgid = docSnap.id;
+      row.dataset.msgtext = msg.text;
+      row.dataset.msgsender = msg.user;
+      container.appendChild(row);
+    });
+    container.scrollTop = container.scrollHeight;
   });
-  container.scrollTop = container.scrollHeight;
 }
 
 window.replyToMessage = function(msgId) {
@@ -1097,16 +1194,115 @@ window.replyToMessage = function(msgId) {
 window.cancelReply = function() { replyTo = null; document.getElementById('reply-banner').classList.remove('active'); };
 
 window.sendMessage = async function() {
-  if (!currentUser) return alert("Connecte-toi d'abord pour envoyer un message.");
+  if (!currentUser) return alert("Connecte-toi d'abord.");
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
-  if (!text) return;
-  const payload = { uid: currentUser.uid, user: currentUserData.nom, photo: currentUserData.photo, text: text, time: Date.now(), replyTo: replyTo || null };
-  if (currentChatMode === 'public') { await addDoc(collection(db, "messages"), payload); }
-  else { const otherUid = currentChatMode.split(':')[1]; const convId = [currentUser.uid, otherUid].sort().join('_'); await addDoc(collection(db, "dm_" + convId), payload); }
+  if (!text || !currentChat) return;
+
+  const payload = {
+    uid: currentUser.uid,
+    user: currentUserData.nom,
+    photo: currentUserData.photo,
+    text: text,
+    time: Date.now(),
+    replyTo: replyTo || null
+  };
+
+  let collPath = '';
+  if (currentChat.type === 'public') collPath = 'messages';
+  else if (currentChat.type === 'private') {
+    const convId = [currentUser.uid, currentChat.otherUid].sort().join('_');
+    collPath = 'dm_' + convId;
+  } else if (currentChat.type === 'group') {
+    collPath = 'group_' + currentChat.id;
+  }
+
+  await addDoc(collection(db, collPath), payload);
   input.value = '';
   cancelReply();
 };
+
+// ===== GROUPE =====
+window.openGroupModal = function() {
+  document.getElementById('group-name-input').value = '';
+  renderMemberSelectList();
+  document.getElementById('group-modal').style.display = 'flex';
+};
+window.closeGroupModal = function() {
+  document.getElementById('group-modal').style.display = 'none';
+};
+
+let selectedMembers = new Set();
+function renderMemberSelectList() {
+  selectedMembers = new Set();
+  const list = document.getElementById('group-member-list');
+  list.innerHTML = '';
+  const others = allUsers.filter(u => u.id !== currentUser.uid && u.banned !== true);
+  if (!others.length) {
+    list.innerHTML = `<p style="padding:15px;text-align:center;color:#8696a0;font-size:0.8rem;">Aucun contact disponible</p>`;
+    return;
+  }
+  others.forEach(u => {
+    const isOnline = u.online === true;
+    list.innerHTML += `
+      <div class="member-select-item" data-uid="${u.id}" onclick="toggleMemberSelect('${u.id}', this)">
+        <img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}">
+        <div class="name">${u.nom} ${isOnline ? '<span style="color:#06cf9c;font-size:0.7rem;">●</span>' : ''}</div>
+        <div class="check" id="check-${u.id}">○</div>
+      </div>`;
+  });
+}
+
+window.toggleMemberSelect = function(uid, el) {
+  if (selectedMembers.has(uid)) {
+    selectedMembers.delete(uid);
+    el.classList.remove('selected');
+    document.getElementById('check-' + uid).textContent = '○';
+  } else {
+    selectedMembers.add(uid);
+    el.classList.add('selected');
+    document.getElementById('check-' + uid).textContent = '✓';
+  }
+};
+
+window.createGroup = async function() {
+  const name = document.getElementById('group-name-input').value.trim();
+  if (!name) return alert("Nom du groupe obligatoire");
+  if (selectedMembers.size === 0) return alert("Sélectionne au moins 1 membre");
+  const members = [currentUser.uid, ...Array.from(selectedMembers)];
+  try {
+    const groupRef = await addDoc(collection(db, "groups"), {
+      name: name,
+      members: members,
+      createdBy: currentUser.uid,
+      createdByName: currentUserData.nom,
+      createdAt: Date.now()
+    });
+    // Créer la collection de messages
+    await addDoc(collection(db, "group_" + groupRef.id), {
+      uid: "system",
+      user: "Système",
+      photo: "https://ui-avatars.com/api/?name=S&background=00a884&color=fff",
+      text: `📢 ${currentUserData.nom} a créé le groupe "${name}"`,
+      time: Date.now(),
+      replyTo: null
+    });
+    alert(`✅ Groupe "${name}" créé avec ${members.length} membres`);
+    closeGroupModal();
+    // Ouvrir le groupe
+    setTimeout(() => {
+      switchChatTab('groups', document.querySelector('.chat-tab[data-tab="groups"]'));
+      openGroupChat(groupRef.id);
+    }, 300);
+  } catch(e) {
+    console.error(e);
+    alert("Erreur lors de la création du groupe");
+  }
+};
+
+document.getElementById('group-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeGroupModal();
+});
 
 // ===== SIGNALEMENT =====
 window.openReportModal = function() {
@@ -1193,7 +1389,8 @@ window.showAdminTab = async function(tab) {
       const banEnd = u.banEnd || 0;
       const remaining = banEnd - Date.now();
       const banRemainingH = remaining > 0 ? Math.ceil(remaining / 3600000) : 0;
-      return `<div class="admin-user-item" style="border-left:3px solid ${banned ? 'var(--neon-red)' : 'var(--neon-green)'};padding-left:10px;margin-bottom:8px;"><img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}"><div style="flex:1;overflow:hidden;"><strong style="color:#fff;">${u.nom}</strong>${banned ? `<span style="color:var(--neon-red);font-size:0.65rem;margin-left:5px;">🚫 SUSPENDU ${banRemainingH}h</span>` : ''}<br><small style="color:var(--text-muted);">${u.email}</small><br><small style="color:var(--neon-gold);font-size:0.7rem;">⭐ ${u.stars || 0} étoiles</small><br><small style="color:#555;font-size:0.65rem;">📅 ${dateStr}</small>${banned ? `<br><button onclick="unbanUser('${u.id}')" style="margin-top:6px;padding:5px 10px;background:rgba(0,255,65,0.15);border:1px solid var(--neon-green);color:var(--neon-green);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;cursor:pointer;">✅ RÉOUVRIR</button>` : `<br><button onclick="banUser('${u.id}','${u.nom.replace(/'/g,'&#39;')}')" style="margin-top:6px;padding:5px 10px;background:rgba(255,0,60,0.15);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;cursor:pointer;">🚫 FERMER (3h)</button>`}</div></div>`;
+      const isOnline = u.online === true;
+      return `<div class="admin-user-item" style="border-left:3px solid ${banned ? 'var(--neon-red)' : (isOnline ? 'var(--neon-green)' : '#555')};padding-left:10px;margin-bottom:8px;"><img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}"><div style="flex:1;overflow:hidden;"><strong style="color:#fff;">${u.nom}</strong>${banned ? `<span style="color:var(--neon-red);font-size:0.65rem;margin-left:5px;">🚫 SUSPENDU ${banRemainingH}h</span>` : (isOnline ? `<span style="color:var(--neon-green);font-size:0.65rem;margin-left:5px;">● en ligne</span>` : '')}<br><small style="color:var(--text-muted);">${u.email}</small><br><small style="color:var(--neon-gold);font-size:0.7rem;">⭐ ${u.stars || 0} étoiles</small><br><small style="color:#555;font-size:0.65rem;">📅 ${dateStr}</small>${banned ? `<br><button onclick="unbanUser('${u.id}')" style="margin-top:6px;padding:5px 10px;background:rgba(0,255,65,0.15);border:1px solid var(--neon-green);color:var(--neon-green);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;cursor:pointer;">✅ RÉOUVRIR</button>` : `<br><button onclick="banUser('${u.id}','${u.nom.replace(/'/g,'&#39;')}')" style="margin-top:6px;padding:5px 10px;background:rgba(255,0,60,0.15);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;cursor:pointer;">🚫 FERMER (3h)</button>`}</div></div>`;
     }).join('');
   }
   else if (tab === 'logs') {
@@ -1274,7 +1471,10 @@ window.switchPage = function(pageId, element) {
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
   playMusicFor(pageId);
-  if (pageId === 'chat' && currentUser) { loadChatMessages(); loadAllUsersForDM(); }
+  if (pageId === 'chat' && currentUser) {
+    if (currentChatTab === 'public') openPublicChat();
+    else renderChatList();
+  }
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
 
