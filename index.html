@@ -78,7 +78,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 @keyframes textShine { to { background-position: 200% center; } }
 .page-header p { color: #b0b8d0; font-size: 1.05rem; font-weight: 400; letter-spacing: 1px; text-shadow: 0 0 10px rgba(255,255,255,0.1); }
 
-/* ===== GRILLE 2x2 ACCUEIL ===== */
 .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
 @media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
 .dash-card { height: 180px; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1.5px solid transparent; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
@@ -107,105 +106,29 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
 .dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 
-/* ===== CARTE CHAT AVEC APERÇU ===== */
 .card-chat-preview {
   background: linear-gradient(135deg, rgba(11,20,26,0.95), rgba(31,44,51,0.95));
   border: 1.5px solid rgba(0,212,255,0.5);
-  border-radius: 14px;
-  padding: 1rem;
-  cursor: pointer;
-  transition: all 0.3s;
+  border-radius: 14px; padding: 1rem;
+  cursor: pointer; transition: all 0.3s;
   box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-  grid-column: 1 / -1;
-  backdrop-filter: blur(20px);
+  grid-column: 1 / -1; backdrop-filter: blur(20px);
 }
-.card-chat-preview:hover {
-  border-color: var(--neon-blue);
-  box-shadow: 0 0 30px rgba(0,212,255,0.5);
-  transform: translateY(-3px);
-}
-.card-chat-preview .cp-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.card-chat-preview .cp-icon {
-  width: 40px; height: 40px;
-  background: #00a884; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.2rem;
-}
-.card-chat-preview .cp-title {
-  font-family: 'Space Mono', monospace;
-  color: var(--neon-blue);
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-.card-chat-preview .cp-sub {
-  font-size: 0.7rem;
-  color: #8696a0;
-}
-.card-chat-preview .cp-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.card-chat-preview .cp-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0.5rem 0.7rem;
-  background: rgba(0,0,0,0.35);
-  border-radius: 8px;
-  transition: all 0.2s;
-}
-.card-chat-preview .cp-line:hover {
-  background: rgba(0,212,255,0.1);
-}
-.card-chat-preview .cp-line-avatar {
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid #00a884;
-  flex-shrink: 0;
-}
-.card-chat-preview .cp-line-body {
-  flex: 1; min-width: 0;
-}
-.card-chat-preview .cp-line-name {
-  font-size: 0.82rem;
-  color: #e9edef;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.card-chat-preview .cp-line-name .dot-online {
-  width: 8px; height: 8px;
-  background: #06cf9c;
-  border-radius: 50%;
-  box-shadow: 0 0 6px #06cf9c;
-}
-.card-chat-preview .cp-line-name .dot-offline {
-  width: 8px; height: 8px;
-  background: #555;
-  border-radius: 50%;
-}
-.card-chat-preview .cp-line-preview {
-  font-size: 0.72rem;
-  color: #8696a0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.card-chat-preview .cp-line-time {
-  font-size: 0.65rem;
-  color: #8696a0;
-  flex-shrink: 0;
-}
+.card-chat-preview:hover { border-color: var(--neon-blue); box-shadow: 0 0 30px rgba(0,212,255,0.5); transform: translateY(-3px); }
+.card-chat-preview .cp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.card-chat-preview .cp-icon { width: 40px; height: 40px; background: #00a884; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.card-chat-preview .cp-title { font-family: 'Space Mono', monospace; color: var(--neon-blue); font-size: 0.95rem; font-weight: 700; }
+.card-chat-preview .cp-sub { font-size: 0.7rem; color: #8696a0; }
+.card-chat-preview .cp-lines { display: flex; flex-direction: column; gap: 0.5rem; }
+.card-chat-preview .cp-line { display: flex; align-items: center; gap: 10px; padding: 0.5rem 0.7rem; background: rgba(0,0,0,0.35); border-radius: 8px; transition: all 0.2s; }
+.card-chat-preview .cp-line:hover { background: rgba(0,212,255,0.1); }
+.card-chat-preview .cp-line-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid #00a884; flex-shrink: 0; }
+.card-chat-preview .cp-line-body { flex: 1; min-width: 0; }
+.card-chat-preview .cp-line-name { font-size: 0.82rem; color: #e9edef; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.card-chat-preview .cp-line-name .dot-online { width: 8px; height: 8px; background: #06cf9c; border-radius: 50%; box-shadow: 0 0 6px #06cf9c; }
+.card-chat-preview .cp-line-name .dot-offline { width: 8px; height: 8px; background: #555; border-radius: 50%; }
+.card-chat-preview .cp-line-preview { font-size: 0.72rem; color: #8696a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-chat-preview .cp-line-time { font-size: 0.65rem; color: #8696a0; flex-shrink: 0; }
 
 .creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
 .creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
@@ -281,96 +204,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .anim-float { animation: aFloat 4s ease-in-out infinite; }
 @keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
 
-/* ===== CHAT STYLE WHATSAPP ===== */
-.chat-wrapper { display: grid; grid-template-columns: 320px 1fr; gap: 0; height: calc(100vh - 220px); background: #0b141a; border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
-@media (max-width: 900px) { .chat-wrapper { grid-template-columns: 1fr; height: auto; } }
-.chat-sidebar { background: #111b21; border-right: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; overflow: hidden; }
-.chat-sidebar-header { padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
-.chat-sidebar-header h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: #e9edef; font-weight: 700; }
-.chat-sidebar-tabs { display: flex; background: #111b21; border-bottom: 1px solid rgba(255,255,255,0.05); }
-.chat-tab { flex: 1; padding: 0.7rem 0.4rem; text-align: center; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; color: #8696a0; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
-.chat-tab:hover { color: #e9edef; background: rgba(255,255,255,0.03); }
-.chat-tab.active { color: #00a884; border-bottom-color: #00a884; }
-.chat-search { padding: 0.6rem 1rem; background: #111b21; }
-.chat-search input { width: 100%; padding: 0.55rem 0.9rem; background: #202c33; border: none; border-radius: 8px; color: #e9edef; font-family: 'Outfit', sans-serif; font-size: 0.85rem; outline: none; }
-.chat-list { flex: 1; overflow-y: auto; }
-.chat-item { display: flex; align-items: center; gap: 12px; padding: 0.75rem 1rem; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.03); transition: background 0.15s; }
-.chat-item:hover { background: #202c33; }
-.chat-item.active { background: #2a3942; }
-.chat-item .ci-avatar-wrap { position: relative; flex-shrink: 0; }
-.chat-item .ci-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-.chat-item .ci-status-dot { position: absolute; bottom: 0; right: 0; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #111b21; }
-.ci-status-dot.online { background: #06cf9c; box-shadow: 0 0 8px #06cf9c; }
-.ci-status-dot.offline { background: #555; }
-.chat-item .ci-body { flex: 1; min-width: 0; }
-.chat-item .ci-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
-.chat-item .ci-name { font-weight: 700; color: #e9edef; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chat-item .ci-time { font-size: 0.68rem; color: #8696a0; flex-shrink: 0; margin-left: 6px; }
-.chat-item .ci-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.chat-item .ci-preview { font-size: 0.78rem; color: #8696a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chat-item .ci-unread { background: #00a884; color: #fff; font-size: 0.65rem; font-weight: 800; min-width: 18px; text-align: center; padding: 2px 6px; border-radius: 10px; }
-
-.chat-main { display: flex; flex-direction: column; overflow: hidden; background: #0b141a; }
-.chat-header { padding: 0.7rem 1rem; display: flex; justify-content: space-between; align-items: center; background: #1f2c33; flex-shrink: 0; }
-.chat-header .ch-left { display: flex; align-items: center; gap: 10px; }
-.chat-header .ch-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-.chat-header .ch-name { font-weight: 700; color: #e9edef; font-size: 0.95rem; }
-.chat-header .ch-status { font-size: 0.72rem; color: #06cf9c; display: flex; align-items: center; gap: 5px; }
-.chat-header .ch-status.offline { color: #8696a0; }
-.chat-header .ch-status .dot { width: 8px; height: 8px; border-radius: 50%; background: #06cf9c; }
-.chat-header .ch-status.offline .dot { background: #555; }
-.chat-header .ch-actions { display: flex; gap: 8px; }
-.chat-header .ch-btn { padding: 0.45rem 0.8rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #aebac1; border-radius: 8px; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-.chat-header .ch-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-.chat-header .ch-btn.report { background: rgba(255,0,60,0.12); border-color: rgba(255,0,60,0.4); color: var(--neon-red); }
-
-.chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; background: #0b141a; }
-.msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 80%; }
-.msg-row.self { align-self: flex-end; flex-direction: row-reverse; }
-.msg-row.other { align-self: flex-start; }
-.msg-row .m-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-.msg-col { display: flex; flex-direction: column; }
-.msg-row.self .msg-col { align-items: flex-end; }
-.msg-row.other .msg-col { align-items: flex-start; }
-.msg-sender { font-size: 0.68rem; color: #53bdeb; font-weight: 700; margin-bottom: 2px; }
-.msg-bubble { padding: 0.55rem 0.85rem 0.4rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.35; color: #e9edef; word-wrap: break-word; }
-.msg-row.self .msg-bubble { background: #005c4b; border-top-right-radius: 2px; }
-.msg-row.other .msg-bubble { background: #1f2c33; border-top-left-radius: 2px; }
-.msg-reply-quote { background: rgba(0,0,0,0.35); border-left: 3px solid #53bdeb; padding: 4px 8px; border-radius: 5px; font-size: 0.72rem; color: #aebac1; margin-bottom: 4px; }
-.msg-reply-quote strong { color: #53bdeb; }
-.msg-info { font-size: 0.62rem; color: #8696a0; margin-top: 0.2rem; display: flex; align-items: center; gap: 5px; }
-.msg-row.self .msg-info { justify-content: flex-end; }
-.msg-info .tick { color: #53bdeb; margin-left: 3px; }
-.msg-reply-btn { font-size: 0.65rem; color: #8696a0; cursor: pointer; margin-top: 3px; background: none; border: none; padding: 0; display: none; }
-.msg-row:hover .msg-reply-btn { display: inline-block; }
-.msg-reply-btn:hover { color: #53bdeb; text-decoration: underline; }
-
-.reply-banner { display: none; padding: 6px 12px; background: #202c33; border-left: 3px solid #00a884; font-size: 0.75rem; color: #aebac1; justify-content: space-between; align-items: center; }
-.reply-banner.active { display: flex; }
-.reply-banner .close-reply { cursor: pointer; color: #ff5b5b; font-weight: 700; }
-
-.chat-input-area { padding: 0.7rem 0.9rem; display: flex; gap: 0.5rem; background: #1f2c33; align-items: center; }
-.chat-input-area input[type="text"] { flex: 1; padding: 0.7rem 1rem; border-radius: 24px; background: #2a3942; border: none; color: #e9edef; font-family: 'Outfit', sans-serif; font-size: 0.92rem; outline: none; }
-.chat-input-area button.send { padding: 0.7rem; border-radius: 50%; width: 44px; height: 44px; background: #00a884; border: none; color: white; font-size: 1.1rem; cursor: pointer; }
-.chat-input-area button.send:hover { background: #06cf9c; }
-
-.chat-empty { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: #8696a0; text-align: center; padding: 2rem; }
-.chat-empty .icon { font-size: 3rem; opacity: 0.4; }
-.chat-empty p { font-size: 0.85rem; max-width: 240px; line-height: 1.5; }
-
-.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(15px); z-index: 1005; display: flex; align-items: center; justify-content: center; }
-.modal-box { background: linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border: 1px solid var(--neon-blue); border-radius: 20px; padding: 1.8rem; width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto; box-shadow: 0 0 60px rgba(0,212,255,0.25); }
-.modal-box h3 { color: var(--neon-blue); font-family: 'Space Mono', monospace; margin-bottom: 1rem; text-align: center; }
-.modal-box label { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-family: 'Space Mono', monospace; }
-.modal-box input[type="text"] { width: 100%; padding: 0.85rem; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.9rem; outline: none; margin-bottom: 1rem; }
-.member-select-list { max-height: 280px; overflow-y: auto; background: #111b21; border: 1px solid var(--glass-border); border-radius: 10px; padding: 8px; margin-bottom: 1rem; }
-.member-select-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: background 0.15s; }
-.member-select-item:hover { background: #202c33; }
-.member-select-item.selected { background: rgba(0,168,132,0.2); border: 1px solid #00a884; }
-.member-select-item img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
-.member-select-item .name { font-size: 0.85rem; color: #e9edef; font-weight: 600; flex: 1; }
-.member-select-item .check { color: #00a884; font-size: 1rem; }
-
 .purge-hero { text-align: center; padding: 3rem 2rem; }
 .purge-hero h2 { font-size: 2.2rem; color: var(--neon-purple); font-family: 'Space Mono', monospace; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(176, 0, 255, 0.5); }
 .purge-hero p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
@@ -420,35 +253,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
     <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="saveProfileName()">💾 ENREGISTRER</button>
     <button class="btn" style="width:100%;" onclick="closeProfileModal()">✕ FERMER</button>
     <p id="profile-modal-status" style="font-size:0.75rem; color:var(--text-muted); margin-top:10px;"></p>
-  </div>
-</div>
-
-<div id="report-modal" style="display:none;position:fixed;inset:0;z-index:1002;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);align-items:center;justify-content:center;">
-  <div style="background:linear-gradient(180deg,rgba(10,15,25,0.98),rgba(3,3,6,0.99));border:1px solid var(--neon-red);border-radius:20px;padding:2rem;width:90%;max-width:420px;box-shadow:0 0 60px rgba(255,0,60,0.25);">
-    <h3 style="color:var(--neon-red);font-family:'Space Mono',monospace;margin-bottom:1rem;text-align:center;">🚩 SIGNALER UN COMPTE</h3>
-    <p id="report-target-name" style="color:#fff;font-family:'Space Mono',monospace;font-size:0.85rem;text-align:center;margin-bottom:1rem;"></p>
-    <select id="report-reason" style="width:100%;padding:0.9rem;border-radius:10px;background:rgba(0,0,0,0.6);border:1px solid var(--glass-border);color:#fff;font-family:'Outfit',sans-serif;font-size:0.9rem;margin-bottom:10px;outline:none;">
-      <option value="Spam">📛 Spam</option>
-      <option value="Harcèlement">😡 Harcèlement</option>
-      <option value="Contenu inapproprié">⚠️ Contenu inapproprié</option>
-      <option value="Arnaque">💸 Arnaque</option>
-      <option value="Autre">❓ Autre</option>
-    </select>
-    <textarea id="report-details" placeholder="Détails (optionnel)..." rows="3" style="width:100%;padding:0.9rem;border-radius:10px;background:rgba(0,0,0,0.6);border:1px solid var(--glass-border);color:#fff;font-family:'Outfit',sans-serif;font-size:0.85rem;margin-bottom:10px;outline:none;resize:vertical;"></textarea>
-    <button class="btn btn-danger" style="width:100%;margin-bottom:10px;" onclick="submitReport()">📨 ENVOYER LE SIGNALEMENT</button>
-    <button class="btn" style="width:100%;" onclick="closeReportModal()">✕ ANNULER</button>
-  </div>
-</div>
-
-<div id="group-modal" class="modal-overlay" style="display:none;">
-  <div class="modal-box">
-    <h3>👥 NOUVEAU GROUPE</h3>
-    <label>Nom du groupe</label>
-    <input type="text" id="group-name-input" placeholder="Ex: Les Guerriers">
-    <label>Ajouter des membres</label>
-    <div class="member-select-list" id="group-member-list"></div>
-    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="createGroup()">✅ CRÉER LE GROUPE</button>
-    <button class="btn" style="width:100%;" onclick="closeGroupModal()">✕ ANNULER</button>
   </div>
 </div>
 
@@ -504,7 +308,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <div class="menu-item active" onclick="switchPage('home', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Tableau de bord</span></div>
         <div class="menu-item" onclick="switchPage('generator', this)"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>Générateur</span><div class="badge">LOCK</div></div>
         <div class="menu-item" onclick="switchPage('unban', this)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span>Script Unban</span><div class="badge" style="color:var(--neon-gold); border-color:var(--neon-gold);">NEW</div></div>
-        <div class="menu-item" onclick="switchPage('chat', this)"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Discussion</span><div class="badge" style="color:var(--neon-blue); border-color:var(--neon-blue);">LIVE</div></div>
+        <div class="menu-item" onclick="window.location.href='discussions/index.html'"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Discussion</span><div class="badge" style="color:var(--neon-blue); border-color:var(--neon-blue);">LIVE</div></div>
       </div>
     </div>
     <div class="menu-section">
@@ -528,7 +332,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
   </aside>
 
   <main class="main-content">
-
     <div id="page-home" class="page active">
       <div class="page-header">
         <h1>SYSTÈME UNIVERS</h1>
@@ -542,27 +345,12 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
         <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
           <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
         </div>
+        <div class="dash-card card-chat" onclick="window.location.href='discussions/index.html'">
+          <div class="content"><h3>> LIVE CHAT</h3><p>Ouvrir la messagerie WhatsApp.</p></div>
+        </div>
         <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
           <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
         </div>
-        <div class="dash-card card-chat" onclick="switchPage('writer', document.querySelectorAll('.menu-item')[4])">
-          <div class="content"><h3>> CRYPTAGE</h3><p>13 polices stylées.</p></div>
-        </div>
-
-        <!-- CARTE CHAT AVEC APERÇU EN TEMPS RÉEL -->
-        <div class="card-chat-preview" onclick="switchPage('chat', document.querySelectorAll('.menu-item')[3])">
-          <div class="cp-header">
-            <div class="cp-icon">💬</div>
-            <div>
-              <div class="cp-title">LIVE CHAT</div>
-              <div class="cp-sub">Discussions en temps réel</div>
-            </div>
-          </div>
-          <div class="cp-lines" id="home-chat-preview">
-            <div style="text-align:center;color:#8696a0;padding:1rem;font-size:0.8rem;">Chargement des discussions...</div>
-          </div>
-        </div>
-
         <div class="dash-card card-unban full-width" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
           <div class="content"><h3>> GÉNÉRATEUR SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
         </div>
@@ -658,61 +446,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           <div class="output-actions">
             <button class="btn" style="flex: 1;" onclick="copyUnbanOutput()">📋 COPIER</button>
             <button class="btn" style="flex: 1;" onclick="sendUnbanWhatsApp()">💬 ENVOYER</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="page-chat" class="page">
-      <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
-      </button>
-      <div class="page-header"><h1>Discussion Live</h1><p>Messagerie temps réel · Public · Privé · Groupes</p></div>
-
-      <div class="chat-wrapper">
-        <div class="chat-sidebar">
-          <div class="chat-sidebar-header">
-            <h3>Discussions</h3>
-            <button onclick="openGroupModal()" style="background:#00a884;border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;" title="Nouveau groupe">👥</button>
-          </div>
-          <div class="chat-sidebar-tabs">
-            <div class="chat-tab active" data-tab="public" onclick="switchChatTab('public', this)">🌐 Public</div>
-            <div class="chat-tab" data-tab="private" onclick="switchChatTab('private', this)">🔒 Privés</div>
-            <div class="chat-tab" data-tab="groups" onclick="switchChatTab('groups', this)">👥 Groupes</div>
-          </div>
-          <div class="chat-search">
-            <input type="text" id="chat-search-input" placeholder="🔎 Rechercher..." onkeyup="filterChatList()">
-          </div>
-          <div class="chat-list" id="chat-list"></div>
-        </div>
-
-        <div class="chat-main" id="chat-main">
-          <div class="chat-empty" id="chat-empty-state">
-            <div class="icon">💬</div>
-            <p>Sélectionne une discussion à gauche pour commencer à discuter.</p>
-          </div>
-          <div id="chat-active-zone" style="display:none; flex-direction:column; height:100%;">
-            <div class="chat-header">
-              <div class="ch-left">
-                <img id="chat-header-avatar" class="ch-avatar" src="https://ui-avatars.com/api/?name=?" alt="">
-                <div>
-                  <div class="ch-name" id="chat-current-title">-</div>
-                  <div class="ch-status" id="chat-current-status"><span class="dot"></span> en ligne</div>
-                </div>
-              </div>
-              <div class="ch-actions">
-                <button id="report-user-btn" class="ch-btn report" onclick="openReportModal()" style="display:none;">🚩 Signaler</button>
-              </div>
-            </div>
-            <div class="reply-banner" id="reply-banner">
-              <span id="reply-banner-text"></span>
-              <span class="close-reply" onclick="cancelReply()">✕</span>
-            </div>
-            <div class="chat-messages" id="chat-messages"></div>
-            <div class="chat-input-area">
-              <input type="text" id="chat-input" placeholder="Écrire un message..." onkeypress="if(event.key==='Enter') sendMessage()">
-              <button class="send" onclick="sendMessage()">➤</button>
-            </div>
           </div>
         </div>
       </div>
@@ -821,13 +554,6 @@ let currentUser = null;
 let currentUserData = null;
 let allUsers = [];
 let allGroups = [];
-let onlineUsers = new Set();
-let currentChatTab = 'public';
-let currentChat = null;
-let replyTo = null;
-let chatUnsub = null;
-let allUsersUnsub = null;
-let groupsUnsub = null;
 
 // ===== AUTH =====
 let isSignup = false;
@@ -868,7 +594,7 @@ window.handleAuth = async function() {
 async function setOnlineStatus(status) {
   if (!currentUser) return;
   try { await updateDoc(doc(db, "users", currentUser.uid), { online: status, lastSeen: Date.now() }); }
-  catch(e) { console.log("presence err:", e); }
+  catch(e) {}
 }
 
 // ===== QUOTA =====
@@ -964,9 +690,7 @@ onAuthStateChanged(auth, async (user) => {
     }
     const isBanned = await checkIfBanned();
     if (isBanned) return;
-
     await setOnlineStatus(true);
-
     window.addEventListener('beforeunload', () => {
       updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
     });
@@ -974,9 +698,21 @@ onAuthStateChanged(auth, async (user) => {
       if (document.hidden) setOnlineStatus(false);
       else setOnlineStatus(true);
     });
-
     await checkAndUpdateDailyQuota();
-    startRealtimeListeners();
+    // Listeners pour l'aperçu accueil
+    onSnapshot(collection(db, "users"), (snap) => {
+      allUsers = [];
+      snap.forEach(d => allUsers.push({ id: d.id, ...d.data() }));
+      updateHomeChatPreview();
+    });
+    onSnapshot(collection(db, "groups"), (snap) => {
+      allGroups = [];
+      snap.forEach(d => {
+        const g = { id: d.id, ...d.data() };
+        if (g.members && g.members.includes(currentUser.uid)) allGroups.push(g);
+      });
+      updateHomeChatPreview();
+    });
     updateHomeChatPreview();
   } else {
     currentUser = null;
@@ -1054,381 +790,39 @@ window.saveProfileName = async function() {
 };
 document.getElementById('profile-modal').addEventListener('click', function(e) { if (e.target === this) closeProfileModal(); });
 
-// ===== REALTIME LISTENERS =====
-function startRealtimeListeners() {
-  if (allUsersUnsub) allUsersUnsub();
-  allUsersUnsub = onSnapshot(collection(db, "users"), (snap) => {
-    allUsers = [];
-    onlineUsers = new Set();
-    snap.forEach(d => {
-      const u = { id: d.id, ...d.data() };
-      allUsers.push(u);
-      if (u.online === true && d.id !== currentUser.uid) onlineUsers.add(d.id);
-    });
-    if (currentChatTab === 'private' || currentChatTab === 'groups') renderChatList();
-    if (currentChat && currentChat.type === 'private') updateActiveChatStatus();
-  });
-
-  if (groupsUnsub) groupsUnsub();
-  groupsUnsub = onSnapshot(collection(db, "groups"), (snap) => {
-    allGroups = [];
-    snap.forEach(d => {
-      const g = { id: d.id, ...d.data() };
-      if (g.members && g.members.includes(currentUser.uid)) allGroups.push(g);
-    });
-    if (currentChatTab === 'groups') renderChatList();
-  });
-
-  setTimeout(updateHomeChatPreview, 1500);
-}
-
-// ===== CHAT LIST =====
-window.switchChatTab = function(tab, el) {
-  currentChatTab = tab;
-  document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  renderChatList();
-};
-
-window.filterChatList = function() { renderChatList(); };
-
-function renderChatList() {
-  const container = document.getElementById('chat-list');
+// ===== APERÇU CHAT SUR L'ACCUEIL =====
+async function updateHomeChatPreview() {
+  if (!currentUser) return;
+  // L'aperçu est maintenant simplifié : on affiche juste les contacts et groupes
+  // L'utilisateur clique pour ouvrir l'app WhatsApp complète
+  const container = document.getElementById('home-chat-preview');
   if (!container) return;
-  const search = (document.getElementById('chat-search-input')?.value || '').toLowerCase();
-  container.innerHTML = '';
 
-  if (currentChatTab === 'public') {
-    container.innerHTML = `
-      <div class="chat-item ${currentChat && currentChat.type === 'public' ? 'active' : ''}" onclick="openPublicChat()">
-        <div class="ci-avatar-wrap">
-          <div class="ci-avatar" style="background:#00a884;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🌐</div>
-          <div class="ci-status-dot online"></div>
-        </div>
-        <div class="ci-body">
-          <div class="ci-top"><div class="ci-name">Canal Public Joy Boy</div><div class="ci-time">now</div></div>
-          <div class="ci-bottom"><div class="ci-preview">Tous les membres connectés</div></div>
-        </div>
-      </div>`;
-    return;
-  }
+  const onlineCount = allUsers.filter(u => u.online && u.id !== currentUser.uid).length;
+  const groupsCount = allGroups.length;
 
-  if (currentChatTab === 'private') {
-    const list = allUsers.filter(u => u.id !== currentUser.uid && (!search || (u.nom || '').toLowerCase().includes(search)));
-    if (!list.length) {
-      container.innerHTML = `<div style="padding:2rem;text-align:center;color:#8696a0;font-size:0.85rem;">Aucun contact trouvé</div>`;
-      return;
-    }
-    list.forEach(u => {
-      const isOnline = u.online === true;
-      const banned = u.banned === true;
-      const isActive = currentChat && currentChat.type === 'private' && currentChat.otherUid === u.id;
-      container.innerHTML += `
-        <div class="chat-item ${isActive ? 'active' : ''}" onclick="${banned ? '' : `openPrivateChat('${u.id}')`}" style="${banned ? 'opacity:0.4;cursor:not-allowed;' : ''}">
-          <div class="ci-avatar-wrap">
-            <img class="ci-avatar" src="${u.photo || 'https://ui-avatars.com/api/?name=?'}">
-            <div class="ci-status-dot ${isOnline ? 'online' : 'offline'}"></div>
-          </div>
-          <div class="ci-body">
-            <div class="ci-top">
-              <div class="ci-name">${u.nom}</div>
-              <div class="ci-time">${isOnline ? 'en ligne' : lastSeenText(u.lastSeen)}</div>
-            </div>
-            <div class="ci-bottom">
-              <div class="ci-preview">${banned ? '🚫 Compte suspendu' : 'Message privé'}</div>
-            </div>
-          </div>
-        </div>`;
-    });
-    return;
-  }
-
-  if (currentChatTab === 'groups') {
-    const list = allGroups.filter(g => !search || (g.name || '').toLowerCase().includes(search));
-    if (!list.length) {
-      container.innerHTML = `<div style="padding:2rem;text-align:center;color:#8696a0;font-size:0.85rem;">Aucun groupe. Clique sur 👥 pour en créer un.</div>`;
-      return;
-    }
-    list.forEach(g => {
-      const isActive = currentChat && currentChat.type === 'group' && currentChat.id === g.id;
-      const membersCount = (g.members || []).length;
-      container.innerHTML += `
-        <div class="chat-item ${isActive ? 'active' : ''}" onclick="openGroupChat('${g.id}')">
-          <div class="ci-avatar-wrap">
-            <img class="ci-avatar" src="${g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name || 'G') + '&background=00a884&color=fff'}">
-            <div class="ci-status-dot online"></div>
-          </div>
-          <div class="ci-body">
-            <div class="ci-top"><div class="ci-name">${g.name}</div><div class="ci-time">${membersCount} 👥</div></div>
-            <div class="ci-bottom"><div class="ci-preview">Groupe</div></div>
-          </div>
-        </div>`;
-    });
-    return;
-  }
+  container.innerHTML = `
+    <div class="cp-line" onclick="event.stopPropagation(); window.location.href='discussions/index.html';">
+      <div style="width:28px;height:28px;background:#00a884;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">🌐</div>
+      <div class="cp-line-body">
+        <div class="cp-line-name">Canal Public <span class="dot-online"></span></div>
+        <div class="cp-line-preview">${onlineCount} membre${onlineCount > 1 ? 's' : ''} en ligne</div>
+      </div>
+      <div class="cp-line-time">→</div>
+    </div>
+    <div class="cp-line" onclick="event.stopPropagation(); window.location.href='discussions/index.html';">
+      <div style="width:28px;height:28px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">👥</div>
+      <div class="cp-line-body">
+        <div class="cp-line-name">Groupes</div>
+        <div class="cp-line-preview">${groupsCount} groupe${groupsCount > 1 ? 's' : ''} actif${groupsCount > 1 ? 's' : ''}</div>
+      </div>
+      <div class="cp-line-time">→</div>
+    </div>
+    <div style="text-align:center;padding:0.6rem;font-size:0.72rem;color:#00a884;font-weight:600;">
+      💬 Cliquer pour ouvrir WhatsApp →
+    </div>
+  `;
 }
-
-function lastSeenText(ts) {
-  if (!ts) return "hors ligne";
-  const diff = Date.now() - ts;
-  const min = Math.floor(diff / 60000);
-  if (min < 1) return "à l'instant";
-  if (min < 60) return `vu il y a ${min} min`;
-  const h = Math.floor(min / 60);
-  if (h < 24) return `vu il y a ${h}h`;
-  return "hors ligne";
-}
-
-// ===== OPEN CHAT =====
-window.openPublicChat = function() {
-  currentChat = { type: 'public', name: 'Canal Public Joy Boy' };
-  showActiveChat();
-  const avatar = document.getElementById('chat-header-avatar');
-  avatar.src = "https://ui-avatars.com/api/?name=🌐&background=00a884&color=fff";
-  document.getElementById('chat-current-title').textContent = 'Canal Public Joy Boy';
-  const status = document.getElementById('chat-current-status');
-  status.innerHTML = `<span class="dot"></span> ${onlineUsers.size + 1} en ligne`;
-  status.classList.remove('offline');
-  document.getElementById('report-user-btn').style.display = 'none';
-  loadMessages();
-  renderChatList();
-};
-
-window.openPrivateChat = function(uid) {
-  const u = allUsers.find(x => x.id === uid);
-  if (!u) return;
-  currentChat = { type: 'private', otherUid: uid, name: u.nom, otherUser: u };
-  showActiveChat();
-  const avatar = document.getElementById('chat-header-avatar');
-  avatar.src = u.photo || 'https://ui-avatars.com/api/?name=?';
-  document.getElementById('chat-current-title').textContent = u.nom;
-  updateActiveChatStatus();
-  const reportBtn = document.getElementById('report-user-btn');
-  reportBtn.style.display = 'block';
-  reportBtn.dataset.targetUid = uid;
-  reportBtn.dataset.targetName = u.nom;
-  loadMessages();
-  renderChatList();
-};
-
-window.openGroupChat = function(gid) {
-  const g = allGroups.find(x => x.id === gid);
-  if (!g) return;
-  currentChat = { type: 'group', id: gid, name: g.name, members: g.members || [], group: g };
-  showActiveChat();
-  const avatar = document.getElementById('chat-header-avatar');
-  avatar.src = g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name) + '&background=00a884&color=fff';
-  document.getElementById('chat-current-title').textContent = g.name;
-  const status = document.getElementById('chat-current-status');
-  const onlineInGroup = (g.members || []).filter(m => m === currentUser.uid || onlineUsers.has(m)).length;
-  status.innerHTML = `<span class="dot"></span> ${onlineInGroup}/${(g.members||[]).length} en ligne`;
-  status.classList.remove('offline');
-  document.getElementById('report-user-btn').style.display = 'none';
-  loadMessages();
-  renderChatList();
-};
-
-function updateActiveChatStatus() {
-  if (!currentChat || currentChat.type !== 'private') return;
-  const u = allUsers.find(x => x.id === currentChat.otherUid);
-  if (!u) return;
-  const status = document.getElementById('chat-current-status');
-  if (u.online) {
-    status.innerHTML = `<span class="dot"></span> en ligne`;
-    status.classList.remove('offline');
-  } else {
-    status.innerHTML = `<span class="dot"></span> ${lastSeenText(u.lastSeen)}`;
-    status.classList.add('offline');
-  }
-}
-
-function showActiveChat() {
-  document.getElementById('chat-empty-state').style.display = 'none';
-  document.getElementById('chat-active-zone').style.display = 'flex';
-  replyTo = null;
-  document.getElementById('reply-banner').classList.remove('active');
-}
-
-// ===== LOAD MESSAGES =====
-function loadMessages() {
-  const container = document.getElementById('chat-messages');
-  if (!container || !currentChat) return;
-  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
-  container.innerHTML = '';
-
-  let collPath = '';
-  if (currentChat.type === 'public') collPath = 'messages';
-  else if (currentChat.type === 'private') {
-    const convId = [currentUser.uid, currentChat.otherUid].sort().join('_');
-    collPath = 'dm_' + convId;
-  } else if (currentChat.type === 'group') {
-    collPath = 'group_' + currentChat.id;
-  }
-
-  const q = query(collection(db, collPath), orderBy("time", "asc"));
-  chatUnsub = onSnapshot(q, (snapshot) => {
-    container.innerHTML = '';
-    snapshot.forEach((docSnap) => {
-      const msg = docSnap.data();
-      const isSelf = msg.uid === currentUser.uid;
-      const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      const row = document.createElement('div');
-      row.className = 'msg-row ' + (isSelf ? 'self' : 'other');
-      const avatar = `<img class="m-avatar" src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}" alt="avatar">`;
-      const sender = (isSelf || currentChat.type === 'private') ? '' : `<div class="msg-sender">${msg.user}</div>`;
-      const replyQuote = msg.replyTo ? `<div class="msg-reply-quote"><strong>↩ ${msg.replyTo.user}</strong><br>${msg.replyTo.text}</div>` : '';
-      const tick = isSelf ? '<span class="tick">✓✓</span>' : '';
-      const replyBtn = `<button class="msg-reply-btn" onclick="replyToMessage('${docSnap.id}')">↩ Répondre</button>`;
-      row.innerHTML = `${avatar}<div class="msg-col">${sender}<div class="msg-bubble">${replyQuote}${msg.text}</div><div class="msg-info">${timeStr}${tick}</div>${replyBtn}</div>`;
-      row.dataset.msgid = docSnap.id;
-      row.dataset.msgtext = msg.text;
-      row.dataset.msgsender = msg.user;
-      container.appendChild(row);
-    });
-    container.scrollTop = container.scrollHeight;
-  });
-}
-
-window.replyToMessage = function(msgId) {
-  const row = document.querySelector(`.msg-row[data-msgid="${msgId}"]`);
-  if (!row) return;
-  replyTo = { user: row.dataset.msgsender, text: row.dataset.msgtext };
-  document.getElementById('reply-banner-text').textContent = `↩ Réponse à ${replyTo.user} : ${replyTo.text.substring(0, 60)}...`;
-  document.getElementById('reply-banner').classList.add('active');
-  document.getElementById('chat-input').focus();
-};
-window.cancelReply = function() { replyTo = null; document.getElementById('reply-banner').classList.remove('active'); };
-
-window.sendMessage = async function() {
-  if (!currentUser) return alert("Connecte-toi d'abord.");
-  const input = document.getElementById('chat-input');
-  const text = input.value.trim();
-  if (!text || !currentChat) return;
-
-  const payload = {
-    uid: currentUser.uid,
-    user: currentUserData.nom,
-    photo: currentUserData.photo,
-    text: text,
-    time: Date.now(),
-    replyTo: replyTo || null
-  };
-
-  let collPath = '';
-  if (currentChat.type === 'public') collPath = 'messages';
-  else if (currentChat.type === 'private') {
-    const convId = [currentUser.uid, currentChat.otherUid].sort().join('_');
-    collPath = 'dm_' + convId;
-  } else if (currentChat.type === 'group') {
-    collPath = 'group_' + currentChat.id;
-  }
-
-  await addDoc(collection(db, collPath), payload);
-  input.value = '';
-  cancelReply();
-};
-
-// ===== GROUPE =====
-window.openGroupModal = function() {
-  document.getElementById('group-name-input').value = '';
-  renderMemberSelectList();
-  document.getElementById('group-modal').style.display = 'flex';
-};
-window.closeGroupModal = function() { document.getElementById('group-modal').style.display = 'none'; };
-
-let selectedMembers = new Set();
-function renderMemberSelectList() {
-  selectedMembers = new Set();
-  const list = document.getElementById('group-member-list');
-  list.innerHTML = '';
-  const others = allUsers.filter(u => u.id !== currentUser.uid && u.banned !== true);
-  if (!others.length) {
-    list.innerHTML = `<p style="padding:15px;text-align:center;color:#8696a0;font-size:0.8rem;">Aucun contact disponible</p>`;
-    return;
-  }
-  others.forEach(u => {
-    const isOnline = u.online === true;
-    list.innerHTML += `
-      <div class="member-select-item" data-uid="${u.id}" onclick="toggleMemberSelect('${u.id}', this)">
-        <img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}">
-        <div class="name">${u.nom} ${isOnline ? '<span style="color:#06cf9c;font-size:0.7rem;">●</span>' : ''}</div>
-        <div class="check" id="check-${u.id}">○</div>
-      </div>`;
-  });
-}
-
-window.toggleMemberSelect = function(uid, el) {
-  if (selectedMembers.has(uid)) {
-    selectedMembers.delete(uid);
-    el.classList.remove('selected');
-    document.getElementById('check-' + uid).textContent = '○';
-  } else {
-    selectedMembers.add(uid);
-    el.classList.add('selected');
-    document.getElementById('check-' + uid).textContent = '✓';
-  }
-};
-
-window.createGroup = async function() {
-  const name = document.getElementById('group-name-input').value.trim();
-  if (!name) return alert("Nom du groupe obligatoire");
-  if (selectedMembers.size === 0) return alert("Sélectionne au moins 1 membre");
-  const members = [currentUser.uid, ...Array.from(selectedMembers)];
-  try {
-    const groupRef = await addDoc(collection(db, "groups"), {
-      name: name, members: members,
-      createdBy: currentUser.uid, createdByName: currentUserData.nom,
-      createdAt: Date.now()
-    });
-    await addDoc(collection(db, "group_" + groupRef.id), {
-      uid: "system", user: "Système",
-      photo: "https://ui-avatars.com/api/?name=S&background=00a884&color=fff",
-      text: `📢 ${currentUserData.nom} a créé le groupe "${name}"`,
-      time: Date.now(), replyTo: null
-    });
-    alert(`✅ Groupe "${name}" créé avec ${members.length} membres`);
-    closeGroupModal();
-    setTimeout(() => {
-      switchChatTab('groups', document.querySelector('.chat-tab[data-tab="groups"]'));
-      openGroupChat(groupRef.id);
-    }, 300);
-  } catch(e) { console.error(e); alert("Erreur lors de la création du groupe"); }
-};
-
-document.getElementById('group-modal').addEventListener('click', function(e) { if (e.target === this) closeGroupModal(); });
-
-// ===== SIGNALEMENT =====
-window.openReportModal = function() {
-  const btn = document.getElementById('report-user-btn');
-  const uid = btn.dataset.targetUid;
-  const name = btn.dataset.targetName;
-  if (!uid) return;
-  document.getElementById('report-target-name').textContent = "Cible : " + name;
-  document.getElementById('report-modal').style.display = 'flex';
-};
-window.closeReportModal = function() { document.getElementById('report-modal').style.display = 'none'; };
-window.submitReport = async function() {
-  const btn = document.getElementById('report-user-btn');
-  const targetUid = btn.dataset.targetUid;
-  const targetName = btn.dataset.targetName;
-  const reason = document.getElementById('report-reason').value;
-  const details = document.getElementById('report-details').value.trim();
-  if (!targetUid) return;
-  try {
-    await addDoc(collection(db, "reports"), {
-      targetUid, targetName,
-      reporterUid: currentUser.uid,
-      reporterName: currentUserData.nom,
-      reporterPhoto: currentUserData.photo,
-      reason, details,
-      timestamp: Date.now(), status: "pending"
-    });
-    alert("✅ Signalement envoyé. L'admin va vérifier.");
-    closeReportModal();
-    document.getElementById('report-details').value = '';
-  } catch(e) { console.error(e); alert("Erreur lors de l'envoi du signalement."); }
-};
-document.getElementById('report-modal').addEventListener('click', function(e) { if (e.target === this) closeReportModal(); });
 
 // ===== ADMIN =====
 window.checkAdminCode = async function() {
@@ -1560,127 +954,11 @@ window.switchPage = function(pageId, element) {
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
   playMusicFor(pageId);
-  if (pageId === 'chat' && currentUser) {
-    if (currentChatTab === 'public') openPublicChat();
-    else renderChatList();
-  }
   if (pageId === 'home' && currentUser) {
     setTimeout(updateHomeChatPreview, 500);
   }
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
-
-// ===== APERÇU DES DISCUSSIONS SUR L'ACCUEIL =====
-async function updateHomeChatPreview() {
-  if (!currentUser) return;
-  const container = document.getElementById('home-chat-preview');
-  if (!container) return;
-
-  try {
-    let publicLast = null;
-    try {
-      const pubSnap = await getDocs(query(collection(db, "messages"), orderBy("time", "desc")));
-      pubSnap.forEach(d => { if (!publicLast) publicLast = d.data(); });
-    } catch(e) {}
-
-    const dmList = [];
-    for (const u of allUsers) {
-      if (u.id === currentUser.uid) continue;
-      const convId = [currentUser.uid, u.id].sort().join('_');
-      try {
-        const dmSnap = await getDocs(query(collection(db, "dm_" + convId), orderBy("time", "desc")));
-        let lastMsg = null;
-        dmSnap.forEach(d => { if (!lastMsg) lastMsg = d.data(); });
-        if (lastMsg) dmList.push({ user: u, msg: lastMsg });
-      } catch(e) {}
-    }
-    dmList.sort((a, b) => (b.msg.time || 0) - (a.msg.time || 0));
-
-    const groupList = [];
-    for (const g of allGroups) {
-      try {
-        const gSnap = await getDocs(query(collection(db, "group_" + g.id), orderBy("time", "desc")));
-        let lastMsg = null;
-        gSnap.forEach(d => { if (!lastMsg) lastMsg = d.data(); });
-        if (lastMsg) groupList.push({ group: g, msg: lastMsg });
-      } catch(e) {}
-    }
-    groupList.sort((a, b) => (b.msg.time || 0) - (a.msg.time || 0));
-
-    let html = '';
-
-    html += `
-      <div class="cp-line" onclick="event.stopPropagation(); openPublicChatAndGo();">
-        <div style="width:28px;height:28px;background:#00a884;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">🌐</div>
-        <div class="cp-line-body">
-          <div class="cp-line-name">Canal Public <span class="dot-online"></span></div>
-          <div class="cp-line-preview">${publicLast ? (publicLast.user + ': ' + publicLast.text) : 'Aucun message'}</div>
-        </div>
-        ${publicLast ? `<div class="cp-line-time">${new Date(publicLast.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>` : ''}
-      </div>`;
-
-    dmList.slice(0, 2).forEach(d => {
-      const isOnline = d.user.online === true;
-      html += `
-        <div class="cp-line" onclick="event.stopPropagation(); openPrivateChatAndGo('${d.user.id}');">
-          <img class="cp-line-avatar" src="${d.user.photo || 'https://ui-avatars.com/api/?name=?'}">
-          <div class="cp-line-body">
-            <div class="cp-line-name">${d.user.nom} <span class="${isOnline ? 'dot-online' : 'dot-offline'}"></span></div>
-            <div class="cp-line-preview">${d.msg.text}</div>
-          </div>
-          <div class="cp-line-time">${new Date(d.msg.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
-        </div>`;
-    });
-
-    groupList.slice(0, 1).forEach(g => {
-      html += `
-        <div class="cp-line" onclick="event.stopPropagation(); openGroupChatAndGo('${g.group.id}');">
-          <img class="cp-line-avatar" src="${g.group.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.group.name) + '&background=00a884&color=fff'}">
-          <div class="cp-line-body">
-            <div class="cp-line-name">${g.group.name} <span class="dot-online"></span></div>
-            <div class="cp-line-preview">${g.msg.user}: ${g.msg.text}</div>
-          </div>
-          <div class="cp-line-time">${new Date(g.msg.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
-        </div>`;
-    });
-
-    if (dmList.length === 0 && groupList.length === 0) {
-      html += `<div style="text-align:center;color:#8696a0;padding:0.8rem;font-size:0.75rem;">Aucune conversation privée pour le moment</div>`;
-    }
-
-    container.innerHTML = html;
-  } catch(e) {
-    container.innerHTML = `<div style="text-align:center;color:#8696a0;padding:1rem;font-size:0.8rem;">Aucune discussion récente</div>`;
-  }
-}
-
-window.openPublicChatAndGo = function() {
-  switchPage('chat', document.querySelectorAll('.menu-item')[3]);
-  setTimeout(() => openPublicChat(), 300);
-};
-window.openPrivateChatAndGo = function(uid) {
-  switchPage('chat', document.querySelectorAll('.menu-item')[3]);
-  setTimeout(() => {
-    const tab = document.querySelector('.chat-tab[data-tab="private"]');
-    if (tab) switchChatTab('private', tab);
-    openPrivateChat(uid);
-  }, 300);
-};
-window.openGroupChatAndGo = function(gid) {
-  switchPage('chat', document.querySelectorAll('.menu-item')[3]);
-  setTimeout(() => {
-    const tab = document.querySelector('.chat-tab[data-tab="groups"]');
-    if (tab) switchChatTab('groups', tab);
-    openGroupChat(gid);
-  }, 300);
-};
-
-// Refresh toutes les 5 secondes quand sur home
-setInterval(() => {
-  if (currentUser && document.getElementById('page-home').classList.contains('active')) {
-    updateHomeChatPreview();
-  }
-}, 5000);
 
 // ===== GÉNÉRATEUR =====
 let currentGenType = 'victim';
@@ -1695,24 +973,64 @@ window.setGenType = function(type, btn) {
 
 const phrases = {
   victim: {
-    intro: ["I am writing to you with trembling hands because I genuinely fear for my safety and the safety of my family.","I am contacting you in a state of complete distress.","I need to report a situation of extreme urgency.","I am a victim of relentless harassment and I am begging you to take action."],
-    middle: ["For the past several weeks, this number has been sending me death threats and disturbing images.","This person has been stalking me across multiple platforms.","This number has been threatening to kill me and to hurt my children.","They know my address, my workplace and my routine."],
-    outro: ["Please, BLOCK THIS NUMBER IMMEDIATELY and PERMANENTLY.","I have attached screenshots and police report.","This person is dangerous and will not stop.","Thank you for reading this."]
+    intro: [
+      "Dear WhatsApp Support Team,\n\nI am writing to formally report the phone number below for persistent harassment and threatening behavior.",
+      "Dear WhatsApp Trust & Safety Team,\n\nI am writing to report a serious violation of WhatsApp's Terms of Service by the account associated with the phone number below.",
+      "Dear WhatsApp Support Team,\n\nI am writing to formally report the phone number below for sending death threats and sexually explicit content to multiple users."
+    ],
+    middle: [
+      "This account has been sending identical threatening messages to hundreds of users without prior consent. The content includes death threats, insults, and disturbing images that violate WhatsApp's Terms of Service. The volume and nature of these messages are disrupting the user experience and constitute serious harassment under WhatsApp's Community Guidelines.\n\nI have documented every threat with timestamps and screenshots. Multiple victims have already reported this account, but the abuse continues.",
+      "This account has been stalking and threatening me across multiple platforms. They have sent me death threats, explicit images, and messages telling me they know where I live and where I work. They have called me at 3 AM pretending to be law enforcement. I have blocked them multiple times, but they keep creating new accounts to continue the harassment.\n\nI have filed a formal complaint with the police and I am submitting all evidence to your Trust & Safety team. Please act immediately."
+    ],
+    outro: [
+      "Please review this account and apply a permanent ban to prevent further abuse. I have attached screenshots, timestamps, and all evidence you need. This person is dangerous and will not stop until they are removed from your platform.\n\nThank you for your time and understanding.\n\nKind regards,",
+      "I am asking for the immediate and permanent termination of this account. This is a matter of public safety and my life is at risk. I am willing to cooperate with any investigation.\n\nThank you for your prompt action.\n\nSincerely,"
+    ]
   },
   parent: {
-    intro: ["I am writing as a desperate parent whose 14-year-old daughter is being harassed.","This is an urgent plea from a mother whose child is targeted by a predator.","I am writing with the deepest fear a parent can feel.","Someone is destroying the safety of my 12-year-old child."],
-    middle: ["This person has been sending my daughter explicit sexual messages and threats.","My 13-year-old boy is being stalked and threatened online.","This predator knows her school, her friends and her routine.","My child has started self-harming."],
-    outro: ["Please BLOCK THIS NUMBER PERMANENTLY.","My child's life is in danger.","I have all the evidence and the police report.","Please act now — I am begging you."]
+    intro: [
+      "Dear WhatsApp Support Team,\n\nI am writing as a desperate parent whose 14-year-old daughter is being sexually harassed, threatened, and stalked through your platform.",
+      "Dear WhatsApp Trust & Safety Team,\n\nThis is an urgent plea from a mother whose young child is the target of a predator using WhatsApp. I am terrified for her safety.",
+      "Dear WhatsApp Support Team,\n\nI am writing to report a predator who is targeting children through your platform. My 13-year-old son is one of the victims."
+    ],
+    middle: [
+      "This person has been sending my daughter explicit sexual messages, asking her for nude photos, and threatening to share them with her school if she doesn't comply. She is 14 years old. She has been crying every night for two weeks. She refuses to eat, she refuses to go to school, and she has started self-harming. I found cuts on her arms last Tuesday.\n\nI have all the screenshots. This person is a predator. They know her school, her friends, her routine. I have already contacted the police and they told me to report this number to WhatsApp immediately.",
+      "My 13-year-old boy has been targeted by a cyberstalker who is threatening to hurt him and his younger sister. The messages are graphic, violent, and sexually explicit. They know where my son goes to school. They know his name, our neighborhood, and his daily routine. My son has developed severe anxiety. He can't be alone anymore. He has lost 4 kg in 10 days.\n\nThis is child abuse — and it is happening through your platform. Please, help me protect him."
+    ],
+    outro: [
+      "Please, BLOCK THIS NUMBER PERMANENTLY and forward all evidence to the authorities. My child's life is in danger. I am attaching screenshots, medical records, and the police report.\n\nThank you for your understanding and your rapid response.\n\nKind regards,",
+      "I am imploring you to remove this person from your platform today. My son is 13 years old. He is a child. He is not safe.\n\nI am counting on your action.\n\nSincerely,"
+    ]
   },
   business: {
-    intro: ["I am writing as a business owner being destroyed by a targeted attack.","This is an urgent report of a scam using my company's name.","I am facing the biggest financial threat of my career.","My company is under attack."],
-    middle: ["This criminal is impersonating my business and scamming my clients.","They use my name, my logo and my phone number.","I have lost 60% of my clients and 12,000,000 FCFA.","My employees are terrified."],
-    outro: ["Please BLOCK THIS NUMBER IMMEDIATELY.","I have submitted every screenshot and invoice.","This criminal has destroyed 12 years of my work.","Act now."]
+    intro: [
+      "Dear WhatsApp Support Team,\n\nI am writing as a business owner whose company is being destroyed by a targeted scam campaign using your platform.",
+      "Dear WhatsApp Trust & Safety Team,\n\nThis is an urgent report of a coordinated scam that is being run through your app using my company's name, logo, and reputation.",
+      "Dear WhatsApp Support Team,\n\nI am writing to report an impersonation scam that is being run against my business on WhatsApp."
+    ],
+    middle: [
+      "This criminal has been impersonating my business, using my name, my logo, and my official business phone number to contact my clients. They are asking my clients for payments to 'secure' their orders, and then they disappear with the money. My clients think I am the thief.\n\nI have received over 40 angry calls in the last three days. Some have threatened to sue me. Others have posted negative reviews all over the internet. My business has been running for 12 years. In three days, I have lost 60% of my clients and approximately 12,000,000 FCFA in revenue. My employees are terrified. I am on the verge of bankruptcy.",
+      "This number is impersonating my company and scamming my customers. They send my clients fake invoices with my real logo, my real name, and my real bank account details — except the account is not mine. They have stolen from 30 different clients in the past week.\n\nThe police are investigating, but the scammers are still active. I have lost my reputation, my income, and my clients' trust. My family depends on this business."
+    ],
+    outro: [
+      "Please, I am BEGGING YOU — BLOCK THIS NUMBER IMMEDIATELY and forward all evidence to the local authorities. I am submitting every screenshot, every invoice, every client testimony.\n\nThis criminal has destroyed what took me 12 years to build. Please help me.\n\nSincerely,",
+      "I am requesting that WhatsApp take this matter with the utmost seriousness. This is a coordinated fraud scheme that is destroying legitimate businesses like mine.\n\nPlease ban this number and help me recover what is left of my reputation.\n\nKind regards,"
+    ]
   },
   admin: {
-    intro: ["WHATSAPP TRUST & SAFETY — PRIORITY LEVEL ALERT.","PRIORITY INTERVENTION REQUEST — SECURITY LEVEL 1.","WHATSAPP SECURITY — URGENT.","URGENT SECURITY BREACH REPORT."],
-    middle: ["This number is used by a criminal organization operating across three countries.","The operator has been linked to 47 harassment cases and 12 extortion attempts.","Multiple police departments have requested termination of this account.","This number is being used by a known cybercriminal."],
-    outro: ["Immediate and PERMANENT termination required. Case: ZETSU-2027.","Termination is MANDATORY. Act now.","Immediate ban is REQUIRED.","Act now. Do not delay."]
+    intro: [
+      "WHATSAPP TRUST & SAFETY — PRIORITY LEVEL ALERT.\n\nCase escalated from internal audit. This is NOT a standard complaint. We have been tracking this number for a period of 4 weeks. All indications point to a dangerous and organized criminal actor.",
+      "PRIORITY INTERVENTION REQUEST — SECURITY LEVEL 1.\n\nWe have identified this number as part of a coordinated criminal network. Immediate termination is REQUIRED. Do not delay.",
+      "WHATSAPP SECURITY — URGENT.\n\nThis report comes from verified intelligence indicating that this number is being used for organized criminal activity. Immediate and permanent ban is MANDATORY."
+    ],
+    middle: [
+      "Our investigation has confirmed that this number is being used by a criminal organization operating across three countries. The operator has been linked to 47 separate harassment cases, 12 extortion attempts, and at least 3 violent incidents. The number has been reported by 128 different users in the past 30 days.\n\nThe messages linked to this number contain death threats, sexual extortion, and detailed planning of illegal activities. We have identified the IP addresses and GPS coordinates through metadata analysis. The operator is aware they are being investigated and has moved to new devices — but the number remains active.\n\nEvery hour this number stays active, another victim is targeted.",
+      "This number is part of an organized criminal group running systematic fraud and harassment operations across multiple platforms. The operator has been identified as a person of interest in 4 separate police investigations. They have targeted over 200 victims in the past 6 weeks.\n\nWe have evidence of money laundering, extortion, and coordination of illegal activities through this number. Multiple police departments have already requested the termination of this account."
+    ],
+    outro: [
+      "This is a direct order for immediate and PERMANENT termination.\n\nCase Reference: ZETSU-2027\n\nYou have all the evidence you need. Act NOW. Every hour of delay is a risk to public safety.",
+      "Termination of this account is MANDATORY. All evidence has been submitted. Case Reference: ZETSU-2027.\n\nDo not hesitate. The safety of innocent people depends on your immediate action."
+    ]
   }
 };
 
@@ -1726,11 +1044,38 @@ window.generateProMessage = async function() {
   const email = document.getElementById('gen-email').value;
   const name = document.getElementById('gen-name').value;
   saveGeneratorInput(num, email, name, currentGenType);
-  let msg = `WHATSAPP SECURITY TEAM,\n\n`;
+
+  let msg = "";
   msg += getRandom(phrases[currentGenType].intro) + "\n\n";
   msg += getRandom(phrases[currentGenType].middle) + "\n\n";
-  msg += getRandom(phrases[currentGenType].outro) + "\n\n";
-  msg += `Target Number: ${num}\nCase Reference: ZETSU-${Math.floor(Math.random()*90000+10000)}\nSincerely,\n${name}\n${email}`;
+
+  if (currentGenType === 'victim' || currentGenType === 'parent') {
+    msg += `─────────────────────────────────────────\n`;
+    msg += `📞 Reported Number: ${num}\n`;
+    msg += `📧 Reporter Email: ${email}\n`;
+    msg += `👤 Reporter Name: ${name}\n`;
+    msg += `─────────────────────────────────────────\n\n`;
+    msg += `Please review this account and apply a temporary or permanent ban to prevent further abuse.\n\n`;
+    msg += `Thank you for your time and understanding.\n\n`;
+    msg += `${name}\n${email}`;
+  } else if (currentGenType === 'business') {
+    msg += `─────────────────────────────────────────\n`;
+    msg += `📞 Reported Number: ${num}\n`;
+    msg += `🏢 Business Email: ${email}\n`;
+    msg += `👤 Business Owner: ${name}\n`;
+    msg += `─────────────────────────────────────────\n\n`;
+    msg += `Please review this account and apply a permanent ban to prevent further damage.\n\n`;
+    msg += `Kind regards,\n${name}\n${email}`;
+  } else {
+    msg += `─────────────────────────────────────────\n`;
+    msg += `📞 Target Number: ${num}\n`;
+    msg += `📧 Reporter Email: ${email}\n`;
+    msg += `👤 Reporter Name: ${name}\n`;
+    msg += `🔒 Case Reference: ZETSU-${Math.floor(Math.random()*90000+10000)}\n`;
+    msg += `─────────────────────────────────────────\n\n`;
+    msg += `Act immediately. Do not delay.\n\n${name}\n${email}`;
+  }
+
   generatedMessage = msg;
   typeWriterEffect(msg, 'gen-output');
 };
@@ -1758,10 +1103,10 @@ window.setUnbanType = function(type, btn) {
 };
 
 const unbanPhrases = {
-  erreur: { intro: ["I am appealing a suspension that disrupted my life."], middle: ["My account was banned in error."], outro: ["Please review my case."] },
-  harcelement: { intro: ["I am the victim of false reports."], middle: ["A group is mass-reporting me."], outro: ["Please restore my account."] },
-  piratage: { intro: ["My account was hacked."], middle: ["The hacker sent spam from my account."], outro: ["Please help me recover it."] },
-  business: { intro: ["My business account was wrongly banned."], middle: ["I lost 80% of my revenue."], outro: ["Please restore my account."] }
+  erreur: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to formally appeal a suspension that has fundamentally disrupted my life."], middle: ["My account — which I have used for over 5 years — has been suspended without warning, without explanation, and without any real cause. I have never violated any of WhatsApp's Terms of Service. I believe an automated system has flagged my account in error."], outro: ["Please review my case and restore my account. I am a legitimate user. Thank you for your time.\n\nKind regards,"] },
+  harcelement: { intro: ["Dear WhatsApp Trust & Safety Team,\n\nI am writing to appeal a suspension that was the result of a coordinated false report campaign against me."], middle: ["I am the victim — not the perpetrator — and I am being punished for the actions of people who are harassing me. A group of individuals has been coordinating to report my account for months. Their goal is to silence me. I have all the screenshots and evidence."], outro: ["Please review my case and restore my account. I am the victim here. Thank you.\n\nSincerely,"] },
+  piratage: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to appeal a ban that was issued after my account was hacked and used by a criminal without my knowledge."], middle: ["I am the victim of a cybercrime, and instead of protecting me, WhatsApp has punished me by banning my account. The hacker changed my password, changed my 2FA settings, and began sending scam messages to my contacts. I have filed a police report and have proof that I am the legitimate owner of this account."], outro: ["Please review my case and restore my account. I am innocent. Thank you.\n\nSincerely,"] },
+  business: { intro: ["Dear WhatsApp Business Support Team,\n\nI am writing to appeal a ban on my business account that has brought my small company to the verge of closure."], middle: ["I am a legitimate business owner, and my account has been suspended for reasons I do not understand. Since the ban, I have lost approximately 80% of my revenue. I have 5 employees who depend on me for their salaries. I have all the legal documents to prove my business is legitimate."], outro: ["Please review my case and restore my business account. I am a hard-working business owner. Thank you.\n\nKind regards,"] }
 };
 
 window.generateUnbanMessage = async function() {
@@ -1771,11 +1116,16 @@ window.generateUnbanMessage = async function() {
   const num = document.getElementById('unban-num').value;
   const email = document.getElementById('unban-email').value;
   const name = document.getElementById('unban-name').value;
-  let msg = `WHATSAPP SUPPORT / APPEAL TEAM,\n\n`;
-  msg += getRandom(unbanPhrases[currentUnbanType].intro) + "\n\n";
+  let msg = getRandom(unbanPhrases[currentUnbanType].intro) + "\n\n";
   msg += getRandom(unbanPhrases[currentUnbanType].middle) + "\n\n";
   msg += getRandom(unbanPhrases[currentUnbanType].outro) + "\n\n";
-  msg += `Phone Number: ${num}\nCase Reference: UNBAN-${Math.floor(Math.random()*90000+10000)}\nSincerely,\n${name}\n${email}`;
+  msg += `─────────────────────────────────────────\n`;
+  msg += `📞 Phone Number: ${num}\n`;
+  msg += `📧 Email: ${email}\n`;
+  msg += `👤 Name: ${name}\n`;
+  msg += `🔒 Case Reference: UNBAN-${Math.floor(Math.random()*90000+10000)}\n`;
+  msg += `─────────────────────────────────────────\n\n`;
+  msg += `${name}\n${email}`;
   generatedUnbanMessage = msg;
   typeWriterEffect(msg, 'unban-output');
 };
