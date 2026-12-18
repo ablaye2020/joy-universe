@@ -20,13 +20,15 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .bg-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: var(--bg-base); }
 .bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; background-position: center center; background-size: cover; background-repeat: no-repeat; will-change: transform, filter; }
 .bg-layer.active { opacity: 1; }
-.bg-home { background-image: url('Luffy natal.jpeg'); filter: brightness(1.1) contrast(1.1) saturate(1.4); }
-.bg-home video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.85) contrast(1.1) saturate(1.3); }
-.bg-home::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.35) 0%, rgba(5,5,8,0.75) 100%); z-index: 1; pointer-events: none; }
+.bg-home {
+  background-image: url('Luffy natal.jpeg');
+  filter: brightness(0.9) contrast(1.15) saturate(1.4);
+  animation: bgZoomPulse 18s ease-in-out infinite alternate;
+}
+.bg-home::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.85) 100%); pointer-events: none; }
+@keyframes bgZoomPulse { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.08) translate(-1.5%, -1.5%); } }
 .bg-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.2) contrast(1.2) hue-rotate(45deg) saturate(1.4); animation: bgGenMove 10s ease-in-out infinite alternate; }
 @keyframes bgGenMove { 0% { transform: scale(1) translate(0, 0) rotate(0deg); } 100% { transform: scale(1.15) translate(-3%, 2%) rotate(1deg); } }
-.bg-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); filter: brightness(1.1) contrast(1.1) saturate(1.3); animation: bgFloat 12s ease-in-out infinite; }
-@keyframes bgFloat { 0%, 100% { transform: translateY(0) scale(1.02); } 50% { transform: translateY(-20px) scale(1.08); } }
 .bg-style { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.0) contrast(1.3) hue-rotate(200deg) saturate(1.3); animation: bgPulsePurple 10s ease-in-out infinite alternate; }
 @keyframes bgPulsePurple { 0% { transform: scale(1); filter: brightness(1.0) contrast(1.3) hue-rotate(200deg) saturate(1.3); } 100% { transform: scale(1.12); filter: brightness(1.3) contrast(1.1) hue-rotate(250deg) saturate(1.4); } }
 .bg-avatar { background-image: url('LOVE Luffy X Nami.jpeg'); filter: brightness(1.2) contrast(1.05) saturate(1.2); animation: bgWarmGlow 8s ease-in-out infinite alternate; }
@@ -105,30 +107,6 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 .dash-card:hover .content { transform: translateY(0); }
 .dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
 .dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
-
-.card-chat-preview {
-  background: linear-gradient(135deg, rgba(11,20,26,0.95), rgba(31,44,51,0.95));
-  border: 1.5px solid rgba(0,212,255,0.5);
-  border-radius: 14px; padding: 1rem;
-  cursor: pointer; transition: all 0.3s;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-  grid-column: 1 / -1; backdrop-filter: blur(20px);
-}
-.card-chat-preview:hover { border-color: var(--neon-blue); box-shadow: 0 0 30px rgba(0,212,255,0.5); transform: translateY(-3px); }
-.card-chat-preview .cp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.card-chat-preview .cp-icon { width: 40px; height: 40px; background: #00a884; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-.card-chat-preview .cp-title { font-family: 'Space Mono', monospace; color: var(--neon-blue); font-size: 0.95rem; font-weight: 700; }
-.card-chat-preview .cp-sub { font-size: 0.7rem; color: #8696a0; }
-.card-chat-preview .cp-lines { display: flex; flex-direction: column; gap: 0.5rem; }
-.card-chat-preview .cp-line { display: flex; align-items: center; gap: 10px; padding: 0.5rem 0.7rem; background: rgba(0,0,0,0.35); border-radius: 8px; transition: all 0.2s; }
-.card-chat-preview .cp-line:hover { background: rgba(0,212,255,0.1); }
-.card-chat-preview .cp-line-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid #00a884; flex-shrink: 0; }
-.card-chat-preview .cp-line-body { flex: 1; min-width: 0; }
-.card-chat-preview .cp-line-name { font-size: 0.82rem; color: #e9edef; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-.card-chat-preview .cp-line-name .dot-online { width: 8px; height: 8px; background: #06cf9c; border-radius: 50%; box-shadow: 0 0 6px #06cf9c; }
-.card-chat-preview .cp-line-name .dot-offline { width: 8px; height: 8px; background: #555; border-radius: 50%; }
-.card-chat-preview .cp-line-preview { font-size: 0.72rem; color: #8696a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.card-chat-preview .cp-line-time { font-size: 0.65rem; color: #8696a0; flex-shrink: 0; }
 
 .creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
 .creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
@@ -273,15 +251,10 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 </div>
 
 <div class="bg-container">
-  <div class="bg-layer bg-home active" id="bg-home">
-    <video autoplay loop muted playsinline preload="auto">
-      <source src="0964fc4df37519306d1d9d238385131a.mp4" type="video/mp4">
-    </video>
-  </div>
+  <div class="bg-layer bg-home active" id="bg-home"></div>
   <div class="bg-layer bg-gen" id="bg-gen"></div>
   <div class="bg-layer bg-style" id="bg-style"></div>
   <div class="bg-layer bg-avatar" id="bg-avatar"></div>
-  <div class="bg-layer bg-chat" id="bg-chat"></div>
   <div class="bg-layer bg-purge" id="bg-purge"></div>
   <div class="bg-layer bg-unban" id="bg-unban"></div>
   <div class="bg-overlay"></div>
@@ -346,7 +319,7 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
           <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
         </div>
         <div class="dash-card card-chat" onclick="window.location.href='discussions/index.html'">
-          <div class="content"><h3>> LIVE CHAT</h3><p>Ouvrir la messagerie WhatsApp.</p></div>
+          <div class="content"><h3>> LIVE CHAT</h3><p>Ouvrir WhatsApp.</p></div>
         </div>
         <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
           <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
@@ -552,8 +525,6 @@ const db = getFirestore(app);
 
 let currentUser = null;
 let currentUserData = null;
-let allUsers = [];
-let allGroups = [];
 
 // ===== AUTH =====
 let isSignup = false;
@@ -699,21 +670,6 @@ onAuthStateChanged(auth, async (user) => {
       else setOnlineStatus(true);
     });
     await checkAndUpdateDailyQuota();
-    // Listeners pour l'aperçu accueil
-    onSnapshot(collection(db, "users"), (snap) => {
-      allUsers = [];
-      snap.forEach(d => allUsers.push({ id: d.id, ...d.data() }));
-      updateHomeChatPreview();
-    });
-    onSnapshot(collection(db, "groups"), (snap) => {
-      allGroups = [];
-      snap.forEach(d => {
-        const g = { id: d.id, ...d.data() };
-        if (g.members && g.members.includes(currentUser.uid)) allGroups.push(g);
-      });
-      updateHomeChatPreview();
-    });
-    updateHomeChatPreview();
   } else {
     currentUser = null;
     document.getElementById('auth-overlay').classList.remove('hidden');
@@ -789,40 +745,6 @@ window.saveProfileName = async function() {
   catch(e) { alert("Erreur"); }
 };
 document.getElementById('profile-modal').addEventListener('click', function(e) { if (e.target === this) closeProfileModal(); });
-
-// ===== APERÇU CHAT SUR L'ACCUEIL =====
-async function updateHomeChatPreview() {
-  if (!currentUser) return;
-  // L'aperçu est maintenant simplifié : on affiche juste les contacts et groupes
-  // L'utilisateur clique pour ouvrir l'app WhatsApp complète
-  const container = document.getElementById('home-chat-preview');
-  if (!container) return;
-
-  const onlineCount = allUsers.filter(u => u.online && u.id !== currentUser.uid).length;
-  const groupsCount = allGroups.length;
-
-  container.innerHTML = `
-    <div class="cp-line" onclick="event.stopPropagation(); window.location.href='discussions/index.html';">
-      <div style="width:28px;height:28px;background:#00a884;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">🌐</div>
-      <div class="cp-line-body">
-        <div class="cp-line-name">Canal Public <span class="dot-online"></span></div>
-        <div class="cp-line-preview">${onlineCount} membre${onlineCount > 1 ? 's' : ''} en ligne</div>
-      </div>
-      <div class="cp-line-time">→</div>
-    </div>
-    <div class="cp-line" onclick="event.stopPropagation(); window.location.href='discussions/index.html';">
-      <div style="width:28px;height:28px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">👥</div>
-      <div class="cp-line-body">
-        <div class="cp-line-name">Groupes</div>
-        <div class="cp-line-preview">${groupsCount} groupe${groupsCount > 1 ? 's' : ''} actif${groupsCount > 1 ? 's' : ''}</div>
-      </div>
-      <div class="cp-line-time">→</div>
-    </div>
-    <div style="text-align:center;padding:0.6rem;font-size:0.72rem;color:#00a884;font-weight:600;">
-      💬 Cliquer pour ouvrir WhatsApp →
-    </div>
-  `;
-}
 
 // ===== ADMIN =====
 window.checkAdminCode = async function() {
@@ -954,9 +876,6 @@ window.switchPage = function(pageId, element) {
   const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
   if (targetBg) targetBg.classList.add('active');
   playMusicFor(pageId);
-  if (pageId === 'home' && currentUser) {
-    setTimeout(updateHomeChatPreview, 500);
-  }
   if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
 };
 
