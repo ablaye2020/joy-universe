@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WhatsApp | JOY BOY</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0b141a;
+  color: #e9edef;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== EN-TÊTE ===== */
+.wa-header {
+  background: #1f2c33;
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 1px solid #2a3942;
+}
+.wa-header-title {
+  font-size: 1.15rem; font-weight: 700; color: #e9edef;
+}
+.wa-header-actions { display: flex; gap: 4px; }
+.wa-icon-btn {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: none;
+  color: #aebac1; cursor: pointer;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+.wa-icon-btn:hover { background: #2a3942; }
+.wa-icon-btn.plus {
+  background: #00a884; color: #fff;
+}
+.wa-icon-btn.plus:hover { background: #06cf9c; }
+
+/* ===== ONGLETS ===== */
+.wa-tabs {
+  display: flex; gap: 6px;
+  padding: 10px 16px;
+  background: #111b21;
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+.wa-tabs::-webkit-scrollbar { display: none; }
+.wa-tab {
+  padding: 7px 14px;
+  background: #202c33;
+  color: #aebac1;
+  border-radius: 16px;
+  font-size: 0.82rem; font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.wa-tab:hover { background: #2a3942; color: #fff; }
+.wa-tab.active { background: #00a884; color: #fff; }
+.wa-tab .badge {
+  background: #00a884; color: #fff;
+  padding: 1px 6px; border-radius: 10px;
+  font-size: 0.65rem; font-weight: 800;
+}
+.wa-tab.active .badge { background: #005c4b; }
+
+/* ===== LISTE DISCUSSIONS ===== */
+.wa-list {
+  flex: 1;
+  overflow-y: auto;
+  background: #111b21;
+  padding-bottom: 70px;
+}
+.wa-archived {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 16px;
+  color: #aebac1;
+  font-size: 0.88rem; font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px solid #202c33;
+}
+.wa-archived:hover { background: #202c33; }
+.wa-archived-icon {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  background: #202c33; border-radius: 50%;
+  color: #aebac1;
+}
+.wa-archived .count { color: #00a884; margin-left: auto; font-size: 0.8rem; }
+
+.wa-chat-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: 0.15s;
+  border-bottom: 1px solid #202c33;
+}
+.wa-chat-item:hover { background: #202c33; }
+.wa-chat-item.active { background: #2a3942; }
+.wa-avatar-wrap { position: relative; flex-shrink: 0; }
+.wa-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+}
+.wa-avatar.online-ring { border-color: #00a884; }
+.wa-online-dot {
+  position: absolute; bottom: 2px; right: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid #111b21;
+}
+.wa-online-dot.online { background: #06cf9c; }
+.wa-online-dot.offline { background: #555; }
+.wa-chat-body { flex: 1; min-width: 0; }
+.wa-chat-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 4px;
+}
+.wa-chat-name {
+  font-weight: 700; color: #e9edef;
+  font-size: 1rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wa-chat-time {
+  font-size: 0.75rem; color: #8696a0;
+  flex-shrink: 0; margin-left: 8px;
+}
+.wa-chat-bottom {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.wa-chat-preview {
+  font-size: 0.88rem; color: #8696a0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: flex; align-items: center; gap: 4px;
+}
+.wa-chat-preview .tick {
+  color: #53bdeb;
+  font-size: 0.95rem;
+}
+.wa-chat-preview .tick.gray { color: #8696a0; }
+.wa-chat-preview .highlight { color: #00a884; font-weight: 600; }
+.wa-unread-badge {
+  background: #00a884; color: #fff;
+  font-size: 0.68rem; font-weight: 800;
+  min-width: 20px; height: 20px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 6px;
+}
+.wa-pin { color: #8696a0; font-size: 0.9rem; }
+
+.wa-empty-list {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 3rem 2rem; text-align: center;
+  color: #8696a0;
+  gap: 12px;
+}
+.wa-empty-list .icon { font-size: 3rem; opacity: 0.4; }
+
+/* ===== BARRE DU BAS ===== */
+.wa-bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #1f2c33;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 8px;
+  border-top: 1px solid #2a3942;
+  z-index: 50;
+}
+.wa-nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 2px;
+  padding: 4px;
+  color: #8696a0;
+  cursor: pointer;
+  position: relative;
+  font-size: 0.68rem; font-weight: 600;
+}
+.wa-nav-item.active { color: #00a884; }
+.wa-nav-item .nav-badge {
+  position: absolute;
+  top: 0; right: 22%;
+  background: #00a884; color: #fff;
+  font-size: 0.6rem; font-weight: 800;
+  min-width: 16px; height: 16px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 4px;
+}
+.wa-nav-item svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* ===== CONVERSATION ===== */
+.wa-conversation {
+  position: fixed; inset: 0;
+  background: #0b141a;
+  z-index: 100;
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+.wa-conversation.active { transform: translateX(0); }
+
+.wa-conv-header {
+  background: #1f2c33;
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #2a3942;
+}
+.wa-conv-back {
+  width: 40px; height: 40px;
+  background: transparent; border: none;
+  color: #e9edef; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+}
+.wa-conv-back:hover { background: #2a3942; }
+.wa-conv-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%; object-fit: cover;
+  flex-shrink: 0;
+}
+.wa-conv-info { flex: 1; min-width: 0; }
+.wa-conv-name {
+  font-size: 1rem; font-weight: 700; color: #e9edef;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wa-conv-status {
+  font-size: 0.78rem; color: #06cf9c;
+  display: flex; align-items: center; gap: 5px;
+}
+.wa-conv-status.offline { color: #8696a0; }
+.wa-conv-status .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #06cf9c;
+}
+.wa-conv-status.offline .dot { background: #555; }
+.wa-conv-actions { display: flex; gap: 2px; }
+
+.wa-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px;
+  background: #0b141a;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0,168,132,0.03) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(0,168,132,0.03) 0%, transparent 40%);
+}
+.wa-msg-row {
+  display: flex; align-items: flex-end; gap: 6px;
+  margin-bottom: 3px;
+  max-width: 85%;
+  position: relative;
+}
+.wa-msg-row.self { margin-left: auto; flex-direction: row-reverse; }
+.wa-msg-row .msg-avatar {
+  width: 26px; height: 26px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0;
+  margin-bottom: 4px;
+}
+.wa-msg-content {
+  display: flex; flex-direction: column;
+  max-width: 100%;
+}
+.wa-msg-row.self .wa-msg-content { align-items: flex-end; }
+.wa-msg-sender {
+  font-size: 0.72rem; color: #53bdeb;
+  font-weight: 600; margin-bottom: 2px;
+}
+.wa-msg-bubble {
+  padding: 7px 11px 6px;
+  border-radius: 8px;
+  font-size: 0.93rem;
+  line-height: 1.35;
+  color: #e9edef;
+  word-wrap: break-word;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.15);
+  position: relative;
+}
+.wa-msg-row.self .wa-msg-bubble {
+  background: #005c4b;
+  border-top-right-radius: 2px;
+}
+.wa-msg-row.other .wa-msg-bubble {
+  background: #202c33;
+  border-top-left-radius: 2px;
+}
+.wa-msg-quote {
+  background: rgba(0,0,0,0.35);
+  border-left: 3px solid #53bdeb;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  color: #aebac1;
+}
+.wa-msg-quote strong { color: #53bdeb; display: block; margin-bottom: 2px; }
+.wa-msg-info {
+  font-size: 0.68rem; color: #8696a0;
+  margin-top: 3px;
+  display: flex; align-items: center; gap: 4px;
+  justify-content: flex-end;
+}
+.wa-msg-info .tick { color: #53bdeb; }
+.wa-msg-info .tick.gray { color: #8696a0; }
+
+.wa-reply-banner {
+  display: none;
+  background: #202c33;
+  padding: 8px 16px;
+  border-left: 4px solid #00a884;
+  color: #aebac1; font-size: 0.82rem;
+  justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+}
+.wa-reply-banner.active { display: flex; }
+.wa-reply-banner button {
+  background: transparent; border: none;
+  color: #ff5b5b; cursor: pointer; font-size: 1.1rem;
+  padding: 4px;
+}
+
+.wa-input-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  background: #1f2c33;
+  flex-shrink: 0;
+}
+.wa-input-bar input[type="text"] {
+  flex: 1;
+  padding: 11px 16px;
+  background: #2a3942;
+  border: none; border-radius: 24px;
+  color: #e9edef; font-size: 0.95rem; outline: none;
+  font-family: inherit;
+}
+.wa-input-bar input::placeholder { color: #8696a0; }
+.wa-send-btn {
+  width: 46px; height: 46px;
+  background: #00a884; border: none; border-radius: 50%;
+  color: white; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: 0.15s;
+  flex-shrink: 0;
+}
+.wa-send-btn:hover { background: #06cf9c; }
+
+/* ===== MODAL ===== */
+.wa-modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.wa-modal.active { display: flex; }
+.wa-modal-box {
+  background: #1f2c33;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%; max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.wa-modal-box h3 {
+  color: #e9edef; font-size: 1.15rem;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.wa-modal-box label {
+  display: block; color: #8696a0;
+  font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 8px; margin-top: 14px;
+}
+.wa-modal-box input[type="text"] {
+  width: 100%; padding: 11px 14px;
+  background: #2a3942; border: 1px solid #3b4a54;
+  border-radius: 10px;
+  color: #e9edef; font-size: 0.92rem; outline: none;
+  font-family: inherit;
+}
+.wa-modal-box input:focus { border-color: #00a884; }
+
+.wa-member-list {
+  max-height: 220px;
+  overflow-y: auto;
+  background: #111b21;
+  border-radius: 10px;
+  padding: 6px;
+  margin-top: 8px;
+}
+.wa-member-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.wa-member-item:hover { background: #202c33; }
+.wa-member-item.selected { background: rgba(0,168,132,0.2); }
+.wa-member-item img {
+  width: 38px; height: 38px;
+  border-radius: 50%; object-fit: cover;
+}
+.wa-member-item .name {
+  flex: 1; font-size: 0.9rem; font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wa-member-item .check {
+  color: #00a884; font-size: 1.15rem;
+}
+.wa-member-item.selected .check { color: #00a884; }
+
+.wa-modal-actions {
+  display: flex; gap: 8px;
+  margin-top: 18px;
+}
+.wa-btn {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: none; cursor: pointer;
+  font-size: 0.88rem; font-weight: 700;
+  transition: 0.2s;
+  font-family: inherit;
+}
+.wa-btn-primary { background: #00a884; color: #fff; }
+.wa-btn-primary:hover { background: #06cf9c; }
+.wa-btn-secondary { background: #2a3942; color: #e9edef; }
+.wa-btn-secondary:hover { background: #3b4a54; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a3942; border-radius: 3px; }
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 769px) {
+  .wa-conversation { position: fixed; inset: 0; transform: none; display: none; }
+  .wa-conversation.active { display: flex; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ÉCRAN PRINCIPAL ===== -->
+<div id="main-screen" style="display:flex;flex-direction:column;height:100vh;">
+
+  <!-- Header -->
+  <div class="wa-header">
+    <div class="wa-header-title">Discussions</div>
+    <div class="wa-header-actions">
+      <button class="wa-icon-btn" title="Caméra">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+      </button>
+      <button class="wa-icon-btn plus" onclick="openNewGroupModal()" title="Nouveau groupe">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Onglets -->
+  <div class="wa-tabs">
+    <div class="wa-tab active" data-tab="all" onclick="switchTab('all', this)">Toutes</div>
+    <div class="wa-tab" data-tab="unread" onclick="switchTab('unread', this)">Non lues <span class="badge" id="unread-count" style="display:none;">0</span></div>
+    <div class="wa-tab" data-tab="fav" onclick="switchTab('fav', this)">Favoris</div>
+    <div class="wa-tab" data-tab="groups" onclick="switchTab('groups', this)">Groupes <span class="badge" id="groups-count" style="display:none;">0</span></div>
+  </div>
+
+  <!-- Liste -->
+  <div class="wa-list" id="wa-list"></div>
+
+  <!-- Barre nav bas -->
+  <div class="wa-bottom-nav">
+    <div class="wa-nav-item">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+      Actus
+    </div>
+    <div class="wa-nav-item">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      Appels
+    </div>
+    <div class="wa-nav-item">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      Communautés
+    </div>
+    <div class="wa-nav-item active">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      Discussions
+      <span class="nav-badge" id="nav-unread" style="display:none;">0</span>
+    </div>
+    <div class="wa-nav-item" onclick="window.location.href='../index.html'">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      Vous
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONVERSATION ===== -->
+<div class="wa-conversation" id="wa-conversation">
+  <div class="wa-conv-header">
+    <button class="wa-conv-back" onclick="closeConversation()">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <img id="conv-avatar" class="wa-conv-avatar" src="https://ui-avatars.com/api/?name=?" alt="">
+    <div class="wa-conv-info">
+      <div class="wa-conv-name" id="conv-name">-</div>
+      <div class="wa-conv-status" id="conv-status">
+        <span class="dot"></span> en ligne
+      </div>
+    </div>
+    <div class="wa-conv-actions">
+      <button class="wa-icon-btn" id="conv-report-btn" onclick="openReportModal()" style="display:none;" title="Signaler">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="wa-messages" id="conv-messages"></div>
+
+  <div class="wa-reply-banner" id="reply-banner">
+    <span id="reply-text"></span>
+    <button onclick="cancelReply()">✕</button>
+  </div>
+
+  <div class="wa-input-bar">
+    <input type="text" id="message-input" placeholder="Tapez un message..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button class="wa-send-btn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
+  authDomain: "j-o-y---b-o-y.firebaseapp.com",
+  projectId: "j-o-y---b-o-y",
+  storageBucket: "j-o-y---b-o-y.firebasestorage.app",
+  messagingSenderId: "256693358917",
+  appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let currentUserData = null;
+let allUsers = [];
+let allGroups = [];
+let currentTab = 'all';
+let currentChat = null;
+let replyTo = null;
+let chatUnsub = null;
+let lastMessages = {};
+let unreadCounts = {};
+let favorites = JSON.parse(localStorage.getItem('wa_favorites') || '[]');
+
+// ===== AUTH =====
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    document.body.innerHTML = '<div style="padding:3rem;text-align:center;color:#fff;font-family:sans-serif;"><h2>Non connecté</h2><p style="margin-top:1rem;color:#8696a0;">Retourne sur le site pour te connecter.</p><a href="../index.html" style="display:inline-block;margin-top:1rem;padding:10px 20px;background:#00a884;color:#fff;border-radius:8px;text-decoration:none;">Retour</a></div>';
+    return;
+  }
+  currentUser = user;
+  const meSnap = await getDoc(doc(db, "users", user.uid));
+  if (meSnap.exists()) currentUserData = meSnap.data();
+  await updateDoc(doc(db, "users", user.uid), { online: true, lastSeen: Date.now() });
+  window.addEventListener('beforeunload', () => {
+    updateDoc(doc(db, "users", user.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) updateDoc(doc(db, "users", user.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
+    else updateDoc(doc(db, "users", user.uid), { online: true, lastSeen: Date.now() }).catch(()=>{});
+  });
+  startListeners();
+});
+
+function startListeners() {
+  onSnapshot(collection(db, "users"), (snap) => {
+    allUsers = [];
+    snap.forEach(d => allUsers.push({ id: d.id, ...d.data() }));
+    renderList();
+    if (currentChat && currentChat.type === 'private') updateConvStatus();
+  });
+
+  onSnapshot(collection(db, "groups"), (snap) => {
+    allGroups = [];
+    snap.forEach(d => {
+      const g = { id: d.id, ...d.data() };
+      if (g.members && g.members.includes(currentUser.uid)) allGroups.push(g);
+    });
+    renderList();
+  });
+
+  // Canal public
+  const pubQ = query(collection(db, "messages"), orderBy("time", "desc"));
+  onSnapshot(pubQ, (snap) => {
+    let last = null;
+    snap.forEach(d => { if (!last) last = d.data(); });
+    lastMessages['public'] = last;
+    renderList();
+    if (currentChat && currentChat.type === 'public') {
+      renderMessages();
+    }
+  });
+
+  // DM
+  allUsers.forEach(u => {
+    if (u.id === currentUser.uid) return;
+    const convId = [currentUser.uid, u.id].sort().join('_');
+    const q = query(collection(db, "dm_" + convId), orderBy("time", "desc"));
+    onSnapshot(q, (snap) => {
+      let last = null;
+      snap.forEach(d => { if (!last) last = d.data(); });
+      lastMessages['dm:' + u.id] = last;
+      renderList();
+      if (currentChat && currentChat.type === 'private' && currentChat.otherUid === u.id) {
+        renderMessages();
+      }
+    });
+  });
+
+  // Groupes messages
+  allGroups.forEach(g => {
+    const q = query(collection(db, "group_" + g.id), orderBy("time", "desc"));
+    onSnapshot(q, (snap) => {
+      let last = null;
+      snap.forEach(d => { if (!last) last = d.data(); });
+      lastMessages['group:' + g.id] = last;
+      renderList();
+      if (currentChat && currentChat.type === 'group' && currentChat.id === g.id) {
+        renderMessages();
+      }
+    });
+  });
+}
+
+// ===== TABS =====
+window.switchTab = function(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.wa-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderList();
+};
+
+// ===== RENDER LISTE =====
+window.renderList = function() {
+  const list = document.getElementById('wa-list');
+  if (!list || !currentUser) return;
+  list.innerHTML = '';
+
+  // Archivées (fictif pour le style)
+  if (currentTab === 'all') {
+    list.innerHTML += `
+      <div class="wa-archived">
+        <div class="wa-archived-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg>
+        </div>
+        <div>Archivées</div>
+        <div class="count">0</div>
+      </div>`;
+  }
+
+  let items = [];
+
+  // Canal public
+  if (currentTab === 'all' || currentTab === 'unread') {
+    const last = lastMessages['public'];
+    items.push({
+      type: 'public',
+      id: 'public',
+      name: 'Canal Public Joy Boy',
+      photo: 'https://ui-avatars.com/api/?name=🌐&background=00a884&color=fff',
+      online: true,
+      lastMsg: last,
+      isFavorite: favorites.includes('public')
+    });
+  }
+
+  // DM
+  if (currentTab === 'all' || currentTab === 'unread' || currentTab === 'fav') {
+    allUsers.forEach(u => {
+      if (u.id === currentUser.uid) return;
+      if (u.banned) return;
+      const last = lastMessages['dm:' + u.id];
+      if (currentTab === 'unread' && !last) return;
+      items.push({
+        type: 'private',
+        otherUid: u.id,
+        name: u.nom,
+        photo: u.photo,
+        online: u.online === true,
+        lastSeen: u.lastSeen,
+        lastMsg: last,
+        isFavorite: favorites.includes(u.id)
+      });
+    });
+  }
+
+  // Groupes
+  if (currentTab === 'all' || currentTab === 'groups' || currentTab === 'fav') {
+    allGroups.forEach(g => {
+      const last = lastMessages['group:' + g.id];
+      items.push({
+        type: 'group',
+        id: g.id,
+        name: g.name,
+        photo: g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name) + '&background=00a884&color=fff',
+        online: true,
+        membersCount: (g.members || []).length,
+        lastMsg: last,
+        isFavorite: favorites.includes(g.id)
+      });
+    });
+  }
+
+  // Filtre favoris
+  if (currentTab === 'fav') items = items.filter(i => i.isFavorite);
+
+  // Tri par heure décroissante
+  items.sort((a, b) => (b.lastMsg?.time || 0) - (a.lastMsg?.time || 0));
+
+  if (items.length === 0) {
+    list.innerHTML += `<div class="wa-empty-list"><div class="icon">💬</div><p>Aucune discussion pour le moment</p></div>`;
+    return;
+  }
+
+  items.forEach(item => {
+    const last = item.lastMsg;
+    const timeStr = last ? new Date(last.time).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '';
+    const isActive = currentChat && (
+      (currentChat.type === 'public' && item.type === 'public') ||
+      (currentChat.type === 'private' && item.type === 'private' && currentChat.otherUid === item.otherUid) ||
+      (currentChat.type === 'group' && item.type === 'group' && currentChat.id === item.id)
+    );
+    const preview = last 
+      ? `${last.uid === currentUser.uid ? '<span class="tick">✓✓</span>' : ''} ${last.user || ''}: ${last.text.substring(0, 45)}${last.text.length > 45 ? '...' : ''}`
+      : (item.type === 'group' ? `${item.membersCount} membres` : 'Aucun message');
+
+    const avatarClass = item.online ? 'wa-avatar online-ring' : 'wa-avatar';
+    const dotClass = item.online ? 'online' : 'offline';
+    const onclick = item.type === 'public' ? `openPublicChat()` 
+      : item.type === 'private' ? `openPrivateChat('${item.otherUid}')`
+      : `openGroupChat('${item.id}')`;
+
+    list.innerHTML += `
+      <div class="wa-chat-item ${isActive ? 'active' : ''}" onclick="${onclick}">
+        <div class="wa-avatar-wrap">
+          <img class="${avatarClass}" src="${item.photo || 'https://ui-avatars.com/api/?name=?'}">
+          <div class="wa-online-dot ${dotClass}"></div>
+        </div>
+        <div class="wa-chat-body">
+          <div class="wa-chat-top">
+            <div class="wa-chat-name">${item.name}</div>
+            <div class="wa-chat-time">${timeStr}</div>
+          </div>
+          <div class="wa-chat-bottom">
+            <div class="wa-chat-preview">${preview}</div>
+            ${item.isFavorite ? '<div class="wa-pin">📌</div>' : ''}
+          </div>
+        </div>
+      </div>`;
+  });
+
+  // Mise à jour badges
+  document.getElementById('groups-count').style.display = allGroups.length ? 'inline' : 'none';
+  document.getElementById('groups-count').textContent = allGroups.length;
+}
+
+// ===== OPEN CHATS =====
+window.openPublicChat = function() {
+  currentChat = { type: 'public', name: 'Canal Public Joy Boy' };
+  showConversation();
+  document.getElementById('conv-avatar').src = 'https://ui-avatars.com/api/?name=🌐&background=00a884&color=fff';
+  document.getElementById('conv-name').textContent = 'Canal Public Joy Boy';
+  const status = document.getElementById('conv-status');
+  status.innerHTML = '<span class="dot"></span> en ligne';
+  status.classList.remove('offline');
+  document.getElementById('conv-report-btn').style.display = 'none';
+  loadMessages();
+};
+
+window.openPrivateChat = function(uid) {
+  const u = allUsers.find(x => x.id === uid);
+  if (!u) return;
+  currentChat = { type: 'private', otherUid: uid, name: u.nom };
+  showConversation();
+  document.getElementById('conv-avatar').src = u.photo || 'https://ui-avatars.com/api/?name=?';
+  document.getElementById('conv-name').textContent = u.nom;
+  updateConvStatus();
+  const reportBtn = document.getElementById('conv-report-btn');
+  reportBtn.style.display = 'flex';
+  reportBtn.dataset.uid = uid;
+  reportBtn.dataset.name = u.nom;
+  loadMessages();
+};
+
+window.openGroupChat = function(gid) {
+  const g = allGroups.find(x => x.id === gid);
+  if (!g) return;
+  currentChat = { type: 'group', id: gid, name: g.name, members: g.members || [] };
+  showConversation();
+  document.getElementById('conv-avatar').src = g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name) + '&background=00a884&color=fff';
+  document.getElementById('conv-name').textContent = g.name;
+  const online = (g.members || []).filter(m => m === currentUser.uid || (allUsers.find(u => u.id === m)?.online === true)).length;
+  const status = document.getElementById('conv-status');
+  status.innerHTML = `<span class="dot"></span> ${online}/${(g.members||[]).length} en ligne`;
+  status.classList.remove('offline');
+  document.getElementById('conv-report-btn').style.display = 'none';
+  loadMessages();
+};
+
+function showConversation() {
+  document.getElementById('wa-conversation').classList.add('active');
+  replyTo = null;
+  document.getElementById('reply-banner').classList.remove('active');
+}
+
+window.closeConversation = function() {
+  document.getElementById('wa-conversation').classList.remove('active');
+  currentChat = null;
+  renderList();
+};
+
+function updateConvStatus() {
+  if (!currentChat || currentChat.type !== 'private') return;
+  const u = allUsers.find(x => x.id === currentChat.otherUid);
+  if (!u) return;
+  const status = document.getElementById('conv-status');
+  if (u.online) {
+    status.innerHTML = '<span class="dot"></span> en ligne';
+    status.classList.remove('offline');
+  } else {
+    const diff = Date.now() - (u.lastSeen || 0);
+    const min = Math.floor(diff / 60000);
+    let txt = 'hors ligne';
+    if (min < 1) txt = "à l'instant";
+    else if (min < 60) txt = `vu il y a ${min} min`;
+    else if (min < 1440) txt = `vu il y a ${Math.floor(min/60)}h`;
+    status.innerHTML = `<span class="dot"></span> ${txt}`;
+    status.classList.add('offline');
+  }
+}
+
+// ===== MESSAGES =====
+function loadMessages() {
+  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  let collPath = 'messages';
+  if (currentChat.type === 'private') {
+    const convId = [currentUser.uid, currentChat.otherUid].sort().join('_');
+    collPath = 'dm_' + convId;
+  } else if (currentChat.type === 'group') {
+    collPath = 'group_' + currentChat.id;
+  }
+  const q = query(collection(db, collPath), orderBy("time", "asc"));
+  chatUnsub = onSnapshot(q, (snapshot) => {
+    renderMessages(snapshot);
+  });
+}
+
+function renderMessages(snapshot) {
+  const container = document.getElementById('conv-messages');
+  if (!container) return;
+  container.innerHTML = '';
+  if (!snapshot) return;
+
+  snapshot.forEach((docSnap) => {
+    const msg = docSnap.data();
+    const isSelf = msg.uid === currentUser.uid;
+    const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+    const row = document.createElement('div');
+    row.className = 'wa-msg-row ' + (isSelf ? 'self' : 'other');
+
+    const avatar = `<img class="msg-avatar" src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}" alt="">`;
+    const sender = (isSelf || currentChat.type === 'private') ? '' : `<div class="wa-msg-sender">${msg.user}</div>`;
+    const quote = msg.replyTo ? `<div class="wa-msg-quote"><strong>↩ ${msg.replyTo.user}</strong>${msg.replyTo.text}</div>` : '';
+    const tick = isSelf ? '<span class="tick">✓✓</span>' : '';
+    
+    row.innerHTML = `${avatar}
+      <div class="wa-msg-content">
+        ${sender}
+        <div class="wa-msg-bubble">${quote}${msg.text}</div>
+        <div class="wa-msg-info">${timeStr} ${tick}</div>
+      </div>`;
+    
+    row.onclick = () => { replyTo = { user: msg.user, text: msg.text }; };
+    row.ondblclick = () => replyToMessage(msg);
+
+    container.appendChild(row);
+  });
+  container.scrollTop = container.scrollHeight;
+}
+
+window.replyToMessage = function(msg) {
+  replyTo = { user: msg.user, text: msg.text };
+  document.getElementById('reply-text').textContent = `↩ Réponse à ${replyTo.user} : ${replyTo.text.substring(0, 50)}...`;
+  document.getElementById('reply-banner').classList.add('active');
+  document.getElementById('message-input').focus();
+};
+
+window.cancelReply = function() {
+  replyTo = null;
+  document.getElementById('reply-banner').classList.remove('active');
+};
+
+window.sendMessage = async function() {
+  const input = document.getElementById('message-input');
+  const text = input.value.trim();
+  if (!text || !currentChat) return;
+
+  const payload = {
+    uid: currentUser.uid,
+    user: currentUserData.nom,
+    photo: currentUserData.photo,
+    text, time: Date.now(),
+    replyTo: replyTo || null
+  };
+
+  let collPath = 'messages';
+  if (currentChat.type === 'private') {
+    const convId = [currentUser.uid, currentChat.otherUid].sort().join('_');
+    collPath = 'dm_' + convId;
+  } else if (currentChat.type === 'group') {
+    collPath = 'group_' + currentChat.id;
+  }
+  await addDoc(collection(db, collPath), payload);
+  input.value = '';
+  cancelReply();
+};
+
+// ===== NOUVEAU GROUPE =====
+window.openNewGroupModal = function() {
+  const modal = document.getElementById('group-modal');
+  if (!modal) {
+    const m = document.createElement('div');
+    m.className = 'wa-modal';
+    m.id = 'group-modal';
+    m.innerHTML = `
+      <div class="wa-modal-box">
+        <h3>👥 Nouveau groupe</h3>
+        <label>Nom du groupe</label>
+        <input type="text" id="group-name" placeholder="Ex: Les Guerriers">
+        <label>Ajouter des membres</label>
+        <div class="wa-member-list" id="member-list"></div>
+        <div class="wa-modal-actions">
+          <button class="wa-btn wa-btn-secondary" onclick="closeGroupModal()">Annuler</button>
+          <button class="wa-btn wa-btn-primary" onclick="createGroup()">Créer</button>
+        </div>
+      </div>`;
+    document.body.appendChild(m);
+  }
+  renderMemberList();
+  document.getElementById('group-modal').classList.add('active');
+};
+
+window.closeGroupModal = function() {
+  document.getElementById('group-modal').classList.remove('active');
+};
+
+let selectedMembers = new Set();
+function renderMemberList() {
+  selectedMembers = new Set();
+  const list = document.getElementById('member-list');
+  list.innerHTML = '';
+  const others = allUsers.filter(u => u.id !== currentUser.uid && !u.banned);
+  if (others.length === 0) {
+    list.innerHTML = '<div style="padding:15px;text-align:center;color:#8696a0;font-size:0.85rem;">Aucun contact</div>';
+    return;
+  }
+  others.forEach(u => {
+    list.innerHTML += `
+      <div class="wa-member-item" data-uid="${u.id}" onclick="toggleMember('${u.id}', this)">
+        <img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}">
+        <div class="name">${u.nom}</div>
+        <div class="check" id="check-${u.id}">○</div>
+      </div>`;
+  });
+}
+
+window.toggleMember = function(uid, el) {
+  if (selectedMembers.has(uid)) {
+    selectedMembers.delete(uid);
+    el.classList.remove('selected');
+    document.getElementById('check-' + uid).textContent = '○';
+  } else {
+    selectedMembers.add(uid);
+    el.classList.add('selected');
+    document.getElementById('check-' + uid).textContent = '✓';
+  }
+};
+
+window.createGroup = async function() {
+  const name = document.getElementById('group-name').value.trim();
+  if (!name) return alert("Nom obligatoire");
+  if (selectedMembers.size === 0) return alert("Sélectionne au moins 1 membre");
+  const members = [currentUser.uid, ...Array.from(selectedMembers)];
+  const groupRef = await addDoc(collection(db, "groups"), {
+    name, members,
+    createdBy: currentUser.uid,
+    createdByName: currentUserData.nom,
+    createdAt: Date.now()
+  });
+  await addDoc(collection(db, "group_" + groupRef.id), {
+    uid: 'system', user: 'Système',
+    photo: 'https://ui-avatars.com/api/?name=S&background=00a884&color=fff',
+    text: `📢 ${currentUserData.nom} a créé le groupe "${name}"`,
+    time: Date.now(), replyTo: null
+  });
+  alert(`✅ Groupe "${name}" créé`);
+  closeGroupModal();
+  setTimeout(() => openGroupChat(groupRef.id), 300);
+};
+
+// ===== SIGNALEMENT =====
+window.openReportModal = function() {
+  const btn = document.getElementById('conv-report-btn');
+  const uid = btn.dataset.uid;
+  const name = btn.dataset.name;
+  if (!uid) return;
+  const reason = prompt(`🚩 Signaler ${name}\n\n1 = Spam\n2 = Harcèlement\n3 = Contenu inapproprié\n4 = Arnaque\n\nEntre un numéro :`, "1");
+  if (!reason) return;
+  const map = { '1':'Spam', '2':'Harcèlement', '3':'Contenu inapproprié', '4':'Arnaque' };
+  const r = map[reason] || 'Autre';
+  const details = prompt("Détails (optionnel) :", "") || "";
+  addDoc(collection(db, "reports"), {
+    targetUid: uid, targetName: name,
+    reporterUid: currentUser.uid,
+    reporterName: currentUserData.nom,
+    reporterPhoto: currentUserData.photo,
+    reason: r, details,
+    timestamp: Date.now(), status: 'pending'
+  }).then(() => alert("✅ Signalement envoyé."));
+};
+</script>
+</body>
+</html>
