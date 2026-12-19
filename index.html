@@ -18,102 +18,202 @@
 html{min-height:100%;scroll-behavior:smooth}
 body{min-height:100vh;background:var(--bg);color:#f7f9ff;font-family:Outfit,sans-serif;overflow-x:hidden}
 button,input{font:inherit}
+
+/* Fond cinématique : image existante du dossier principal */
 .bg-container{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#070a12}
-.bg-home{position:absolute;inset:0;background:url("ssstik.io_1797690166405.webp") center 34%/cover no-repeat;filter:brightness(.96) contrast(1.06) saturate(1.28);transform:scale(1.035);animation:slowZoom 28s ease-in-out infinite alternate}
-.bg-home:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,16,.12),rgba(5,8,16,.25) 48%,rgba(7,10,18,.66) 100%)}
+.bg-home{
+  position:absolute;inset:0;
+  background:url("LOVE Luffy X Nami.jpeg") center 34%/cover no-repeat;
+  filter:brightness(.78) contrast(1.12) saturate(1.3);
+  transform:scale(1.035);
+  animation:slowZoom 28s ease-in-out infinite alternate;
+}
+.bg-home:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,8,16,.15),rgba(5,8,16,.35) 45%,rgba(7,10,18,.82) 100%);
+}
 @keyframes slowZoom{to{transform:scale(1.11)}}
-.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 14% 20%,rgba(0,204,255,.14),transparent 34%),radial-gradient(ellipse at 88% 45%,rgba(155,72,255,.13),transparent 36%)}
+.ambient{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 10% 15%,rgba(0,212,255,.2),transparent 38%),
+    radial-gradient(ellipse at 90% 35%,rgba(181,108,255,.2),transparent 38%),
+    radial-gradient(ellipse at 50% 100%,rgba(0,120,255,.12),transparent 45%);
+  animation:ambientFlow 12s ease-in-out infinite alternate;
+}
+@keyframes ambientFlow{from{opacity:.65}to{opacity:1}}
+
 .topbar{position:relative;z-index:5;max-width:1160px;margin:auto;padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white}
 .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(66,220,255,.55);background:linear-gradient(145deg,rgba(66,220,255,.2),rgba(181,108,255,.18));box-shadow:0 0 25px rgba(66,220,255,.13);font-size:21px}
 .brand-name{font-family:"Space Mono",monospace;font-weight:700;font-size:.84rem;letter-spacing:1.2px}
-.brand-sub{display:block;color:var(--muted);font: .58rem "Space Mono",monospace;letter-spacing:1.5px;margin-top:3px}
+.brand-sub{display:block;color:var(--muted);font:.58rem "Space Mono",monospace;letter-spacing:1.5px;margin-top:3px}
 #profile-unique{display:none;align-items:center;gap:9px;padding:6px 13px 6px 6px;border:1px solid rgba(66,220,255,.38);border-radius:30px;background:rgba(6,12,22,.78);backdrop-filter:blur(16px);cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.22);transition:.25s}
 #profile-unique:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 0 24px rgba(66,220,255,.18)}
 #profile-unique img{width:34px;height:34px;object-fit:cover;border-radius:50%;border:1px solid var(--cyan)}
 .p-name{font:700 .7rem "Space Mono",monospace}
 .p-status{font-size:.62rem;color:var(--green);margin-top:2px}
+
 .portal-header{max-width:900px;margin:0 auto;text-align:center;padding:56px 20px 26px;position:relative;z-index:1}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(66,220,255,.28);border-radius:30px;background:rgba(7,16,28,.6);color:#b8efff;font: .62rem "Space Mono",monospace;letter-spacing:2px;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(66,220,255,.28);border-radius:30px;background:rgba(7,16,28,.6);color:#b8efff;font:.62rem "Space Mono",monospace;letter-spacing:2px;text-transform:uppercase;box-shadow:0 0 22px rgba(66,220,255,.12),inset 0 0 15px rgba(66,220,255,.05)}
 .eyebrow:before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
-.portal-header h1{font:900 clamp(2rem,6vw,3.55rem)/1.08 "Space Mono",monospace;letter-spacing:-2px;margin:17px 0 11px;background:linear-gradient(100deg,#eafaff 5%,var(--cyan) 42%,#c49aff 75%,#fff);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.portal-header h1{font:900 clamp(2rem,6vw,3.55rem)/1.08 "Space Mono",monospace;letter-spacing:-2px;margin:17px 0 11px;background:linear-gradient(100deg,#eafaff 5%,var(--cyan) 42%,#c49aff 75%,#fff);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;text-shadow:0 0 35px rgba(66,220,255,.18)}
 @keyframes shine{to{background-position:220% center}}
 .portal-header p{color:#c2ccdc;font-size:.95rem;letter-spacing:.15px}
-.portal-header .subline{margin-top:9px;color:#8292aa;font: .62rem "Space Mono",monospace;letter-spacing:2px}
+.portal-header .subline{margin-top:9px;color:#aab8ce;font:.62rem "Space Mono",monospace;letter-spacing:2px}
+
 .section-head{max-width:1080px;margin:0 auto 13px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:#dce8f7;font:700 .68rem "Space Mono",monospace;letter-spacing:1.5px;text-transform:uppercase}
-.section-head span:last-child{color:#71839e;font-weight:400;font-size:.6rem}
-.portal-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 20px 34px;max-width:1080px;margin:0 auto}
-.universe-card{--accent:var(--cyan);position:relative;isolation:isolate;min-width:0;height:166px;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;padding:15px;text-decoration:none;color:#fff;background:#101827;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 12px 30px rgba(0,0,0,.28);transform:translateY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;animation:cardIn .7s both}
+.section-head span:last-child{color:#a4b5ce;font-weight:400;font-size:.6rem}
+
+.portal-grid{
+  position:relative;z-index:1;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;padding:0 20px 38px;max-width:1080px;margin:0 auto;
+  perspective:1200px;
+}
+.universe-card{
+  --accent:var(--cyan);position:relative;isolation:isolate;min-width:0;height:180px;
+  border-radius:19px;overflow:hidden;display:flex;align-items:flex-end;padding:15px;
+  text-decoration:none;color:#fff;background:#101827;
+  border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  box-shadow:0 15px 35px rgba(0,0,0,.4),inset 0 0 25px rgba(255,255,255,.025);
+  transform:translateY(0);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .5s;
+  animation:cardIn .7s both;
+}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.universe-card:nth-child(2){animation-delay:.05s}.universe-card:nth-child(3){animation-delay:.1s}.universe-card:nth-child(4){animation-delay:.15s}.universe-card:nth-child(5){animation-delay:.2s}.universe-card:nth-child(6){animation-delay:.25s}.universe-card:nth-child(7){animation-delay:.3s}
-.universe-card:before{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.14) 45%,transparent 66%);transform:translateX(-130%);transition:transform .8s}
-.universe-card:hover{transform:translateY(-5px) scale(1.012);border-color:var(--accent);box-shadow:0 16px 38px rgba(0,0,0,.4),0 0 24px color-mix(in srgb,var(--accent) 24%,transparent)}
+.universe-card:nth-child(2){animation-delay:.05s}
+.universe-card:nth-child(3){animation-delay:.1s}
+.universe-card:nth-child(4){animation-delay:.15s}
+.universe-card:nth-child(5){animation-delay:.2s}
+.universe-card:nth-child(6){animation-delay:.25s}
+
+.universe-card:before{
+  content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.2) 45%,transparent 66%);
+  transform:translateX(-130%);transition:transform .8s;
+}
+.universe-card:hover{
+  transform:translateY(-9px) scale(1.025);
+  border-color:var(--accent);
+  box-shadow:0 24px 45px rgba(0,0,0,.5),0 0 28px color-mix(in srgb,var(--accent) 38%,transparent),inset 0 0 22px rgba(255,255,255,.07);
+}
 .universe-card:hover:before{transform:translateX(130%)}
-.universe-card:after{transition:opacity .5s}
-.universe-card:hover:after{opacity:.82}
-.u-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(1.08) saturate(1.18) contrast(1.04);transform:scale(1.06);animation:photoDrift 13s ease-in-out infinite alternate;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
-.universe-card:nth-child(2) .u-media{animation-duration:15s;animation-delay:-3s}
+
+.u-media{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  filter:brightness(.98) saturate(1.22) contrast(1.07);
+  transform:scale(1.07);will-change:transform,filter;
+  animation:photoDrift 14s ease-in-out infinite alternate;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s;
+}
+.universe-card:nth-child(2) .u-media{animation-duration:16s;animation-delay:-3s}
 .universe-card:nth-child(3) .u-media{animation-duration:12s;animation-delay:-6s}
-.universe-card:nth-child(4) .u-media{animation-duration:16s;animation-delay:-4s}
+.universe-card:nth-child(4) .u-media{animation-duration:17s;animation-delay:-4s}
 .universe-card:nth-child(5) .u-media{animation-duration:14s;animation-delay:-8s}
-.universe-card:nth-child(6) .u-media{animation-duration:17s;animation-delay:-2s}
-.universe-card:nth-child(7) .u-media{animation-duration:13.5s;animation-delay:-5s}
-@keyframes photoDrift{0%{transform:scale(1.04) translate3d(-1.2%,.4%,0);filter:brightness(1.04) saturate(1.12)}50%{transform:scale(1.12) translate3d(.8%,-1%,0);filter:brightness(1.16) saturate(1.28)}100%{transform:scale(1.08) translate3d(1.4%,.8%,0);filter:brightness(1.1) saturate(1.2)}}
-.universe-card:hover .u-media{transform:scale(1.18);filter:brightness(1.2) saturate(1.35)}
-.universe-card:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,7,14,.03) 0%,rgba(4,7,14,.24) 40%,rgba(4,7,14,.76) 100%)}
+.universe-card:nth-child(6) .u-media{animation-duration:18s;animation-delay:-2s}
+@keyframes photoDrift{
+  0%{transform:scale(1.04) translate3d(-1.2%,.4%,0);filter:brightness(.96) saturate(1.12)}
+  50%{transform:scale(1.14) translate3d(.8%,-1%,0);filter:brightness(1.13) saturate(1.32)}
+  100%{transform:scale(1.09) translate3d(1.4%,.8%,0);filter:brightness(1.04) saturate(1.2)}
+}
+@keyframes photoFocus{
+  from{transform:scale(1.08);filter:brightness(1) saturate(1.2)}
+  to{transform:scale(1.25);filter:brightness(1.22) saturate(1.5) contrast(1.1)}
+}
+.universe-card:hover .u-media{animation:photoFocus .8s ease forwards}
+.universe-card:after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(3,7,16,.02),rgba(3,7,16,.2) 35%,rgba(3,7,16,.88) 100%);
+  transition:opacity .4s;
+}
+.universe-card:hover:after{opacity:.72}
 .content{position:relative;z-index:2;width:100%}
-.universe-card h3{font:700 .79rem "Space Mono",monospace;letter-spacing:.1px;color:var(--accent);margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.75)}
-.universe-card p{font-size:.69rem;line-height:1.38;color:#d0d9e8;max-width:95%}
-.badge-top{position:absolute;top:10px;right:10px;z-index:2;padding:4px 8px;border-radius:20px;border:1px solid rgba(255,255,255,.28);background:rgba(4,8,15,.55);backdrop-filter:blur(8px);font: .53rem "Space Mono",monospace;letter-spacing:1px;color:#fff}
-.u-gen{--accent:#ff6684}.u-unban{--accent:#ffd36a}.u-chat{--accent:#42dcff}.u-writer{--accent:#50ffad}.u-profile{--accent:#8dffba}.u-purge{--accent:#c58aff}.u-secret{--accent:#67e8ff}
-.creator-signature{position:relative;z-index:1;max-width:1040px;margin:0 auto 28px;padding:18px 20px;text-align:center;border-top:1px solid rgba(90,180,255,.2);border-bottom:1px solid rgba(90,180,255,.1);background:rgba(5,10,19,.42);backdrop-filter:blur(12px)}
-.sig-label{font: .58rem "Space Mono",monospace;color:#8292aa;letter-spacing:2.5px;text-transform:uppercase}
+.universe-card h3{font:700 .83rem "Space Mono",monospace;letter-spacing:.8px;color:var(--accent);margin-bottom:6px;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent),0 3px 12px rgba(0,0,0,.9)}
+.universe-card p{font-size:.69rem;line-height:1.4;color:#e2ebfa;max-width:95%;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.badge-top{position:absolute;top:10px;right:10px;z-index:2;padding:4px 8px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:rgba(4,8,15,.62);backdrop-filter:blur(8px);font:.53rem "Space Mono",monospace;letter-spacing:1px;color:#fff;box-shadow:0 0 15px color-mix(in srgb,var(--accent) 18%,transparent)}
+
+.u-gen{--accent:#ff6684}.u-unban{--accent:#ffd36a}.u-chat{--accent:#42dcff}.u-writer{--accent:#50ffad}.u-profile{--accent:#8dffba}.u-purge{--accent:#c58aff}
+
+.creator-signature{position:relative;z-index:1;max-width:1040px;margin:0 auto 28px;padding:18px 20px;text-align:center;border-top:1px solid rgba(90,180,255,.25);border-bottom:1px solid rgba(90,180,255,.15);background:rgba(5,10,19,.55);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(66,220,255,.045)}
+.sig-label{font:.58rem "Space Mono",monospace;color:#a6b6ce;letter-spacing:2.5px;text-transform:uppercase}
 .sig-name{font:900 1.25rem "Space Mono",monospace;letter-spacing:3px;margin:5px 0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--cyan));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-.sig-role{font: .58rem "Space Mono",monospace;color:var(--gold);letter-spacing:1.5px}
+.sig-role{font:.58rem "Space Mono",monospace;color:var(--gold);letter-spacing:1.5px}
+
+/* Connexion / inscription */
 .auth-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;background:rgba(4,7,14,.45);transition:opacity .4s}
 .auth-overlay.hidden{opacity:0;pointer-events:none;visibility:hidden}
-.auth-bg-photo{position:absolute;inset:0;background:url("ssstik.io_1797690166405.webp") center/cover no-repeat;filter:brightness(.82) contrast(1.06) saturate(1.25);z-index:0}
-.auth-veil{position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(0,212,255,.25),transparent 40%),radial-gradient(circle at 85% 75%,rgba(176,0,255,.24),transparent 42%),rgba(4,7,14,.38);z-index:1}
+.auth-bg-photo{position:absolute;inset:0;background:url("LOVE Luffy X Nami.jpeg") center/cover no-repeat;filter:brightness(.76) contrast(1.1) saturate(1.25);z-index:0}
+.auth-veil{position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(0,212,255,.25),transparent 40%),radial-gradient(circle at 85% 75%,rgba(176,0,255,.24),transparent 42%),rgba(4,7,14,.48);z-index:1}
 .auth-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .auth-particle{position:absolute;bottom:-20px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:particleFloat linear infinite}
-.auth-particle.purple{background:var(--violet);box-shadow:0 0 12px var(--violet)}.auth-particle.green{background:var(--green);box-shadow:0 0 12px var(--green)}
+.auth-particle.purple{background:var(--violet);box-shadow:0 0 12px var(--violet)}
+.auth-particle.green{background:var(--green);box-shadow:0 0 12px var(--green)}
 @keyframes particleFloat{to{transform:translate(50px,-110vh);opacity:0}}
 .auth-box{position:relative;z-index:3;width:min(100%,390px);padding:30px 25px 25px;text-align:center;border:1px solid rgba(66,220,255,.42);border-radius:22px;background:linear-gradient(155deg,rgba(13,22,38,.94),rgba(5,8,16,.97));backdrop-filter:blur(22px);box-shadow:0 24px 90px rgba(0,0,0,.5),0 0 42px rgba(66,220,255,.12);animation:boxIn .55s both}
 @keyframes boxIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 .auth-logo{width:68px;height:68px;margin:0 auto 13px;padding:3px;border:1px solid var(--cyan);border-radius:50%;box-shadow:0 0 24px rgba(66,220,255,.25)}
 .auth-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .auth-box h2{font:700 1rem "Space Mono",monospace;color:var(--cyan);letter-spacing:1.5px}
-.auth-box .subtitle{font: .59rem "Space Mono",monospace;color:#8e9bb1;letter-spacing:1px;text-transform:uppercase;margin:7px 0 20px}
-.auth-box input,.modal-box input[type=text]{width:100%;padding:13px 14px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.13);outline:none;background:rgba(0,0,0,.35);color:white;font: .78rem "Space Mono",monospace;transition:.25s}
+.auth-box .subtitle{font:.59rem "Space Mono",monospace;color:#aab6ca;letter-spacing:1px;text-transform:uppercase;margin:7px 0 20px}
+.auth-box input,.modal-box input[type=text]{width:100%;padding:13px 14px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.13);outline:none;background:rgba(0,0,0,.35);color:white;font:.78rem "Space Mono",monospace;transition:.25s}
 .auth-box input:focus,.modal-box input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(66,220,255,.1)}
-.auth-box input::placeholder,.modal-box input::placeholder{color:#718098}
+.auth-box input::placeholder,.modal-box input::placeholder{color:#9aa9bf}
 .btn{width:100%;padding:12px 14px;margin-top:7px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#eaf6ff;cursor:pointer;font:700 .7rem "Space Mono",monospace;letter-spacing:1px;transition:.25s}
 .btn-primary{border-color:rgba(66,220,255,.65);background:linear-gradient(100deg,rgba(0,212,255,.18),rgba(176,0,255,.18))}
 .btn-primary:hover{box-shadow:0 0 24px rgba(66,220,255,.22);transform:translateY(-1px);background:linear-gradient(100deg,rgba(0,212,255,.28),rgba(176,0,255,.28))}
-.auth-toggle{margin-top:17px;color:#c79aff;cursor:pointer;font: .66rem "Space Mono",monospace}
+.auth-toggle{margin-top:17px;color:#d2adff;cursor:pointer;font:.66rem "Space Mono",monospace}
 #auth-error{min-height:16px;margin-top:10px;color:var(--red);font-size:.68rem;overflow-wrap:anywhere}
+
+/* Profil */
 .modal{position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.82);backdrop-filter:blur(14px)}
 .modal.active{display:flex}
 .modal-box{width:min(100%,370px);padding:25px;border:1px solid rgba(66,220,255,.5);border-radius:20px;text-align:center;background:linear-gradient(160deg,#101b2d,#070a12);box-shadow:0 0 50px rgba(66,220,255,.13)}
 .modal-box h3{font:700 .95rem "Space Mono",monospace;color:var(--cyan);margin-bottom:12px}
 .modal-box img{display:block;width:100px;height:100px;margin:0 auto 12px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan)}
-#profile-stars{font: .7rem "Space Mono",monospace;color:var(--gold);margin-bottom:12px}
+#profile-stars{font:.7rem "Space Mono",monospace;color:var(--gold);margin-bottom:12px}
 #profile-modal-upload{display:none}
-@media(max-width:760px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 13px 26px}.universe-card{height:145px;padding:11px;border-radius:13px}.universe-card h3{font-size:.66rem}.universe-card p{font-size:.62rem}.portal-header{padding:43px 15px 22px}.portal-header p{font-size:.82rem}.topbar{padding:12px 13px 0}.brand-mark{width:37px;height:37px}.brand-name{font-size:.72rem}.section-head{padding:0 14px}.creator-signature{margin:0 13px 22px}.badge-top{font-size:.47rem}}
-@media(max-width:360px){.universe-card{height:136px;padding:9px}.universe-card h3{font-size:.59rem}.universe-card p{font-size:.57rem}.portal-grid{gap:8px;padding-inline:10px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Responsive */
+@media(max-width:760px){
+  .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 13px 28px}
+  .universe-card{height:155px;padding:11px;border-radius:15px}
+  .universe-card h3{font-size:.66rem}
+  .universe-card p{font-size:.62rem}
+  .portal-header{padding:43px 15px 22px}
+  .portal-header p{font-size:.82rem}
+  .topbar{padding:12px 13px 0}
+  .brand-mark{width:37px;height:37px}
+  .brand-name{font-size:.72rem}
+  .section-head{padding:0 14px}
+  .creator-signature{margin:0 13px 22px}
+  .badge-top{font-size:.47rem}
+  .universe-card:hover{transform:translateY(-4px) scale(1.01)}
+}
+@media(max-width:360px){
+  .universe-card{height:136px;padding:9px}
+  .universe-card h3{font-size:.59rem}
+  .universe-card p{font-size:.57rem}
+  .portal-grid{gap:8px;padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .universe-card:hover .u-media{animation:none}
+}
 
 /* Lecteur musical discret */
-.music-dock{position:fixed;right:15px;bottom:15px;z-index:1200;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(66,220,255,.48);border-radius:30px;background:rgba(5,11,21,.82);backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(0,0,0,.35),0 0 22px rgba(66,220,255,.14)}
+.music-dock{position:fixed;right:15px;bottom:15px;z-index:1200;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(66,220,255,.48);border-radius:30px;background:rgba(5,11,21,.88);backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(0,0,0,.35),0 0 22px rgba(66,220,255,.14)}
 .music-dock button{border:0;border-radius:22px;padding:8px 11px;background:linear-gradient(110deg,rgba(0,212,255,.22),rgba(176,0,255,.24));color:#effbff;font:700 .58rem "Space Mono",monospace;letter-spacing:.4px;cursor:pointer}
 .music-dock button:active{transform:scale(.96)}
-.music-dot{width:7px;height:7px;border-radius:50%;background:#77849a}.music-dock.playing .music-dot{background:var(--green);box-shadow:0 0 12px var(--green);animation:musicPulse 1s infinite alternate}
+.music-dot{width:7px;height:7px;border-radius:50%;background:#77849a}
+.music-dock.playing .music-dot{background:var(--green);box-shadow:0 0 12px var(--green);animation:musicPulse 1s infinite alternate}
 @keyframes musicPulse{to{transform:scale(1.55);opacity:.65}}
 @media(max-width:420px){.music-dock{right:10px;bottom:10px;padding:6px 8px}.music-dock button{padding:7px 9px;font-size:.52rem}}
 </style>
 </head>
 <body>
-<div class="bg-container"><div class="bg-home"></div></div><div class="ambient"></div>
+<div class="bg-container"><div class="bg-home"></div></div>
+<div class="ambient"></div>
 
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-bg-photo"></div><div class="auth-veil"></div><div class="auth-particles" id="auth-particles"></div>
@@ -134,7 +234,10 @@ button,input{font:inherit}
 </div>
 
 <div class="topbar">
-  <a class="brand" href="#" aria-label="JOY BOY STUDIO accueil"><span class="brand-mark">☠</span><span><span class="brand-name">JOY BOY STUDIO</span><span class="brand-sub">PORTAIL DES UNIVERS</span></span></a>
+  <a class="brand" href="#" aria-label="JOY BOY STUDIO accueil">
+    <span class="brand-mark">☠</span>
+    <span><span class="brand-name">JOY BOY STUDIO</span><span class="brand-sub">PORTAIL DES UNIVERS</span></span>
+  </a>
   <div id="profile-unique" onclick="openProfileModal()">
     <img id="profile-unique-img" src="https://ui-avatars.com/api/?name=JB&background=080d18&color=42dcff" alt="Photo de profil">
     <div><div class="p-name" id="profile-unique-name">Invité</div><div class="p-status" id="profile-unique-status">En ligne</div></div>
@@ -142,49 +245,57 @@ button,input{font:inherit}
 </div>
 
 <header class="portal-header">
-  <div class="eyebrow">Un portail · Sept univers</div>
+  <div class="eyebrow">Un portail · Six univers</div>
   <h1>SYSTÈME UNIVERS</h1>
   <p>Choisis ton univers. Chacun a ses propres règles.</p>
   <div class="subline">EXPLORE &nbsp;·&nbsp; CRÉE &nbsp;·&nbsp; CONNECTE</div>
 </header>
 
-<div class="section-head"><span>Explorer les univers</span><span>07 ESPACES</span></div>
+<div class="section-head"><span>Explorer les univers</span><span>06 ESPACES</span></div>
 <main class="portal-grid">
   <a href="univers/generateur/index.html" class="universe-card u-gen">
     <img class="u-media" src="ssstik.io_1797690166405.webp" alt="" loading="eager">
-    <span class="badge-top">CRÉATION</span><div class="content"><h3>› GÉNÉRATEUR</h3><p>Créer des messages de signalement convaincants.</p></div>
+    <span class="badge-top">CRÉATION</span>
+    <div class="content"><h3>› GÉNÉRATEUR</h3><p>Créer des messages de signalement convaincants.</p></div>
   </a>
+
   <a href="univers/unban/index.html" class="universe-card u-unban">
     <img class="u-media" src="ssstik.io_1797690183199.webp" alt="" loading="lazy">
-    <span class="badge-top">ASSISTANCE</span><div class="content"><h3>› SCRIPT UNBAN</h3><p>Préparer une demande de réexamen d'un compte.</p></div>
+    <span class="badge-top">ASSISTANCE</span>
+    <div class="content"><h3>› SCRIPT UNBAN</h3><p>Préparer une demande de réexamen d'un compte.</p></div>
   </a>
+
   <a href="univers/discussions/index.html" class="universe-card u-chat">
     <img class="u-media" src="ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg" alt="" loading="lazy">
     <div class="content"><h3>› DISCUSSIONS</h3><p>WhatsApp avec stickers et notifications.</p></div>
   </a>
+
   <a href="univers/cryptage/index.html" class="universe-card u-writer">
     <img class="u-media" src="321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg" alt="" style="filter:hue-rotate(120deg) saturate(1.3)" loading="lazy">
     <div class="content"><h3>› CRYPTAGE TEXTE</h3><p>Transforme ton texte en 13 polices stylées.</p></div>
   </a>
+
   <a href="univers/profil/index.html" class="universe-card u-profile">
     <img class="u-media" src="LOVE Luffy X Nami.jpeg" alt="" loading="lazy">
     <div class="content"><h3>› PROFIL FANTÔME</h3><p>Filtres et animations d'identité visuelle.</p></div>
   </a>
+
   <a href="univers/purge/index.html" class="universe-card u-purge">
     <img class="u-media" src="IMG-20261213-WA0120.jpg" alt="" loading="lazy">
     <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷</h3><p>Rejoindre la communauté secrète.</p></div>
   </a>
-  <a href="univers/whatsapp/index.html" class="universe-card u-secret">
-    <img class="u-media" src="ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg" alt="" style="filter:hue-rotate(180deg) saturate(1.3)" loading="lazy">
-    <div class="content"><h3>› LIEN SECRET</h3><p>Accéder au canal officiel.</p></div>
-  </a>
 </main>
 
-<footer class="creator-signature"><div class="sig-label">Site créé et développé par</div><div class="sig-name">JOY BOY</div><div class="sig-role">FONDATEUR &amp; CRÉATEUR</div></footer>
+<footer class="creator-signature">
+  <div class="sig-label">Site créé et développé par</div>
+  <div class="sig-name">JOY BOY</div>
+  <div class="sig-role">FONDATEUR &amp; CRÉATEUR</div>
+</footer>
 
 <div class="modal" id="profile-modal">
   <div class="modal-box">
-    <h3>👤 MON PROFIL</h3><p id="profile-stars">⭐ 0 étoiles</p>
+    <h3>👤 MON PROFIL</h3>
+    <p id="profile-stars">⭐ 0 étoiles</p>
     <img id="profile-modal-img" src="https://ui-avatars.com/api/?name=JB&background=080d18&color=42dcff" alt="Photo de profil">
     <input type="file" id="profile-modal-upload" accept="image/*" onchange="uploadProfilePic(event)">
     <button class="btn btn-primary" onclick="document.getElementById('profile-modal-upload').click()">📷 CHANGER PHOTO</button>
@@ -217,10 +328,14 @@ let currentUser = null, currentUserData = null, isSignup = false;
   const c=document.getElementById('auth-particles');if(!c)return;
   const colors=['','purple','green'];
   for(let i=0;i<24;i++){
-    const p=document.createElement('div');p.className='auth-particle '+colors[Math.floor(Math.random()*colors.length)];
-    const s=Math.random()*5+2;p.style.width=s+'px';p.style.height=s+'px';
-    p.style.left=Math.random()*100+'%';p.style.animationDuration=(Math.random()*10+9)+'s';
-    p.style.animationDelay=(Math.random()*10)+'s';c.appendChild(p);
+    const p=document.createElement('div');
+    p.className='auth-particle '+colors[Math.floor(Math.random()*colors.length)];
+    const s=Math.random()*5+2;
+    p.style.width=s+'px';p.style.height=s+'px';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(Math.random()*10+9)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    c.appendChild(p);
   }
 })();
 
@@ -231,10 +346,12 @@ window.toggleAuthMode=function(){
   document.getElementById('auth-toggle').textContent=isSignup?"Déjà un compte ? Se connecter":"Pas de compte ? Créer un profil";
   document.getElementById('signup-fields').style.display=isSignup?"block":"none";
 };
+
 window.handleAuth=async function(){
   const email=document.getElementById('auth-email').value.trim();
   const password=document.getElementById('auth-password').value;
-  const err=document.getElementById('auth-error');err.textContent="";
+  const err=document.getElementById('auth-error');
+  err.textContent="";
   if(!email||!password){err.textContent="⚠️ Email et mot de passe obligatoires.";return;}
   try{
     if(isSignup){
@@ -247,23 +364,40 @@ window.handleAuth=async function(){
         role:"user",stars:0,runsToday:0,lastRunDate:"",lastStarDate:"",
         banned:false,banEnd:0,banReason:"",online:true,lastSeen:Date.now(),createdAt:Date.now()
       });
-    }else{await signInWithEmailAndPassword(auth,email,password);}
-  }catch(e){err.textContent=e.message;}
+    }else{
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+  }catch(e){
+    err.textContent=e.message;
+  }
 };
-function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');}
+
+function todayStr(){
+  const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
+}
+
 async function checkQuota(){
   if(!currentUser)return;
-  const ref=doc(db,"users",currentUser.uid);const snap=await getDoc(ref);if(!snap.exists())return;
+  const ref=doc(db,"users",currentUser.uid);
+  const snap=await getDoc(ref);
+  if(!snap.exists())return;
   const data=snap.data(),today=todayStr(),updates={};
   if(data.lastRunDate!==today){updates.runsToday=0;updates.lastRunDate=today;}
   if(data.lastStarDate!==today){updates.stars=(data.stars||0)+1;updates.lastStarDate=today;}
-  if(Object.keys(updates).length){await updateDoc(ref,updates);currentUserData={...data,...updates};}
-  else currentUserData=data;
+  if(Object.keys(updates).length){
+    await updateDoc(ref,updates);
+    currentUserData={...data,...updates};
+  }else{
+    currentUserData=data;
+  }
   updateProfileUI();
 }
+
 async function checkIfBanned(){
   if(!currentUser)return false;
-  const snap=await getDoc(doc(db,"users",currentUser.uid));if(!snap.exists())return false;
+  const snap=await getDoc(doc(db,"users",currentUser.uid));
+  if(!snap.exists())return false;
   const d=snap.data();
   if(d.banned===true){
     const rem=(d.banEnd||0)-Date.now();
@@ -271,17 +405,23 @@ async function checkIfBanned(){
       const h=Math.floor(rem/3600000),m=Math.floor((rem%3600000)/60000);
       document.body.innerHTML=`<div style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;padding:2rem;text-align:center"><div><div style="font-size:4rem;margin-bottom:1rem">🚫</div><h1 style="color:#ff5577;font-family:monospace">COMPTE SUSPENDU</h1><p style="color:#a9b5ca;font-family:monospace;margin:1rem 0">${d.banReason||'Violation des règles'}</p><p style="color:#fff;font-family:monospace">Réouverture dans : <strong>${h}h ${m}min</strong></p></div></div>`;
       return true;
-    }else{await updateDoc(doc(db,"users",currentUser.uid),{banned:false,banEnd:0,banReason:""});return false;}
+    }else{
+      await updateDoc(doc(db,"users",currentUser.uid),{banned:false,banEnd:0,banReason:""});
+      return false;
+    }
   }
   return false;
 }
+
 onAuthStateChanged(auth,async(user)=>{
   if(user){
-    currentUser=user;document.getElementById('auth-overlay').classList.add('hidden');
+    currentUser=user;
+    document.getElementById('auth-overlay').classList.add('hidden');
     document.getElementById('profile-unique').style.display='flex';
     const snap=await getDoc(doc(db,"users",user.uid));
     if(snap.exists()){currentUserData=snap.data();updateProfileUI();}
-    const banned=await checkIfBanned();if(banned)return;
+    const banned=await checkIfBanned();
+    if(banned)return;
     await updateDoc(doc(db,"users",user.uid),{online:true,lastSeen:Date.now()});
     await checkQuota();
     window.addEventListener('beforeunload',()=>{
@@ -292,6 +432,7 @@ onAuthStateChanged(auth,async(user)=>{
     document.getElementById('profile-unique').style.display='none';
   }
 });
+
 function updateProfileUI(){
   if(!currentUserData)return;
   document.getElementById('profile-unique-img').src=currentUserData.photo||"https://ui-avatars.com/api/?name=JB";
@@ -301,67 +442,117 @@ function updateProfileUI(){
   document.getElementById('profile-modal-name').value=currentUserData.nom||"";
   document.getElementById('profile-stars').textContent="⭐ "+(currentUserData.stars||0)+" étoiles";
 }
+
 window.openProfileModal=function(){
   if(!currentUser){document.getElementById('auth-overlay').classList.remove('hidden');return;}
   document.getElementById('profile-modal').classList.add('active');
 };
-window.closeProfileModal=function(){document.getElementById('profile-modal').classList.remove('active');};
+window.closeProfileModal=function(){
+  document.getElementById('profile-modal').classList.remove('active');
+};
+
 window.uploadProfilePic=function(e){
-  const file=e.target.files&&e.target.files[0];if(!file)return;
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
   if(file.size>900000){alert("Image trop lourde (max 900 Ko)");return;}
   const reader=new FileReader();
   reader.onload=async(ev)=>{
     const b64=ev.target.result;
-    document.getElementById('profile-modal-img').src=b64;document.getElementById('profile-unique-img').src=b64;
-    currentUserData.photo=b64;await setDoc(doc(db,"users",currentUser.uid),{photo:b64},{merge:true});
+    document.getElementById('profile-modal-img').src=b64;
+    document.getElementById('profile-unique-img').src=b64;
+    currentUserData.photo=b64;
+    await setDoc(doc(db,"users",currentUser.uid),{photo:b64},{merge:true});
   };
   reader.readAsDataURL(file);
 };
+
 window.saveProfileName=async function(){
-  const n=document.getElementById('profile-modal-name').value.trim();if(!n){alert("Nom vide");return;}
-  currentUserData.nom=n;document.getElementById('profile-unique-name').textContent=n;
-  await setDoc(doc(db,"users",currentUser.uid),{nom:n},{merge:true});alert("✅ Nom enregistré");
+  const n=document.getElementById('profile-modal-name').value.trim();
+  if(!n){alert("Nom vide");return;}
+  currentUserData.nom=n;
+  document.getElementById('profile-unique-name').textContent=n;
+  await setDoc(doc(db,"users",currentUser.uid),{nom:n},{merge:true});
+  alert("✅ Nom enregistré");
 };
+
 window.logout=async function(){
   if(currentUser)await updateDoc(doc(db,"users",currentUser.uid),{online:false,lastSeen:Date.now()}).catch(()=>{});
-  await signOut(auth);location.reload();
+  await signOut(auth);
+  location.reload();
 };
+
 if("Notification"in window&&Notification.permission==="default")Notification.requestPermission();
 </script>
 
 <audio id="home-song" src="db109c5f1f3a4d7daa69dd646b864486.mp3" preload="auto"></audio>
 <audio id="second-song" src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" preload="auto"></audio>
+
 <div class="music-dock" id="music-dock" aria-label="Lecteur musical">
   <span class="music-dot"></span>
   <button type="button" id="music-toggle">♫ MUSIQUE</button>
   <button type="button" id="music-next">PISTE 1/2</button>
 </div>
+
 <script>
 (()=>{
-  const tracks=[document.getElementById('home-song'),document.getElementById('second-song')];
+  const tracks=[
+    document.getElementById('home-song'),
+    document.getElementById('second-song')
+  ];
   const dock=document.getElementById('music-dock');
   const toggle=document.getElementById('music-toggle');
   const next=document.getElementById('music-next');
   let active=0,started=false,playing=false;
+
   async function playTrack(){
-    tracks.forEach((audio,i)=>{if(i!==active){audio.pause();audio.currentTime=0;}});
-    try{await tracks[active].play();playing=true;started=true;dock.classList.add('playing');toggle.textContent='Ⅱ PAUSE';next.textContent='PISTE '+(active+1)+'/2';}
-    catch(error){playing=false;toggle.textContent='♫ REPRENDRE';dock.classList.remove('playing');}
+    tracks.forEach((audio,i)=>{
+      if(i!==active){audio.pause();audio.currentTime=0;}
+    });
+    try{
+      await tracks[active].play();
+      playing=true;started=true;
+      dock.classList.add('playing');
+      toggle.textContent='Ⅱ PAUSE';
+      next.textContent='PISTE '+(active+1)+'/2';
+    }catch(error){
+      playing=false;
+      toggle.textContent='♫ REPRENDRE';
+      dock.classList.remove('playing');
+    }
   }
-  function pauseTrack(){tracks[active].pause();playing=false;dock.classList.remove('playing');toggle.textContent='▶ ÉCOUTER';}
-  // Le premier morceau démarre au tout premier geste de l'utilisateur, partout sur la page.
-  function firstGesture(){if(started)return;playTrack();}
+
+  function pauseTrack(){
+    tracks[active].pause();
+    playing=false;
+    dock.classList.remove('playing');
+    toggle.textContent='▶ ÉCOUTER';
+  }
+
+  function firstGesture(){
+    if(started)return;
+    playTrack();
+  }
+
   document.addEventListener('pointerdown',firstGesture,{once:true,capture:true});
   document.addEventListener('keydown',firstGesture,{once:true,capture:true});
-  toggle.addEventListener('click',()=>{if(playing)pauseTrack();else playTrack();});
-  next.addEventListener('click',async()=>{active=(active+1)%tracks.length;await playTrack();});
-  // Enchaînement automatique : aucun loop individuel ne bloque l'événement 'ended'.
-  // Dès qu'une piste se termine, la suivante démarre automatiquement.
-  tracks.forEach((audio,index)=>audio.addEventListener('ended',()=>{
-    if(index!==active)return;
+
+  toggle.addEventListener('click',()=>{
+    if(playing)pauseTrack();
+    else playTrack();
+  });
+
+  next.addEventListener('click',async()=>{
     active=(active+1)%tracks.length;
-    playTrack();
-  }));
+    await playTrack();
+  });
+
+  tracks.forEach((audio,index)=>{
+    audio.addEventListener('ended',()=>{
+      if(index!==active)return;
+      active=(active+1)%tracks.length;
+      playTrack();
+    });
+  });
 })();
 </script>
 </body>
