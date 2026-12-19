@@ -3,208 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>JOY BOY STUDIO | Édition Suprême</title>
+<title>JOY BOY STUDIO | Portail des Univers</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg-base: #050508; --glass-bg: rgba(10, 15, 25, 0.75); --glass-border: rgba(255, 255, 255, 0.15);
-  --neon-green: #00ff41; --neon-red: #ff003c; --neon-blue: #00d4ff; --neon-gold: #ffcc00; --neon-purple: #b000ff;
-  --text-main: #ffffff; --text-muted: #8892b0;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow: hidden; height: 100vh; display: flex; }
+:root { --glass-border: rgba(255,255,255,0.15); --neon-green:#00ff41; --neon-red:#ff003c; --neon-blue:#00d4ff; --neon-gold:#ffcc00; --neon-purple:#b000ff; --text-muted:#8892b0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Outfit',sans-serif; background:#050508; color:#fff; overflow:hidden; height:100vh; }
 
-.glow-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at 20% 30%, rgba(0,212,255,0.08) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(176,0,255,0.08) 0%, transparent 40%); animation: pulseGlow 5s ease-in-out infinite alternate; }
-@keyframes pulseGlow { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+/* FOND */
+.bg-container { position:fixed; inset:0; z-index:-2; overflow:hidden; }
+.bg-home { position:absolute; inset:0; background:url('Luffy natal.jpeg') center/cover; filter:brightness(1.4) contrast(0.95) saturate(1.3); animation:bgZoomPulse 20s ease-in-out infinite alternate; }
+.bg-home::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 30%, rgba(0,212,255,0.1) 0%, rgba(5,5,8,0.4) 70%); }
+@keyframes bgZoomPulse { 0%{transform:scale(1);} 100%{transform:scale(1.08);} }
+.glow-overlay { position:fixed; inset:0; pointer-events:none; z-index:0; background:radial-gradient(circle at 20% 30%, rgba(0,212,255,0.12) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(176,0,255,0.12) 0%, transparent 40%); animation:pulseGlow 5s ease-in-out infinite alternate; }
+@keyframes pulseGlow { 0%{opacity:0.5;} 100%{opacity:1;} }
 
-.bg-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: var(--bg-base); }
-.bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; background-position: center center; background-size: cover; background-repeat: no-repeat; will-change: transform, filter; }
-.bg-layer.active { opacity: 1; }
-.bg-home {
-  background-image: url('Luffy natal.jpeg');
-  filter: brightness(0.9) contrast(1.15) saturate(1.4);
-  animation: bgZoomPulse 18s ease-in-out infinite alternate;
-}
-.bg-home::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.85) 100%); pointer-events: none; }
-@keyframes bgZoomPulse { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.08) translate(-1.5%, -1.5%); } }
-.bg-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.2) contrast(1.2) hue-rotate(45deg) saturate(1.4); animation: bgGenMove 10s ease-in-out infinite alternate; }
-@keyframes bgGenMove { 0% { transform: scale(1) translate(0, 0) rotate(0deg); } 100% { transform: scale(1.15) translate(-3%, 2%) rotate(1deg); } }
-.bg-style { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.0) contrast(1.3) hue-rotate(200deg) saturate(1.3); animation: bgPulsePurple 10s ease-in-out infinite alternate; }
-@keyframes bgPulsePurple { 0% { transform: scale(1); filter: brightness(1.0) contrast(1.3) hue-rotate(200deg) saturate(1.3); } 100% { transform: scale(1.12); filter: brightness(1.3) contrast(1.1) hue-rotate(250deg) saturate(1.4); } }
-.bg-avatar { background-image: url('LOVE Luffy X Nami.jpeg'); filter: brightness(1.2) contrast(1.05) saturate(1.2); animation: bgWarmGlow 8s ease-in-out infinite alternate; }
-@keyframes bgWarmGlow { 0% { transform: scale(1); filter: brightness(1.1) contrast(1.05) saturate(1.2); } 100% { transform: scale(1.08); filter: brightness(1.4) contrast(1.0) saturate(1.3); } }
-.bg-purge { background-image: url('IMG-20261213-WA0120.jpg'); filter: brightness(0.8) contrast(1.3) hue-rotate(320deg) saturate(1.5); animation: bgPurgeMove 8s ease-in-out infinite alternate; }
-@keyframes bgPurgeMove { 0% { transform: scale(1) rotate(0deg); filter: brightness(0.8) contrast(1.3) hue-rotate(320deg) saturate(1.5); } 100% { transform: scale(1.15) rotate(2deg); filter: brightness(1.1) contrast(1.2) hue-rotate(340deg) saturate(1.6); } }
-.bg-unban { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); filter: brightness(1.1) contrast(1.2) hue-rotate(-30deg) saturate(1.5); animation: bgUnbanMove 10s ease-in-out infinite alternate; }
-@keyframes bgUnbanMove { 0% { transform: scale(1) translate(0, 0); filter: brightness(1.1) contrast(1.2) hue-rotate(-30deg) saturate(1.5); } 100% { transform: scale(1.15) translate(2%, -2%); filter: brightness(1.3) contrast(1.1) hue-rotate(-50deg) saturate(1.6); } }
-.bg-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 10%, #050508 95%); z-index: -1; pointer-events: none; opacity: 0.6; }
+/* PROFIL UNIQUE */
+#profile-unique { position:fixed; top:20px; left:20px; z-index:999; display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.75); border:1px solid var(--neon-blue); border-radius:50px; padding:6px 16px 6px 6px; cursor:pointer; backdrop-filter:blur(15px); box-shadow:0 0 25px rgba(0,212,255,0.4); transition:0.3s; }
+#profile-unique:hover { box-shadow:0 0 40px rgba(0,212,255,0.7); transform:scale(1.03); }
+#profile-unique img { width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--neon-blue); }
+.p-info { display:flex; flex-direction:column; }
+.p-name { color:#fff; font-family:'Space Mono',monospace; font-size:0.85rem; font-weight:700; }
+.p-status { color:var(--neon-green); font-size:0.65rem; }
 
-.app-container { display: flex; width: 100%; height: 100%; backdrop-filter: blur(4px); position: relative; z-index: 1; }
-.sidebar { width: 280px; height: calc(100% - 2rem); margin: 1rem; background: linear-gradient(180deg, rgba(8, 10, 20, 0.95) 0%, rgba(3, 3, 6, 0.98) 100%); border: 1px solid var(--glass-border); border-radius: 16px; display: flex; flex-direction: column; padding: 1.5rem 1rem; z-index: 10; transition: width 0.4s; overflow: hidden; position: relative; box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(0, 212, 255, 0.05); }
-.sidebar::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--neon-red), var(--neon-green), var(--neon-blue), var(--neon-purple), var(--neon-red)); background-size: 300% 100%; animation: rainbowLine 4s linear infinite; }
-@keyframes rainbowLine { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
-.sidebar.collapsed { width: 90px; padding: 1.5rem 0.5rem; }
-.sidebar.collapsed .brand-text, .sidebar.collapsed .menu-label, .sidebar.collapsed .menu-item span, .sidebar.collapsed .badge, .sidebar.collapsed .user-info { display: none; }
-.sidebar.collapsed .brand { justify-content: center; }
-.sidebar.collapsed .menu-item { justify-content: center; padding: 1rem; }
-.brand { font-family: 'Space Mono', monospace; font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; padding: 0 0.5rem; white-space: nowrap; text-shadow: 0 0 15px rgba(0, 212, 255, 0.6); }
-.brand span { color: var(--neon-blue); }
-.brand-icon-img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon-blue); box-shadow: 0 0 20px rgba(0, 212, 255, 0.6); animation: pulseImg 2s infinite; }
-@keyframes pulseImg { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); box-shadow: 0 0 30px var(--neon-blue); } }
-.collapse-btn { position: absolute; top: 50%; right: -12px; transform: translateY(-50%); width: 24px; height: 24px; background: #000; border: 1px solid var(--neon-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--neon-blue); font-size: 0.7rem; transition: all 0.3s; z-index: 15; }
-.collapse-btn:hover { background: var(--neon-blue); color: #000; box-shadow: 0 0 20px var(--neon-blue); }
-.menu-section { margin-bottom: 1.5rem; }
-.menu-label { font-size: 0.6rem; color: var(--text-muted); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.8rem; padding-left: 0.5rem; font-family: 'Space Mono', monospace; }
-.menu { display: flex; flex-direction: column; gap: 0.3rem; }
-.menu-item { padding: 0.9rem; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; transition: all 0.3s; border: 1px solid transparent; position: relative; }
-.menu-item:hover { background: rgba(0, 212, 255, 0.08); color: #fff; border-color: rgba(0, 212, 255, 0.3); box-shadow: 0 0 15px rgba(0, 212, 255, 0.1); transform: translateX(5px); }
-.menu-item:hover svg { color: var(--neon-blue); filter: drop-shadow(0 0 8px var(--neon-blue)); }
-.menu-item svg { width: 20px; height: 20px; fill: currentColor; transition: all 0.3s; flex-shrink: 0; }
-.menu-item.active { background: linear-gradient(90deg, rgba(0, 212, 255, 0.15), transparent); color: var(--neon-blue); border-color: rgba(0, 212, 255, 0.4); }
-.menu-item.active svg { color: var(--neon-blue); filter: drop-shadow(0 0 10px var(--neon-blue)); }
-.badge { margin-left: auto; background: rgba(255, 0, 60, 0.1); color: var(--neon-red); border: 1px solid var(--neon-red); font-size: 0.55rem; font-weight: 800; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'Space Mono', monospace; animation: blinkRed 2s step-end infinite; box-shadow: 0 0 10px rgba(255, 0, 60, 0.3); }
-@keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-.user-profile { margin-top: auto; padding: 0.8rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; white-space: nowrap; overflow: hidden; }
-.user-profile:hover { background: rgba(0, 212, 255, 0.1); border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
-.user-avatar { width: 35px; height: 35px; border-radius: 50%; background: #000; border: 1px solid var(--neon-blue); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--neon-blue); flex-shrink: 0; object-fit: cover; }
-.user-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
-.user-info .name { font-size: 0.85rem; font-weight: 700; color: #fff; font-family: 'Space Mono', monospace; }
-.user-info .status { font-size: 0.65rem; color: var(--neon-green); display: flex; align-items: center; gap: 4px; text-shadow: 0 0 5px var(--neon-green); }
+/* HEADER */
+.portal-header { position:relative; z-index:1; padding:100px 2rem 1rem; text-align:center; }
+.portal-header h1 { font-family:'Space Mono',monospace; font-size:3rem; font-weight:900; text-transform:uppercase; background:linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:textShine 3s linear infinite; text-shadow:0 0 40px rgba(0,212,255,0.4); }
+@keyframes textShine { to{background-position:200% center;} }
+.portal-header p { color:#fff; font-size:1.05rem; margin-top:0.5rem; text-shadow:0 2px 10px rgba(0,0,0,0.8); }
 
-.main-content { flex: 1; height: 100%; padding: 2rem 3rem 3rem 1rem; overflow-y: auto; position: relative; }
-.page { display: none; animation: fadeIn 0.8s ease forwards; }
-.page.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.page-header { margin-bottom: 2rem; position: relative; }
-.page-header h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 0.5rem; font-family: 'Space Mono', monospace; text-transform: uppercase; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; text-shadow: 0 0 30px rgba(0, 212, 255, 0.3); }
-@keyframes textShine { to { background-position: 200% center; } }
-.page-header p { color: #b0b8d0; font-size: 1.05rem; font-weight: 400; letter-spacing: 1px; text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+/* GRILLE */
+.portal-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; padding:2rem 3rem 3rem; max-width:1200px; margin:0 auto; }
+.universe-card { height:220px; border-radius:20px; padding:1.5rem; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden; cursor:pointer; transition:0.4s cubic-bezier(0.25,0.46,0.45,0.94); border:2px solid transparent; box-shadow:0 10px 30px rgba(0,0,0,0.6); text-decoration:none; }
+.universe-card:hover { transform:translateY(-8px) scale(1.03); z-index:2; }
+.universe-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); z-index:1; }
+.universe-card .content { position:relative; z-index:2; }
+.universe-card h3 { font-family:'Space Mono',monospace; font-size:1.2rem; margin-bottom:0.3rem; font-weight:800; }
+.universe-card p { color:#ddd; font-size:0.8rem; line-height:1.4; }
+.universe-card .icon-top { position:absolute; top:1rem; right:1rem; font-size:2rem; z-index:2; }
+.u-gen { background:url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; border-color:rgba(255,0,60,0.6); }
+.u-gen:hover { border-color:var(--neon-red); box-shadow:0 0 40px rgba(255,0,60,0.6); }
+.u-gen h3 { color:var(--neon-red); text-shadow:0 0 15px rgba(255,0,60,0.8); }
+.u-unban { background:url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; border-color:rgba(255,204,0,0.6); }
+.u-unban:hover { border-color:var(--neon-gold); box-shadow:0 0 40px rgba(255,204,0,0.6); }
+.u-unban h3 { color:var(--neon-gold); text-shadow:0 0 15px rgba(255,204,0,0.8); }
+.u-chat { background:url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg') center/cover; border-color:rgba(0,212,255,0.6); }
+.u-chat:hover { border-color:var(--neon-blue); box-shadow:0 0 40px rgba(0,212,255,0.6); }
+.u-chat h3 { color:var(--neon-blue); text-shadow:0 0 15px rgba(0,212,255,0.8); }
+.u-writer { background:url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; filter:hue-rotate(120deg); border-color:rgba(0,255,65,0.6); }
+.u-writer:hover { border-color:var(--neon-green); box-shadow:0 0 40px rgba(0,255,65,0.6); }
+.u-writer h3 { color:var(--neon-green); text-shadow:0 0 15px rgba(0,255,65,0.8); }
+.u-profile { background:url('LOVE Luffy X Nami.jpeg') center/cover; border-color:rgba(0,255,65,0.6); }
+.u-profile:hover { border-color:var(--neon-green); box-shadow:0 0 40px rgba(0,255,65,0.6); }
+.u-profile h3 { color:var(--neon-green); text-shadow:0 0 15px rgba(0,255,65,0.8); }
+.u-purge { background:url('IMG-20261213-WA0120.jpg') center/cover; border-color:rgba(176,0,255,0.6); }
+.u-purge:hover { border-color:var(--neon-purple); box-shadow:0 0 40px rgba(176,0,255,0.6); }
+.u-purge h3 { color:#fff; text-shadow:0 0 15px rgba(176,0,255,0.8); }
+.u-secret { background:url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg') center/cover; filter:hue-rotate(180deg); border-color:rgba(0,212,255,0.6); }
+.u-secret:hover { border-color:var(--neon-blue); box-shadow:0 0 40px rgba(0,212,255,0.6); }
+.u-secret h3 { color:var(--neon-blue); text-shadow:0 0 15px rgba(0,212,255,0.8); }
 
-.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
-@media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
-.dash-card { height: 180px; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1.5px solid transparent; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
-.dash-card:hover { transform: translateY(-5px) scale(1.02); z-index: 2; }
-.dash-card.full-width { grid-column: 1 / -1; height: 120px; }
-.card-gen { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 0, 60, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
-@keyframes cardZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
-.card-gen:hover { border-color: var(--neon-red); box-shadow: 0 0 25px rgba(255, 0, 60, 0.5); }
-.card-gen h3 { color: var(--neon-red); text-shadow: 0 0 15px rgba(255,0,60,0.8); }
-.card-profile { background-image: url('LOVE Luffy X Nami.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 255, 65, 0.5); animation: cardZoom 8s ease-in-out infinite alternate; }
-.card-profile:hover { border-color: var(--neon-green); box-shadow: 0 0 25px rgba(0, 255, 65, 0.5); }
-.card-profile h3 { color: var(--neon-green); text-shadow: 0 0 15px rgba(0,255,65,0.8); }
-.card-chat { background-image: url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg'); background-size: cover; background-position: center; border-color: rgba(0, 212, 255, 0.5); animation: cardZoom 7s ease-in-out infinite alternate; }
-.card-chat:hover { border-color: var(--neon-blue); box-shadow: 0 0 25px rgba(0, 212, 255, 0.5); }
-.card-chat h3 { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,212,255,0.8); }
-.card-purge { background-image: url('IMG-20261213-WA0120.jpg'); background-size: cover; background-position: center; border-color: rgba(176, 0, 255, 0.5); animation: cardZoom 5s ease-in-out infinite alternate; }
-.card-purge:hover { border-color: var(--neon-purple); box-shadow: 0 0 25px rgba(176, 0, 255, 0.5); }
-.card-purge h3 { color: #fff; text-shadow: 0 0 15px rgba(176, 0, 255, 0.8); font-size: 0.9rem; }
-.card-unban { background-image: url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg'); background-size: cover; background-position: center; border-color: rgba(255, 204, 0, 0.5); animation: cardZoom 6s ease-in-out infinite alternate; }
-.card-unban:hover { border-color: var(--neon-gold); box-shadow: 0 0 25px rgba(255, 204, 0, 0.5); }
-.card-unban h3 { color: var(--neon-gold); text-shadow: 0 0 15px rgba(255,204,0,0.8); }
-.dash-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index: 1; transition: opacity 0.3s; }
-.dash-card:hover::after { opacity: 0.7; }
-.dash-card .content { position: relative; z-index: 2; transform: translateY(5px); transition: transform 0.3s; }
-.dash-card:hover .content { transform: translateY(0); }
-.dash-card h3 { font-family: 'Space Mono', monospace; font-size: 1.1rem; margin-bottom: 0.2rem; }
-.dash-card p { color: #ccc; font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+.creator-signature { position:relative; z-index:1; text-align:center; padding:1.5rem; margin:1rem 3rem 3rem; border-top:1px solid rgba(0,212,255,0.3); background:rgba(0,0,0,0.6); border-radius:20px; backdrop-filter:blur(15px); }
+.sig-label { font-family:'Space Mono',monospace; color:var(--text-muted); font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; }
+.sig-name { font-family:'Space Mono',monospace; font-size:1.5rem; font-weight:900; background:linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:textShine 3s linear infinite; letter-spacing:2px; }
+.sig-role { font-family:'Space Mono',monospace; color:var(--neon-gold); font-size:0.75rem; letter-spacing:2px; margin-top:0.3rem; }
 
-.creator-signature { margin-top: 3rem; padding: 1.5rem; text-align: center; border-top: 1px solid rgba(0, 212, 255, 0.2); background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05)); border-radius: 0 0 20px 20px; position: relative; overflow: hidden; }
-.creator-signature::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
-.sig-label { font-family: 'Space Mono', monospace; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.5rem; }
-.sig-name { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 900; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 3s linear infinite; letter-spacing: 2px; }
-.sig-role { font-family: 'Space Mono', monospace; color: var(--neon-gold); font-size: 0.75rem; letter-spacing: 2px; margin-top: 0.3rem; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
-.sig-icon { font-size: 1.5rem; margin-bottom: 0.5rem; animation: pulseImg 2s infinite; display: inline-block; }
+/* ===== AUTH ÉLÉGANTE ===== */
+.auth-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:opacity 0.6s; }
+.auth-overlay.hidden { opacity:0; pointer-events:none; display:none; }
+.auth-bg-photo { position:absolute; inset:0; background-image:url('Luffy natal.jpeg'); background-size:cover; background-position:center; filter:brightness(1.35) contrast(0.95) saturate(1.4); animation:authBgSlow 25s ease-in-out infinite alternate; z-index:0; }
+@keyframes authBgSlow { 0%{transform:scale(1) translate(0,0);} 50%{transform:scale(1.08) translate(-2%,-2%);} 100%{transform:scale(1.04) translate(2%,1%);} }
+.auth-veil { position:absolute; inset:0; background:radial-gradient(circle at 20% 30%, rgba(0,212,255,0.35) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(176,0,255,0.35) 0%, transparent 45%), linear-gradient(135deg, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.75) 100%); z-index:1; animation:authVeilPulse 6s ease-in-out infinite alternate; }
+@keyframes authVeilPulse { 0%{opacity:0.85;} 100%{opacity:1;} }
+.auth-particles { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
+.auth-particle { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(0,212,255,0.9), transparent 70%); animation:particleFloat linear infinite; box-shadow:0 0 10px rgba(0,212,255,0.8); }
+.auth-particle.purple { background:radial-gradient(circle, rgba(176,0,255,0.9), transparent 70%); box-shadow:0 0 10px rgba(176,0,255,0.8); }
+.auth-particle.green { background:radial-gradient(circle, rgba(0,255,65,0.9), transparent 70%); box-shadow:0 0 10px rgba(0,255,65,0.8); }
+@keyframes particleFloat { 0%{transform:translateY(100vh) translateX(0) scale(0.5); opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{transform:translateY(-100px) translateX(60px) scale(1.2); opacity:0;} }
+.auth-scanline { position:absolute; left:0; right:0; height:2px; z-index:3; background:linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow:0 0 15px var(--neon-blue), 0 0 30px var(--neon-blue); animation:scanLine 4s ease-in-out infinite; }
+@keyframes scanLine { 0%{top:-10%; opacity:0;} 20%{opacity:1;} 80%{opacity:1;} 100%{top:110%; opacity:0;} }
+.auth-orbit { position:absolute; border-radius:50%; border:1px solid rgba(0,212,255,0.3); z-index:2; pointer-events:none; animation:orbitRotate 15s linear infinite; }
+.auth-orbit::before { content:''; position:absolute; top:-3px; left:50%; width:6px; height:6px; border-radius:50%; background:var(--neon-blue); box-shadow:0 0 15px var(--neon-blue), 0 0 30px var(--neon-blue); }
+.auth-orbit.o1 { width:500px; height:500px; animation-duration:18s; }
+.auth-orbit.o2 { width:700px; height:700px; animation-duration:25s; animation-direction:reverse; }
+.auth-orbit.o2::before { background:var(--neon-purple); box-shadow:0 0 15px var(--neon-purple), 0 0 30px var(--neon-purple); }
+@keyframes orbitRotate { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.auth-box { position:relative; z-index:10; background:linear-gradient(180deg, rgba(10,15,25,0.88), rgba(3,3,6,0.95)); border:1px solid rgba(0,212,255,0.5); border-radius:24px; padding:2.5rem 2rem; width:100%; max-width:420px; text-align:center; box-shadow:0 0 80px rgba(0,212,255,0.35), 0 0 120px rgba(176,0,255,0.15), inset 0 0 30px rgba(0,212,255,0.06); backdrop-filter:blur(25px); animation:authBoxIn 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+@keyframes authBoxIn { 0%{opacity:0; transform:translateY(30px) scale(0.95);} 100%{opacity:1; transform:translateY(0) scale(1);} }
+.auth-box::before { content:''; position:absolute; top:0; left:10%; width:80%; height:2px; background:linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent); box-shadow:0 0 20px var(--neon-blue); animation:authLineShine 3s linear infinite; }
+@keyframes authLineShine { 0%{transform:translateX(-50%); opacity:0;} 50%{opacity:1;} 100%{transform:translateX(50%); opacity:0;} }
+.auth-logo { width:80px; height:80px; margin:0 auto 1rem; border-radius:50%; border:2px solid var(--neon-blue); padding:4px; background:rgba(0,212,255,0.1); box-shadow:0 0 30px rgba(0,212,255,0.6); animation:pulseImg 2s infinite; }
+.auth-logo img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+@keyframes pulseImg { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1); box-shadow:0 0 40px var(--neon-blue);} }
+.auth-box h2 { color:var(--neon-blue); font-family:'Space Mono',monospace; margin-bottom:0.5rem; letter-spacing:3px; font-size:1.35rem; text-shadow:0 0 25px rgba(0,212,255,0.7); }
+.auth-box .subtitle { color:var(--text-muted); font-size:0.75rem; margin-bottom:1.8rem; font-family:'Space Mono',monospace; letter-spacing:1px; text-transform:uppercase; }
+.auth-box input { width:100%; padding:1rem 1.1rem; margin-bottom:1rem; background:rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:12px; font-family:'Space Mono',monospace; font-size:0.9rem; outline:none; transition:0.3s; }
+.auth-box input::placeholder { color:#5a6478; }
+.auth-box input:focus { border-color:var(--neon-blue); box-shadow:0 0 20px rgba(0,212,255,0.35); background:rgba(0,0,0,0.85); transform:translateY(-2px); }
+.auth-box .btn-primary { width:100%; margin-top:0.5rem; padding:1rem; background:linear-gradient(90deg, rgba(0,212,255,0.2), rgba(176,0,255,0.2)); border:1px solid var(--neon-blue); color:#fff; font-size:0.9rem; letter-spacing:2px; position:relative; overflow:hidden; border-radius:12px; cursor:pointer; font-family:'Space Mono',monospace; font-weight:700; text-transform:uppercase; }
+.auth-box .btn-primary:hover { background:linear-gradient(90deg, rgba(0,212,255,0.4), rgba(176,0,255,0.4)); box-shadow:0 0 40px rgba(0,212,255,0.6); transform:translateY(-2px); }
+.auth-toggle { margin-top:1.5rem; color:var(--neon-purple); cursor:pointer; font-size:0.82rem; font-weight:600; font-family:'Space Mono',monospace; }
+.auth-toggle:hover { color:var(--neon-blue); text-shadow:0 0 15px var(--neon-blue); }
+#auth-error { margin-top:12px; color:var(--neon-red); font-size:0.78rem; font-family:'Space Mono',monospace; }
 
-.style-chips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
-.chip { padding: 0.6rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); color: var(--text-muted); transition: 0.3s; text-align: center; }
-.chip:hover { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 10px rgba(0, 212, 255, 0.2); }
-.chip.active { background: rgba(0, 212, 255, 0.15); color: var(--neon-blue); border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
-.output-area { background: rgba(0,0,0,0.7); border: 1px dashed var(--glass-border); border-radius: 10px; padding: 1.5rem; text-align: center; font-size: 1.3rem; min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; word-break: break-word; color: var(--neon-blue); font-family: 'Space Mono', monospace; text-shadow: 0 0 10px rgba(0, 212, 255, 0.3); }
+/* MODAL PROFIL */
+.modal { position:fixed; inset:0; z-index:1001; background:rgba(0,0,0,0.9); backdrop-filter:blur(20px); display:none; align-items:center; justify-content:center; }
+.modal.active { display:flex; }
+.modal-box { background:linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border:1px solid var(--neon-blue); border-radius:20px; padding:2rem; width:90%; max-width:400px; text-align:center; box-shadow:0 0 60px rgba(0,212,255,0.2); }
+.modal-box h3 { color:var(--neon-blue); font-family:'Space Mono',monospace; margin-bottom:1rem; }
+.modal-box img { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--neon-blue); margin:0 auto 1rem; display:block; }
+.modal-box input[type="text"] { width:100%; padding:0.9rem; border-radius:10px; background:rgba(0,0,0,0.6); border:1px solid var(--glass-border); color:var(--neon-blue); font-family:'Space Mono',monospace; outline:none; margin-bottom:10px; text-align:center; }
+.modal-box button { width:100%; padding:0.9rem; margin-bottom:10px; border-radius:10px; font-family:'Space Mono',monospace; font-weight:700; cursor:pointer; text-transform:uppercase; font-size:0.85rem; }
+.btn-bp { background:rgba(0,212,255,0.1); border:1px solid var(--neon-blue); color:var(--neon-blue); }
+.btn-bp:hover { background:rgba(0,212,255,0.3); color:#fff; }
+.btn-ghost { background:rgba(0,0,0,0.3); border:1px solid var(--text-muted); color:#fff; }
+.btn-red { background:rgba(255,0,60,0.1); border:1px solid var(--neon-red); color:var(--neon-red); }
+#profile-modal-upload { display:none; }
 
-.back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.6rem 1.2rem; background: rgba(0, 212, 255, 0.1); border: 1px solid var(--neon-blue); border-radius: 8px; color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px; }
-.back-btn:hover { background: rgba(0, 212, 255, 0.25); box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateX(-5px); }
-.back-btn svg { width: 16px; height: 16px; fill: currentColor; }
-
-.glass-panel { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(0, 212, 255, 0.03); backdrop-filter: blur(20px); }
-.glass-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 15px var(--neon-blue); }
-
-.btn { padding: 0.9rem 1.8rem; border-radius: 10px; border: 1px solid var(--text-muted); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; background: rgba(0,0,0,0.3); color: var(--text-main); letter-spacing: 1px; }
-.btn:hover { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); transform: translateY(-2px); }
-.btn-primary { background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), rgba(176, 0, 255, 0.1)); border-color: var(--neon-blue); color: var(--neon-blue); }
-.btn-primary:hover { background: linear-gradient(90deg, rgba(0, 212, 255, 0.3), rgba(176, 0, 255, 0.3)); color: #fff; box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
-.btn-danger { border-color: var(--neon-red); color: var(--neon-red); background: rgba(255, 0, 60, 0.05); }
-.btn-danger:hover { background: var(--neon-red); color: #000; box-shadow: 0 0 25px rgba(255, 0, 60, 0.6); }
-
-.input-box { margin-bottom: 1.2rem; }
-.input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
-.input-box input, .input-box textarea { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); color: var(--neon-blue); font-family: 'Space Mono', monospace; font-size: 0.95rem; transition: all 0.3s; }
-.input-box input:focus, .input-box textarea:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); background: rgba(0,0,0,0.8); }
-
-.gen-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
-@media (max-width: 1024px) { .gen-layout { grid-template-columns: 1fr; } }
-.quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1.5rem; }
-.quick-btns button { padding: 0.9rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.4); color: var(--text-muted); font-family: 'Space Mono', monospace; font-size: 0.8rem; cursor: pointer; transition: 0.3s; text-align: left; }
-.quick-btns button:hover { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
-.terminal-output { background: rgba(0,0,0,0.85); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.5rem; min-height: 400px; font-family: 'Space Mono', monospace; font-size: 0.85rem; line-height: 1.7; color: var(--neon-green); white-space: pre-wrap; overflow-y: auto; max-height: 500px; position: relative; box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.05); }
-.terminal-output::before { content: 'root@joyboy:~# '; color: var(--text-muted); display: block; margin-bottom: 10px; }
-.cursor-blink { display: inline-block; width: 9px; height: 16px; background: var(--neon-green); animation: blinkTerm 1s step-end infinite; vertical-align: middle; margin-left: 2px; box-shadow: 0 0 8px var(--neon-green); }
-@keyframes blinkTerm { 50% { opacity: 0; } }
-.output-actions { display: flex; gap: 1rem; margin-top: 1.2rem; }
-
-.quota-box { display: flex; justify-content: space-between; align-items: center; background: rgba(255,204,0,0.08); border: 1px solid var(--neon-gold); border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 1rem; font-family: 'Space Mono', monospace; font-size: 0.78rem; }
-.quota-box .stars { color: var(--neon-gold); font-weight: 800; }
-.quota-box .runs { color: var(--neon-blue); font-weight: 800; }
-
-.admin-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255, 0, 60, 0.3); }
-.admin-lock-box { display: flex; gap: 10px; align-items: center; }
-.admin-lock-box input { flex: 1; padding: 0.9rem; border-radius: 10px; background: rgba(0,0,0,0.7); border: 1px solid var(--neon-red); color: var(--neon-red); font-family: 'Space Mono', monospace; text-align: center; letter-spacing: 6px; outline: none; box-shadow: 0 0 15px rgba(255, 0, 60, 0.1); }
-.admin-panel { display: none; margin-top: 1.5rem; background: rgba(20, 0, 5, 0.7); border: 1px solid var(--neon-red); border-radius: 12px; padding: 1.2rem; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); }
-.admin-panel.active { display: block; animation: fadeIn 0.5s ease; }
-.admin-panel h4 { color: var(--neon-red); margin-bottom: 12px; font-family: 'Space Mono', monospace; letter-spacing: 1px; }
-#admin-user-list { max-height: 500px; overflow-y: auto; margin-top: 10px; border: 1px solid rgba(255,0,60,0.3); border-radius: 8px; padding: 10px; background: #000; }
-.admin-user-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #222; color: #fff; font-size: 0.85rem; }
-.admin-user-item img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--neon-red); box-shadow: 0 0 10px rgba(255,0,60,0.3); }
-.admin-stats { background: rgba(0,212,255,0.1); border: 1px solid var(--neon-blue); border-radius: 8px; padding: 12px; margin-bottom: 15px; }
-
-.avatar-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
-@media (max-width: 768px) { .avatar-layout { grid-template-columns: 1fr; } }
-.avatar-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
-.avatar-canvas { width: 230px; height: 230px; border-radius: 50%; border: 4px solid var(--neon-blue); box-shadow: 0 0 40px rgba(0, 212, 255, 0.3); overflow: hidden; background: #000; transition: all 0.5s; }
-.avatar-canvas img { width: 100%; height: 100%; object-fit: cover; transition: all 0.5s; }
-#avatar-upload, #profile-pic-upload, #profile-modal-upload { display: none; }
-.fx-cyber { filter: contrast(1.3) saturate(0.6) hue-rotate(90deg) drop-shadow(0 0 20px #00d4ff) !important; }
-.fx-fire { filter: contrast(1.5) saturate(2) hue-rotate(-20deg) sepia(0.3) drop-shadow(0 0 20px #ff003c) !important; }
-.fx-dark { filter: grayscale(1) contrast(1.6) brightness(0.5) !important; }
-.anim-pulse { animation: aPulse 2s ease-in-out infinite; }
-@keyframes aPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); box-shadow: 0 0 50px rgba(0, 212, 255, 0.4); } }
-.anim-rotate { animation: aRotate 15s linear infinite; }
-@keyframes aRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-.anim-float { animation: aFloat 4s ease-in-out infinite; }
-@keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-
-.purge-hero { text-align: center; padding: 3rem 2rem; }
-.purge-hero h2 { font-size: 2.2rem; color: var(--neon-purple); font-family: 'Space Mono', monospace; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(176, 0, 255, 0.5); }
-.purge-hero p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
-.purge-img-container { width: 100%; max-width: 300px; margin: 0 auto 2rem; border-radius: 16px; overflow: hidden; border: 2px solid var(--neon-purple); box-shadow: 0 0 40px rgba(176, 0, 255, 0.4); animation: pulseImg 3s infinite; }
-.purge-img-container img { width: 100%; display: block; }
-.btn-wa-community { background: linear-gradient(90deg, #25D366, #128C7E); color: #fff; border: none; font-size: 1.1rem; padding: 1.2rem 2.5rem; box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
-.btn-wa-community:hover { box-shadow: 0 15px 40px rgba(37,211,102,0.6); transform: translateY(-3px); color: #fff; }
-
-.auth-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.98); backdrop-filter: blur(25px); display: flex; align-items: center; justify-content: center; transition: opacity 0.5s; }
-.auth-overlay.hidden { opacity: 0; pointer-events: none; display: none; }
-.auth-box { background: linear-gradient(180deg, rgba(10, 15, 25, 0.95) 0%, rgba(3, 3, 6, 0.98) 100%); border: 1px solid var(--neon-blue); border-radius: 20px; padding: 2.5rem; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 0 60px rgba(0, 212, 255, 0.15); }
-.auth-box h2 { color: var(--neon-blue); font-family: 'Space Mono', monospace; margin-bottom: 2rem; letter-spacing: 2px; text-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
-.auth-box input { width: 100%; padding: 1rem; margin-bottom: 1rem; background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); color: #fff; border-radius: 10px; font-family: 'Space Mono', monospace; outline: none; transition: 0.3s; }
-.auth-box input:focus { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
-.auth-toggle { margin-top: 1.5rem; color: var(--neon-purple); cursor: pointer; font-size: 0.85rem; text-decoration: underline; font-weight: 600; }
-#auth-error { margin-top: 12px; color: var(--neon-red); font-size: 0.8rem; font-family: 'Space Mono', monospace; }
-
-@media (max-width: 900px) {
-  .sidebar { position: fixed; transform: translateX(-120%); margin: 0.5rem; height: calc(100% - 1rem); }
-  .sidebar.open { transform: translateX(0); }
-  .main-content { padding: 5rem 1.5rem 2rem; }
-  .mobile-header { display: flex; position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 1.5rem; background: rgba(3, 3, 6, 0.95); backdrop-filter: blur(20px); z-index: 20; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
-  #profile-top { top: 80px !important; }
+@media (max-width: 768px) {
+  .portal-header h1 { font-size:2rem; }
+  .portal-grid { padding:1.5rem; gap:1rem; }
+  .portal-header { padding:80px 1.5rem 1rem; }
+  #profile-unique { top:12px; left:12px; padding:4px 12px 4px 4px; }
+  #profile-unique img { width:32px; height:32px; }
+  .p-name { font-size:0.75rem; }
+  .auth-orbit.o1 { width:350px; height:350px; }
+  .auth-orbit.o2 { width:500px; height:500px; }
 }
 </style>
 </head>
@@ -212,322 +136,132 @@ body { font-family: 'Outfit', sans-serif; background-color: var(--bg-base); colo
 
 <div class="glow-overlay"></div>
 
-<audio id="music-home" loop preload="auto"><source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg"></audio>
-<audio id="music-other" loop preload="auto"><source src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" type="audio/mpeg"></audio>
-
-<div id="profile-top" onclick="openProfileModal()" style="position:fixed; top:20px; right:20px; z-index:999; display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.75); border:1px solid var(--neon-blue); border-radius:50px; padding:6px 14px 6px 6px; cursor:pointer; backdrop-filter:blur(15px); box-shadow:0 0 20px rgba(0,212,255,0.3);">
-  <img id="profile-top-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:1px solid var(--neon-blue);">
-  <span id="profile-top-name" style="color:#fff; font-family:'Space Mono',monospace; font-size:0.8rem; font-weight:700;">Invité</span>
-</div>
-
-<div id="profile-modal" style="display:none; position:fixed; inset:0; z-index:1001; background:rgba(0,0,0,0.9); backdrop-filter:blur(20px); align-items:center; justify-content:center;">
-  <div style="background:linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border:1px solid var(--neon-blue); border-radius:20px; padding:2rem; width:90%; max-width:400px; text-align:center; box-shadow:0 0 60px rgba(0,212,255,0.2);">
-    <h3 style="color:var(--neon-blue); font-family:'Space Mono',monospace; margin-bottom:1rem;">> MON PROFIL</h3>
-    <p id="profile-modal-stars" style="font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--neon-gold); margin-bottom:1rem;">⭐ 0 étoiles</p>
-    <img id="profile-modal-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--neon-blue); margin:0 auto 1rem; display:block; box-shadow:0 0 30px rgba(0,212,255,0.4);">
-    <input type="file" id="profile-modal-upload" accept="image/*" onchange="uploadProfilePicFromModal(event)">
-    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="document.getElementById('profile-modal-upload').click()">📷 CHANGER PHOTO</button>
-    <input type="text" id="profile-modal-name" placeholder="Ton nom" style="width:100%; padding:0.9rem; border-radius:10px; background:rgba(0,0,0,0.6); border:1px solid var(--glass-border); color:var(--neon-blue); font-family:'Space Mono',monospace; outline:none; margin-bottom:10px; text-align:center;">
-    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="saveProfileName()">💾 ENREGISTRER</button>
-    <button class="btn" style="width:100%;" onclick="closeProfileModal()">✕ FERMER</button>
-    <p id="profile-modal-status" style="font-size:0.75rem; color:var(--text-muted); margin-top:10px;"></p>
+<!-- PROFIL UNIQUE -->
+<div id="profile-unique" onclick="openProfileModal()">
+  <img id="profile-unique-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff" alt="Profil">
+  <div class="p-info">
+    <div class="p-name" id="profile-unique-name">Invité</div>
+    <div class="p-status" id="profile-unique-status">Connexion...</div>
   </div>
 </div>
 
+<!-- MODAL PROFIL -->
+<div class="modal" id="profile-modal">
+  <div class="modal-box">
+    <h3>👤 MON PROFIL</h3>
+    <p id="profile-stars" style="font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--neon-gold); margin-bottom:1rem;">⭐ 0 étoiles</p>
+    <img id="profile-modal-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff">
+    <input type="file" id="profile-modal-upload" accept="image/*" onchange="uploadProfilePic(event)">
+    <button class="btn-bp" onclick="document.getElementById('profile-modal-upload').click()">📷 CHANGER PHOTO</button>
+    <input type="text" id="profile-modal-name" placeholder="Ton nom">
+    <button class="btn-bp" onclick="saveProfileName()">💾 ENREGISTRER</button>
+    <button class="btn-ghost" onclick="closeProfileModal()">✕ FERMER</button>
+    <button class="btn-red" onclick="logout()">🚪 DÉCONNEXION</button>
+  </div>
+</div>
+
+<!-- AUTH ÉLÉGANTE -->
 <div class="auth-overlay" id="auth-overlay">
-  <div class="auth-box" id="auth-box">
+  <div class="auth-bg-photo"></div>
+  <div class="auth-veil"></div>
+  <div class="auth-scanline"></div>
+  <div class="auth-orbit o1"></div>
+  <div class="auth-orbit o2"></div>
+  <div class="auth-particles" id="auth-particles"></div>
+  <div class="auth-box">
+    <div class="auth-logo"><img src="IMG-20261213-WA0120.jpg" alt="Logo"></div>
     <h2 id="auth-title">SYSTÈME D'ACCÈS</h2>
-    <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:1.5rem; font-family:'Space Mono',monospace;">⚠️ Inscription obligatoire pour accéder au site</p>
+    <p class="subtitle">Accès réservé · Inscription obligatoire</p>
     <input type="email" id="auth-email" placeholder="Email">
     <input type="password" id="auth-password" placeholder="Mot de passe">
     <div id="signup-fields" style="display: none;">
       <input type="text" id="auth-name" placeholder="Nom de code (ex: Joy Boy)">
       <input type="text" id="auth-photo" placeholder="Lien de votre photo (URL)">
     </div>
-    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleAuth()" id="auth-btn">IDENTIFICATION</button>
+    <button class="btn-primary" onclick="handleAuth()" id="auth-btn">IDENTIFICATION</button>
     <div class="auth-toggle" id="auth-toggle" onclick="toggleAuthMode()">Pas de compte ? Créer un profil</div>
     <div id="auth-error"></div>
   </div>
 </div>
 
-<div class="bg-container">
-  <div class="bg-layer bg-home active" id="bg-home"></div>
-  <div class="bg-layer bg-gen" id="bg-gen"></div>
-  <div class="bg-layer bg-style" id="bg-style"></div>
-  <div class="bg-layer bg-avatar" id="bg-avatar"></div>
-  <div class="bg-layer bg-purge" id="bg-purge"></div>
-  <div class="bg-layer bg-unban" id="bg-unban"></div>
-  <div class="bg-overlay"></div>
+<!-- FOND -->
+<div class="bg-container"><div class="bg-home"></div></div>
+
+<!-- HEADER -->
+<div class="portal-header">
+  <h1>SYSTÈME UNIVERS</h1>
+  <p>Choisis ton univers. Chacun a ses propres règles.</p>
 </div>
 
-<div class="mobile-header">
-  <div class="brand" style="margin-bottom:0; font-size:1.1rem; color:#fff;">
-    <img src="IMG-20261213-WA0120.jpg" class="brand-icon-img" style="width:28px; height:28px; border-width:1px;">
-    JOY BOY<span>.</span>
-  </div>
-  <button class="btn" onclick="document.querySelector('.sidebar').classList.toggle('open')" style="padding: 0.5rem 1rem;">☰</button>
+<!-- PORTAIL -->
+<div class="portal-grid">
+  <a href="univers/generateur/index.html" class="universe-card u-gen">
+    <div class="icon-top">🚀</div>
+    <div class="content"><h3>> GÉNÉRATEUR</h3><p>Créer des messages de signalement convaincants.</p></div>
+  </a>
+  <a href="univers/unban/index.html" class="universe-card u-unban">
+    <div class="icon-top">🔓</div>
+    <div class="content"><h3>> SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
+  </a>
+  <a href="univers/discussions/index.html" class="universe-card u-chat">
+    <div class="icon-top">💬</div>
+    <div class="content"><h3>> DISCUSSIONS</h3><p>WhatsApp avec stickers et notifications.</p></div>
+  </a>
+  <a href="univers/cryptage/index.html" class="universe-card u-writer">
+    <div class="icon-top">✏️</div>
+    <div class="content"><h3>> CRYPTAGE TEXTE</h3><p>13 polices stylées.</p></div>
+  </a>
+  <a href="univers/profil/index.html" class="universe-card u-profile">
+    <div class="icon-top">👤</div>
+    <div class="content"><h3>> PROFIL FANTÔME</h3><p>Filtres et animations.</p></div>
+  </a>
+  <a href="univers/purge/index.html" class="universe-card u-purge">
+    <div class="icon-top">🎄</div>
+    <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷</h3><p>Rejoindre la communauté secrète.</p></div>
+  </a>
+  <a href="univers/whatsapp/index.html" class="universe-card u-secret">
+    <div class="icon-top">🔗</div>
+    <div class="content"><h3>> LIEN SECRET</h3><p>Accéder au canal officiel.</p></div>
+  </a>
 </div>
 
-<div class="app-container">
-  <aside class="sidebar" id="sidebar">
-    <button class="collapse-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
-    <div class="brand">
-      <img src="IMG-20261213-WA0120.jpg" class="brand-icon-img" alt="Logo">
-      <span class="brand-text">JOY BOY<span>.</span></span>
-    </div>
-    <div class="menu-section">
-      <div class="menu-label">// Principal</div>
-      <div class="menu">
-        <div class="menu-item active" onclick="switchPage('home', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Tableau de bord</span></div>
-        <div class="menu-item" onclick="switchPage('generator', this)"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>Générateur</span><div class="badge">LOCK</div></div>
-        <div class="menu-item" onclick="switchPage('unban', this)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span>Script Unban</span><div class="badge" style="color:var(--neon-gold); border-color:var(--neon-gold);">NEW</div></div>
-        <div class="menu-item" onclick="window.location.href='discussions/index.html'"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Discussion</span><div class="badge" style="color:var(--neon-blue); border-color:var(--neon-blue);">LIVE</div></div>
-      </div>
-    </div>
-    <div class="menu-section">
-      <div class="menu-label">// Outils</div>
-      <div class="menu">
-        <div class="menu-item" onclick="switchPage('writer', this)"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><span>Cryptage Texte</span></div>
-        <div class="menu-item" onclick="switchPage('avatar', this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profil Fantôme</span></div>
-      </div>
-    </div>
-    <div class="menu-section">
-      <div class="menu-label">// Réseau</div>
-      <div class="menu">
-        <div class="menu-item" onclick="switchPage('purge', this)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</span></div>
-        <div class="menu-item" onclick="switchPage('whatsapp', this)"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Lien Secret</span></div>
-      </div>
-    </div>
-    <div class="user-profile" id="user-profile-widget" onclick="logout()">
-      <img id="current-user-img" src="https://ui-avatars.com/api/?name=?" class="user-avatar">
-      <div class="user-info"><span class="name" id="user-name-display">Invité</span><span class="status">Mode Invité</span></div>
-    </div>
-  </aside>
-
-  <main class="main-content">
-    <div id="page-home" class="page active">
-      <div class="page-header">
-        <h1>SYSTÈME UNIVERS</h1>
-        <p>Bienvenue dans l'ombre. Ici, les règles n'existent pas.</p>
-      </div>
-
-      <div class="dash-grid">
-        <div class="dash-card card-gen" onclick="switchPage('generator', document.querySelectorAll('.menu-item')[1])">
-          <div class="content"><h3>> GENERATE</h3><p>Créer des messages d'alerte.</p></div>
-        </div>
-        <div class="dash-card card-profile" onclick="switchPage('avatar', document.querySelectorAll('.menu-item')[4])">
-          <div class="content"><h3>> GHOST PROFIL</h3><p>Uploader et filtrer photo.</p></div>
-        </div>
-        <div class="dash-card card-chat" onclick="window.location.href='discussions/index.html'">
-          <div class="content"><h3>> LIVE CHAT</h3><p>Ouvrir WhatsApp.</p></div>
-        </div>
-        <div class="dash-card card-purge" onclick="switchPage('purge', document.querySelectorAll('.menu-item')[5])">
-          <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h3><p>Rejoindre la communauté.</p></div>
-        </div>
-        <div class="dash-card card-unban full-width" onclick="switchPage('unban', document.querySelectorAll('.menu-item')[2])">
-          <div class="content"><h3>> GÉNÉRATEUR SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
-        </div>
-      </div>
-
-      <div class="home-writer-section" style="margin-top: 1.5rem;">
-        <div class="glass-panel" style="padding: 1.5rem;">
-          <h3 style="margin-bottom: 1rem; color: var(--neon-blue); font-family:'Space Mono',monospace; font-size:0.9rem;">> TEST RAPIDE DE POLICE</h3>
-          <div class="input-box" style="margin-bottom: 1rem;">
-            <input type="text" id="home-text-input" value="JOY BOY" placeholder="Tape ton texte ici..." onkeyup="applyHomeStyle()">
-          </div>
-          <div class="style-chips-grid" id="home-chips-container"></div>
-          <div class="output-area" id="home-style-output" style="min-height: 80px; font-size: 1.2rem;">JOY BOY</div>
-        </div>
-      </div>
-
-      <div class="creator-signature">
-        <div class="sig-icon">⚡</div>
-        <div class="sig-label">Site créé et développé par</div>
-        <div class="sig-name">JOY BOY</div>
-        <div class="sig-role">FONDATEUR & CRÉATEUR SUPRÊME</div>
-      </div>
-    </div>
-
-    <div id="page-generator" class="page">
-      <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
-      </button>
-      <div class="page-header"><h1>Terminal de Génération</h1><p>Initialisation des protocoles...</p></div>
-      <div class="gen-layout">
-        <div class="glass-panel">
-          <div class="quota-box">
-            <div>⭐ <span class="stars" id="gen-stars">0</span></div>
-            <div>🚀 <span class="runs" id="gen-runs">3/3</span></div>
-          </div>
-          <h3 style="margin-bottom: 1.5rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> SÉLECTIONNER LE PROTOCOLE</h3>
-          <div class="quick-btns">
-            <button onclick="setGenType('victim', this)">[01] Harcèlement</button>
-            <button onclick="setGenType('parent', this)">[02] Enfant</button>
-            <button onclick="setGenType('business', this)">[03] Arnaque</button>
-            <button onclick="setGenType('admin', this)">[04] ULTRA</button>
-          </div>
-          <div class="input-box"><label>Target Phone</label><input type="text" id="gen-num" value="+221709000000"></div>
-          <div class="input-box"><label>Email ID</label><input type="text" id="gen-email" value="victime@email.com"></div>
-          <div class="input-box"><label>Operator Name</label><input type="text" id="gen-name" value="Jean Dupont"></div>
-          <button class="btn btn-danger" style="width: 100%;" onclick="generateProMessage()">🚀 EXECUTER</button>
-
-          <div class="admin-section">
-            <div class="admin-lock-box">
-              <input type="password" id="admin-code-input" placeholder="CODE D'ACCÈS">
-              <button class="btn btn-danger" onclick="checkAdminCode()" style="padding: 0.9rem;">🔓</button>
-            </div>
-            <div class="admin-panel" id="admin-panel">
-              <h4>⚡ MODE BLACK OPS ACTIVÉ</h4>
-              <div id="admin-stats-container"></div>
-              <div id="admin-user-list">Chargement...</div>
-            </div>
-          </div>
-        </div>
-        <div class="glass-panel" style="display: flex; flex-direction: column;">
-          <h3 style="margin-bottom: 1rem; color: var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
-          <div class="terminal-output" id="gen-output">En attente d'exécution...</div>
-          <div class="output-actions">
-            <button class="btn" style="flex: 1;" onclick="copyGenOutput()">📋 COPIER</button>
-            <button class="btn" style="flex: 1;" onclick="sendGenWhatsApp()">💬 ENVOYER</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="page-unban" class="page">
-      <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
-      </button>
-      <div class="page-header"><h1>Générateur Script Unban</h1><p>Récupère ton compte WhatsApp banni par erreur.</p></div>
-      <div class="gen-layout">
-        <div class="glass-panel">
-          <h3 style="margin-bottom: 1.5rem; color: var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> TYPE DE BAN</h3>
-          <div class="quick-btns">
-            <button onclick="setUnbanType('erreur', this)">[01] Erreur de système</button>
-            <button onclick="setUnbanType('harcelement', this)">[02] Faux signalement</button>
-            <button onclick="setUnbanType('piratage', this)">[03] Compte piraté</button>
-            <button onclick="setUnbanType('business', this)">[04] Erreur Business</button>
-          </div>
-          <div class="input-box"><label>Ton Numéro (banni)</label><input type="text" id="unban-num" value="+221709000000"></div>
-          <div class="input-box"><label>Ton Email</label><input type="text" id="unban-email" value="victime@email.com"></div>
-          <div class="input-box"><label>Ton Nom</label><input type="text" id="unban-name" value="Jean Dupont"></div>
-          <button class="btn btn-danger" style="width: 100%;" onclick="generateUnbanMessage()">🔓 GÉNÉRER L'APPEL</button>
-        </div>
-        <div class="glass-panel" style="display: flex; flex-direction: column;">
-          <h3 style="margin-bottom: 1rem; color: var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
-          <div class="terminal-output" id="unban-output">En attente d'exécution...</div>
-          <div class="output-actions">
-            <button class="btn" style="flex: 1;" onclick="copyUnbanOutput()">📋 COPIER</button>
-            <button class="btn" style="flex: 1;" onclick="sendUnbanWhatsApp()">💬 ENVOYER</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="page-writer" class="page">
-      <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
-      </button>
-      <div class="page-header"><h1>Cryptage Texte</h1><p>Modification de la structure visuelle.</p></div>
-      <div class="glass-panel">
-        <div class="input-box"><label>Input Data</label><textarea id="text-input" rows="3">JOY BOY</textarea></div>
-        <label style="color: var(--text-muted); font-size: 0.75rem; font-family:'Space Mono',monospace; margin-bottom: 0.8rem; display: block;">> SELECT ENCODING</label>
-        <div class="style-chips-grid" id="page-chips-container"></div>
-        <div class="output-area" id="style-output"></div>
-        <div style="margin-top: 1.5rem; text-align: right;"><button class="btn" onclick="copyText('style-output')">📋 EXTRAIRE</button></div>
-      </div>
-    </div>
-
-    <div id="page-avatar" class="page">
-      <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
-      </button>
-      <div class="page-header"><h1>Profil Fantôme</h1><p>Création d'une identité visuelle masquée.</p></div>
-      <div class="glass-panel">
-        <div class="avatar-layout">
-          <div class="avatar-preview-wrap">
-            <div class="avatar-canvas" id="avatar-wrapper">
-              <img id="avatar-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff&size=250" alt="Avatar" crossorigin="anonymous">
-            </div>
-            <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('avatar-upload').click();">📁 CHARGER UNE IMAGE</button>
-            <input type="file" id="avatar-upload" accept="image/*" onchange="loadAvatar(event)">
-            <button class="btn btn-danger" style="width: 100%;" onclick="downloadAvatar()">💾 ENREGISTRER</button>
-            <div style="margin-top: 1rem; padding: 1rem; background: rgba(0,212,255,0.05); border: 1px dashed var(--neon-blue); border-radius: 10px; width:100%;">
-              <h4 style="color:var(--neon-blue); font-family:'Space Mono',monospace; font-size:0.8rem; margin-bottom:10px;">> METTRE À JOUR MON PROFIL</h4>
-              <input type="file" id="profile-pic-upload" accept="image/*" onchange="uploadProfilePic(event)">
-              <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="document.getElementById('profile-pic-upload').click()">📷 CHANGER MA PHOTO</button>
-            </div>
-          </div>
-          <div>
-            <h4 style="color:var(--text-main); margin-bottom: 1rem; font-size: 0.9rem; font-family:'Space Mono',monospace;">> FILTRES</h4>
-            <div class="style-chips" style="margin-bottom: 2rem;">
-              <div class="chip active" onclick="setFilter('', this)">AUCUN</div>
-              <div class="chip" onclick="setFilter('fx-cyber', this)">MATRIX</div>
-              <div class="chip" onclick="setFilter('fx-fire', this)">SANG</div>
-              <div class="chip" onclick="setFilter('fx-dark', this)">OMBRE</div>
-            </div>
-            <h4 style="color:var(--text-main); margin-bottom: 1rem; font-size: 0.9rem; font-family:'Space Mono',monospace;">> ANIMATIONS</h4>
-            <div class="style-chips">
-              <div class="chip active" onclick="setAnim('', this)">STATIQUE</div>
-              <div class="chip" onclick="setAnim('anim-pulse', this)">PULSATION</div>
-              <div class="chip" onclick="setAnim('anim-rotate', this)">ROTATION</div>
-              <div class="chip" onclick="setAnim('anim-float', this)">FLOTTEMENT</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="page-purge" class="page">
-      <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
-      </button>
-      <div class="page-header"><h1>🎄 A+PURGEᵗᵛ ²⁰²⁷🎄</h1><p>Rejoins la nouvelle génération.</p></div>
-      <div class="glass-panel purge-hero">
-        <div class="purge-img-container"><img src="IMG-20261213-WA0120.jpg" alt="A+PURGE"></div>
-        <h2>A+PURGE TV 2027</h2>
-        <p>La communauté secrète est ouverte. Clique ci-dessous pour rejoindre le groupe WhatsApp.</p>
-        <a href="https://chat.whatsapp.com/EVCxyTVIXx8AOF7NoxraLD" target="_blank" class="btn btn-wa-community">💬 REJOINDRE LA COMMUNAUTÉ</a>
-      </div>
-    </div>
-
-    <div id="page-whatsapp" class="page">
-      <button class="back-btn" onclick="switchPage('home', document.querySelectorAll('.menu-item')[0])">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Retour
-      </button>
-      <div class="page-header"><h1>Lien Secret</h1><p>Connexion au canal de communication officiel.</p></div>
-      <div class="glass-panel" style="text-align: center; padding: 4rem 2rem;">
-        <h2 style="color: var(--neon-blue); font-size: 2rem; margin-bottom: 1rem; font-family:'Space Mono',monospace;">CONNEXION SÉCURISÉE</h2>
-        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Rejoins le canal WhatsApp pour recevoir les transmissions.</p>
-        <a href="https://whatsapp.com/channel/0029VbBGPvF8aKvKN8YQft2d" target="_blank" class="btn btn-primary" style="font-size: 0.9rem; padding: 1.2rem 2.5rem;">REJOINDRE LE CANAL</a>
-      </div>
-    </div>
-  </main>
+<div class="creator-signature">
+  <div class="sig-label">Site créé et développé par</div>
+  <div class="sig-name">JOY BOY</div>
+  <div class="sig-role">FONDATEUR & CRÉATEUR SUPRÊME</div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
-  authDomain: "j-o-y---b-o-y.firebaseapp.com",
-  projectId: "j-o-y---b-o-y",
-  storageBucket: "j-o-y---b-o-y.firebasestorage.app",
-  messagingSenderId: "256693358917",
-  appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c"
-};
-
+const firebaseConfig = { apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU", authDomain: "j-o-y---b-o-y.firebaseapp.com", projectId: "j-o-y---b-o-y", storageBucket: "j-o-y---b-o-y.firebasestorage.app", messagingSenderId: "256693358917", appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c" };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let currentUser = null;
-let currentUserData = null;
+let currentUser = null, currentUserData = null, isSignup = false;
 
-// ===== AUTH =====
-let isSignup = false;
+// ===== PARTICULES AUTH =====
+function spawnAuthParticles() {
+  const container = document.getElementById('auth-particles');
+  if (!container) return;
+  const colors = ['', 'purple', 'green'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'auth-particle ' + colors[Math.floor(Math.random() * colors.length)];
+    const size = Math.random() * 6 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+}
+spawnAuthParticles();
+
 window.toggleAuthMode = function() {
   isSignup = !isSignup;
   document.getElementById('auth-title').textContent = isSignup ? "CRÉATION DE PROFIL" : "SYSTÈME D'ACCÈS";
@@ -547,14 +281,11 @@ window.handleAuth = async function() {
       const name = document.getElementById('auth-name').value.trim();
       const photo = document.getElementById('auth-photo').value.trim();
       if (!name) { errorDiv.textContent = "⚠️ Le nom de code est obligatoire."; return; }
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      await setDoc(doc(db, "users", userCredential.user.uid), {
-        nom: name, email: email,
-        photo: photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name),
+      const uc = await createUserWithEmailAndPassword(auth, email, password);
+      await setDoc(doc(db, "users", uc.user.uid), {
+        nom: name, email, photo: photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name),
         role: "user", stars: 0, runsToday: 0, lastRunDate: "", lastStarDate: "",
-        banned: false, banEnd: 0, banReason: "",
-        online: true, lastSeen: Date.now(),
-        createdAt: Date.now()
+        banned: false, banEnd: 0, banReason: "", online: true, lastSeen: Date.now(), createdAt: Date.now()
       });
     } else {
       await signInWithEmailAndPassword(auth, email, password);
@@ -562,16 +293,9 @@ window.handleAuth = async function() {
   } catch (error) { errorDiv.textContent = error.message; }
 };
 
-async function setOnlineStatus(status) {
-  if (!currentUser) return;
-  try { await updateDoc(doc(db, "users", currentUser.uid), { online: status, lastSeen: Date.now() }); }
-  catch(e) {}
-}
-
-// ===== QUOTA =====
 function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0'); }
 
-async function checkAndUpdateDailyQuota() {
+async function checkQuota() {
   if (!currentUser) return;
   const ref = doc(db, "users", currentUser.uid);
   const snap = await getDoc(ref);
@@ -583,59 +307,19 @@ async function checkAndUpdateDailyQuota() {
   if (data.lastStarDate !== today) { updates.stars = (data.stars || 0) + 1; updates.lastStarDate = today; }
   if (Object.keys(updates).length > 0) { await updateDoc(ref, updates); currentUserData = { ...data, ...updates }; }
   else currentUserData = data;
-  updateQuotaUI();
+  updateProfileUI();
 }
 
-function updateQuotaUI() {
-  if (!currentUserData) return;
-  const stars = currentUserData.stars || 0;
-  const runsToday = currentUserData.runsToday || 0;
-  const unlimited = stars >= 100;
-  const left = unlimited ? "∞" : (3 - runsToday);
-  const genStars = document.getElementById('gen-stars');
-  if (genStars) genStars.textContent = stars + " ⭐";
-  const genRuns = document.getElementById('gen-runs');
-  if (genRuns) genRuns.textContent = unlimited ? "ILLIMITÉ ∞" : (left + "/3 restants");
-  const pmStars = document.getElementById('profile-modal-stars');
-  if (pmStars) pmStars.textContent = "⭐ " + stars + " étoiles" + (unlimited ? " (ILLIMITÉ)" : "");
-}
-
-async function consumeRun() {
-  if (!currentUser) return false;
-  await checkAndUpdateDailyQuota();
-  const stars = currentUserData.stars || 0;
-  const unlimited = stars >= 100;
-  const runsToday = currentUserData.runsToday || 0;
-  if (!unlimited && runsToday >= 3) { alert("🚫 Limite atteinte : 3 exécutions par jour.\nGagne 1 ⭐ par jour — 100 ⭐ = illimité."); return false; }
-  await updateDoc(doc(db, "users", currentUser.uid), { runsToday: increment(1), lastRunDate: todayStr() });
-  currentUserData.runsToday = runsToday + 1;
-  updateQuotaUI();
-  return true;
-}
-
-// ===== BAN CHECK =====
 async function checkIfBanned() {
   if (!currentUser) return false;
   const snap = await getDoc(doc(db, "users", currentUser.uid));
   if (!snap.exists()) return false;
   const data = snap.data();
   if (data.banned === true) {
-    const now = Date.now();
-    const banEnd = data.banEnd || 0;
-    const remaining = banEnd - now;
+    const remaining = (data.banEnd || 0) - Date.now();
     if (remaining > 0) {
-      const hours = Math.floor(remaining / 3600000);
-      const minutes = Math.floor((remaining % 3600000) / 60000);
-      document.body.innerHTML = `
-        <div style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;padding:2rem;text-align:center;">
-          <div style="max-width:400px;">
-            <div style="font-size:4rem;margin-bottom:1rem;">🚫</div>
-            <h1 style="color:#ff003c;font-family:'Space Mono',monospace;font-size:1.5rem;margin-bottom:1rem;">COMPTE SUSPENDU</h1>
-            <p style="color:#8892b0;font-family:'Space Mono',monospace;font-size:0.85rem;margin-bottom:1.5rem;">${data.banReason || 'Violation des règles'}</p>
-            <p style="color:#fff;font-family:'Space Mono',monospace;font-size:1rem;margin-bottom:1.5rem;">⏳ Réouverture dans : <strong>${hours}h ${minutes}min</strong></p>
-            <button onclick="signOut(auth).then(()=>location.reload())" style="padding:0.8rem 1.6rem;background:rgba(255,0,60,0.15);border:1px solid #ff003c;color:#ff003c;border-radius:10px;font-family:'Space Mono',monospace;font-weight:700;cursor:pointer;">SE DÉCONNECTER</button>
-          </div>
-        </div>`;
+      const h = Math.floor(remaining / 3600000), m = Math.floor((remaining % 3600000) / 60000);
+      document.body.innerHTML = `<div style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;padding:2rem;text-align:center;"><div><div style="font-size:4rem;margin-bottom:1rem;">🚫</div><h1 style="color:#ff003c;font-family:'Space Mono',monospace;">COMPTE SUSPENDU</h1><p style="color:#8892b0;font-family:'Space Mono',monospace;margin:1rem 0;">${data.banReason || 'Violation'}</p><p style="color:#fff;font-family:'Space Mono',monospace;">⏳ Réouverture dans : <strong>${h}h ${m}min</strong></p></div></div>`;
       return true;
     } else {
       await updateDoc(doc(db, "users", currentUser.uid), { banned: false, banEnd: 0, banReason: "" });
@@ -645,489 +329,58 @@ async function checkIfBanned() {
   return false;
 }
 
-// ===== AUTH STATE =====
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUser = user;
     document.getElementById('auth-overlay').classList.add('hidden');
     const docSnap = await getDoc(doc(db, "users", user.uid));
-    if (docSnap.exists()) {
-      currentUserData = docSnap.data();
-      document.getElementById('user-name-display').textContent = currentUserData.nom;
-      document.getElementById('current-user-img').src = currentUserData.photo;
-      document.querySelector('.user-info .status').textContent = "En ligne";
-      document.getElementById('profile-top-name').textContent = currentUserData.nom;
-      document.getElementById('profile-top-img').src = currentUserData.photo;
-    }
+    if (docSnap.exists()) { currentUserData = docSnap.data(); updateProfileUI(); }
     const isBanned = await checkIfBanned();
     if (isBanned) return;
-    await setOnlineStatus(true);
-    window.addEventListener('beforeunload', () => {
-      updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) setOnlineStatus(false);
-      else setOnlineStatus(true);
-    });
-    await checkAndUpdateDailyQuota();
+    await updateDoc(doc(db, "users", user.uid), { online: true, lastSeen: Date.now() });
+    await checkQuota();
+    window.addEventListener('beforeunload', () => updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{}));
   } else {
-    currentUser = null;
     document.getElementById('auth-overlay').classList.remove('hidden');
   }
 });
 
-window.logout = async function() {
-  if (!currentUser) { document.getElementById('auth-overlay').classList.remove('hidden'); return; }
-  await setOnlineStatus(false);
-  signOut(auth).then(() => {
-    document.getElementById('auth-overlay').classList.remove('hidden');
-    document.getElementById('user-name-display').textContent = "Invité";
-    document.getElementById('current-user-img').src = "https://ui-avatars.com/api/?name=?";
-    document.querySelector('.user-info .status').textContent = "Déconnecté";
-    document.getElementById('profile-top-name').textContent = "Invité";
-    document.getElementById('profile-top-img').src = "https://ui-avatars.com/api/?name=?&background=000&color=00d4ff";
-  });
-};
-
-// ===== 🎵 AUDIO =====
-let currentMusicId = null;
-function startMusic(id) {
-  const home = document.getElementById('music-home');
-  const other = document.getElementById('music-other');
-  const target = (id === 'music-home') ? home : other;
-  if (currentMusicId === id && !target.paused) return;
-  if (id === 'music-home') { other.pause(); other.currentTime = 0; } else { home.pause(); home.currentTime = 0; }
-  target.volume = 0.4;
-  target.play().then(() => { currentMusicId = id; }).catch(e => console.log("Autoplay bloqué :", e));
+function updateProfileUI() {
+  if (!currentUserData) return;
+  document.getElementById('profile-unique-img').src = currentUserData.photo;
+  document.getElementById('profile-unique-name').textContent = currentUserData.nom;
+  document.getElementById('profile-unique-status').textContent = "En ligne";
+  document.getElementById('profile-modal-img').src = currentUserData.photo;
+  document.getElementById('profile-modal-name').value = currentUserData.nom;
+  document.getElementById('profile-stars').textContent = "⭐ " + (currentUserData.stars || 0) + " étoiles";
 }
-window.playMusicFor = function(pageId) { startMusic(pageId === 'home' ? 'music-home' : 'music-other'); };
-let audioUnlocked = false;
-document.addEventListener('click', function unlockAudio() {
-  if (audioUnlocked) return;
-  audioUnlocked = true;
-  const activePage = document.querySelector('.page.active');
-  if (activePage) playMusicFor(activePage.id.replace('page-', ''));
-});
-window.addEventListener('load', () => { const hm = document.getElementById('music-home'); hm.volume = 0.4; hm.play().catch(e => console.log("Autoplay bloqué :", e)); });
 
-// ===== PROFIL MODAL =====
-window.openProfileModal = function() {
-  const modal = document.getElementById('profile-modal');
-  const nameInput = document.getElementById('profile-modal-name');
-  const modalImg = document.getElementById('profile-modal-img');
-  if (currentUser && currentUserData) { modalImg.src = currentUserData.photo; nameInput.value = currentUserData.nom; updateQuotaUI(); }
-  modal.style.display = 'flex';
-};
-window.closeProfileModal = function() { document.getElementById('profile-modal').style.display = 'none'; };
-window.uploadProfilePicFromModal = function(e) {
+window.openProfileModal = function() { if (!currentUser) { document.getElementById('auth-overlay').classList.remove('hidden'); return; } document.getElementById('profile-modal').classList.add('active'); };
+window.closeProfileModal = function() { document.getElementById('profile-modal').classList.remove('active'); };
+window.uploadProfilePic = function(e) {
   const file = e.target.files[0]; if (!file) return;
-  if (!currentUser) return alert("Connecte-toi d'abord.");
   if (file.size > 900000) return alert("Image trop lourde (max 900 Ko)");
   const reader = new FileReader();
   reader.onload = async (ev) => {
     const base64 = ev.target.result;
     document.getElementById('profile-modal-img').src = base64;
-    document.getElementById('profile-top-img').src = base64;
-    document.getElementById('avatar-img').src = base64;
-    document.getElementById('current-user-img').src = base64;
-    try { await setDoc(doc(db, "users", currentUser.uid), { photo: base64 }, { merge: true }); if (currentUserData) currentUserData.photo = base64; }
-    catch(e) { alert("Erreur sauvegarde"); }
+    document.getElementById('profile-unique-img').src = base64;
+    currentUserData.photo = base64;
+    await setDoc(doc(db, "users", currentUser.uid), { photo: base64 }, { merge: true });
   };
   reader.readAsDataURL(file);
 };
 window.saveProfileName = async function() {
-  if (!currentUser) return alert("Connecte-toi d'abord.");
   const newName = document.getElementById('profile-modal-name').value.trim();
   if (!newName) return alert("Nom vide");
-  document.getElementById('profile-top-name').textContent = newName;
-  document.getElementById('user-name-display').textContent = newName;
-  try { await setDoc(doc(db, "users", currentUser.uid), { nom: newName }, { merge: true }); if (currentUserData) currentUserData.nom = newName; alert("Nom enregistré ✅"); }
-  catch(e) { alert("Erreur"); }
+  currentUserData.nom = newName;
+  document.getElementById('profile-unique-name').textContent = newName;
+  await setDoc(doc(db, "users", currentUser.uid), { nom: newName }, { merge: true });
+  alert("✅ Nom enregistré");
 };
-document.getElementById('profile-modal').addEventListener('click', function(e) { if (e.target === this) closeProfileModal(); });
-
-// ===== ADMIN =====
-window.checkAdminCode = async function() {
-  const input = document.getElementById('admin-code-input').value;
-  const panel = document.getElementById('admin-panel');
-  if (input === '222007') {
-    panel.classList.add('active');
-    const list = document.getElementById('admin-user-list');
-    const statsContainer = document.getElementById('admin-stats-container');
-    list.innerHTML = "Chargement...";
-    statsContainer.innerHTML = "";
-    const querySnapshot = await getDocs(collection(db, "users"));
-    const users = [];
-    querySnapshot.forEach((docSnap) => { users.push({ id: docSnap.id, ...docSnap.data() }); });
-    let logs = [];
-    try {
-      const logsSnapshot = await getDocs(collection(db, "generator_logs"));
-      logsSnapshot.forEach((docSnap) => { logs.push({ id: docSnap.id, ...docSnap.data() }); });
-      logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-    } catch(e) {}
-    let reportsCount = 0;
-    try { const reportsSnap = await getDocs(collection(db, "reports")); reportsCount = reportsSnap.size; } catch(e) {}
-    statsContainer.innerHTML = `<div class="admin-stats"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--neon-blue);font-weight:700;">👥 Comptes :</span><span style="color:var(--neon-green);font-weight:700;font-size:1.1rem;">${users.length}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--neon-blue);font-weight:700;">📱 Numéros générés :</span><span style="color:var(--neon-red);font-weight:700;font-size:1.1rem;">${logs.length}</span></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--neon-blue);font-weight:700;">🚩 Signalements :</span><span style="color:var(--neon-gold);font-weight:700;font-size:1.1rem;">${reportsCount}</span></div></div>`;
-    list.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;"><button id="tab-users" onclick="showAdminTab('users')" style="flex:1;min-width:100px;padding:8px;background:rgba(0,212,255,0.15);border:1px solid var(--neon-blue);color:var(--neon-blue);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">👥 UTILISATEURS</button><button id="tab-logs" onclick="showAdminTab('logs')" style="flex:1;min-width:100px;padding:8px;background:rgba(255,0,60,0.1);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">📱 NUMÉROS</button><button id="tab-reports" onclick="showAdminTab('reports')" style="flex:1;min-width:100px;padding:8px;background:rgba(255,204,0,0.1);border:1px solid var(--neon-gold);color:var(--neon-gold);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">🚩 SIGNALEMENTS</button></div><div id="admin-tab-content"></div>`;
-    window._adminUsers = users;
-    window._adminLogs = logs;
-    showAdminTab('logs');
-  } else alert("Code incorrect");
-};
-
-window.showAdminTab = async function(tab) {
-  const content = document.getElementById('admin-tab-content');
-  const tabUsers = document.getElementById('tab-users');
-  const tabLogs = document.getElementById('tab-logs');
-  const tabReports = document.getElementById('tab-reports');
-  [tabUsers, tabLogs, tabReports].forEach(t => { if(t) t.style.background=''; });
-  if (tabUsers) { tabUsers.style.background='rgba(0,212,255,0.1)'; tabUsers.style.color='var(--neon-blue)'; }
-  if (tabLogs) { tabLogs.style.background='rgba(255,0,60,0.1)'; tabLogs.style.color='var(--neon-red)'; }
-  if (tabReports) { tabReports.style.background='rgba(255,204,0,0.1)'; tabReports.style.color='var(--neon-gold)'; }
-
-  if (tab === 'users') {
-    tabUsers.style.background='rgba(0,212,255,0.3)'; tabUsers.style.color='#fff';
-    const users = window._adminUsers || [];
-    content.innerHTML = users.map(u => {
-      const dateStr = u.createdAt ? new Date(u.createdAt).toLocaleString('fr-FR') : "N/A";
-      const banned = u.banned === true;
-      const banEnd = u.banEnd || 0;
-      const remaining = banEnd - Date.now();
-      const banRemainingH = remaining > 0 ? Math.ceil(remaining / 3600000) : 0;
-      const isOnline = u.online === true;
-      return `<div class="admin-user-item" style="border-left:3px solid ${banned ? 'var(--neon-red)' : (isOnline ? 'var(--neon-green)' : '#555')};padding-left:10px;margin-bottom:8px;"><img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}"><div style="flex:1;overflow:hidden;"><strong style="color:#fff;">${u.nom}</strong>${banned ? `<span style="color:var(--neon-red);font-size:0.65rem;margin-left:5px;">🚫 SUSPENDU ${banRemainingH}h</span>` : (isOnline ? `<span style="color:var(--neon-green);font-size:0.65rem;margin-left:5px;">● en ligne</span>` : '')}<br><small style="color:var(--text-muted);">${u.email}</small><br><small style="color:var(--neon-gold);font-size:0.7rem;">⭐ ${u.stars || 0} étoiles</small><br><small style="color:#555;font-size:0.65rem;">📅 ${dateStr}</small>${banned ? `<br><button onclick="unbanUser('${u.id}')" style="margin-top:6px;padding:5px 10px;background:rgba(0,255,65,0.15);border:1px solid var(--neon-green);color:var(--neon-green);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;cursor:pointer;">✅ RÉOUVRIR</button>` : `<br><button onclick="banUser('${u.id}','${u.nom.replace(/'/g,'&#39;')}')" style="margin-top:6px;padding:5px 10px;background:rgba(255,0,60,0.15);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;font-weight:700;cursor:pointer;">🚫 FERMER (3h)</button>`}</div></div>`;
-    }).join('');
-  }
-  else if (tab === 'logs') {
-    tabLogs.style.background='rgba(255,0,60,0.3)'; tabLogs.style.color='#fff';
-    const logs = window._adminLogs || [];
-    if (!logs.length) { content.innerHTML = `<p style="color:#666;text-align:center;padding:20px;">Aucun numéro</p>`; return; }
-    content.innerHTML = logs.map(log => {
-      const dateStr = log.timestamp ? new Date(log.timestamp).toLocaleString('fr-FR') : "N/A";
-      return `<div class="admin-user-item" style="border-left:3px solid var(--neon-red);padding-left:10px;margin-bottom:8px;"><div style="flex:1;overflow:hidden;"><strong style="color:var(--neon-red);font-size:0.95rem;">📱 ${log.targetNumber}</strong><br><small style="color:var(--neon-gold);">Type : ${log.type.toUpperCase()}</small><br><small style="color:#aaa;">Nom cible : ${log.targetName || "N/A"}</small><br><small style="color:#aaa;">Email cible : ${log.targetEmail || "N/A"}</small><br><div style="margin-top:6px;padding-top:6px;border-top:1px solid #333;display:flex;align-items:center;gap:8px;"><img src="${log.userPhoto || 'https://ui-avatars.com/api/?name=?'}" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--neon-blue);"><div><small style="color:var(--neon-blue);font-weight:700;">👤 ${log.userName}</small><br><small style="color:#666;font-size:0.65rem;">${log.userEmail}</small></div></div><small style="color:#555;font-size:0.65rem;display:block;margin-top:6px;">📅 ${dateStr}</small></div></div>`;
-    }).join('');
-  }
-  else if (tab === 'reports') {
-    tabReports.style.background='rgba(255,204,0,0.3)'; tabReports.style.color='#fff';
-    const snap = await getDocs(collection(db, "reports"));
-    const reports = [];
-    snap.forEach(d => reports.push({ id: d.id, ...d.data() }));
-    reports.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
-    if (!reports.length) { content.innerHTML = `<p style="color:#666;text-align:center;padding:20px;">Aucun signalement</p>`; return; }
-    content.innerHTML = reports.map(r => {
-      const dateStr = r.timestamp ? new Date(r.timestamp).toLocaleString('fr-FR') : "N/A";
-      return `<div class="admin-user-item" style="border-left:3px solid var(--neon-gold);padding-left:10px;margin-bottom:8px;background:${r.status==='pending'?'rgba(255,204,0,0.05)':'rgba(0,255,65,0.05)'};"><div style="flex:1;overflow:hidden;"><strong style="color:var(--neon-gold);">🚩 ${r.targetName}</strong><br><small style="color:#fff;">Raison : ${r.reason}</small><br><small style="color:#aaa;">${r.details || '(aucun détail)'}</small><br><div style="margin-top:6px;padding-top:6px;border-top:1px solid #333;display:flex;align-items:center;gap:8px;"><img src="${r.reporterPhoto || 'https://ui-avatars.com/api/?name=?'}" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--neon-blue);"><small style="color:var(--neon-blue);font-weight:700;">Signaleur : ${r.reporterName}</small></div><small style="color:#555;font-size:0.65rem;display:block;margin-top:6px;">📅 ${dateStr}</small><button onclick="banUser('${r.targetUid}','${(r.targetName || '').replace(/'/g,'&#39;')}')" style="margin-top:8px;padding:6px 12px;background:rgba(255,0,60,0.2);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.7rem;font-weight:700;cursor:pointer;">🚫 FERMER CE COMPTE (3h)</button></div></div>`;
-    }).join('');
-  }
-};
-
-window.banUser = async function(uid, name) {
-  const durationH = prompt("Durée de suspension (heures) :", "3");
-  if (!durationH) return;
-  const hours = parseInt(durationH);
-  if (isNaN(hours) || hours < 1) return alert("Durée invalide");
-  const reason = prompt("Raison :", "Violation des règles");
-  const banEnd = Date.now() + hours * 3600000;
-  try {
-    await updateDoc(doc(db, "users", uid), { banned: true, banEnd, banReason: reason || "Violation" });
-    alert(`✅ ${name} suspendu pour ${hours}h`);
-    const snap = await getDocs(collection(db, "users"));
-    window._adminUsers = [];
-    snap.forEach(d => window._adminUsers.push({ id: d.id, ...d.data() }));
-    showAdminTab('users');
-  } catch(e) { alert("Erreur"); }
-};
-
-window.unbanUser = async function(uid) {
-  try {
-    await updateDoc(doc(db, "users", uid), { banned: false, banEnd: 0, banReason: "" });
-    alert("✅ Compte réouvert");
-    const snap = await getDocs(collection(db, "users"));
-    window._adminUsers = [];
-    snap.forEach(d => window._adminUsers.push({ id: d.id, ...d.data() }));
-    showAdminTab('users');
-  } catch(e) { alert("Erreur"); }
-};
-
-// ===== UPLOAD PHOTO =====
-window.uploadProfilePic = function(e) {
-  const file = e.target.files[0]; if (!file) return;
-  if (!currentUser) return alert("Connecte-toi d'abord.");
-  if (file.size > 900000) return alert("Image trop lourde (max 900 Ko)");
-  const reader = new FileReader();
-  reader.onload = async (ev) => {
-    const base64Image = ev.target.result;
-    document.getElementById('avatar-img').src = base64Image;
-    document.getElementById('current-user-img').src = base64Image;
-    document.getElementById('profile-top-img').src = base64Image;
-    try { await setDoc(doc(db, "users", currentUser.uid), { photo: base64Image }, { merge: true }); if (currentUserData) currentUserData.photo = base64Image; alert("Photo mise à jour !"); }
-    catch (error) { alert("Erreur sauvegarde"); }
-  };
-  reader.readAsDataURL(file);
-};
-
-// ===== NAVIGATION =====
-window.toggleSidebar = function() { document.getElementById('sidebar').classList.toggle('collapsed'); };
-window.switchPage = function(pageId, element) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + pageId).classList.add('active');
-  if (element) { document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active')); element.classList.add('active'); }
-  document.querySelectorAll('.bg-layer').forEach(bg => bg.classList.remove('active'));
-  const targetBg = document.getElementById('bg-' + (pageId === 'generator' ? 'gen' : pageId));
-  if (targetBg) targetBg.classList.add('active');
-  playMusicFor(pageId);
-  if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
-};
-
-// ===== GÉNÉRATEUR =====
-let currentGenType = 'victim';
-let generatedMessage = '';
-let typingTimer = null;
-
-window.setGenType = function(type, btn) {
-  currentGenType = type;
-  document.querySelectorAll('.quick-btns button').forEach(b => b.style.borderColor = 'var(--glass-border)');
-  if(btn) btn.style.borderColor = 'var(--neon-blue)';
-};
-
-const phrases = {
-  victim: {
-    intro: [
-      "Dear WhatsApp Support Team,\n\nI am writing to formally report the phone number below for persistent harassment and threatening behavior.",
-      "Dear WhatsApp Trust & Safety Team,\n\nI am writing to report a serious violation of WhatsApp's Terms of Service by the account associated with the phone number below.",
-      "Dear WhatsApp Support Team,\n\nI am writing to formally report the phone number below for sending death threats and sexually explicit content to multiple users."
-    ],
-    middle: [
-      "This account has been sending identical threatening messages to hundreds of users without prior consent. The content includes death threats, insults, and disturbing images that violate WhatsApp's Terms of Service. The volume and nature of these messages are disrupting the user experience and constitute serious harassment under WhatsApp's Community Guidelines.\n\nI have documented every threat with timestamps and screenshots. Multiple victims have already reported this account, but the abuse continues.",
-      "This account has been stalking and threatening me across multiple platforms. They have sent me death threats, explicit images, and messages telling me they know where I live and where I work. They have called me at 3 AM pretending to be law enforcement. I have blocked them multiple times, but they keep creating new accounts to continue the harassment.\n\nI have filed a formal complaint with the police and I am submitting all evidence to your Trust & Safety team. Please act immediately."
-    ],
-    outro: [
-      "Please review this account and apply a permanent ban to prevent further abuse. I have attached screenshots, timestamps, and all evidence you need. This person is dangerous and will not stop until they are removed from your platform.\n\nThank you for your time and understanding.\n\nKind regards,",
-      "I am asking for the immediate and permanent termination of this account. This is a matter of public safety and my life is at risk. I am willing to cooperate with any investigation.\n\nThank you for your prompt action.\n\nSincerely,"
-    ]
-  },
-  parent: {
-    intro: [
-      "Dear WhatsApp Support Team,\n\nI am writing as a desperate parent whose 14-year-old daughter is being sexually harassed, threatened, and stalked through your platform.",
-      "Dear WhatsApp Trust & Safety Team,\n\nThis is an urgent plea from a mother whose young child is the target of a predator using WhatsApp. I am terrified for her safety.",
-      "Dear WhatsApp Support Team,\n\nI am writing to report a predator who is targeting children through your platform. My 13-year-old son is one of the victims."
-    ],
-    middle: [
-      "This person has been sending my daughter explicit sexual messages, asking her for nude photos, and threatening to share them with her school if she doesn't comply. She is 14 years old. She has been crying every night for two weeks. She refuses to eat, she refuses to go to school, and she has started self-harming. I found cuts on her arms last Tuesday.\n\nI have all the screenshots. This person is a predator. They know her school, her friends, her routine. I have already contacted the police and they told me to report this number to WhatsApp immediately.",
-      "My 13-year-old boy has been targeted by a cyberstalker who is threatening to hurt him and his younger sister. The messages are graphic, violent, and sexually explicit. They know where my son goes to school. They know his name, our neighborhood, and his daily routine. My son has developed severe anxiety. He can't be alone anymore. He has lost 4 kg in 10 days.\n\nThis is child abuse — and it is happening through your platform. Please, help me protect him."
-    ],
-    outro: [
-      "Please, BLOCK THIS NUMBER PERMANENTLY and forward all evidence to the authorities. My child's life is in danger. I am attaching screenshots, medical records, and the police report.\n\nThank you for your understanding and your rapid response.\n\nKind regards,",
-      "I am imploring you to remove this person from your platform today. My son is 13 years old. He is a child. He is not safe.\n\nI am counting on your action.\n\nSincerely,"
-    ]
-  },
-  business: {
-    intro: [
-      "Dear WhatsApp Support Team,\n\nI am writing as a business owner whose company is being destroyed by a targeted scam campaign using your platform.",
-      "Dear WhatsApp Trust & Safety Team,\n\nThis is an urgent report of a coordinated scam that is being run through your app using my company's name, logo, and reputation.",
-      "Dear WhatsApp Support Team,\n\nI am writing to report an impersonation scam that is being run against my business on WhatsApp."
-    ],
-    middle: [
-      "This criminal has been impersonating my business, using my name, my logo, and my official business phone number to contact my clients. They are asking my clients for payments to 'secure' their orders, and then they disappear with the money. My clients think I am the thief.\n\nI have received over 40 angry calls in the last three days. Some have threatened to sue me. Others have posted negative reviews all over the internet. My business has been running for 12 years. In three days, I have lost 60% of my clients and approximately 12,000,000 FCFA in revenue. My employees are terrified. I am on the verge of bankruptcy.",
-      "This number is impersonating my company and scamming my customers. They send my clients fake invoices with my real logo, my real name, and my real bank account details — except the account is not mine. They have stolen from 30 different clients in the past week.\n\nThe police are investigating, but the scammers are still active. I have lost my reputation, my income, and my clients' trust. My family depends on this business."
-    ],
-    outro: [
-      "Please, I am BEGGING YOU — BLOCK THIS NUMBER IMMEDIATELY and forward all evidence to the local authorities. I am submitting every screenshot, every invoice, every client testimony.\n\nThis criminal has destroyed what took me 12 years to build. Please help me.\n\nSincerely,",
-      "I am requesting that WhatsApp take this matter with the utmost seriousness. This is a coordinated fraud scheme that is destroying legitimate businesses like mine.\n\nPlease ban this number and help me recover what is left of my reputation.\n\nKind regards,"
-    ]
-  },
-  admin: {
-    intro: [
-      "WHATSAPP TRUST & SAFETY — PRIORITY LEVEL ALERT.\n\nCase escalated from internal audit. This is NOT a standard complaint. We have been tracking this number for a period of 4 weeks. All indications point to a dangerous and organized criminal actor.",
-      "PRIORITY INTERVENTION REQUEST — SECURITY LEVEL 1.\n\nWe have identified this number as part of a coordinated criminal network. Immediate termination is REQUIRED. Do not delay.",
-      "WHATSAPP SECURITY — URGENT.\n\nThis report comes from verified intelligence indicating that this number is being used for organized criminal activity. Immediate and permanent ban is MANDATORY."
-    ],
-    middle: [
-      "Our investigation has confirmed that this number is being used by a criminal organization operating across three countries. The operator has been linked to 47 separate harassment cases, 12 extortion attempts, and at least 3 violent incidents. The number has been reported by 128 different users in the past 30 days.\n\nThe messages linked to this number contain death threats, sexual extortion, and detailed planning of illegal activities. We have identified the IP addresses and GPS coordinates through metadata analysis. The operator is aware they are being investigated and has moved to new devices — but the number remains active.\n\nEvery hour this number stays active, another victim is targeted.",
-      "This number is part of an organized criminal group running systematic fraud and harassment operations across multiple platforms. The operator has been identified as a person of interest in 4 separate police investigations. They have targeted over 200 victims in the past 6 weeks.\n\nWe have evidence of money laundering, extortion, and coordination of illegal activities through this number. Multiple police departments have already requested the termination of this account."
-    ],
-    outro: [
-      "This is a direct order for immediate and PERMANENT termination.\n\nCase Reference: ZETSU-2027\n\nYou have all the evidence you need. Act NOW. Every hour of delay is a risk to public safety.",
-      "Termination of this account is MANDATORY. All evidence has been submitted. Case Reference: ZETSU-2027.\n\nDo not hesitate. The safety of innocent people depends on your immediate action."
-    ]
-  }
-};
-
-function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-window.generateProMessage = async function() {
-  if (!currentUser) return alert("Connecte-toi pour utiliser le générateur.");
-  const ok = await consumeRun();
-  if (!ok) return;
-  const num = document.getElementById('gen-num').value;
-  const email = document.getElementById('gen-email').value;
-  const name = document.getElementById('gen-name').value;
-  saveGeneratorInput(num, email, name, currentGenType);
-
-  let msg = "";
-  msg += getRandom(phrases[currentGenType].intro) + "\n\n";
-  msg += getRandom(phrases[currentGenType].middle) + "\n\n";
-
-  if (currentGenType === 'victim' || currentGenType === 'parent') {
-    msg += `─────────────────────────────────────────\n`;
-    msg += `📞 Reported Number: ${num}\n`;
-    msg += `📧 Reporter Email: ${email}\n`;
-    msg += `👤 Reporter Name: ${name}\n`;
-    msg += `─────────────────────────────────────────\n\n`;
-    msg += `Please review this account and apply a temporary or permanent ban to prevent further abuse.\n\n`;
-    msg += `Thank you for your time and understanding.\n\n`;
-    msg += `${name}\n${email}`;
-  } else if (currentGenType === 'business') {
-    msg += `─────────────────────────────────────────\n`;
-    msg += `📞 Reported Number: ${num}\n`;
-    msg += `🏢 Business Email: ${email}\n`;
-    msg += `👤 Business Owner: ${name}\n`;
-    msg += `─────────────────────────────────────────\n\n`;
-    msg += `Please review this account and apply a permanent ban to prevent further damage.\n\n`;
-    msg += `Kind regards,\n${name}\n${email}`;
-  } else {
-    msg += `─────────────────────────────────────────\n`;
-    msg += `📞 Target Number: ${num}\n`;
-    msg += `📧 Reporter Email: ${email}\n`;
-    msg += `👤 Reporter Name: ${name}\n`;
-    msg += `🔒 Case Reference: ZETSU-${Math.floor(Math.random()*90000+10000)}\n`;
-    msg += `─────────────────────────────────────────\n\n`;
-    msg += `Act immediately. Do not delay.\n\n${name}\n${email}`;
-  }
-
-  generatedMessage = msg;
-  typeWriterEffect(msg, 'gen-output');
-};
-
-async function saveGeneratorInput(num, email, name, type) {
-  try {
-    await addDoc(collection(db, "generator_logs"), {
-      targetNumber: num, targetEmail: email, targetName: name, type: type,
-      userId: currentUser.uid, userName: currentUserData.nom,
-      userEmail: currentUserData.email, userPhoto: currentUserData.photo,
-      timestamp: Date.now()
-    });
-  } catch (error) { console.log("Erreur log:", error); }
-}
-
-// ===== UNBAN =====
-let currentUnbanType = 'erreur';
-let generatedUnbanMessage = '';
-let unbanTypingTimer = null;
-
-window.setUnbanType = function(type, btn) {
-  currentUnbanType = type;
-  document.querySelectorAll('#page-unban .quick-btns button').forEach(b => b.style.borderColor = 'var(--glass-border)');
-  if(btn) btn.style.borderColor = 'var(--neon-blue)';
-};
-
-const unbanPhrases = {
-  erreur: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to formally appeal a suspension that has fundamentally disrupted my life."], middle: ["My account — which I have used for over 5 years — has been suspended without warning, without explanation, and without any real cause. I have never violated any of WhatsApp's Terms of Service. I believe an automated system has flagged my account in error."], outro: ["Please review my case and restore my account. I am a legitimate user. Thank you for your time.\n\nKind regards,"] },
-  harcelement: { intro: ["Dear WhatsApp Trust & Safety Team,\n\nI am writing to appeal a suspension that was the result of a coordinated false report campaign against me."], middle: ["I am the victim — not the perpetrator — and I am being punished for the actions of people who are harassing me. A group of individuals has been coordinating to report my account for months. Their goal is to silence me. I have all the screenshots and evidence."], outro: ["Please review my case and restore my account. I am the victim here. Thank you.\n\nSincerely,"] },
-  piratage: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to appeal a ban that was issued after my account was hacked and used by a criminal without my knowledge."], middle: ["I am the victim of a cybercrime, and instead of protecting me, WhatsApp has punished me by banning my account. The hacker changed my password, changed my 2FA settings, and began sending scam messages to my contacts. I have filed a police report and have proof that I am the legitimate owner of this account."], outro: ["Please review my case and restore my account. I am innocent. Thank you.\n\nSincerely,"] },
-  business: { intro: ["Dear WhatsApp Business Support Team,\n\nI am writing to appeal a ban on my business account that has brought my small company to the verge of closure."], middle: ["I am a legitimate business owner, and my account has been suspended for reasons I do not understand. Since the ban, I have lost approximately 80% of my revenue. I have 5 employees who depend on me for their salaries. I have all the legal documents to prove my business is legitimate."], outro: ["Please review my case and restore my business account. I am a hard-working business owner. Thank you.\n\nKind regards,"] }
-};
-
-window.generateUnbanMessage = async function() {
-  if (!currentUser) return alert("Connecte-toi pour utiliser le générateur.");
-  const ok = await consumeRun();
-  if (!ok) return;
-  const num = document.getElementById('unban-num').value;
-  const email = document.getElementById('unban-email').value;
-  const name = document.getElementById('unban-name').value;
-  let msg = getRandom(unbanPhrases[currentUnbanType].intro) + "\n\n";
-  msg += getRandom(unbanPhrases[currentUnbanType].middle) + "\n\n";
-  msg += getRandom(unbanPhrases[currentUnbanType].outro) + "\n\n";
-  msg += `─────────────────────────────────────────\n`;
-  msg += `📞 Phone Number: ${num}\n`;
-  msg += `📧 Email: ${email}\n`;
-  msg += `👤 Name: ${name}\n`;
-  msg += `🔒 Case Reference: UNBAN-${Math.floor(Math.random()*90000+10000)}\n`;
-  msg += `─────────────────────────────────────────\n\n`;
-  msg += `${name}\n${email}`;
-  generatedUnbanMessage = msg;
-  typeWriterEffect(msg, 'unban-output');
-};
-
-function typeWriterEffect(text, outputId) {
-  const outputBox = document.getElementById(outputId);
-  outputBox.innerHTML = '';
-  let index = 0;
-  if (outputId === 'gen-output' && typingTimer) clearInterval(typingTimer);
-  if (outputId === 'unban-output' && unbanTypingTimer) clearInterval(unbanTypingTimer);
-  const timer = setInterval(() => {
-    if (index < text.length) { outputBox.innerHTML = text.substring(0, index) + '<span class="cursor-blink"></span>'; outputBox.scrollTop = outputBox.scrollHeight; index++; }
-    else { clearInterval(timer); outputBox.innerHTML = text; }
-  }, 10);
-  if (outputId === 'gen-output') typingTimer = timer;
-  if (outputId === 'unban-output') unbanTypingTimer = timer;
-}
-
-window.copyGenOutput = function() { navigator.clipboard.writeText(generatedMessage); alert("Copié !"); };
-window.sendGenWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedMessage), '_blank'); };
-window.copyUnbanOutput = function() { navigator.clipboard.writeText(generatedUnbanMessage); alert("Copié !"); };
-window.sendUnbanWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedUnbanMessage), '_blank'); };
-
-// ===== STYLES =====
-const styleMaps = {
-  bold: { a:'𝐀',b:'𝐁',c:'𝐂',d:'𝐃',e:'𝐄',f:'𝐅',g:'𝐆',h:'𝐇',i:'𝐈',j:'𝐉',k:'𝐊',l:'𝐋',m:'𝐌',n:'𝐍',o:'𝐎',p:'𝐏',q:'𝐐',r:'𝐑',s:'𝐒',t:'𝐓',u:'𝐔',v:'𝐕',w:'𝐖',x:'𝐗',y:'𝐘',z:'𝐙' },
-  italic: { a:'𝑎',b:'𝑏',c:'𝑐',d:'𝑑',e:'𝑒',f:'𝑓',g:'𝑔',h:'ℎ',i:'𝑖',j:'𝑗',k:'𝑘',l:'𝑙',m:'𝑚',n:'𝑛',o:'𝑜',p:'𝑝',q:'𝑞',r:'𝑟',s:'𝑠',t:'𝑡',u:'𝑢',v:'𝑣',w:'𝑤',x:'𝑥',y:'𝑦',z:'𝑧' },
-  gothic: { a:'𝔞',b:'𝔟',c:'𝔠',d:'𝔡',e:'𝔢',f:'𝔣',g:'𝔤',h:'𝔥',i:'𝔦',j:'𝔧',k:'𝔨',l:'𝔩',m:'𝔪',n:'𝔫',o:'𝔬',p:'𝔭',q:'𝔮',r:'𝔯',s:'𝔰',t:'𝔱',u:'𝔲',v:'𝔳',w:'𝔴',x:'𝔵',y:'𝔶',z:'𝔷' },
-  bubble: { a:'ⓐ',b:'ⓑ',c:'ⓒ',d:'ⓓ',e:'ⓔ',f:'ⓕ',g:'ⓖ',h:'ⓗ',i:'ⓘ',j:'ⓙ',k:'ⓚ',l:'ⓛ',m:'ⓜ',n:'ⓝ',o:'ⓞ',p:'ⓟ',q:'ⓠ',r:'ⓡ',s:'ⓢ',t:'ⓣ',u:'ⓤ',v:'ⓥ',w:'ⓦ',x:'ⓧ',y:'ⓨ',z:'ⓩ' },
-  square: { a:'🄰',b:'🄱',c:'🄲',d:'🄳',e:'🄴',f:'🄵',g:'🄶',h:'🄷',i:'🄸',j:'🄹',k:'🄺',l:'🄻',m:'🄼',n:'🄽',o:'🄾',p:'🄿',q:'🅀',r:'🅁',s:'🅂',t:'🅃',u:'🅄',v:'🅅',w:'🅆',x:'🅇',y:'🅈',z:'🅉' },
-  script: { a:'𝒶',b:'𝒷',c:'𝒸',d:'𝒹',e:'ℯ',f:'𝒻',g:'ℊ',h:'𝒽',i:'𝒾',j:'𝒿',k:'𝓀',l:'𝓁',m:'𝓂',n:'𝓃',o:'ℴ',p:'𝓅',q:'𝓆',r:'𝓇',s:'𝓈',t:'𝓉',u:'𝓊',v:'𝓋',w:'𝓌',x:'𝓍',y:'𝓎',z:'𝓏' },
-  boldScript: { a:'𝓪',b:'𝓫',c:'𝓬',d:'𝓭',e:'𝓮',f:'𝓯',g:'𝓰',h:'𝓱',i:'𝓲',j:'𝓳',k:'𝓴',l:'𝓵',m:'𝓶',n:'𝓷',o:'𝓸',p:'𝓹',q:'𝓺',r:'𝓻',s:'𝓼',t:'𝓽',u:'𝓾',v:'𝓿',w:'𝔀',x:'𝔁',y:'𝔂',z:'𝔃' },
-  sansBold: { a:'𝗔',b:'𝗕',c:'𝗖',d:'𝗗',e:'𝗘',f:'𝗙',g:'𝗚',h:'𝗛',i:'𝗜',j:'𝗝',k:'𝗞',l:'𝗟',m:'𝗠',n:'𝗡',o:'𝗢',p:'𝗣',q:'𝗤',r:'𝗥',s:'𝗦',t:'𝗧',u:'𝗨',v:'𝗩',w:'𝗪',x:'𝗫',y:'𝗬',z:'𝗭' },
-  sansItalic: { a:'𝘢',b:'𝘣',c:'𝘤',d:'𝘥',e:'𝘦',f:'𝘧',g:'𝘨',h:'𝘩',i:'𝘪',j:'𝘫',k:'𝘬',l:'𝘭',m:'𝘮',n:'𝘯',o:'𝘰',p:'𝘱',q:'𝘲',r:'𝘳',s:'𝘴',t:'𝘵',u:'𝘶',v:'𝘷',w:'𝘸',x:'𝘹',y:'𝘺',z:'𝘻' },
-  mono: { a:'𝚊',b:'𝚋',c:'𝚌',d:'𝚍',e:'𝚎',f:'𝚏',g:'𝚐',h:'𝚑',i:'𝚒',j:'𝚓',k:'𝚔',l:'𝚕',m:'𝚖',n:'𝚗',o:'𝚘',p:'𝚙',q:'𝚚',r:'𝚛',s:'𝚜',t:'𝚝',u:'𝚞',v:'𝚟',w:'𝚠',x:'𝚡',y:'𝚢',z:'𝚣' },
-  smallCaps: { a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ' },
-  cyber: { a:'Ａ',b:'Ｂ',c:'Ｃ',d:'Ｄ',e:'Ｅ',f:'Ｆ',g:'Ｇ',h:'Ｈ',i:'Ｉ',j:'Ｊ',k:'Ｋ',l:'Ｌ',m:'Ｍ',n:'Ｎ',o:'Ｏ',p:'Ｐ',q:'Ｑ',r:'Ｒ',s:'Ｓ',t:'Ｔ',u:'Ｕ',v:'Ｖ',w:'Ｗ',x:'Ｘ',y:'Ｙ',z:'Ｚ' }
-};
-
-function renderChips(containerId, isHome) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  container.innerHTML = '';
-  Object.keys(styleMaps).forEach((key, index) => {
-    const div = document.createElement('div');
-    div.className = 'chip' + (index === 0 ? ' active' : '');
-    div.textContent = key;
-    div.onclick = () => {
-      document.querySelectorAll(`#${containerId} .chip`).forEach(c => c.classList.remove('active'));
-      div.classList.add('active');
-      if(isHome) applyHomeStyle(key); else applyPageStyle(key);
-    };
-    container.appendChild(div);
-  });
-}
-renderChips('home-chips-container', true);
-renderChips('page-chips-container', false);
-
-function processText(text, style) { if(!text) return ""; return text.split('').map(c => styleMaps[style] && styleMaps[style][c.toLowerCase()] ? styleMaps[style][c.toLowerCase()] : c).join(''); }
-window.applyHomeStyle = (style) => { document.getElementById('home-style-output').innerText = processText(document.getElementById('home-text-input').value, style || 'bold'); };
-window.applyPageStyle = (style) => { document.getElementById('style-output').innerText = processText(document.getElementById('text-input').value, style || 'bold'); };
-window.copyText = (id) => { navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copié !"); };
-
-// ===== AVATAR =====
-window.loadAvatar = (e) => {
-  const file = e.target.files[0];
-  if (file) { const reader = new FileReader(); reader.onload = (ev) => document.getElementById('avatar-img').src = ev.target.result; reader.readAsDataURL(file); }
-};
-window.downloadAvatar = () => {
-  const canvas = document.createElement('canvas'); canvas.width = 500; canvas.height = 500;
-  const ctx = canvas.getContext('2d'); ctx.drawImage(document.getElementById('avatar-img'), 0, 0, 500, 500);
-  const link = document.createElement('a'); link.download = 'joyboy-avatar.png'; link.href = canvas.toDataURL(); link.click();
-};
-window.setFilter = (cls, el) => {
-  document.querySelectorAll('#page-avatar .style-chips .chip').forEach(c => c.classList.remove('active'));
-  if(el) el.classList.add('active');
-  const img = document.getElementById('avatar-img'); img.className = ''; if (cls) img.classList.add(cls);
-};
-window.setAnim = (cls, el) => {
-  el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  if(el) el.classList.add('active');
-  const wrap = document.getElementById('avatar-wrapper');
-  wrap.classList.remove('anim-pulse','anim-rotate','anim-float'); if (cls) wrap.classList.add(cls);
+window.logout = async function() {
+  await updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
+  signOut(auth).then(() => location.reload());
 };
 </script>
 </body>
