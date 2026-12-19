@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💬 Discussions | JOY BOY</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #0b141a; color: #e9edef; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+
+.wa-view { display: none; flex-direction: column; height: 100vh; }
+.wa-view.active { display: flex; }
+
+.wa-header { background: #1f2c33; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; border-bottom: 1px solid #2a3942; }
+.wa-header-title { font-size: 1.15rem; font-weight: 700; color: #e9edef; }
+.wa-header-actions { display: flex; gap: 4px; }
+.wa-icon-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; color: #aebac1; cursor: pointer; border-radius: 50%; transition: 0.2s; text-decoration: none; }
+.wa-icon-btn:hover { background: #2a3942; }
+.wa-icon-btn.plus { background: #00a884; color: #fff; }
+.wa-icon-btn.plus:hover { background: #06cf9c; }
+
+.wa-tabs { display: flex; gap: 6px; padding: 10px 16px; background: #111b21; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
+.wa-tabs::-webkit-scrollbar { display: none; }
+.wa-tab { padding: 7px 14px; background: #202c33; color: #aebac1; border-radius: 16px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+.wa-tab:hover { background: #2a3942; color: #fff; }
+.wa-tab.active { background: #00a884; color: #fff; }
+
+.wa-list { flex: 1; overflow-y: auto; background: #111b21; padding-bottom: 70px; }
+.wa-chat-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; transition: 0.15s; border-bottom: 1px solid #202c33; }
+.wa-chat-item:hover { background: #202c33; }
+.wa-avatar-wrap { position: relative; flex-shrink: 0; }
+.wa-avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.wa-online-dot { position: absolute; bottom: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #111b21; }
+.wa-online-dot.online { background: #06cf9c; }
+.wa-online-dot.offline { background: #555; }
+.wa-chat-body { flex: 1; min-width: 0; }
+.wa-chat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.wa-chat-name { font-weight: 700; color: #e9edef; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-chat-time { font-size: 0.75rem; color: #8696a0; flex-shrink: 0; margin-left: 8px; }
+.wa-chat-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.wa-chat-preview { font-size: 0.88rem; color: #8696a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-empty-list { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 2rem; text-align: center; color: #8696a0; gap: 12px; }
+.wa-empty-list .icon { font-size: 3rem; opacity: 0.4; }
+
+/* Barre du bas */
+.wa-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1f2c33; display: flex; justify-content: space-around; padding: 6px 0 8px; border-top: 1px solid #2a3942; z-index: 50; }
+.wa-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; color: #8696a0; cursor: pointer; position: relative; font-size: 0.68rem; font-weight: 600; transition: 0.2s; }
+.wa-nav-item:hover { color: #d1d7db; }
+.wa-nav-item.active { color: #00a884; }
+.wa-nav-item .nav-badge { position: absolute; top: 0; right: 22%; background: #00a884; color: #fff; font-size: 0.6rem; font-weight: 800; min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.wa-nav-item svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* Conversation */
+.wa-conversation { position: fixed; inset: 0; background: #0b141a; z-index: 100; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
+.wa-conversation.active { transform: translateX(0); }
+.wa-conv-header { background: #1f2c33; padding: 10px 12px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; border-bottom: 1px solid #2a3942; }
+.wa-conv-back { width: 40px; height: 40px; background: transparent; border: none; color: #e9edef; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.wa-conv-back:hover { background: #2a3942; }
+.wa-conv-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.wa-conv-info { flex: 1; min-width: 0; }
+.wa-conv-name { font-size: 1rem; font-weight: 700; color: #e9edef; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-conv-status { font-size: 0.78rem; color: #06cf9c; display: flex; align-items: center; gap: 5px; }
+.wa-conv-status.offline { color: #8696a0; }
+.wa-conv-status .dot { width: 7px; height: 7px; border-radius: 50%; background: #06cf9c; }
+.wa-conv-status.offline .dot { background: #555; }
+.wa-messages { flex: 1; overflow-y: auto; padding: 12px 10px; background: #0b141a; }
+.wa-msg-row { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 3px; max-width: 85%; }
+.wa-msg-row.self { margin-left: auto; flex-direction: row-reverse; }
+.wa-msg-row .msg-avatar { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-bottom: 4px; }
+.wa-msg-content { display: flex; flex-direction: column; max-width: 100%; }
+.wa-msg-row.self .wa-msg-content { align-items: flex-end; }
+.wa-msg-sender { font-size: 0.72rem; color: #53bdeb; font-weight: 600; margin-bottom: 2px; }
+.wa-msg-bubble { padding: 7px 11px 6px; border-radius: 8px; font-size: 0.93rem; line-height: 1.35; color: #e9edef; word-wrap: break-word; box-shadow: 0 1px 1px rgba(0,0,0,0.15); }
+.wa-msg-row.self .wa-msg-bubble { background: #005c4b; border-top-right-radius: 2px; }
+.wa-msg-row.other .wa-msg-bubble { background: #202c33; border-top-left-radius: 2px; }
+.wa-msg-info { font-size: 0.68rem; color: #8696a0; margin-top: 3px; display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.wa-msg-info .tick { color: #53bdeb; }
+.wa-input-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #1f2c33; flex-shrink: 0; }
+.wa-input-bar input[type="text"] { flex: 1; padding: 11px 16px; background: #2a3942; border: none; border-radius: 24px; color: #e9edef; font-size: 0.95rem; outline: none; font-family: inherit; }
+.wa-send-btn { width: 46px; height: 46px; background: #00a884; border: none; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* Modal */
+.wa-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+.wa-modal.active { display: flex; }
+.wa-modal-box { background: #1f2c33; border-radius: 16px; padding: 24px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; }
+.wa-modal-box h3 { color: #e9edef; font-size: 1.15rem; margin-bottom: 18px; }
+.wa-modal-box label { display: block; color: #8696a0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; margin-top: 14px; }
+.wa-modal-box input[type="text"] { width: 100%; padding: 11px 14px; background: #2a3942; border: 1px solid #3b4a54; border-radius: 10px; color: #e9edef; font-size: 0.92rem; outline: none; font-family: inherit; }
+.wa-member-list { max-height: 220px; overflow-y: auto; background: #111b21; border-radius: 10px; padding: 6px; margin-top: 8px; }
+.wa-member-item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: 0.15s; }
+.wa-member-item:hover { background: #202c33; }
+.wa-member-item.selected { background: rgba(0,168,132,0.2); }
+.wa-member-item img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.wa-member-item .name { flex: 1; font-size: 0.9rem; font-weight: 500; }
+.wa-member-item .check { color: #00a884; font-size: 1.15rem; }
+.wa-modal-actions { display: flex; gap: 8px; margin-top: 18px; }
+.wa-btn { flex: 1; padding: 11px 16px; border-radius: 10px; border: none; cursor: pointer; font-size: 0.88rem; font-weight: 700; font-family: inherit; }
+.wa-btn-primary { background: #00a884; color: #fff; }
+.wa-btn-secondary { background: #2a3942; color: #e9edef; }
+
+/* Écran Vous */
+.vous-container { flex: 1; overflow-y: auto; padding: 20px 16px 90px; background: #0b141a; }
+.vous-card { background: #1f2c33; border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+.vous-avatar-wrap { position: relative; width: 120px; margin: 0 auto 16px; cursor: pointer; }
+.vous-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #00a884; display: block; }
+.vous-avatar-edit { position: absolute; bottom: 0; right: 0; width: 36px; height: 36px; background: #00a884; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #1f2c33; cursor: pointer; }
+.vous-name { text-align: center; font-size: 1.3rem; font-weight: 700; color: #e9edef; margin-bottom: 6px; }
+.vous-status { text-align: center; font-size: 0.85rem; color: #8696a0; margin-bottom: 20px; }
+.vous-field { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2a3942; }
+.vous-field-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: #2a3942; border-radius: 50%; color: #aebac1; flex-shrink: 0; }
+.vous-field-body { flex: 1; min-width: 0; }
+.vous-field-label { font-size: 0.72rem; color: #8696a0; margin-bottom: 2px; }
+.vous-field-value { font-size: 0.95rem; color: #e9edef; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vous-btn { width: 100%; padding: 14px; background: #2a3942; border: none; border-radius: 12px; color: #e9edef; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 10px; font-family: inherit; }
+.vous-btn:hover { background: #3b4a54; }
+.vous-btn.primary { background: #00a884; color: #fff; }
+.vous-btn.primary:hover { background: #06cf9c; }
+.vous-btn.danger { background: rgba(255,0,60,0.15); color: #ff5b5b; border: 1px solid rgba(255,0,60,0.4); }
+
+/* Statuts */
+.status-container { flex: 1; overflow-y: auto; padding: 12px 16px 90px; background: #0b141a; }
+.status-section-title { font-size: 0.78rem; color: #8696a0; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin: 12px 0 10px; }
+.status-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #202c33; }
+.status-avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 3px solid #00a884; }
+.status-name { font-size: 0.95rem; color: #e9edef; font-weight: 600; margin-bottom: 2px; }
+.status-time { font-size: 0.78rem; color: #8696a0; }
+.status-add { display: flex; align-items: center; gap: 14px; padding: 12px 0; cursor: pointer; }
+.status-add-icon { width: 54px; height: 54px; border-radius: 50%; background: #202c33; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #00a884; }
+
+/* Appels */
+.appels-container { flex: 1; overflow-y: auto; padding: 20px 16px 90px; background: #0b141a; }
+.appels-empty { text-align: center; color: #8696a0; padding: 4rem 2rem; }
+.appels-empty .icon { font-size: 4rem; opacity: 0.3; margin-bottom: 16px; }
+.appels-empty h3 { font-size: 1.1rem; color: #e9edef; margin-bottom: 8px; }
+.appels-empty p { font-size: 0.85rem; line-height: 1.5; max-width: 300px; margin: 0 auto; }
+
+/* Stickers */
+.sticker-panel { position: absolute; bottom: 60px; left: 0; right: 0; background: #1f2c33; border-top: 1px solid #2a3942; padding: 12px; max-height: 260px; overflow-y: auto; z-index: 5; display: none; }
+.sticker-panel.active { display: block; }
+.sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+.sticker-item { width: 70px; height: 70px; object-fit: contain; cursor: pointer; padding: 4px; border-radius: 8px; transition: 0.15s; background: #111b21; }
+.sticker-item:hover { background: #2a3942; transform: scale(1.1); }
+.sticker-title { font-size: 0.72rem; color: #8696a0; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+
+/* Modal nom */
+.modal-small { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-small.active { display: flex; }
+.modal-small-box { background: #1f2c33; border-radius: 16px; padding: 24px; width: 100%; max-width: 380px; }
+.modal-small-box h3 { color: #e9edef; font-size: 1.1rem; margin-bottom: 16px; }
+.modal-small-box input { width: 100%; padding: 12px 14px; background: #2a3942; border: 1px solid #3b4a54; border-radius: 10px; color: #e9edef; font-size: 0.95rem; outline: none; margin-bottom: 16px; font-family: inherit; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a3942; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- VUE DISCUSSIONS -->
+<div id="view-discussions" class="wa-view active">
+  <div class="wa-header">
+    <div class="wa-header-title">Discussions</div>
+    <div class="wa-header-actions">
+      <a href="../index.html" class="wa-icon-btn" title="Retour au portail" style="text-decoration:none;">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </a>
+      <button class="wa-icon-btn plus" onclick="openNewGroupModal()" title="Nouveau groupe">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wa-tabs">
+    <div class="wa-tab active" data-tab="all" onclick="switchTab('all', this)">Toutes</div>
+    <div class="wa-tab" data-tab="unread" onclick="switchTab('unread', this)">Non lues</div>
+    <div class="wa-tab" data-tab="fav" onclick="switchTab('fav', this)">Favoris</div>
+    <div class="wa-tab" data-tab="groups" onclick="switchTab('groups', this)">Groupes</div>
+  </div>
+  <div class="wa-list" id="wa-list"></div>
+</div>
+
+<!-- VUE STATUTS -->
+<div id="view-status" class="wa-view">
+  <div class="wa-header"><div class="wa-header-title">Statuts</div></div>
+  <div class="status-container">
+    <div class="status-add" onclick="addStatus()">
+      <div class="status-add-icon">+</div>
+      <div>
+        <div class="status-name">Mon statut</div>
+        <div class="status-time">Ajouter une mise à jour</div>
+      </div>
+    </div>
+    <div class="status-section-title">Récentes</div>
+    <div id="status-list"></div>
+  </div>
+</div>
+
+<!-- VUE APPELS -->
+<div id="view-appels" class="wa-view">
+  <div class="wa-header"><div class="wa-header-title">Appels</div></div>
+  <div class="appels-container">
+    <div class="appels-empty">
+      <div class="icon">📞</div>
+      <h3>Aucun appel récent</h3>
+      <p>Les appels passés et reçus apparaîtront ici.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VUE VOUS -->
+<div id="view-vous" class="wa-view">
+  <div class="wa-header"><div class="wa-header-title">Vous</div></div>
+  <div class="vous-container">
+    <div class="vous-card">
+      <div class="vous-avatar-wrap" onclick="document.getElementById('vous-avatar-input').click()">
+        <img id="vous-avatar-img" class="vous-avatar" src="https://ui-avatars.com/api/?name=?&background=00a884&color=fff">
+        <div class="vous-avatar-edit">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="white" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </div>
+      </div>
+      <input type="file" id="vous-avatar-input" accept="image/*" style="display:none;" onchange="uploadVousAvatar(event)">
+      <div class="vous-name" id="vous-name">Chargement...</div>
+      <div class="vous-status" id="vous-status">Disponible</div>
+      <div class="vous-field"><div class="vous-field-icon">👤</div><div class="vous-field-body"><div class="vous-field-label">Nom</div><div class="vous-field-value" id="vous-nom-value">-</div></div></div>
+      <div class="vous-field"><div class="vous-field-icon">📧</div><div class="vous-field-body"><div class="vous-field-label">Email</div><div class="vous-field-value" id="vous-email-value">-</div></div></div>
+      <div class="vous-field"><div class="vous-field-icon">⭐</div><div class="vous-field-body"><div class="vous-field-label">Étoiles</div><div class="vous-field-value" id="vous-stars-value">0 ⭐</div></div></div>
+      <button class="vous-btn primary" onclick="openEditNameModal()">✏️ Modifier mon nom</button>
+      <button class="vous-btn" onclick="window.location.href='../../index.html'">🏠 Retour au portail</button>
+      <button class="vous-btn danger" onclick="logoutFromWA()">🚪 Se déconnecter</button>
+    </div>
+  </div>
+</div>
+
+<!-- BARRE DE NAVIGATION -->
+<div class="wa-bottom-nav">
+  <div class="wa-nav-item" onclick="switchView('status', this)">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-13h-2v6l5.25 3.15.75-1.23-4-2.37V7z"/></svg>
+    Actus
+  </div>
+  <div class="wa-nav-item" onclick="switchView('appels', this)">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    Appels
+  </div>
+  <div class="wa-nav-item active" onclick="switchView('discussions', this)">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    Discussions
+  </div>
+  <div class="wa-nav-item" onclick="switchView('vous', this)">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    Vous
+  </div>
+</div>
+
+<!-- CONVERSATION -->
+<div class="wa-conversation" id="wa-conversation">
+  <div class="wa-conv-header">
+    <button class="wa-conv-back" onclick="closeConversation()">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <img id="conv-avatar" class="wa-conv-avatar" src="https://ui-avatars.com/api/?name=?" alt="">
+    <div class="wa-conv-info">
+      <div class="wa-conv-name" id="conv-name">-</div>
+      <div class="wa-conv-status" id="conv-status"><span class="dot"></span> en ligne</div>
+    </div>
+    <button class="wa-icon-btn" id="conv-report-btn" onclick="openReportModal()" style="display:none;" title="Signaler">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+    </button>
+  </div>
+  <div class="wa-messages" id="conv-messages"></div>
+  <div class="wa-input-bar">
+    <button class="wa-icon-btn" onclick="toggleStickerPanel()" title="Stickers">😀</button>
+    <input type="text" id="message-input" placeholder="Tapez un message..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button class="wa-send-btn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="sticker-panel" id="sticker-panel">
+    <div class="sticker-title">Mes stickers</div>
+    <div class="sticker-grid" id="sticker-grid"></div>
+    <button class="wa-btn wa-btn-primary" style="width:100%;margin-top:12px;" onclick="createSticker()">➕ Créer un sticker</button>
+  </div>
+</div>
+
+<!-- MODAL NOUVEAU GROUPE -->
+<div class="wa-modal" id="group-modal">
+  <div class="wa-modal-box">
+    <h3>👥 Nouveau groupe</h3>
+    <label>Nom du groupe</label>
+    <input type="text" id="group-name" placeholder="Ex: Les Guerriers">
+    <label>Ajouter des membres</label>
+    <div class="wa-member-list" id="member-list"></div>
+    <div class="wa-modal-actions">
+      <button class="wa-btn wa-btn-secondary" onclick="closeGroupModal()">Annuler</button>
+      <button class="wa-btn wa-btn-primary" onclick="createGroup()">Créer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MODIFIER NOM -->
+<div class="modal-small" id="edit-name-modal">
+  <div class="modal-small-box">
+    <h3>✏️ Modifier mon nom</h3>
+    <input type="text" id="edit-name-input" placeholder="Ton nouveau nom...">
+    <div class="wa-modal-actions">
+      <button class="wa-btn wa-btn-secondary" onclick="closeEditNameModal()">Annuler</button>
+      <button class="wa-btn wa-btn-primary" onclick="saveNewName()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
+  authDomain: "j-o-y---b-o-y.firebaseapp.com",
+  projectId: "j-o-y---b-o-y",
+  storageBucket: "j-o-y---b-o-y.firebasestorage.app",
+  messagingSenderId: "256693358917",
+  appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null, currentUserData = null;
+let allUsers = [], allGroups = [];
+let currentTab = 'all', currentChat = null;
+let lastMessages = {};
+let stickers = [];
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = '../../index.html'; return; }
+  currentUser = user;
+  const meSnap = await getDoc(doc(db, "users", user.uid));
+  if (meSnap.exists()) { currentUserData = meSnap.data(); updateVousUI(); }
+  await updateDoc(doc(db, "users", user.uid), { online: true, lastSeen: Date.now() });
+  window.addEventListener('beforeunload', () => {
+    updateDoc(doc(db, "users", user.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
+  });
+  startListeners();
+  loadStickers();
+});
+
+function startListeners() {
+  onSnapshot(collection(db, "users"), (snap) => {
+    allUsers = [];
+    snap.forEach(d => allUsers.push({ id: d.id, ...d.data() }));
+    renderList();
+    if (currentChat && currentChat.type === 'private') updateConvStatus();
+  });
+  onSnapshot(collection(db, "groups"), (snap) => {
+    allGroups = [];
+    snap.forEach(d => {
+      const g = { id: d.id, ...d.data() };
+      if (g.members && g.members.includes(currentUser.uid)) allGroups.push(g);
+    });
+    renderList();
+  });
+  onSnapshot(query(collection(db, "messages"), orderBy("time", "desc")), (snap) => {
+    let last = null;
+    snap.forEach(d => { if (!last) last = d.data(); });
+    lastMessages['public'] = last;
+    renderList();
+    if (currentChat && currentChat.type === 'public') renderMessages();
+    if (last && last.uid !== currentUser.uid && (!currentChat || currentChat.type !== 'public')) {
+      showNotification(last.user + ' (Public)', last.text);
+    }
+  });
+}
+
+// ===== NAVIGATION =====
+window.switchView = function(view, el) {
+  document.querySelectorAll('.wa-view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('.wa-nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (view === 'discussions') renderList();
+  if (view === 'vous') updateVousUI();
+};
+window.switchTab = function(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.wa-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderList();
+};
+
+window.renderList = function() {
+  const list = document.getElementById('wa-list');
+  if (!list || !currentUser) return;
+  list.innerHTML = '';
+  let items = [];
+  if (currentTab === 'all' || currentTab === 'unread') {
+    items.push({ type: 'public', name: 'Canal Public Joy Boy', photo: 'https://ui-avatars.com/api/?name=🌐&background=00a884&color=fff', online: true, lastMsg: lastMessages['public'] });
+  }
+  if (currentTab === 'all' || currentTab === 'unread' || currentTab === 'fav') {
+    allUsers.forEach(u => {
+      if (u.id === currentUser.uid || u.banned) return;
+      items.push({ type: 'private', otherUid: u.id, name: u.nom, photo: u.photo, online: u.online === true, lastMsg: lastMessages['dm:' + u.id] });
+    });
+  }
+  if (currentTab === 'all' || currentTab === 'groups' || currentTab === 'fav') {
+    allGroups.forEach(g => {
+      items.push({ type: 'group', id: g.id, name: g.name, photo: g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name) + '&background=00a884&color=fff', online: true, lastMsg: lastMessages['group:' + g.id] });
+    });
+  }
+  items.sort((a, b) => (b.lastMsg?.time || 0) - (a.lastMsg?.time || 0));
+  if (items.length === 0) { list.innerHTML = `<div class="wa-empty-list"><div class="icon">💬</div><p>Aucune discussion</p></div>`; return; }
+  items.forEach(item => {
+    const last = item.lastMsg;
+    const timeStr = last ? new Date(last.time).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '';
+    const preview = last ? `${last.uid === currentUser.uid ? '✓✓ ' : ''}${last.text.substring(0, 45)}` : 'Aucun message';
+    const onclick = item.type === 'public' ? 'openPublicChat()' : item.type === 'private' ? `openPrivateChat('${item.otherUid}')` : `openGroupChat('${item.id}')`;
+    list.innerHTML += `<div class="wa-chat-item" onclick="${onclick}"><div class="wa-avatar-wrap"><img class="wa-avatar" src="${item.photo || 'https://ui-avatars.com/api/?name=?'}"><div class="wa-online-dot ${item.online ? 'online' : 'offline'}"></div></div><div class="wa-chat-body"><div class="wa-chat-top"><div class="wa-chat-name">${item.name}</div><div class="wa-chat-time">${timeStr}</div></div><div class="wa-chat-bottom"><div class="wa-chat-preview">${preview}</div></div></div></div>`;
+  });
+};
+
+window.openPublicChat = function() {
+  currentChat = { type: 'public', name: 'Canal Public Joy Boy' };
+  showConversation();
+  document.getElementById('conv-avatar').src = 'https://ui-avatars.com/api/?name=🌐&background=00a884&color=fff';
+  document.getElementById('conv-name').textContent = 'Canal Public Joy Boy';
+  document.getElementById('conv-status').innerHTML = '<span class="dot"></span> en ligne';
+  document.getElementById('conv-report-btn').style.display = 'none';
+  loadMessages();
+};
+window.openPrivateChat = function(uid) {
+  const u = allUsers.find(x => x.id === uid); if (!u) return;
+  currentChat = { type: 'private', otherUid: uid, name: u.nom };
+  showConversation();
+  document.getElementById('conv-avatar').src = u.photo || 'https://ui-avatars.com/api/?name=?';
+  document.getElementById('conv-name').textContent = u.nom;
+  updateConvStatus();
+  const btn = document.getElementById('conv-report-btn');
+  btn.style.display = 'flex'; btn.dataset.uid = uid; btn.dataset.name = u.nom;
+  loadMessages();
+};
+window.openGroupChat = function(gid) {
+  const g = allGroups.find(x => x.id === gid); if (!g) return;
+  currentChat = { type: 'group', id: gid, name: g.name, members: g.members || [] };
+  showConversation();
+  document.getElementById('conv-avatar').src = g.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.name) + '&background=00a884&color=fff';
+  document.getElementById('conv-name').textContent = g.name;
+  document.getElementById('conv-status').innerHTML = `<span class="dot"></span> ${(g.members||[]).length} membres`;
+  document.getElementById('conv-report-btn').style.display = 'none';
+  loadMessages();
+};
+function showConversation() { document.getElementById('wa-conversation').classList.add('active'); }
+window.closeConversation = function() { document.getElementById('wa-conversation').classList.remove('active'); currentChat = null; renderList(); };
+function updateConvStatus() {
+  if (!currentChat || currentChat.type !== 'private') return;
+  const u = allUsers.find(x => x.id === currentChat.otherUid); if (!u) return;
+  const status = document.getElementById('conv-status');
+  status.innerHTML = u.online ? '<span class="dot"></span> en ligne' : '<span class="dot"></span> hors ligne';
+  status.classList.toggle('offline', !u.online);
+}
+function loadMessages() {
+  let collPath = 'messages';
+  if (currentChat.type === 'private') collPath = 'dm_' + [currentUser.uid, currentChat.otherUid].sort().join('_');
+  else if (currentChat.type === 'group') collPath = 'group_' + currentChat.id;
+  const q = query(collection(db, collPath), orderBy("time", "asc"));
+  onSnapshot(q, (snapshot) => {
+    const container = document.getElementById('conv-messages');
+    if (!container) return;
+    container.innerHTML = '';
+    snapshot.forEach((docSnap) => {
+      const msg = docSnap.data();
+      const isSelf = msg.uid === currentUser.uid;
+      const timeStr = new Date(msg.time).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+      const row = document.createElement('div');
+      row.className = 'wa-msg-row ' + (isSelf ? 'self' : 'other');
+      const avatar = `<img class="msg-avatar" src="${msg.photo || 'https://ui-avatars.com/api/?name=?'}">`;
+      const sender = (isSelf || currentChat.type === 'private') ? '' : `<div class="wa-msg-sender">${msg.user}</div>`;
+      const tick = isSelf ? ' ✓✓' : '';
+      if (msg.sticker) {
+        row.innerHTML = `${avatar}<div class="wa-msg-content">${sender}<img src="${msg.sticker}" style="width:120px;height:120px;object-fit:contain;border-radius:8px;background:#111b21;"><div class="wa-msg-info">${timeStr}${tick}</div></div>`;
+      } else {
+        row.innerHTML = `${avatar}<div class="wa-msg-content">${sender}<div class="wa-msg-bubble">${msg.text}</div><div class="wa-msg-info">${timeStr}${tick}</div></div>`;
+      }
+      container.appendChild(row);
+    });
+    container.scrollTop = container.scrollHeight;
+  });
+}
+window.sendMessage = async function() {
+  const input = document.getElementById('message-input');
+  const text = input.value.trim();
+  if (!text || !currentChat) return;
+  const payload = { uid: currentUser.uid, user: currentUserData.nom, photo: currentUserData.photo, text, time: Date.now() };
+  let collPath = 'messages';
+  if (currentChat.type === 'private') collPath = 'dm_' + [currentUser.uid, currentChat.otherUid].sort().join('_');
+  else if (currentChat.type === 'group') collPath = 'group_' + currentChat.id;
+  await addDoc(collection(db, collPath), payload);
+  input.value = '';
+  document.getElementById('sticker-panel').classList.remove('active');
+};
+
+// ===== STICKERS =====
+function loadStickers() {
+  onSnapshot(collection(db, "stickers"), (snap) => {
+    stickers = [];
+    snap.forEach(d => stickers.push({ id: d.id, ...d.data() }));
+    renderStickers();
+  });
+}
+function renderStickers() {
+  const grid = document.getElementById('sticker-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const mine = stickers.filter(s => s.uid === currentUser.uid);
+  if (mine.length === 0) {
+    grid.innerHTML = '<div style="text-align:center;color:#8696a0;font-size:0.8rem;padding:1rem;grid-column:1/-1;">Aucun sticker. Crée le premier !</div>';
+    return;
+  }
+  mine.forEach(s => {
+    const img = document.createElement('img');
+    img.className = 'sticker-item';
+    img.src = s.data;
+    img.onclick = () => sendSticker(s.data);
+    grid.appendChild(img);
+  });
+}
+window.toggleStickerPanel = function() {
+  document.getElementById('sticker-panel').classList.toggle('active');
+};
+window.createSticker = function() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = 'image/*';
+  input.onchange = (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    if (file.size > 400000) return alert("Image trop lourde (max 400 Ko)");
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      await addDoc(collection(db, "stickers"), { uid: currentUser.uid, data: ev.target.result, time: Date.now() });
+      alert("✅ Sticker créé !");
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+};
+window.sendSticker = async function(data) {
+  if (!currentChat) return;
+  const payload = { uid: currentUser.uid, user: currentUserData.nom, photo: currentUserData.photo, sticker: data, text: '', time: Date.now() };
+  let collPath = 'messages';
+  if (currentChat.type === 'private') collPath = 'dm_' + [currentUser.uid, currentChat.otherUid].sort().join('_');
+  else if (currentChat.type === 'group') collPath = 'group_' + currentChat.id;
+  await addDoc(collection(db, collPath), payload);
+  document.getElementById('sticker-panel').classList.remove('active');
+};
+
+// ===== GROUPE =====
+window.openNewGroupModal = function() { renderMemberList(); document.getElementById('group-modal').classList.add('active'); };
+window.closeGroupModal = function() { document.getElementById('group-modal').classList.remove('active'); };
+let selectedMembers = new Set();
+function renderMemberList() {
+  selectedMembers = new Set();
+  const list = document.getElementById('member-list');
+  list.innerHTML = '';
+  allUsers.filter(u => u.id !== currentUser.uid && !u.banned).forEach(u => {
+    list.innerHTML += `<div class="wa-member-item" data-uid="${u.id}" onclick="toggleMember('${u.id}', this)"><img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}"><div class="name">${u.nom}</div><div class="check" id="check-${u.id}">○</div></div>`;
+  });
+}
+window.toggleMember = function(uid, el) {
+  if (selectedMembers.has(uid)) { selectedMembers.delete(uid); el.classList.remove('selected'); document.getElementById('check-' + uid).textContent = '○'; }
+  else { selectedMembers.add(uid); el.classList.add('selected'); document.getElementById('check-' + uid).textContent = '✓'; }
+};
+window.createGroup = async function() {
+  const name = document.getElementById('group-name').value.trim();
+  if (!name) return alert("Nom obligatoire");
+  if (selectedMembers.size === 0) return alert("Sélectionne au moins 1 membre");
+  const members = [currentUser.uid, ...Array.from(selectedMembers)];
+  const groupRef = await addDoc(collection(db, "groups"), { name, members, createdBy: currentUser.uid, createdByName: currentUserData.nom, createdAt: Date.now() });
+  await addDoc(collection(db, "group_" + groupRef.id), { uid: 'system', user: 'Système', photo: 'https://ui-avatars.com/api/?name=S&background=00a884&color=fff', text: `📢 ${currentUserData.nom} a créé le groupe "${name}"`, time: Date.now() });
+  alert(`✅ Groupe "${name}" créé`);
+  closeGroupModal();
+  setTimeout(() => openGroupChat(groupRef.id), 300);
+};
+
+// ===== SIGNALEMENT =====
+window.openReportModal = function() {
+  const btn = document.getElementById('conv-report-btn');
+  const uid = btn.dataset.uid, name = btn.dataset.name;
+  if (!uid) return;
+  const reason = prompt(`🚩 Signaler ${name}\n\n1 = Spam\n2 = Harcèlement\n3 = Contenu inapproprié\n4 = Arnaque`, "1");
+  if (!reason) return;
+  const map = { '1':'Spam', '2':'Harcèlement', '3':'Contenu inapproprié', '4':'Arnaque' };
+  addDoc(collection(db, "reports"), { targetUid: uid, targetName: name, reporterUid: currentUser.uid, reporterName: currentUserData.nom, reporterPhoto: currentUserData.photo, reason: map[reason] || 'Autre', details: "", timestamp: Date.now(), status: 'pending' }).then(() => alert("✅ Signalement envoyé."));
+};
+
+// ===== VOUS =====
+function updateVousUI() {
+  if (!currentUserData) return;
+  document.getElementById('vous-avatar-img').src = currentUserData.photo || 'https://ui-avatars.com/api/?name=?&background=00a884&color=fff';
+  document.getElementById('vous-name').textContent = currentUserData.nom || 'Utilisateur';
+  document.getElementById('vous-nom-value').textContent = currentUserData.nom || '-';
+  document.getElementById('vous-email-value').textContent = currentUserData.email || '-';
+  document.getElementById('vous-stars-value').textContent = (currentUserData.stars || 0) + ' ⭐';
+}
+window.uploadVousAvatar = function(e) {
+  const file = e.target.files[0]; if (!file) return;
+  if (file.size > 900000) return alert("Image trop lourde");
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    const base64 = ev.target.result;
+    document.getElementById('vous-avatar-img').src = base64;
+    currentUserData.photo = base64;
+    await setDoc(doc(db, "users", currentUser.uid), { photo: base64 }, { merge: true });
+    alert("✅ Photo mise à jour");
+  };
+  reader.readAsDataURL(file);
+};
+window.openEditNameModal = function() { document.getElementById('edit-name-input').value = currentUserData.nom || ''; document.getElementById('edit-name-modal').classList.add('active'); };
+window.closeEditNameModal = function() { document.getElementById('edit-name-modal').classList.remove('active'); };
+window.saveNewName = async function() {
+  const newName = document.getElementById('edit-name-input').value.trim();
+  if (!newName) return alert("Nom vide");
+  currentUserData.nom = newName;
+  await setDoc(doc(db, "users", currentUser.uid), { nom: newName }, { merge: true });
+  updateVousUI();
+  closeEditNameModal();
+  alert("✅ Nom mis à jour");
+};
+
+// ===== STATUTS =====
+window.addStatus = function() {
+  const text = prompt("📝 Écris ton statut (visible 24h) :");
+  if (!text) return;
+  addDoc(collection(db, "statuses"), { uid: currentUser.uid, user: currentUserData.nom, photo: currentUserData.photo, text, time: Date.now() }).then(() => alert("✅ Statut publié"));
+};
+onSnapshot(collection(db, "statuses"), (snap) => {
+  const list = document.getElementById('status-list'); if (!list) return;
+  list.innerHTML = '';
+  const statuses = [];
+  snap.forEach(d => statuses.push(d.data()));
+  statuses.sort((a,b) => (b.time || 0) - (a.time || 0));
+  if (statuses.length === 0) { list.innerHTML = '<div style="padding:1rem;color:#8696a0;font-size:0.85rem;text-align:center;">Aucun statut pour le moment</div>'; return; }
+  statuses.forEach(s => {
+    const diff = Math.floor((Date.now() - s.time) / 3600000);
+    list.innerHTML += `<div class="status-item"><img class="status-avatar" src="${s.photo || 'https://ui-avatars.com/api/?name=?'}"><div><div class="status-name">${s.user}</div><div class="status-time">${diff}h • ${s.text}</div></div></div>`;
+  });
+});
+
+// ===== NOTIFICATIONS =====
+if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+function showNotification(title, body) {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "granted") {
+    new Notification(title, { body, icon: 'https://ui-avatars.com/api/?name=JOY&background=000&color=00d4ff' });
+  }
+}
+let lastNotified = {};
+function checkForNewMessages() {
+  allUsers.forEach(u => {
+    if (u.id === currentUser.uid) return;
+    // Check DM notifications via lastMessages map (populated if listening)
+  });
+}
+
+// ===== LOGOUT =====
+window.logoutFromWA = async function() {
+  await updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
+  signOut(auth).then(() => window.location.href = '../../index.html');
+};
+</script>
+</body>
+</html>
