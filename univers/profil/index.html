@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👤 Profil Fantôme | JOY BOY</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --neon-green: #00ff41; --neon-blue: #00d4ff; --neon-red: #ff003c; --text-muted: #8892b0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background: #050508; color: #fff; min-height: 100vh; }
+.bg { position: fixed; inset: 0; z-index: -2; background: url('../../LOVE Luffy X Nami.jpeg') center/cover; filter: brightness(1.2) contrast(1.05) saturate(1.2); }
+.bg::after { content:''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.6), rgba(5,5,8,0.9)); }
+.header { padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(0,255,65,0.3); background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); }
+.back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.6rem 1.2rem; background: rgba(0,255,65,0.1); border: 1px solid var(--neon-green); border-radius: 8px; color: var(--neon-green); font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+.back-btn:hover { background: rgba(0,255,65,0.25); box-shadow: 0 0 20px rgba(0,255,65,0.4); }
+.header h1 { font-family: 'Space Mono', monospace; font-size: 1.5rem; color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,65,0.6); }
+.container { max-width: 900px; margin: 2rem auto; padding: 0 2rem; }
+.panel { background: rgba(10,15,25,0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; backdrop-filter: blur(20px); position: relative; }
+.panel::before { content:''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-green), transparent); box-shadow: 0 0 15px var(--neon-green); }
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+@media (max-width: 768px) { .layout { grid-template-columns: 1fr; } }
+.avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.avatar-canvas { width: 230px; height: 230px; border-radius: 50%; border: 4px solid var(--neon-blue); box-shadow: 0 0 40px rgba(0,212,255,0.3); overflow: hidden; background: #000; transition: 0.5s; }
+.avatar-canvas img { width: 100%; height: 100%; object-fit: cover; }
+.btn { padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; cursor: pointer; border: 1px solid; text-transform: uppercase; width: 100%; margin-bottom: 8px; }
+.btn-primary { border-color: var(--neon-blue); color: var(--neon-blue); background: rgba(0,212,255,0.1); }
+.btn-primary:hover { background: rgba(0,212,255,0.3); color: #fff; }
+.btn-danger { border-color: var(--neon-green); color: var(--neon-green); background: rgba(0,255,65,0.1); }
+.btn-danger:hover { background: var(--neon-green); color: #000; }
+#avatar-upload, #profile-pic-upload { display: none; }
+.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin: 1rem 0 2rem; }
+.chip { padding: 0.7rem; border-radius: 8px; font-size: 0.8rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); text-align: center; transition: 0.3s; }
+.chip:hover { border-color: var(--neon-blue); color: var(--neon-blue); }
+.chip.active { background: rgba(0,212,255,0.15); color: var(--neon-blue); border-color: var(--neon-blue); }
+.fx-cyber { filter: contrast(1.3) saturate(0.6) hue-rotate(90deg) drop-shadow(0 0 20px #00d4ff) !important; }
+.fx-fire { filter: contrast(1.5) saturate(2) hue-rotate(-20deg) sepia(0.3) drop-shadow(0 0 20px #ff003c) !important; }
+.fx-dark { filter: grayscale(1) contrast(1.6) brightness(0.5) !important; }
+.anim-pulse { animation: aPulse 2s ease-in-out infinite; }
+@keyframes aPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); box-shadow: 0 0 50px rgba(0,212,255,0.4); } }
+.anim-rotate { animation: aRotate 15s linear infinite; }
+@keyframes aRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.anim-float { animation: aFloat 4s ease-in-out infinite; }
+@keyframes aFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="header">
+  <a href="../../index.html" class="back-btn">← Portail</a>
+  <h1>👤 UNIVERS PROFIL FANTÔME</h1>
+</div>
+<div class="container">
+  <div class="panel">
+    <div class="layout">
+      <div class="avatar-wrap">
+        <div class="avatar-canvas" id="avatar-wrapper">
+          <img id="avatar-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff&size=250" alt="Avatar">
+        </div>
+        <button class="btn btn-primary" onclick="document.getElementById('avatar-upload').click();">📁 CHARGER UNE IMAGE</button>
+        <input type="file" id="avatar-upload" accept="image/*" onchange="loadAvatar(event)">
+        <button class="btn btn-danger" onclick="downloadAvatar()">💾 ENREGISTRER</button>
+        <div style="margin-top: 1rem; padding: 1rem; background: rgba(0,212,255,0.05); border: 1px dashed var(--neon-blue); border-radius: 10px; width:100%;">
+          <h4 style="color:var(--neon-blue); font-family:'Space Mono',monospace; font-size:0.8rem; margin-bottom:10px;">> METTRE À JOUR MON PROFIL</h4>
+          <input type="file" id="profile-pic-upload" accept="image/*" onchange="uploadProfilePic(event)">
+          <button class="btn btn-primary" style="margin-bottom:0;" onclick="document.getElementById('profile-pic-upload').click()">📷 CHANGER MA PHOTO</button>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:var(--text-main); margin-bottom: 1rem; font-size: 0.9rem; font-family:'Space Mono',monospace;">> FILTRES</h4>
+        <div class="chips" style="margin-bottom: 2rem;">
+          <div class="chip active" onclick="setFilter('', this)">AUCUN</div>
+          <div class="chip" onclick="setFilter('fx-cyber', this)">MATRIX</div>
+          <div class="chip" onclick="setFilter('fx-fire', this)">SANG</div>
+          <div class="chip" onclick="setFilter('fx-dark', this)">OMBRE</div>
+        </div>
+        <h4 style="color:var(--text-main); margin-bottom: 1rem; font-size: 0.9rem; font-family:'Space Mono',monospace;">> ANIMATIONS</h4>
+        <div class="chips">
+          <div class="chip active" onclick="setAnim('', this)">STATIQUE</div>
+          <div class="chip" onclick="setAnim('anim-pulse', this)">PULSATION</div>
+          <div class="chip" onclick="setAnim('anim-rotate', this)">ROTATION</div>
+          <div class="chip" onclick="setAnim('anim-float', this)">FLOTTEMENT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = { apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU", authDomain: "j-o-y---b-o-y.firebaseapp.com", projectId: "j-o-y---b-o-y", storageBucket: "j-o-y---b-o-y.firebasestorage.app", messagingSenderId: "256693358917", appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c" };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = '../../index.html'; return; }
+  currentUser = user;
+  const snap = await getDoc(doc(db, "users", user.uid));
+  if (snap.exists()) {
+    const data = snap.data();
+    if (data.photo) document.getElementById('avatar-img').src = data.photo;
+  }
+});
+
+window.loadAvatar = (e) => {
+  const file = e.target.files[0];
+  if (file) { const reader = new FileReader(); reader.onload = (ev) => document.getElementById('avatar-img').src = ev.target.result; reader.readAsDataURL(file); }
+};
+window.downloadAvatar = () => {
+  const canvas = document.createElement('canvas'); canvas.width = 500; canvas.height = 500;
+  const ctx = canvas.getContext('2d'); ctx.drawImage(document.getElementById('avatar-img'), 0, 0, 500, 500);
+  const link = document.createElement('a'); link.download = 'joyboy-avatar.png'; link.href = canvas.toDataURL(); link.click();
+};
+window.setFilter = (cls, el) => {
+  document.querySelectorAll('.chips:first-of-type .chip').forEach(c => c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const img = document.getElementById('avatar-img'); img.className = ''; if (cls) img.classList.add(cls);
+};
+window.setAnim = (cls, el) => {
+  el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const wrap = document.getElementById('avatar-wrapper');
+  wrap.classList.remove('anim-pulse','anim-rotate','anim-float'); if (cls) wrap.classList.add(cls);
+};
+window.uploadProfilePic = function(e) {
+  const file = e.target.files[0]; if (!file) return;
+  if (!currentUser) return alert("Connecte-toi d'abord.");
+  if (file.size > 900000) return alert("Image trop lourde (max 900 Ko)");
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    const base64 = ev.target.result;
+    document.getElementById('avatar-img').src = base64;
+    try { await setDoc(doc(db, "users", currentUser.uid), { photo: base64 }, { merge: true }); alert("Photo mise à jour !"); }
+    catch (error) { alert("Erreur sauvegarde"); }
+  };
+  reader.readAsDataURL(file);
+};
+</script>
+</body>
+</html>
