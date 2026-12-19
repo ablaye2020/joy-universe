@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Cryptage Texte | JOY BOY</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --neon-green: #00ff41; --neon-blue: #00d4ff; --text-muted: #8892b0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background: #050508; color: #fff; min-height: 100vh; }
+.bg { position: fixed; inset: 0; z-index: -2; background: url('../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; filter: brightness(0.9) contrast(1.3) hue-rotate(120deg) saturate(1.4); }
+.bg::after { content:''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.6), rgba(5,5,8,0.9)); }
+.header { padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(0,255,65,0.3); background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); }
+.back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.6rem 1.2rem; background: rgba(0,255,65,0.1); border: 1px solid var(--neon-green); border-radius: 8px; color: var(--neon-green); font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+.back-btn:hover { background: rgba(0,255,65,0.25); box-shadow: 0 0 20px rgba(0,255,65,0.4); }
+.header h1 { font-family: 'Space Mono', monospace; font-size: 1.5rem; color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,65,0.6); }
+.container { max-width: 900px; margin: 2rem auto; padding: 0 2rem; }
+.panel { background: rgba(10,15,25,0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; backdrop-filter: blur(20px); position: relative; }
+.panel::before { content:''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-green), transparent); box-shadow: 0 0 15px var(--neon-green); }
+.input-box { margin-bottom: 1rem; }
+.input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
+.input-box textarea { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: var(--neon-green); font-family: 'Space Mono', monospace; font-size: 0.95rem; outline: none; resize: vertical; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; margin: 1.5rem 0; }
+.chip { padding: 0.6rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); text-align: center; transition: 0.3s; }
+.chip:hover { border-color: var(--neon-green); color: var(--neon-green); }
+.chip.active { background: rgba(0,255,65,0.15); color: var(--neon-green); border-color: var(--neon-green); }
+.output-area { background: rgba(0,0,0,0.8); border: 1px dashed rgba(255,255,255,0.2); border-radius: 10px; padding: 1.5rem; text-align: center; font-size: 1.4rem; min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; color: var(--neon-green); font-family: 'Space Mono', monospace; }
+.btn { padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; cursor: pointer; border: 1px solid var(--neon-blue); color: var(--neon-blue); background: rgba(0,212,255,0.1); text-transform: uppercase; }
+.btn:hover { background: rgba(0,212,255,0.3); color: #fff; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="header">
+  <a href="../../index.html" class="back-btn">← Portail</a>
+  <h1>✏️ UNIVERS CRYPTAGE TEXTE</h1>
+</div>
+<div class="container">
+  <div class="panel">
+    <div class="input-box"><label>Input Data</label><textarea id="text-input" rows="3">JOY BOY</textarea></div>
+    <label style="color:var(--text-muted); font-size:0.75rem; font-family:'Space Mono',monospace; margin-bottom:0.8rem; display:block;">> SELECT ENCODING</label>
+    <div class="chips" id="chips-container"></div>
+    <div class="output-area" id="style-output"></div>
+    <div style="margin-top:1.5rem; text-align:right;"><button class="btn" onclick="copyText('style-output')">📋 EXTRAIRE</button></div>
+  </div>
+</div>
+<script>
+const styleMaps = {
+  bold: { a:'𝐀',b:'𝐁',c:'𝐂',d:'𝐃',e:'𝐄',f:'𝐅',g:'𝐆',h:'𝐇',i:'𝐈',j:'𝐉',k:'𝐊',l:'𝐋',m:'𝐌',n:'𝐍',o:'𝐎',p:'𝐏',q:'𝐐',r:'𝐑',s:'𝐒',t:'𝐓',u:'𝐔',v:'𝐕',w:'𝐖',x:'𝐗',y:'𝐘',z:'𝐙' },
+  italic: { a:'𝑎',b:'𝑏',c:'𝑐',d:'𝑑',e:'𝑒',f:'𝑓',g:'𝑔',h:'ℎ',i:'𝑖',j:'𝑗',k:'𝑘',l:'𝑙',m:'𝑚',n:'𝑛',o:'𝑜',p:'𝑝',q:'𝑞',r:'𝑟',s:'𝑠',t:'𝑡',u:'𝑢',v:'𝑣',w:'𝑤',x:'𝑥',y:'𝑦',z:'𝑧' },
+  gothic: { a:'𝔞',b:'𝔟',c:'𝔠',d:'𝔡',e:'𝔢',f:'𝔣',g:'𝔤',h:'𝔥',i:'𝔦',j:'𝔧',k:'𝔨',l:'𝔩',m:'𝔪',n:'𝔫',o:'𝔬',p:'𝔭',q:'𝔮',r:'𝔯',s:'𝔰',t:'𝔱',u:'𝔲',v:'𝔳',w:'𝔴',x:'𝔵',y:'𝔶',z:'𝔷' },
+  bubble: { a:'ⓐ',b:'ⓑ',c:'ⓒ',d:'ⓓ',e:'ⓔ',f:'ⓕ',g:'ⓖ',h:'ⓗ',i:'ⓘ',j:'ⓙ',k:'ⓚ',l:'ⓛ',m:'ⓜ',n:'ⓝ',o:'ⓞ',p:'ⓟ',q:'ⓠ',r:'ⓡ',s:'ⓢ',t:'ⓣ',u:'ⓤ',v:'ⓥ',w:'ⓦ',x:'ⓧ',y:'ⓨ',z:'ⓩ' },
+  square: { a:'🄰',b:'🄱',c:'🄲',d:'🄳',e:'🄴',f:'🄵',g:'🄶',h:'🄷',i:'🄸',j:'🄹',k:'🄺',l:'🄻',m:'🄼',n:'🄽',o:'🄾',p:'🄿',q:'🅀',r:'🅁',s:'🅂',t:'🅃',u:'🅄',v:'🅅',w:'🅆',x:'🅇',y:'🅈',z:'🅉' },
+  script: { a:'𝒶',b:'𝒷',c:'𝒸',d:'𝒹',e:'ℯ',f:'𝒻',g:'ℊ',h:'𝒽',i:'𝒾',j:'𝒿',k:'𝓀',l:'𝓁',m:'𝓂',n:'𝓃',o:'ℴ',p:'𝓅',q:'𝓆',r:'𝓇',s:'𝓈',t:'𝓉',u:'𝓊',v:'𝓋',w:'𝓌',x:'𝓍',y:'𝓎',z:'𝓏' },
+  boldScript: { a:'𝓪',b:'𝓫',c:'𝓬',d:'𝓭',e:'𝓮',f:'𝓯',g:'𝓰',h:'𝓱',i:'𝓲',j:'𝓳',k:'𝓴',l:'𝓵',m:'𝓶',n:'𝓷',o:'𝓸',p:'𝓹',q:'𝓺',r:'𝓻',s:'𝓼',t:'𝓽',u:'𝓾',v:'𝓿',w:'𝔀',x:'𝔁',y:'𝔂',z:'𝔃' },
+  sansBold: { a:'𝗔',b:'𝗕',c:'𝗖',d:'𝗗',e:'𝗘',f:'𝗙',g:'𝗚',h:'𝗛',i:'𝗜',j:'𝗝',k:'𝗞',l:'𝗟',m:'𝗠',n:'𝗡',o:'𝗢',p:'𝗣',q:'𝗤',r:'𝗥',s:'𝗦',t:'𝗧',u:'𝗨',v:'𝗩',w:'𝗪',x:'𝗫',y:'𝗬',z:'𝗭' },
+  sansItalic: { a:'𝘢',b:'𝘣',c:'𝘤',d:'𝘥',e:'𝘦',f:'𝘧',g:'𝘨',h:'𝘩',i:'𝘪',j:'𝘫',k:'𝘬',l:'𝘭',m:'𝘮',n:'𝘯',o:'𝘰',p:'𝘱',q:'𝘲',r:'𝘳',s:'𝘴',t:'𝘵',u:'𝘶',v:'𝘷',w:'𝘸',x:'𝘹',y:'𝘺',z:'𝘻' },
+  mono: { a:'𝚊',b:'𝚋',c:'𝚌',d:'𝚍',e:'𝚎',f:'𝚏',g:'𝚐',h:'𝚑',i:'𝚒',j:'𝚓',k:'𝚔',l:'𝚕',m:'𝚖',n:'𝚗',o:'𝚘',p:'𝚙',q:'𝚚',r:'𝚛',s:'𝚜',t:'𝚝',u:'𝚞',v:'𝚟',w:'𝚠',x:'𝚡',y:'𝚢',z:'𝚣' },
+  smallCaps: { a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ' },
+  cyber: { a:'Ａ',b:'Ｂ',c:'Ｃ',d:'Ｄ',e:'Ｅ',f:'Ｆ',g:'Ｇ',h:'Ｈ',i:'Ｉ',j:'Ｊ',k:'Ｋ',l:'Ｌ',m:'Ｍ',n:'Ｎ',o:'Ｏ',p:'Ｐ',q:'Ｑ',r:'Ｒ',s:'Ｓ',t:'Ｔ',u:'Ｕ',v:'Ｖ',w:'Ｗ',x:'Ｘ',y:'Ｙ',z:'Ｚ' }
+};
+let currentStyle = 'bold';
+const container = document.getElementById('chips-container');
+Object.keys(styleMaps).forEach((key, index) => {
+  const div = document.createElement('div');
+  div.className = 'chip' + (index === 0 ? ' active' : '');
+  div.textContent = key;
+  div.onclick = () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    div.classList.add('active');
+    currentStyle = key;
+    applyStyle();
+  };
+  container.appendChild(div);
+});
+function applyStyle() {
+  const text = document.getElementById('text-input').value;
+  const out = text.split('').map(c => styleMaps[currentStyle] && styleMaps[currentStyle][c.toLowerCase()] ? styleMaps[currentStyle][c.toLowerCase()] : c).join('');
+  document.getElementById('style-output').innerText = out;
+}
+document.getElementById('text-input').onkeyup = applyStyle;
+applyStyle();
+window.copyText = (id) => { navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copié !"); };
+</script>
+</body>
+</html>
