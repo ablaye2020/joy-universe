@@ -19,8 +19,8 @@ html{min-height:100%;scroll-behavior:smooth}
 body{min-height:100vh;background:var(--bg);color:#f7f9ff;font-family:Outfit,sans-serif;overflow-x:hidden}
 button,input{font:inherit}
 .bg-container{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#070a12}
-.bg-home{position:absolute;inset:0;background:url("ssstik.io_1797690166405.webp") center 34%/cover no-repeat;filter:brightness(.48) saturate(1.12);transform:scale(1.035);animation:slowZoom 28s ease-in-out infinite alternate}
-.bg-home:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,16,.54),rgba(5,8,16,.78) 48%,#070a12 100%)}
+.bg-home{position:absolute;inset:0;background:url("ssstik.io_1797690166405.webp") center 34%/cover no-repeat;filter:brightness(.96) contrast(1.06) saturate(1.28);transform:scale(1.035);animation:slowZoom 28s ease-in-out infinite alternate}
+.bg-home:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,16,.12),rgba(5,8,16,.25) 48%,rgba(7,10,18,.66) 100%)}
 @keyframes slowZoom{to{transform:scale(1.11)}}
 .ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 14% 20%,rgba(0,204,255,.14),transparent 34%),radial-gradient(ellipse at 88% 45%,rgba(155,72,255,.13),transparent 36%)}
 .topbar{position:relative;z-index:5;max-width:1160px;margin:auto;padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -49,9 +49,18 @@ button,input{font:inherit}
 .universe-card:before{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.14) 45%,transparent 66%);transform:translateX(-130%);transition:transform .8s}
 .universe-card:hover{transform:translateY(-5px) scale(1.012);border-color:var(--accent);box-shadow:0 16px 38px rgba(0,0,0,.4),0 0 24px color-mix(in srgb,var(--accent) 24%,transparent)}
 .universe-card:hover:before{transform:translateX(130%)}
-.u-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
-.universe-card:hover .u-media{transform:scale(1.075);filter:saturate(1.14)}
-.universe-card:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,7,14,.03) 0%,rgba(4,7,14,.24) 40%,rgba(4,7,14,.94) 100%)}
+.universe-card:after{transition:opacity .5s}
+.universe-card:hover:after{opacity:.82}
+.u-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(1.08) saturate(1.18) contrast(1.04);transform:scale(1.06);animation:photoDrift 13s ease-in-out infinite alternate;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
+.universe-card:nth-child(2) .u-media{animation-duration:15s;animation-delay:-3s}
+.universe-card:nth-child(3) .u-media{animation-duration:12s;animation-delay:-6s}
+.universe-card:nth-child(4) .u-media{animation-duration:16s;animation-delay:-4s}
+.universe-card:nth-child(5) .u-media{animation-duration:14s;animation-delay:-8s}
+.universe-card:nth-child(6) .u-media{animation-duration:17s;animation-delay:-2s}
+.universe-card:nth-child(7) .u-media{animation-duration:13.5s;animation-delay:-5s}
+@keyframes photoDrift{0%{transform:scale(1.04) translate3d(-1.2%,.4%,0);filter:brightness(1.04) saturate(1.12)}50%{transform:scale(1.12) translate3d(.8%,-1%,0);filter:brightness(1.16) saturate(1.28)}100%{transform:scale(1.08) translate3d(1.4%,.8%,0);filter:brightness(1.1) saturate(1.2)}}
+.universe-card:hover .u-media{transform:scale(1.18);filter:brightness(1.2) saturate(1.35)}
+.universe-card:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,7,14,.03) 0%,rgba(4,7,14,.24) 40%,rgba(4,7,14,.76) 100%)}
 .content{position:relative;z-index:2;width:100%}
 .universe-card h3{font:700 .79rem "Space Mono",monospace;letter-spacing:.1px;color:var(--accent);margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.75)}
 .universe-card p{font-size:.69rem;line-height:1.38;color:#d0d9e8;max-width:95%}
@@ -63,8 +72,8 @@ button,input{font:inherit}
 .sig-role{font: .58rem "Space Mono",monospace;color:var(--gold);letter-spacing:1.5px}
 .auth-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;background:rgba(4,7,14,.45);transition:opacity .4s}
 .auth-overlay.hidden{opacity:0;pointer-events:none;visibility:hidden}
-.auth-bg-photo{position:absolute;inset:0;background:url("ssstik.io_1797690166405.webp") center/cover no-repeat;filter:brightness(.3) saturate(1.15);z-index:0}
-.auth-veil{position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(0,212,255,.25),transparent 40%),radial-gradient(circle at 85% 75%,rgba(176,0,255,.24),transparent 42%),rgba(4,7,14,.62);z-index:1}
+.auth-bg-photo{position:absolute;inset:0;background:url("ssstik.io_1797690166405.webp") center/cover no-repeat;filter:brightness(.82) contrast(1.06) saturate(1.25);z-index:0}
+.auth-veil{position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(0,212,255,.25),transparent 40%),radial-gradient(circle at 85% 75%,rgba(176,0,255,.24),transparent 42%),rgba(4,7,14,.38);z-index:1}
 .auth-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .auth-particle{position:absolute;bottom:-20px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:particleFloat linear infinite}
 .auth-particle.purple{background:var(--violet);box-shadow:0 0 12px var(--violet)}.auth-particle.green{background:var(--green);box-shadow:0 0 12px var(--green)}
@@ -93,6 +102,14 @@ button,input{font:inherit}
 @media(max-width:760px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 13px 26px}.universe-card{height:145px;padding:11px;border-radius:13px}.universe-card h3{font-size:.66rem}.universe-card p{font-size:.62rem}.portal-header{padding:43px 15px 22px}.portal-header p{font-size:.82rem}.topbar{padding:12px 13px 0}.brand-mark{width:37px;height:37px}.brand-name{font-size:.72rem}.section-head{padding:0 14px}.creator-signature{margin:0 13px 22px}.badge-top{font-size:.47rem}}
 @media(max-width:360px){.universe-card{height:136px;padding:9px}.universe-card h3{font-size:.59rem}.universe-card p{font-size:.57rem}.portal-grid{gap:8px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Lecteur musical discret */
+.music-dock{position:fixed;right:15px;bottom:15px;z-index:1200;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(66,220,255,.48);border-radius:30px;background:rgba(5,11,21,.82);backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(0,0,0,.35),0 0 22px rgba(66,220,255,.14)}
+.music-dock button{border:0;border-radius:22px;padding:8px 11px;background:linear-gradient(110deg,rgba(0,212,255,.22),rgba(176,0,255,.24));color:#effbff;font:700 .58rem "Space Mono",monospace;letter-spacing:.4px;cursor:pointer}
+.music-dock button:active{transform:scale(.96)}
+.music-dot{width:7px;height:7px;border-radius:50%;background:#77849a}.music-dock.playing .music-dot{background:var(--green);box-shadow:0 0 12px var(--green);animation:musicPulse 1s infinite alternate}
+@keyframes musicPulse{to{transform:scale(1.55);opacity:.65}}
+@media(max-width:420px){.music-dock{right:10px;bottom:10px;padding:6px 8px}.music-dock button{padding:7px 9px;font-size:.52rem}}
 </style>
 </head>
 <body>
@@ -310,6 +327,42 @@ window.logout=async function(){
   await signOut(auth);location.reload();
 };
 if("Notification"in window&&Notification.permission==="default")Notification.requestPermission();
+</script>
+
+<audio id="home-song" src="db109c5f1f3a4d7daa69dd646b864486.mp3" preload="auto"></audio>
+<audio id="second-song" src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" preload="auto"></audio>
+<div class="music-dock" id="music-dock" aria-label="Lecteur musical">
+  <span class="music-dot"></span>
+  <button type="button" id="music-toggle">♫ MUSIQUE</button>
+  <button type="button" id="music-next">PISTE 1/2</button>
+</div>
+<script>
+(()=>{
+  const tracks=[document.getElementById('home-song'),document.getElementById('second-song')];
+  const dock=document.getElementById('music-dock');
+  const toggle=document.getElementById('music-toggle');
+  const next=document.getElementById('music-next');
+  let active=0,started=false,playing=false;
+  async function playTrack(){
+    tracks.forEach((audio,i)=>{if(i!==active){audio.pause();audio.currentTime=0;}});
+    try{await tracks[active].play();playing=true;started=true;dock.classList.add('playing');toggle.textContent='Ⅱ PAUSE';next.textContent='PISTE '+(active+1)+'/2';}
+    catch(error){playing=false;toggle.textContent='♫ REPRENDRE';dock.classList.remove('playing');}
+  }
+  function pauseTrack(){tracks[active].pause();playing=false;dock.classList.remove('playing');toggle.textContent='▶ ÉCOUTER';}
+  // Le premier morceau démarre au tout premier geste de l'utilisateur, partout sur la page.
+  function firstGesture(){if(started)return;playTrack();}
+  document.addEventListener('pointerdown',firstGesture,{once:true,capture:true});
+  document.addEventListener('keydown',firstGesture,{once:true,capture:true});
+  toggle.addEventListener('click',()=>{if(playing)pauseTrack();else playTrack();});
+  next.addEventListener('click',async()=>{active=(active+1)%tracks.length;await playTrack();});
+  // Enchaînement automatique : aucun loop individuel ne bloque l'événement 'ended'.
+  // Dès qu'une piste se termine, la suivante démarre automatiquement.
+  tracks.forEach((audio,index)=>audio.addEventListener('ended',()=>{
+    if(index!==active)return;
+    active=(active+1)%tracks.length;
+    playTrack();
+  }));
+})();
 </script>
 </body>
 </html>
