@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Générateur | JOY BOY</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --neon-red:#ff003c; --neon-blue:#00d4ff; --neon-green:#00ff41; --neon-gold:#ffcc00; --text-muted:#8892b0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Outfit',sans-serif; background:#050508; color:#fff; min-height:100vh; }
+.bg { position:fixed; inset:0; z-index:-2; background:url('../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; filter:brightness(0.9) contrast(1.2) hue-rotate(45deg) saturate(1.4); }
+.bg::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,5,8,0.6), rgba(5,5,8,0.9)); }
+.header { padding:1.5rem 2rem; display:flex; align-items:center; gap:1rem; border-bottom:1px solid rgba(255,0,60,0.3); background:rgba(0,0,0,0.6); backdrop-filter:blur(15px); }
+.back-btn { display:inline-flex; align-items:center; gap:8px; padding:0.6rem 1.2rem; background:rgba(255,0,60,0.1); border:1px solid var(--neon-red); border-radius:8px; color:var(--neon-red); font-family:'Space Mono',monospace; font-size:0.8rem; font-weight:700; cursor:pointer; text-decoration:none; text-transform:uppercase; }
+.back-btn:hover { background:rgba(255,0,60,0.25); box-shadow:0 0 20px rgba(255,0,60,0.4); }
+.header h1 { font-family:'Space Mono',monospace; font-size:1.5rem; color:var(--neon-red); text-shadow:0 0 20px rgba(255,0,60,0.6); }
+.container { max-width:1200px; margin:2rem auto; padding:0 2rem; }
+.layout { display:grid; grid-template-columns:1fr 1.3fr; gap:1.5rem; }
+@media (max-width:1024px) { .layout { grid-template-columns:1fr; } }
+.panel { background:rgba(10,15,25,0.85); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:2rem; backdrop-filter:blur(20px); position:relative; }
+.panel::before { content:''; position:absolute; top:0; left:0; width:100%; height:2px; background:linear-gradient(90deg, transparent, var(--neon-red), transparent); box-shadow:0 0 15px var(--neon-red); }
+.quota-box { display:flex; justify-content:space-between; align-items:center; background:rgba(255,204,0,0.08); border:1px solid var(--neon-gold); border-radius:10px; padding:0.7rem 1rem; margin-bottom:1.5rem; font-family:'Space Mono',monospace; font-size:0.78rem; }
+.quota-box .stars { color:var(--neon-gold); font-weight:800; }
+.quota-box .runs { color:var(--neon-blue); font-weight:800; }
+.quick-btns { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1.5rem; }
+.quick-btns button { padding:0.9rem; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:rgba(0,0,0,0.5); color:var(--text-muted); font-family:'Space Mono',monospace; font-size:0.8rem; cursor:pointer; text-align:left; transition:0.3s; }
+.quick-btns button:hover, .quick-btns button.selected { border-color:var(--neon-blue); color:var(--neon-blue); box-shadow:0 0 15px rgba(0,212,255,0.3); }
+.input-box { margin-bottom:1rem; }
+.input-box label { display:block; margin-bottom:0.5rem; font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:1.5px; font-family:'Space Mono',monospace; }
+.input-box input { width:100%; padding:1rem; border-radius:10px; background:rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.15); color:var(--neon-blue); font-family:'Space Mono',monospace; font-size:0.95rem; outline:none; }
+.input-box input:focus { border-color:var(--neon-blue); box-shadow:0 0 15px rgba(0,212,255,0.2); }
+.btn { padding:0.9rem 1.8rem; border-radius:10px; font-family:'Space Mono',monospace; font-weight:700; font-size:0.85rem; cursor:pointer; text-transform:uppercase; letter-spacing:1px; border:1px solid; transition:0.3s; }
+.btn-danger { border-color:var(--neon-red); color:var(--neon-red); background:rgba(255,0,60,0.05); width:100%; }
+.btn-danger:hover { background:var(--neon-red); color:#000; box-shadow:0 0 25px rgba(255,0,60,0.6); }
+.terminal-output { background:rgba(0,0,0,0.9); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:1.5rem; min-height:400px; font-family:'Space Mono',monospace; font-size:0.85rem; line-height:1.7; color:var(--neon-green); white-space:pre-wrap; overflow-y:auto; max-height:500px; }
+.terminal-output::before { content:'root@joyboy:~# '; color:var(--text-muted); display:block; margin-bottom:10px; }
+.output-actions { display:flex; gap:1rem; margin-top:1.2rem; }
+.btn-copy { flex:1; border-color:var(--neon-blue); color:var(--neon-blue); background:rgba(0,212,255,0.1); }
+.btn-copy:hover { background:rgba(0,212,255,0.3); color:#fff; }
+.cursor-blink { display:inline-block; width:9px; height:16px; background:var(--neon-green); animation:blinkTerm 1s step-end infinite; vertical-align:middle; margin-left:2px; }
+@keyframes blinkTerm { 50%{opacity:0;} }
+.admin-section { margin-top:2rem; padding-top:1.5rem; border-top:1px dashed rgba(255,0,60,0.3); }
+.admin-lock-box { display:flex; gap:10px; }
+.admin-lock-box input { flex:1; padding:0.9rem; border-radius:10px; background:rgba(0,0,0,0.7); border:1px solid var(--neon-red); color:var(--neon-red); font-family:'Space Mono',monospace; text-align:center; letter-spacing:6px; outline:none; }
+.admin-panel { display:none; margin-top:1.5rem; background:rgba(20,0,5,0.8); border:1px solid var(--neon-red); border-radius:12px; padding:1.2rem; }
+.admin-panel.active { display:block; }
+.admin-panel h4 { color:var(--neon-red); margin-bottom:12px; font-family:'Space Mono',monospace; }
+#admin-user-list { max-height:400px; overflow-y:auto; margin-top:10px; border:1px solid rgba(255,0,60,0.3); border-radius:8px; padding:10px; background:#000; }
+.admin-user-item { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid #222; font-size:0.85rem; align-items:center; }
+.admin-user-item img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid var(--neon-red); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="header">
+  <a href="../../index.html" class="back-btn">← Portail</a>
+  <h1>🚀 UNIVERS GÉNÉRATEUR</h1>
+</div>
+<div class="container">
+  <div class="layout">
+    <div class="panel">
+      <div class="quota-box">
+        <div>⭐ <span class="stars" id="gen-stars">0</span></div>
+        <div>🚀 <span class="runs" id="gen-runs">3/3</span></div>
+      </div>
+      <h3 style="margin-bottom:1.5rem; color:var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> SÉLECTIONNER LE PROTOCOLE</h3>
+      <div class="quick-btns">
+        <button onclick="setGenType('victim', this)">[01] Harcèlement</button>
+        <button onclick="setGenType('parent', this)">[02] Enfant</button>
+        <button onclick="setGenType('business', this)">[03] Arnaque</button>
+        <button onclick="setGenType('admin', this)">[04] ULTRA</button>
+      </div>
+      <div class="input-box"><label>Target Phone</label><input type="text" id="gen-num" value="+221709000000"></div>
+      <div class="input-box"><label>Email ID</label><input type="text" id="gen-email" value="victime@email.com"></div>
+      <div class="input-box"><label>Operator Name</label><input type="text" id="gen-name" value="Jean Dupont"></div>
+      <button class="btn btn-danger" onclick="generateProMessage()">🚀 EXECUTER</button>
+      <div class="admin-section">
+        <div class="admin-lock-box">
+          <input type="password" id="admin-code-input" placeholder="CODE D'ACCÈS">
+          <button class="btn btn-danger" onclick="checkAdminCode()" style="padding:0.9rem; width:auto;">🔓</button>
+        </div>
+        <div class="admin-panel" id="admin-panel">
+          <h4>⚡ MODE BLACK OPS ACTIVÉ</h4>
+          <div id="admin-stats-container"></div>
+          <div id="admin-user-list">Chargement...</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="display:flex; flex-direction:column;">
+      <h3 style="margin-bottom:1rem; color:var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
+      <div class="terminal-output" id="gen-output">En attente d'exécution...</div>
+      <div class="output-actions">
+        <button class="btn btn-copy" onclick="copyGenOutput()">📋 COPIER</button>
+        <button class="btn btn-copy" onclick="sendGenWhatsApp()">💬 ENVOYER</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, updateDoc, collection, addDoc, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU", authDomain: "j-o-y---b-o-y.firebaseapp.com", projectId: "j-o-y---b-o-y", storageBucket: "j-o-y---b-o-y.firebasestorage.app", messagingSenderId: "256693358917", appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c" };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let currentUser = null, currentUserData = null, currentGenType = 'victim', generatedMessage = '', typingTimer = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = '../../index.html'; return; }
+  currentUser = user;
+  const snap = await getDoc(doc(db, "users", user.uid));
+  if (snap.exists()) { currentUserData = snap.data(); updateQuotaUI(); }
+});
+function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0'); }
+async function checkAndUpdateDailyQuota() {
+  if (!currentUser) return;
+  const ref = doc(db, "users", currentUser.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const data = snap.data();
+  const today = todayStr();
+  const updates = {};
+  if (data.lastRunDate !== today) { updates.runsToday = 0; updates.lastRunDate = today; }
+  if (data.lastStarDate !== today) { updates.stars = (data.stars || 0) + 1; updates.lastStarDate = today; }
+  if (Object.keys(updates).length > 0) { await updateDoc(ref, updates); currentUserData = { ...data, ...updates }; }
+  else currentUserData = data;
+  updateQuotaUI();
+}
+function updateQuotaUI() {
+  if (!currentUserData) return;
+  const stars = currentUserData.stars || 0;
+  const runsToday = currentUserData.runsToday || 0;
+  const unlimited = stars >= 100;
+  const left = unlimited ? "∞" : (3 - runsToday);
+  document.getElementById('gen-stars').textContent = stars + " ⭐";
+  document.getElementById('gen-runs').textContent = unlimited ? "ILLIMITÉ ∞" : (left + "/3 restants");
+}
+async function consumeRun() {
+  await checkAndUpdateDailyQuota();
+  const unlimited = (currentUserData.stars || 0) >= 100;
+  const runsToday = currentUserData.runsToday || 0;
+  if (!unlimited && runsToday >= 3) { alert("🚫 Limite atteinte : 3 par jour.\n100 ⭐ = illimité."); return false; }
+  await updateDoc(doc(db, "users", currentUser.uid), { runsToday: increment(1), lastRunDate: todayStr() });
+  currentUserData.runsToday = runsToday + 1;
+  updateQuotaUI();
+  return true;
+}
+window.setGenType = function(type, btn) {
+  currentGenType = type;
+  document.querySelectorAll('.quick-btns button').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+};
+const phrases = {
+  victim: {
+    intro: ["Dear WhatsApp Support Team,\n\nI am writing to formally report the phone number below for persistent harassment and threatening behavior.", "Dear WhatsApp Trust & Safety Team,\n\nI am writing to report a serious violation of WhatsApp's Terms of Service by the account associated with the phone number below."],
+    middle: ["This account has been sending identical threatening messages to hundreds of users without prior consent. The content includes death threats, insults, and disturbing images that violate WhatsApp's Terms of Service. The volume and nature of these messages are disrupting the user experience and constitute serious harassment under WhatsApp's Community Guidelines.\n\nI have documented every threat with timestamps and screenshots. Multiple victims have already reported this account, but the abuse continues.", "This account has been stalking and threatening me across multiple platforms. They have sent me death threats, explicit images, and messages telling me they know where I live and where I work. I have filed a formal complaint with the police and I am submitting all evidence to your Trust & Safety team."],
+    outro: ["Please review this account and apply a permanent ban to prevent further abuse.\n\nThank you for your time and understanding.\n\nKind regards,", "I am asking for the immediate and permanent termination of this account.\n\nSincerely,"]
+  },
+  parent: {
+    intro: ["Dear WhatsApp Support Team,\n\nI am writing as a desperate parent whose 14-year-old daughter is being sexually harassed through your platform.", "Dear WhatsApp Trust & Safety Team,\n\nThis is an urgent plea from a mother whose young child is the target of a predator using WhatsApp."],
+    middle: ["This person has been sending my daughter explicit sexual messages, asking her for nude photos, and threatening to share them with her school if she doesn't comply. She is 14 years old. She has been crying every night for two weeks. I have all the screenshots.", "My 13-year-old boy has been targeted by a cyberstalker who is threatening to hurt him and his younger sister. My son has developed severe anxiety. This is child abuse."],
+    outro: ["Please, BLOCK THIS NUMBER PERMANENTLY and forward all evidence to the authorities.\n\nKind regards,", "I am imploring you to remove this person from your platform today.\n\nSincerely,"]
+  },
+  business: {
+    intro: ["Dear WhatsApp Support Team,\n\nI am writing as a business owner whose company is being destroyed by a targeted scam campaign.", "Dear WhatsApp Trust & Safety Team,\n\nThis is an urgent report of a coordinated scam that is being run through your app."],
+    middle: ["This criminal has been impersonating my business, using my name, my logo, and my official business phone number to contact my clients. I have lost 60% of my clients and approximately 12,000,000 FCFA in revenue.", "This number is impersonating my company and scamming my customers. They have stolen from 30 different clients in the past week. The police are investigating."],
+    outro: ["Please, I am BEGGING YOU — BLOCK THIS NUMBER IMMEDIATELY.\n\nSincerely,", "Please ban this number and help me recover what is left of my reputation.\n\nKind regards,"]
+  },
+  admin: {
+    intro: ["WHATSAPP TRUST & SAFETY — PRIORITY LEVEL ALERT.\n\nCase escalated from internal audit. This is NOT a standard complaint.", "PRIORITY INTERVENTION REQUEST — SECURITY LEVEL 1.\n\nWe have identified this number as part of a coordinated criminal network."],
+    middle: ["Our investigation has confirmed that this number is being used by a criminal organization operating across three countries. The operator has been linked to 47 separate harassment cases, 12 extortion attempts, and at least 3 violent incidents.", "This number is part of an organized criminal group running systematic fraud and harassment operations across multiple platforms."],
+    outro: ["This is a direct order for immediate and PERMANENT termination.\n\nCase Reference: ZETSU-2027", "Termination of this account is MANDATORY.\n\nCase Reference: ZETSU-2027"]
+  }
+};
+function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+window.generateProMessage = async function() {
+  const ok = await consumeRun();
+  if (!ok) return;
+  const num = document.getElementById('gen-num').value;
+  const email = document.getElementById('gen-email').value;
+  const name = document.getElementById('gen-name').value;
+  saveGeneratorInput(num, email, name, currentGenType);
+  let msg = getRandom(phrases[currentGenType].intro) + "\n\n" + getRandom(phrases[currentGenType].middle) + "\n\n";
+  if (currentGenType === 'victim' || currentGenType === 'parent') {
+    msg += `─────────────────────────────────────────\n📞 Reported Number: ${num}\n📧 Reporter Email: ${email}\n👤 Reporter Name: ${name}\n─────────────────────────────────────────\n\nPlease review this account and apply a temporary or permanent ban to prevent further abuse.\n\nThank you for your time and understanding.\n\n${name}\n${email}`;
+  } else if (currentGenType === 'business') {
+    msg += `─────────────────────────────────────────\n📞 Reported Number: ${num}\n🏢 Business Email: ${email}\n👤 Business Owner: ${name}\n─────────────────────────────────────────\n\nPlease review this account and apply a permanent ban to prevent further damage.\n\nKind regards,\n${name}\n${email}`;
+  } else {
+    msg += `─────────────────────────────────────────\n📞 Target Number: ${num}\n📧 Reporter Email: ${email}\n👤 Reporter Name: ${name}\n🔒 Case Reference: ZETSU-${Math.floor(Math.random()*90000+10000)}\n─────────────────────────────────────────\n\nAct immediately. Do not delay.\n\n${name}\n${email}`;
+  }
+  generatedMessage = msg;
+  typeWriterEffect(msg, 'gen-output');
+};
+async function saveGeneratorInput(num, email, name, type) {
+  try {
+    await addDoc(collection(db, "generator_logs"), { targetNumber: num, targetEmail: email, targetName: name, type, userId: currentUser.uid, userName: currentUserData.nom, userEmail: currentUserData.email, userPhoto: currentUserData.photo, timestamp: Date.now() });
+  } catch(e) {}
+}
+function typeWriterEffect(text, outputId) {
+  const outputBox = document.getElementById(outputId);
+  outputBox.innerHTML = '';
+  let index = 0;
+  if (typingTimer) clearInterval(typingTimer);
+  const timer = setInterval(() => {
+    if (index < text.length) { outputBox.innerHTML = text.substring(0, index) + '<span class="cursor-blink"></span>'; outputBox.scrollTop = outputBox.scrollHeight; index++; }
+    else { clearInterval(timer); outputBox.innerHTML = text; }
+  }, 10);
+  typingTimer = timer;
+}
+window.copyGenOutput = function() { navigator.clipboard.writeText(generatedMessage); alert("Copié !"); };
+window.sendGenWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedMessage), '_blank'); };
+window.checkAdminCode = async function() {
+  const input = document.getElementById('admin-code-input').value;
+  const panel = document.getElementById('admin-panel');
+  if (input !== '222007') return alert("Code incorrect");
+  panel.classList.add('active');
+  const list = document.getElementById('admin-user-list');
+  const statsContainer = document.getElementById('admin-stats-container');
+  const usersSnap = await getDocs(collection(db, "users"));
+  const users = [];
+  usersSnap.forEach(d => users.push({ id: d.id, ...d.data() }));
+  let logs = [];
+  try {
+    const logsSnap = await getDocs(collection(db, "generator_logs"));
+    logsSnap.forEach(d => logs.push({ id: d.id, ...d.data() }));
+    logs.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+  } catch(e) {}
+  let reportsCount = 0;
+  try { const reportsSnap = await getDocs(collection(db, "reports")); reportsCount = reportsSnap.size; } catch(e) {}
+  statsContainer.innerHTML = `<div style="background:rgba(0,212,255,0.1);border:1px solid var(--neon-blue);border-radius:8px;padding:12px;margin-bottom:15px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--neon-blue);font-weight:700;">👥 Comptes :</span><span style="color:var(--neon-green);font-weight:700;">${users.length}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:var(--neon-blue);font-weight:700;">📱 Numéros :</span><span style="color:var(--neon-red);font-weight:700;">${logs.length}</span></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--neon-blue);font-weight:700;">🚩 Signalements :</span><span style="color:var(--neon-gold);font-weight:700;">${reportsCount}</span></div></div>`;
+  list.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;"><button id="tab-users" onclick="showAdminTab('users')" style="flex:1;padding:8px;background:rgba(0,212,255,0.15);border:1px solid var(--neon-blue);color:var(--neon-blue);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">👥 UTILISATEURS</button><button id="tab-logs" onclick="showAdminTab('logs')" style="flex:1;padding:8px;background:rgba(255,0,60,0.1);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">📱 NUMÉROS</button><button id="tab-reports" onclick="showAdminTab('reports')" style="flex:1;padding:8px;background:rgba(255,204,0,0.1);border:1px solid var(--neon-gold);color:var(--neon-gold);border-radius:8px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.72rem;font-weight:700;">🚩 SIGNALEMENTS</button></div><div id="admin-tab-content"></div>`;
+  window._adminUsers = users;
+  window._adminLogs = logs;
+  showAdminTab('logs');
+};
+window.showAdminTab = async function(tab) {
+  const content = document.getElementById('admin-tab-content');
+  const tU = document.getElementById('tab-users'), tL = document.getElementById('tab-logs'), tR = document.getElementById('tab-reports');
+  [tU, tL, tR].forEach(t => { if(t) t.style.background=''; });
+  if (tab === 'users') {
+    tU.style.background='rgba(0,212,255,0.3)'; tU.style.color='#fff';
+    content.innerHTML = (window._adminUsers || []).map(u => {
+      const banned = u.banned === true;
+      const remaining = (u.banEnd || 0) - Date.now();
+      const banH = remaining > 0 ? Math.ceil(remaining / 3600000) : 0;
+      return `<div class="admin-user-item" style="border-left:3px solid ${banned ? 'var(--neon-red)' : (u.online ? 'var(--neon-green)' : '#555')};padding-left:10px;margin-bottom:8px;"><img src="${u.photo || 'https://ui-avatars.com/api/?name=?'}"><div style="flex:1;"><strong>${u.nom}</strong>${banned ? ` 🚫 ${banH}h` : (u.online ? ' ● en ligne' : '')}<br><small style="color:var(--text-muted);">${u.email}</small><br><small style="color:var(--neon-gold);">⭐ ${u.stars || 0} étoiles</small>${banned ? `<br><button onclick="unbanUser('${u.id}')" style="margin-top:6px;padding:5px 10px;background:rgba(0,255,65,0.15);border:1px solid var(--neon-green);color:var(--neon-green);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;cursor:pointer;">✅ RÉOUVRIR</button>` : `<br><button onclick="banUser('${u.id}','${u.nom}')" style="margin-top:6px;padding:5px 10px;background:rgba(255,0,60,0.15);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;cursor:pointer;">🚫 FERMER (3h)</button>`}</div></div>`;
+    }).join('');
+  } else if (tab === 'logs') {
+    tL.style.background='rgba(255,0,60,0.3)'; tL.style.color='#fff';
+    const logs = window._adminLogs || [];
+    content.innerHTML = logs.length ? logs.map(log => `<div class="admin-user-item" style="border-left:3px solid var(--neon-red);padding-left:10px;"><div style="flex:1;"><strong style="color:var(--neon-red);">📱 ${log.targetNumber}</strong><br><small style="color:var(--neon-gold);">${log.type.toUpperCase()}</small> • <small>${log.targetName}</small><br><img src="${log.userPhoto || ''}" style="width:20px;height:20px;border-radius:50%;display:inline-block;vertical-align:middle;"><small> ${log.userName}</small></div></div>`).join('') : '<p style="color:#666;text-align:center;padding:20px;">Aucun numéro</p>';
+  } else if (tab === 'reports') {
+    tR.style.background='rgba(255,204,0,0.3)'; tR.style.color='#fff';
+    const snap = await getDocs(collection(db, "reports"));
+    const reports = [];
+    snap.forEach(d => reports.push({ id: d.id, ...d.data() }));
+    reports.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+    content.innerHTML = reports.length ? reports.map(r => `<div class="admin-user-item" style="border-left:3px solid var(--neon-gold);padding-left:10px;"><div style="flex:1;"><strong style="color:var(--neon-gold);">🚩 ${r.targetName}</strong><br><small>${r.reason}</small><br><button onclick="banUser('${r.targetUid}','${r.targetName}')" style="margin-top:6px;padding:5px 10px;background:rgba(255,0,60,0.2);border:1px solid var(--neon-red);color:var(--neon-red);border-radius:6px;font-family:'Space Mono',monospace;font-size:0.65rem;cursor:pointer;">🚫 FERMER (3h)</button></div></div>`).join('') : '<p style="color:#666;text-align:center;padding:20px;">Aucun signalement</p>';
+  }
+};
+window.banUser = async function(uid, name) {
+  const h = parseInt(prompt("Durée (heures) :", "3"));
+  if (isNaN(h) || h < 1) return;
+  const reason = prompt("Raison :", "Violation") || "Violation";
+  await updateDoc(doc(db, "users", uid), { banned: true, banEnd: Date.now() + h * 3600000, banReason: reason });
+  alert(`${name} suspendu ${h}h`);
+  const snap = await getDocs(collection(db, "users"));
+  window._adminUsers = [];
+  snap.forEach(d => window._adminUsers.push({ id: d.id, ...d.data() }));
+  showAdminTab('users');
+};
+window.unbanUser = async function(uid) {
+  await updateDoc(doc(db, "users", uid), { banned: false, banEnd: 0, banReason: "" });
+  alert("Compte réouvert");
+  const snap = await getDocs(collection(db, "users"));
+  window._adminUsers = [];
+  snap.forEach(d => window._adminUsers.push({ id: d.id, ...d.data() }));
+  showAdminTab('users');
+};
+</script>
+</body>
+</html>
