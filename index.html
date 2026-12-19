@@ -4,77 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>JOY BOY STUDIO | Portail des Univers</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root { --glass-border: rgba(255,255,255,0.15); --neon-green:#00ff41; --neon-red:#ff003c; --neon-blue:#00d4ff; --neon-gold:#ffcc00; --neon-purple:#b000ff; --text-muted:#8892b0; }
+:root { --neon-green:#00ff41; --neon-red:#ff003c; --neon-blue:#00d4ff; --neon-gold:#ffcc00; --neon-purple:#b000ff; --text-muted:#8892b0; }
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Outfit',sans-serif; background:#050508; color:#fff; overflow:hidden; height:100vh; }
+html, body { height:100%; }
+body { font-family:'Outfit', sans-serif; background:#050508; color:#fff; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; }
 
-/* FOND */
-.bg-container { position:fixed; inset:0; z-index:-2; overflow:hidden; }
-.bg-home { position:absolute; inset:0; background:url('Luffy natal.jpeg') center/cover; filter:brightness(1.4) contrast(0.95) saturate(1.3); animation:bgZoomPulse 20s ease-in-out infinite alternate; }
-.bg-home::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 30%, rgba(0,212,255,0.1) 0%, rgba(5,5,8,0.4) 70%); }
-@keyframes bgZoomPulse { 0%{transform:scale(1);} 100%{transform:scale(1.08);} }
-.glow-overlay { position:fixed; inset:0; pointer-events:none; z-index:0; background:radial-gradient(circle at 20% 30%, rgba(0,212,255,0.12) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(176,0,255,0.12) 0%, transparent 40%); animation:pulseGlow 5s ease-in-out infinite alternate; }
-@keyframes pulseGlow { 0%{opacity:0.5;} 100%{opacity:1;} }
+.bg-container { position:fixed; inset:0; z-index:-2; overflow:hidden; background:#050508; }
+.bg-home { position:absolute; inset:0; background-image:url('Luffy natal.jpeg'); background-size:cover; background-position:center; filter:brightness(1.35) contrast(0.95) saturate(1.25); animation:bgZoomPulse 22s ease-in-out infinite alternate; }
+.bg-home::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,5,8,0.35) 0%, rgba(5,5,8,0.72) 100%); }
+@keyframes bgZoomPulse { 0%{transform:scale(1);} 100%{transform:scale(1.07);} }
+.glow-overlay { position:fixed; inset:0; pointer-events:none; z-index:0; background:radial-gradient(circle at 20% 30%, rgba(0,212,255,0.10) 0%, transparent 42%), radial-gradient(circle at 80% 70%, rgba(176,0,255,0.10) 0%, transparent 42%); }
 
-/* PROFIL UNIQUE */
-#profile-unique { position:fixed; top:20px; left:20px; z-index:999; display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.75); border:1px solid var(--neon-blue); border-radius:50px; padding:6px 16px 6px 6px; cursor:pointer; backdrop-filter:blur(15px); box-shadow:0 0 25px rgba(0,212,255,0.4); transition:0.3s; }
-#profile-unique:hover { box-shadow:0 0 40px rgba(0,212,255,0.7); transform:scale(1.03); }
-#profile-unique img { width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--neon-blue); }
-.p-info { display:flex; flex-direction:column; }
-.p-name { color:#fff; font-family:'Space Mono',monospace; font-size:0.85rem; font-weight:700; }
-.p-status { color:var(--neon-green); font-size:0.65rem; }
+#profile-unique { position:fixed; top:18px; left:18px; z-index:999; display:flex; align-items:center; gap:10px; background:rgba(8,12,18,0.82); border:1px solid rgba(0,212,255,0.65); border-radius:40px; padding:5px 16px 5px 5px; cursor:pointer; backdrop-filter:blur(14px); box-shadow:0 0 22px rgba(0,212,255,0.30); transition:0.25s; }
+#profile-unique:hover { box-shadow:0 0 36px rgba(0,212,255,0.6); transform:translateY(-1px); }
+#profile-unique img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid var(--neon-blue); }
+#profile-unique .p-name { font-family:'Space Mono', monospace; font-size:0.82rem; font-weight:700; color:#fff; line-height:1.1; }
+#profile-unique .p-status { font-size:0.65rem; color:var(--neon-green); line-height:1.2; }
 
-/* HEADER */
-.portal-header { position:relative; z-index:1; padding:100px 2rem 1rem; text-align:center; }
-.portal-header h1 { font-family:'Space Mono',monospace; font-size:3rem; font-weight:900; text-transform:uppercase; background:linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:textShine 3s linear infinite; text-shadow:0 0 40px rgba(0,212,255,0.4); }
+.portal-header { position:relative; z-index:1; padding:104px 1.5rem 1.2rem; text-align:center; }
+.portal-header h1 { font-family:'Space Mono', monospace; font-size:clamp(1.9rem,7vw,3rem); font-weight:900; text-transform:uppercase; letter-spacing:-1px; background:linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:textShine 3s linear infinite; }
 @keyframes textShine { to{background-position:200% center;} }
-.portal-header p { color:#fff; font-size:1.05rem; margin-top:0.5rem; text-shadow:0 2px 10px rgba(0,0,0,0.8); }
+.portal-header p { color:#dbe3f0; font-size:0.98rem; margin-top:0.45rem; letter-spacing:0.5px; text-shadow:0 2px 10px rgba(0,0,0,0.8); }
 
-/* GRILLE */
-.portal-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; padding:2rem 3rem 3rem; max-width:1200px; margin:0 auto; }
-.universe-card { height:220px; border-radius:20px; padding:1.5rem; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden; cursor:pointer; transition:0.4s cubic-bezier(0.25,0.46,0.45,0.94); border:2px solid transparent; box-shadow:0 10px 30px rgba(0,0,0,0.6); text-decoration:none; }
-.universe-card:hover { transform:translateY(-8px) scale(1.03); z-index:2; }
-.universe-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); z-index:1; }
+.portal-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.3rem; padding:1.6rem 1.6rem 2.6rem; max-width:1180px; margin:0 auto; }
+.universe-card { position:relative; height:210px; border-radius:18px; overflow:hidden; border:1.5px solid transparent; text-decoration:none; color:#fff; display:flex; flex-direction:column; justify-content:flex-end; padding:1.3rem; box-shadow:0 12px 30px rgba(0,0,0,0.55); transition:transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.35s, border-color 0.35s; background:#0b0f18; }
+.universe-card:hover { transform:translateY(-6px); }
+.universe-card::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.05) 100%); }
+.u-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
 .universe-card .content { position:relative; z-index:2; }
-.universe-card h3 { font-family:'Space Mono',monospace; font-size:1.2rem; margin-bottom:0.3rem; font-weight:800; }
-.universe-card p { color:#ddd; font-size:0.8rem; line-height:1.4; }
-.universe-card .icon-top { position:absolute; top:1rem; right:1rem; font-size:2rem; z-index:2; }
-.u-gen { background:url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; border-color:rgba(255,0,60,0.6); }
-.u-gen:hover { border-color:var(--neon-red); box-shadow:0 0 40px rgba(255,0,60,0.6); }
-.u-gen h3 { color:var(--neon-red); text-shadow:0 0 15px rgba(255,0,60,0.8); }
-.u-unban { background:url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; border-color:rgba(255,204,0,0.6); }
-.u-unban:hover { border-color:var(--neon-gold); box-shadow:0 0 40px rgba(255,204,0,0.6); }
-.u-unban h3 { color:var(--neon-gold); text-shadow:0 0 15px rgba(255,204,0,0.8); }
-.u-chat { background:url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg') center/cover; border-color:rgba(0,212,255,0.6); }
-.u-chat:hover { border-color:var(--neon-blue); box-shadow:0 0 40px rgba(0,212,255,0.6); }
-.u-chat h3 { color:var(--neon-blue); text-shadow:0 0 15px rgba(0,212,255,0.8); }
-.u-writer { background:url('321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; filter:hue-rotate(120deg); border-color:rgba(0,255,65,0.6); }
-.u-writer:hover { border-color:var(--neon-green); box-shadow:0 0 40px rgba(0,255,65,0.6); }
-.u-writer h3 { color:var(--neon-green); text-shadow:0 0 15px rgba(0,255,65,0.8); }
-.u-profile { background:url('LOVE Luffy X Nami.jpeg') center/cover; border-color:rgba(0,255,65,0.6); }
-.u-profile:hover { border-color:var(--neon-green); box-shadow:0 0 40px rgba(0,255,65,0.6); }
-.u-profile h3 { color:var(--neon-green); text-shadow:0 0 15px rgba(0,255,65,0.8); }
-.u-purge { background:url('IMG-20261213-WA0120.jpg') center/cover; border-color:rgba(176,0,255,0.6); }
-.u-purge:hover { border-color:var(--neon-purple); box-shadow:0 0 40px rgba(176,0,255,0.6); }
-.u-purge h3 { color:#fff; text-shadow:0 0 15px rgba(176,0,255,0.8); }
-.u-secret { background:url('ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg') center/cover; filter:hue-rotate(180deg); border-color:rgba(0,212,255,0.6); }
-.u-secret:hover { border-color:var(--neon-blue); box-shadow:0 0 40px rgba(0,212,255,0.6); }
-.u-secret h3 { color:var(--neon-blue); text-shadow:0 0 15px rgba(0,212,255,0.8); }
+.universe-card h3 { font-family:'Space Mono', monospace; font-size:1.05rem; font-weight:800; margin-bottom:0.25rem; }
+.universe-card p { color:#cfd6e4; font-size:0.78rem; line-height:1.4; }
+.universe-card .badge-top { position:absolute; top:12px; right:12px; z-index:2; font-family:'Space Mono', monospace; font-size:0.6rem; font-weight:700; padding:4px 9px; border-radius:20px; letter-spacing:1px; background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.25); }
 
-.creator-signature { position:relative; z-index:1; text-align:center; padding:1.5rem; margin:1rem 3rem 3rem; border-top:1px solid rgba(0,212,255,0.3); background:rgba(0,0,0,0.6); border-radius:20px; backdrop-filter:blur(15px); }
-.sig-label { font-family:'Space Mono',monospace; color:var(--text-muted); font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; }
-.sig-name { font-family:'Space Mono',monospace; font-size:1.5rem; font-weight:900; background:linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:textShine 3s linear infinite; letter-spacing:2px; }
-.sig-role { font-family:'Space Mono',monospace; color:var(--neon-gold); font-size:0.75rem; letter-spacing:2px; margin-top:0.3rem; }
+.u-gen { border-color:rgba(255,0,60,0.55); }
+.u-gen:hover { border-color:var(--neon-red); box-shadow:0 0 34px rgba(255,0,60,0.5); }
+.u-gen h3 { color:#ff3b68; text-shadow:0 0 14px rgba(255,0,60,0.7); }
+.u-unban { border-color:rgba(255,204,0,0.55); }
+.u-unban:hover { border-color:var(--neon-gold); box-shadow:0 0 34px rgba(255,204,0,0.5); }
+.u-unban h3 { color:var(--neon-gold); text-shadow:0 0 14px rgba(255,204,0,0.7); }
+.u-chat { border-color:rgba(0,212,255,0.55); }
+.u-chat:hover { border-color:var(--neon-blue); box-shadow:0 0 34px rgba(0,212,255,0.5); }
+.u-chat h3 { color:var(--neon-blue); text-shadow:0 0 14px rgba(0,212,255,0.7); }
+.u-writer { border-color:rgba(0,255,65,0.55); }
+.u-writer:hover { border-color:var(--neon-green); box-shadow:0 0 34px rgba(0,255,65,0.5); }
+.u-writer h3 { color:var(--neon-green); text-shadow:0 0 14px rgba(0,255,65,0.7); }
+.u-profile { border-color:rgba(0,255,65,0.55); }
+.u-profile:hover { border-color:var(--neon-green); box-shadow:0 0 34px rgba(0,255,65,0.5); }
+.u-profile h3 { color:#4dff8a; text-shadow:0 0 14px rgba(0,255,65,0.7); }
+.u-purge { border-color:rgba(176,0,255,0.55); }
+.u-purge:hover { border-color:var(--neon-purple); box-shadow:0 0 34px rgba(176,0,255,0.5); }
+.u-purge h3 { color:#d07bff; text-shadow:0 0 14px rgba(176,0,255,0.7); }
+.u-secret { border-color:rgba(0,212,255,0.55); }
+.u-secret:hover { border-color:var(--neon-blue); box-shadow:0 0 34px rgba(0,212,255,0.5); }
+.u-secret h3 { color:#5fe3ff; text-shadow:0 0 14px rgba(0,212,255,0.7); }
 
-/* ===== AUTH ÉLÉGANTE ===== */
-.auth-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:opacity 0.6s; }
+.creator-signature { position:relative; z-index:1; text-align:center; padding:1.3rem; margin:0 1.6rem 2.5rem; border-top:1px solid rgba(0,212,255,0.3); background:rgba(0,0,0,0.5); border-radius:18px; backdrop-filter:blur(14px); }
+.sig-label { font-family:'Space Mono', monospace; color:var(--text-muted); font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; }
+.sig-name { font-family:'Space Mono', monospace; font-size:1.4rem; font-weight:900; background:linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-blue)); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:textShine 3s linear infinite; letter-spacing:2px; }
+.sig-role { font-family:'Space Mono', monospace; color:var(--neon-gold); font-size:0.72rem; letter-spacing:2px; margin-top:0.2rem; }
+
+.auth-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:opacity 0.5s; }
 .auth-overlay.hidden { opacity:0; pointer-events:none; display:none; }
 .auth-bg-photo { position:absolute; inset:0; background-image:url('Luffy natal.jpeg'); background-size:cover; background-position:center; filter:brightness(1.35) contrast(0.95) saturate(1.4); animation:authBgSlow 25s ease-in-out infinite alternate; z-index:0; }
 @keyframes authBgSlow { 0%{transform:scale(1) translate(0,0);} 50%{transform:scale(1.08) translate(-2%,-2%);} 100%{transform:scale(1.04) translate(2%,1%);} }
-.auth-veil { position:absolute; inset:0; background:radial-gradient(circle at 20% 30%, rgba(0,212,255,0.35) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(176,0,255,0.35) 0%, transparent 45%), linear-gradient(135deg, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.75) 100%); z-index:1; animation:authVeilPulse 6s ease-in-out infinite alternate; }
-@keyframes authVeilPulse { 0%{opacity:0.85;} 100%{opacity:1;} }
+.auth-veil { position:absolute; inset:0; z-index:1; background:radial-gradient(circle at 20% 30%, rgba(0,212,255,0.35) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(176,0,255,0.35) 0%, transparent 45%), linear-gradient(135deg, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.75) 100%); }
 .auth-particles { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
 .auth-particle { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(0,212,255,0.9), transparent 70%); animation:particleFloat linear infinite; box-shadow:0 0 10px rgba(0,212,255,0.8); }
 .auth-particle.purple { background:radial-gradient(circle, rgba(176,0,255,0.9), transparent 70%); box-shadow:0 0 10px rgba(176,0,255,0.8); }
@@ -88,47 +83,43 @@ body { font-family:'Outfit',sans-serif; background:#050508; color:#fff; overflow
 .auth-orbit.o2 { width:700px; height:700px; animation-duration:25s; animation-direction:reverse; }
 .auth-orbit.o2::before { background:var(--neon-purple); box-shadow:0 0 15px var(--neon-purple), 0 0 30px var(--neon-purple); }
 @keyframes orbitRotate { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
-.auth-box { position:relative; z-index:10; background:linear-gradient(180deg, rgba(10,15,25,0.88), rgba(3,3,6,0.95)); border:1px solid rgba(0,212,255,0.5); border-radius:24px; padding:2.5rem 2rem; width:100%; max-width:420px; text-align:center; box-shadow:0 0 80px rgba(0,212,255,0.35), 0 0 120px rgba(176,0,255,0.15), inset 0 0 30px rgba(0,212,255,0.06); backdrop-filter:blur(25px); animation:authBoxIn 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
-@keyframes authBoxIn { 0%{opacity:0; transform:translateY(30px) scale(0.95);} 100%{opacity:1; transform:translateY(0) scale(1);} }
-.auth-box::before { content:''; position:absolute; top:0; left:10%; width:80%; height:2px; background:linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent); box-shadow:0 0 20px var(--neon-blue); animation:authLineShine 3s linear infinite; }
-@keyframes authLineShine { 0%{transform:translateX(-50%); opacity:0;} 50%{opacity:1;} 100%{transform:translateX(50%); opacity:0;} }
-.auth-logo { width:80px; height:80px; margin:0 auto 1rem; border-radius:50%; border:2px solid var(--neon-blue); padding:4px; background:rgba(0,212,255,0.1); box-shadow:0 0 30px rgba(0,212,255,0.6); animation:pulseImg 2s infinite; }
+.auth-box { position:relative; z-index:10; background:linear-gradient(180deg, rgba(10,15,25,0.90), rgba(3,3,6,0.96)); border:1px solid rgba(0,212,255,0.5); border-radius:22px; padding:2.2rem 1.8rem; width:100%; max-width:410px; text-align:center; box-shadow:0 0 70px rgba(0,212,255,0.32), 0 0 110px rgba(176,0,255,0.14); backdrop-filter:blur(24px); animation:authBoxIn 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+@keyframes authBoxIn { 0%{opacity:0; transform:translateY(26px) scale(0.96);} 100%{opacity:1; transform:none;} }
+.auth-box::before { content:''; position:absolute; top:0; left:12%; width:76%; height:2px; background:linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent); box-shadow:0 0 18px var(--neon-blue); }
+.auth-logo { width:74px; height:74px; margin:0 auto 0.9rem; border-radius:50%; border:2px solid var(--neon-blue); padding:4px; background:rgba(0,212,255,0.1); box-shadow:0 0 26px rgba(0,212,255,0.55); }
 .auth-logo img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
-@keyframes pulseImg { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1); box-shadow:0 0 40px var(--neon-blue);} }
-.auth-box h2 { color:var(--neon-blue); font-family:'Space Mono',monospace; margin-bottom:0.5rem; letter-spacing:3px; font-size:1.35rem; text-shadow:0 0 25px rgba(0,212,255,0.7); }
-.auth-box .subtitle { color:var(--text-muted); font-size:0.75rem; margin-bottom:1.8rem; font-family:'Space Mono',monospace; letter-spacing:1px; text-transform:uppercase; }
-.auth-box input { width:100%; padding:1rem 1.1rem; margin-bottom:1rem; background:rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:12px; font-family:'Space Mono',monospace; font-size:0.9rem; outline:none; transition:0.3s; }
+.auth-box h2 { color:var(--neon-blue); font-family:'Space Mono', monospace; margin-bottom:0.35rem; letter-spacing:2.5px; font-size:1.2rem; text-shadow:0 0 22px rgba(0,212,255,0.65); }
+.auth-box .subtitle { color:var(--text-muted); font-size:0.7rem; margin-bottom:1.5rem; font-family:'Space Mono', monospace; letter-spacing:1px; text-transform:uppercase; }
+.auth-box input { width:100%; padding:0.95rem 1rem; margin-bottom:0.9rem; background:rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:11px; font-family:'Space Mono', monospace; font-size:0.88rem; outline:none; transition:0.28s; }
 .auth-box input::placeholder { color:#5a6478; }
-.auth-box input:focus { border-color:var(--neon-blue); box-shadow:0 0 20px rgba(0,212,255,0.35); background:rgba(0,0,0,0.85); transform:translateY(-2px); }
-.auth-box .btn-primary { width:100%; margin-top:0.5rem; padding:1rem; background:linear-gradient(90deg, rgba(0,212,255,0.2), rgba(176,0,255,0.2)); border:1px solid var(--neon-blue); color:#fff; font-size:0.9rem; letter-spacing:2px; position:relative; overflow:hidden; border-radius:12px; cursor:pointer; font-family:'Space Mono',monospace; font-weight:700; text-transform:uppercase; }
-.auth-box .btn-primary:hover { background:linear-gradient(90deg, rgba(0,212,255,0.4), rgba(176,0,255,0.4)); box-shadow:0 0 40px rgba(0,212,255,0.6); transform:translateY(-2px); }
-.auth-toggle { margin-top:1.5rem; color:var(--neon-purple); cursor:pointer; font-size:0.82rem; font-weight:600; font-family:'Space Mono',monospace; }
-.auth-toggle:hover { color:var(--neon-blue); text-shadow:0 0 15px var(--neon-blue); }
-#auth-error { margin-top:12px; color:var(--neon-red); font-size:0.78rem; font-family:'Space Mono',monospace; }
+.auth-box input:focus { border-color:var(--neon-blue); box-shadow:0 0 18px rgba(0,212,255,0.32); background:rgba(0,0,0,0.85); }
+.btn { padding:0.9rem 1.6rem; border-radius:11px; border:1px solid var(--text-muted); font-family:'Space Mono', monospace; font-weight:700; font-size:0.83rem; cursor:pointer; transition:0.28s; background:rgba(0,0,0,0.3); color:#fff; text-transform:uppercase; letter-spacing:1px; }
+.btn-primary { background:linear-gradient(90deg, rgba(0,212,255,0.2), rgba(176,0,255,0.2)); border-color:var(--neon-blue); color:#fff; }
+.auth-box .btn-primary { width:100%; margin-top:0.4rem; padding:0.95rem; font-size:0.88rem; letter-spacing:2px; }
+.auth-box .btn-primary:hover { background:linear-gradient(90deg, rgba(0,212,255,0.4), rgba(176,0,255,0.4)); box-shadow:0 0 34px rgba(0,212,255,0.55); }
+.auth-toggle { margin-top:1.3rem; color:var(--neon-purple); cursor:pointer; font-size:0.8rem; font-weight:600; font-family:'Space Mono', monospace; letter-spacing:1px; }
+.auth-toggle:hover { color:var(--neon-blue); }
+#auth-error { margin-top:10px; color:var(--neon-red); font-size:0.76rem; font-family:'Space Mono', monospace; }
 
-/* MODAL PROFIL */
 .modal { position:fixed; inset:0; z-index:1001; background:rgba(0,0,0,0.9); backdrop-filter:blur(20px); display:none; align-items:center; justify-content:center; }
 .modal.active { display:flex; }
-.modal-box { background:linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border:1px solid var(--neon-blue); border-radius:20px; padding:2rem; width:90%; max-width:400px; text-align:center; box-shadow:0 0 60px rgba(0,212,255,0.2); }
-.modal-box h3 { color:var(--neon-blue); font-family:'Space Mono',monospace; margin-bottom:1rem; }
-.modal-box img { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--neon-blue); margin:0 auto 1rem; display:block; }
-.modal-box input[type="text"] { width:100%; padding:0.9rem; border-radius:10px; background:rgba(0,0,0,0.6); border:1px solid var(--glass-border); color:var(--neon-blue); font-family:'Space Mono',monospace; outline:none; margin-bottom:10px; text-align:center; }
-.modal-box button { width:100%; padding:0.9rem; margin-bottom:10px; border-radius:10px; font-family:'Space Mono',monospace; font-weight:700; cursor:pointer; text-transform:uppercase; font-size:0.85rem; }
-.btn-bp { background:rgba(0,212,255,0.1); border:1px solid var(--neon-blue); color:var(--neon-blue); }
-.btn-bp:hover { background:rgba(0,212,255,0.3); color:#fff; }
-.btn-ghost { background:rgba(0,0,0,0.3); border:1px solid var(--text-muted); color:#fff; }
-.btn-red { background:rgba(255,0,60,0.1); border:1px solid var(--neon-red); color:var(--neon-red); }
+.modal-box { background:linear-gradient(180deg, rgba(10,15,25,0.98), rgba(3,3,6,0.99)); border:1px solid var(--neon-blue); border-radius:20px; padding:2rem; width:90%; max-width:390px; text-align:center; box-shadow:0 0 55px rgba(0,212,255,0.2); }
+.modal-box h3 { color:var(--neon-blue); font-family:'Space Mono', monospace; margin-bottom:0.9rem; }
+.modal-box img { width:112px; height:112px; border-radius:50%; object-fit:cover; border:3px solid var(--neon-blue); margin:0 auto 0.9rem; display:block; box-shadow:0 0 26px rgba(0,212,255,0.4); }
+.modal-box input[type="text"] { width:100%; padding:0.9rem; border-radius:10px; background:rgba(0,0,0,0.6); border:1px solid var(--glass-border); color:var(--neon-blue); font-family:'Space Mono', monospace; outline:none; margin-bottom:10px; text-align:center; }
+.modal-box button { width:100%; margin-bottom:10px; }
 #profile-modal-upload { display:none; }
 
-@media (max-width: 768px) {
-  .portal-header h1 { font-size:2rem; }
-  .portal-grid { padding:1.5rem; gap:1rem; }
-  .portal-header { padding:80px 1.5rem 1rem; }
+@media (max-width:768px) {
+  .portal-grid { grid-template-columns:1fr; padding:1.2rem 1rem 2rem; gap:1rem; }
+  .portal-header { padding:96px 1rem 0.8rem; }
+  .universe-card { height:190px; }
   #profile-unique { top:12px; left:12px; padding:4px 12px 4px 4px; }
   #profile-unique img { width:32px; height:32px; }
-  .p-name { font-size:0.75rem; }
-  .auth-orbit.o1 { width:350px; height:350px; }
-  .auth-orbit.o2 { width:500px; height:500px; }
+  #profile-unique .p-name { font-size:0.74rem; }
+  .auth-orbit.o1 { width:330px; height:330px; }
+  .auth-orbit.o2 { width:480px; height:480px; }
+  .auth-box { padding:1.8rem 1.3rem; margin:1rem; }
 }
 </style>
 </head>
@@ -136,31 +127,6 @@ body { font-family:'Outfit',sans-serif; background:#050508; color:#fff; overflow
 
 <div class="glow-overlay"></div>
 
-<!-- PROFIL UNIQUE -->
-<div id="profile-unique" onclick="openProfileModal()">
-  <img id="profile-unique-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff" alt="Profil">
-  <div class="p-info">
-    <div class="p-name" id="profile-unique-name">Invité</div>
-    <div class="p-status" id="profile-unique-status">Connexion...</div>
-  </div>
-</div>
-
-<!-- MODAL PROFIL -->
-<div class="modal" id="profile-modal">
-  <div class="modal-box">
-    <h3>👤 MON PROFIL</h3>
-    <p id="profile-stars" style="font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--neon-gold); margin-bottom:1rem;">⭐ 0 étoiles</p>
-    <img id="profile-modal-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff">
-    <input type="file" id="profile-modal-upload" accept="image/*" onchange="uploadProfilePic(event)">
-    <button class="btn-bp" onclick="document.getElementById('profile-modal-upload').click()">📷 CHANGER PHOTO</button>
-    <input type="text" id="profile-modal-name" placeholder="Ton nom">
-    <button class="btn-bp" onclick="saveProfileName()">💾 ENREGISTRER</button>
-    <button class="btn-ghost" onclick="closeProfileModal()">✕ FERMER</button>
-    <button class="btn-red" onclick="logout()">🚪 DÉCONNEXION</button>
-  </div>
-</div>
-
-<!-- AUTH ÉLÉGANTE -->
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-bg-photo"></div>
   <div class="auth-veil"></div>
@@ -168,7 +134,7 @@ body { font-family:'Outfit',sans-serif; background:#050508; color:#fff; overflow
   <div class="auth-orbit o1"></div>
   <div class="auth-orbit o2"></div>
   <div class="auth-particles" id="auth-particles"></div>
-  <div class="auth-box">
+  <div class="auth-box" id="auth-box">
     <div class="auth-logo"><img src="IMG-20261213-WA0120.jpg" alt="Logo"></div>
     <h2 id="auth-title">SYSTÈME D'ACCÈS</h2>
     <p class="subtitle">Accès réservé · Inscription obligatoire</p>
@@ -178,91 +144,148 @@ body { font-family:'Outfit',sans-serif; background:#050508; color:#fff; overflow
       <input type="text" id="auth-name" placeholder="Nom de code (ex: Joy Boy)">
       <input type="text" id="auth-photo" placeholder="Lien de votre photo (URL)">
     </div>
-    <button class="btn-primary" onclick="handleAuth()" id="auth-btn">IDENTIFICATION</button>
+    <button class="btn btn-primary" onclick="handleAuth()" id="auth-btn">IDENTIFICATION</button>
     <div class="auth-toggle" id="auth-toggle" onclick="toggleAuthMode()">Pas de compte ? Créer un profil</div>
     <div id="auth-error"></div>
   </div>
 </div>
 
-<!-- FOND -->
+<div id="profile-unique" onclick="openProfileModal()" style="display:none;">
+  <img id="profile-unique-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff">
+  <div>
+    <div class="p-name" id="profile-unique-name">Invité</div>
+    <div class="p-status" id="profile-unique-status">En ligne</div>
+  </div>
+</div>
+
+<div class="modal" id="profile-modal">
+  <div class="modal-box">
+    <h3>👤 MON PROFIL</h3>
+    <p id="profile-stars" style="font-family:'Space Mono',monospace; font-size:0.74rem; color:var(--neon-gold); margin-bottom:0.9rem;">⭐ 0 étoiles</p>
+    <img id="profile-modal-img" src="https://ui-avatars.com/api/?name=?&background=000&color=00d4ff">
+    <input type="file" id="profile-modal-upload" accept="image/*" onchange="uploadProfilePic(event)">
+    <button class="btn btn-primary" onclick="document.getElementById('profile-modal-upload').click()">📷 CHANGER PHOTO</button>
+    <input type="text" id="profile-modal-name" placeholder="Ton nom">
+    <button class="btn btn-primary" onclick="saveProfileName()">💾 ENREGISTRER</button>
+    <button class="btn" onclick="closeProfileModal()">✕ FERMER</button>
+    <button class="btn" onclick="logout()" style="border-color:var(--neon-red);color:var(--neon-red);">🚪 DÉCONNEXION</button>
+  </div>
+</div>
+
 <div class="bg-container"><div class="bg-home"></div></div>
 
-<!-- HEADER -->
 <div class="portal-header">
   <h1>SYSTÈME UNIVERS</h1>
   <p>Choisis ton univers. Chacun a ses propres règles.</p>
 </div>
 
-<!-- PORTAIL -->
 <div class="portal-grid">
+
   <a href="univers/generateur/index.html" class="universe-card u-gen">
-    <div class="icon-top">🚀</div>
-    <div class="content"><h3>> GÉNÉRATEUR</h3><p>Créer des messages de signalement convaincants.</p></div>
+    <video class="u-media" autoplay loop muted playsinline preload="auto">
+      <source src="0964fc4df37519306d1d9d238385131a.mp4" type="video/mp4">
+    </video>
+    <div class="badge-top">VIDÉO</div>
+    <div class="content">
+      <h3>&gt; GÉNÉRATEUR</h3>
+      <p>Créer des messages de signalement convaincants.</p>
+    </div>
   </a>
+
   <a href="univers/unban/index.html" class="universe-card u-unban">
-    <div class="icon-top">🔓</div>
-    <div class="content"><h3>> SCRIPT UNBAN</h3><p>Récupérer un compte banni par erreur.</p></div>
+    <video class="u-media" autoplay loop muted playsinline preload="auto">
+      <source src="0964fc4df37519306d1d9d238385131a.mp4" type="video/mp4">
+    </video>
+    <div class="badge-top">VIDÉO</div>
+    <div class="content">
+      <h3>&gt; SCRIPT UNBAN</h3>
+      <p>Récupérer un compte banni par erreur.</p>
+    </div>
   </a>
+
   <a href="univers/discussions/index.html" class="universe-card u-chat">
-    <div class="icon-top">💬</div>
-    <div class="content"><h3>> DISCUSSIONS</h3><p>WhatsApp avec stickers et notifications.</p></div>
+    <img class="u-media" src="ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg" alt="">
+    <div class="content">
+      <h3>&gt; DISCUSSIONS</h3>
+      <p>WhatsApp avec stickers et notifications.</p>
+    </div>
   </a>
+
   <a href="univers/cryptage/index.html" class="universe-card u-writer">
-    <div class="icon-top">✏️</div>
-    <div class="content"><h3>> CRYPTAGE TEXTE</h3><p>13 polices stylées.</p></div>
+    <img class="u-media" src="321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg" alt="" style="filter:hue-rotate(120deg) saturate(1.3);">
+    <div class="content">
+      <h3>&gt; CRYPTAGE TEXTE</h3>
+      <p>Transforme ton texte en 13 polices stylées.</p>
+    </div>
   </a>
+
   <a href="univers/profil/index.html" class="universe-card u-profile">
-    <div class="icon-top">👤</div>
-    <div class="content"><h3>> PROFIL FANTÔME</h3><p>Filtres et animations.</p></div>
+    <img class="u-media" src="LOVE Luffy X Nami.jpeg" alt="">
+    <div class="content">
+      <h3>&gt; PROFIL FANTÔME</h3>
+      <p>Filtres et animations d'identité visuelle.</p>
+    </div>
   </a>
+
   <a href="univers/purge/index.html" class="universe-card u-purge">
-    <div class="icon-top">🎄</div>
-    <div class="content"><h3>🎄 A+PURGEᵗᵛ ²⁰²⁷</h3><p>Rejoindre la communauté secrète.</p></div>
+    <img class="u-media" src="IMG-20261213-WA0120.jpg" alt="">
+    <div class="content">
+      <h3>🎄 A+PURGEᵗᵛ ²⁰²⁷</h3>
+      <p>Rejoindre la communauté secrète.</p>
+    </div>
   </a>
+
   <a href="univers/whatsapp/index.html" class="universe-card u-secret">
-    <div class="icon-top">🔗</div>
-    <div class="content"><h3>> LIEN SECRET</h3><p>Accéder au canal officiel.</p></div>
+    <img class="u-media" src="ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg" alt="" style="filter:hue-rotate(180deg) saturate(1.3);">
+    <div class="content">
+      <h3>&gt; LIEN SECRET</h3>
+      <p>Accéder au canal officiel.</p>
+    </div>
   </a>
+
 </div>
 
 <div class="creator-signature">
   <div class="sig-label">Site créé et développé par</div>
   <div class="sig-name">JOY BOY</div>
-  <div class="sig-role">FONDATEUR & CRÉATEUR SUPRÊME</div>
+  <div class="sig-role">FONDATEUR &amp; CRÉATEUR SUPRÊME</div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-const firebaseConfig = { apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU", authDomain: "j-o-y---b-o-y.firebaseapp.com", projectId: "j-o-y---b-o-y", storageBucket: "j-o-y---b-o-y.firebasestorage.app", messagingSenderId: "256693358917", appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c" };
+const firebaseConfig = {
+  apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU",
+  authDomain: "j-o-y---b-o-y.firebaseapp.com",
+  projectId: "j-o-y---b-o-y",
+  storageBucket: "j-o-y---b-o-y.firebasestorage.app",
+  messagingSenderId: "256693358917",
+  appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c"
+};
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
 let currentUser = null, currentUserData = null, isSignup = false;
 
-// ===== PARTICULES AUTH =====
-function spawnAuthParticles() {
-  const container = document.getElementById('auth-particles');
-  if (!container) return;
+(function spawnAuthParticles(){
+  const c = document.getElementById('auth-particles'); if(!c) return;
   const colors = ['', 'purple', 'green'];
-  for (let i = 0; i < 30; i++) {
+  for (let i=0;i<30;i++){
     const p = document.createElement('div');
-    p.className = 'auth-particle ' + colors[Math.floor(Math.random() * colors.length)];
-    const size = Math.random() * 6 + 3;
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.animationDuration = (Math.random() * 10 + 8) + 's';
-    p.style.animationDelay = (Math.random() * 10) + 's';
-    container.appendChild(p);
+    p.className = 'auth-particle ' + colors[Math.floor(Math.random()*colors.length)];
+    const s = Math.random()*6+3;
+    p.style.width = s+'px'; p.style.height = s+'px';
+    p.style.left = Math.random()*100+'%';
+    p.style.animationDuration = (Math.random()*10+8)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    c.appendChild(p);
   }
-}
-spawnAuthParticles();
+})();
 
-window.toggleAuthMode = function() {
+window.toggleAuthMode = function(){
   isSignup = !isSignup;
   document.getElementById('auth-title').textContent = isSignup ? "CRÉATION DE PROFIL" : "SYSTÈME D'ACCÈS";
   document.getElementById('auth-btn').textContent = isSignup ? "CRÉER LE COMPTE" : "IDENTIFICATION";
@@ -270,59 +293,55 @@ window.toggleAuthMode = function() {
   document.getElementById('signup-fields').style.display = isSignup ? "block" : "none";
 };
 
-window.handleAuth = async function() {
+window.handleAuth = async function(){
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
-  const errorDiv = document.getElementById('auth-error');
-  errorDiv.textContent = "";
-  if (!email || !password) { errorDiv.textContent = "⚠️ Email et mot de passe obligatoires."; return; }
+  const err = document.getElementById('auth-error'); err.textContent = "";
+  if(!email || !password){ err.textContent = "⚠️ Email et mot de passe obligatoires."; return; }
   try {
-    if (isSignup) {
+    if(isSignup){
       const name = document.getElementById('auth-name').value.trim();
       const photo = document.getElementById('auth-photo').value.trim();
-      if (!name) { errorDiv.textContent = "⚠️ Le nom de code est obligatoire."; return; }
+      if(!name){ err.textContent = "⚠️ Le nom de code est obligatoire."; return; }
       const uc = await createUserWithEmailAndPassword(auth, email, password);
       await setDoc(doc(db, "users", uc.user.uid), {
         nom: name, email, photo: photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name),
         role: "user", stars: 0, runsToday: 0, lastRunDate: "", lastStarDate: "",
-        banned: false, banEnd: 0, banReason: "", online: true, lastSeen: Date.now(), createdAt: Date.now()
+        banned: false, banEnd: 0, banReason: "",
+        online: true, lastSeen: Date.now(), createdAt: Date.now()
       });
     } else {
       await signInWithEmailAndPassword(auth, email, password);
     }
-  } catch (error) { errorDiv.textContent = error.message; }
+  } catch(e){ err.textContent = e.message; }
 };
 
-function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0'); }
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0'); }
 
-async function checkQuota() {
-  if (!currentUser) return;
+async function checkQuota(){
+  if(!currentUser) return;
   const ref = doc(db, "users", currentUser.uid);
-  const snap = await getDoc(ref);
-  if (!snap.exists()) return;
-  const data = snap.data();
-  const today = todayStr();
-  const updates = {};
-  if (data.lastRunDate !== today) { updates.runsToday = 0; updates.lastRunDate = today; }
-  if (data.lastStarDate !== today) { updates.stars = (data.stars || 0) + 1; updates.lastStarDate = today; }
-  if (Object.keys(updates).length > 0) { await updateDoc(ref, updates); currentUserData = { ...data, ...updates }; }
+  const snap = await getDoc(ref); if(!snap.exists()) return;
+  const data = snap.data(); const today = todayStr(); const updates = {};
+  if(data.lastRunDate !== today){ updates.runsToday = 0; updates.lastRunDate = today; }
+  if(data.lastStarDate !== today){ updates.stars = (data.stars||0)+1; updates.lastStarDate = today; }
+  if(Object.keys(updates).length){ await updateDoc(ref, updates); currentUserData = {...data, ...updates}; }
   else currentUserData = data;
   updateProfileUI();
 }
 
-async function checkIfBanned() {
-  if (!currentUser) return false;
-  const snap = await getDoc(doc(db, "users", currentUser.uid));
-  if (!snap.exists()) return false;
-  const data = snap.data();
-  if (data.banned === true) {
-    const remaining = (data.banEnd || 0) - Date.now();
-    if (remaining > 0) {
-      const h = Math.floor(remaining / 3600000), m = Math.floor((remaining % 3600000) / 60000);
-      document.body.innerHTML = `<div style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;padding:2rem;text-align:center;"><div><div style="font-size:4rem;margin-bottom:1rem;">🚫</div><h1 style="color:#ff003c;font-family:'Space Mono',monospace;">COMPTE SUSPENDU</h1><p style="color:#8892b0;font-family:'Space Mono',monospace;margin:1rem 0;">${data.banReason || 'Violation'}</p><p style="color:#fff;font-family:'Space Mono',monospace;">⏳ Réouverture dans : <strong>${h}h ${m}min</strong></p></div></div>`;
+async function checkIfBanned(){
+  if(!currentUser) return false;
+  const snap = await getDoc(doc(db,"users",currentUser.uid)); if(!snap.exists()) return false;
+  const d = snap.data();
+  if(d.banned === true){
+    const rem = (d.banEnd||0) - Date.now();
+    if(rem > 0){
+      const h = Math.floor(rem/3600000), m = Math.floor((rem%3600000)/60000);
+      document.body.innerHTML = `<div style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;padding:2rem;text-align:center;"><div><div style="font-size:4rem;margin-bottom:1rem;">🚫</div><h1 style="color:#ff003c;font-family:'Space Mono',monospace;">COMPTE SUSPENDU</h1><p style="color:#8892b0;font-family:'Space Mono',monospace;margin:1rem 0;">${d.banReason||'Violation des règles'}</p><p style="color:#fff;font-family:'Space Mono',monospace;">⏳ Réouverture dans : <strong>${h}h ${m}min</strong></p></div></div>`;
       return true;
     } else {
-      await updateDoc(doc(db, "users", currentUser.uid), { banned: false, banEnd: 0, banReason: "" });
+      await updateDoc(doc(db,"users",currentUser.uid), { banned:false, banEnd:0, banReason:"" });
       return false;
     }
   }
@@ -330,58 +349,69 @@ async function checkIfBanned() {
 }
 
 onAuthStateChanged(auth, async (user) => {
-  if (user) {
+  if(user){
     currentUser = user;
     document.getElementById('auth-overlay').classList.add('hidden');
-    const docSnap = await getDoc(doc(db, "users", user.uid));
-    if (docSnap.exists()) { currentUserData = docSnap.data(); updateProfileUI(); }
-    const isBanned = await checkIfBanned();
-    if (isBanned) return;
-    await updateDoc(doc(db, "users", user.uid), { online: true, lastSeen: Date.now() });
+    document.getElementById('profile-unique').style.display = 'flex';
+    const snap = await getDoc(doc(db,"users",user.uid));
+    if(snap.exists()){ currentUserData = snap.data(); updateProfileUI(); }
+    const banned = await checkIfBanned(); if(banned) return;
+    await updateDoc(doc(db,"users",user.uid), { online:true, lastSeen:Date.now() });
     await checkQuota();
-    window.addEventListener('beforeunload', () => updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{}));
+    window.addEventListener('beforeunload', () => {
+      updateDoc(doc(db,"users",currentUser.uid), { online:false, lastSeen:Date.now() }).catch(()=>{});
+    });
   } else {
     document.getElementById('auth-overlay').classList.remove('hidden');
+    document.getElementById('profile-unique').style.display = 'none';
   }
 });
 
-function updateProfileUI() {
-  if (!currentUserData) return;
+function updateProfileUI(){
+  if(!currentUserData) return;
   document.getElementById('profile-unique-img').src = currentUserData.photo;
   document.getElementById('profile-unique-name').textContent = currentUserData.nom;
   document.getElementById('profile-unique-status').textContent = "En ligne";
   document.getElementById('profile-modal-img').src = currentUserData.photo;
   document.getElementById('profile-modal-name').value = currentUserData.nom;
-  document.getElementById('profile-stars').textContent = "⭐ " + (currentUserData.stars || 0) + " étoiles";
+  document.getElementById('profile-stars').textContent = "⭐ " + (currentUserData.stars||0) + " étoiles";
 }
 
-window.openProfileModal = function() { if (!currentUser) { document.getElementById('auth-overlay').classList.remove('hidden'); return; } document.getElementById('profile-modal').classList.add('active'); };
-window.closeProfileModal = function() { document.getElementById('profile-modal').classList.remove('active'); };
-window.uploadProfilePic = function(e) {
-  const file = e.target.files[0]; if (!file) return;
-  if (file.size > 900000) return alert("Image trop lourde (max 900 Ko)");
+window.openProfileModal = function(){
+  if(!currentUser){ document.getElementById('auth-overlay').classList.remove('hidden'); return; }
+  document.getElementById('profile-modal').classList.add('active');
+};
+window.closeProfileModal = function(){ document.getElementById('profile-modal').classList.remove('active'); };
+
+window.uploadProfilePic = function(e){
+  const file = e.target.files[0]; if(!file) return;
+  if(file.size > 900000) return alert("Image trop lourde (max 900 Ko)");
   const reader = new FileReader();
   reader.onload = async (ev) => {
-    const base64 = ev.target.result;
-    document.getElementById('profile-modal-img').src = base64;
-    document.getElementById('profile-unique-img').src = base64;
-    currentUserData.photo = base64;
-    await setDoc(doc(db, "users", currentUser.uid), { photo: base64 }, { merge: true });
+    const b64 = ev.target.result;
+    document.getElementById('profile-modal-img').src = b64;
+    document.getElementById('profile-unique-img').src = b64;
+    currentUserData.photo = b64;
+    await setDoc(doc(db,"users",currentUser.uid), { photo: b64 }, { merge:true });
   };
   reader.readAsDataURL(file);
 };
-window.saveProfileName = async function() {
-  const newName = document.getElementById('profile-modal-name').value.trim();
-  if (!newName) return alert("Nom vide");
-  currentUserData.nom = newName;
-  document.getElementById('profile-unique-name').textContent = newName;
-  await setDoc(doc(db, "users", currentUser.uid), { nom: newName }, { merge: true });
+
+window.saveProfileName = async function(){
+  const n = document.getElementById('profile-modal-name').value.trim();
+  if(!n) return alert("Nom vide");
+  currentUserData.nom = n;
+  document.getElementById('profile-unique-name').textContent = n;
+  await setDoc(doc(db,"users",currentUser.uid), { nom:n }, { merge:true });
   alert("✅ Nom enregistré");
 };
-window.logout = async function() {
-  await updateDoc(doc(db, "users", currentUser.uid), { online: false, lastSeen: Date.now() }).catch(()=>{});
-  signOut(auth).then(() => location.reload());
+
+window.logout = async function(){
+  if(currentUser) await updateDoc(doc(db,"users",currentUser.uid), { online:false, lastSeen:Date.now() }).catch(()=>{});
+  signOut(auth).then(()=>location.reload());
 };
+
+if("Notification" in window && Notification.permission === "default") Notification.requestPermission();
 </script>
 </body>
 </html>
