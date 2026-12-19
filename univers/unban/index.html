@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔓 Script Unban | JOY BOY</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --neon-gold: #ffcc00; --neon-blue: #00d4ff; --neon-green: #00ff41; --neon-red: #ff003c; --text-muted: #8892b0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background: #050508; color: #fff; min-height: 100vh; }
+.bg { position: fixed; inset: 0; z-index: -2; background: url('../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; filter: brightness(0.9) contrast(1.2) hue-rotate(-30deg) saturate(1.5); }
+.bg::after { content:''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.6), rgba(5,5,8,0.9)); }
+.header { padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(255,204,0,0.3); background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); }
+.back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.6rem 1.2rem; background: rgba(255,204,0,0.1); border: 1px solid var(--neon-gold); border-radius: 8px; color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+.back-btn:hover { background: rgba(255,204,0,0.25); box-shadow: 0 0 20px rgba(255,204,0,0.4); }
+.header h1 { font-family: 'Space Mono', monospace; font-size: 1.5rem; color: var(--neon-gold); text-shadow: 0 0 20px rgba(255,204,0,0.6); }
+.container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+.layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
+@media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
+.panel { background: rgba(10,15,25,0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; backdrop-filter: blur(20px); position: relative; }
+.panel::before { content:''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-gold), transparent); box-shadow: 0 0 15px var(--neon-gold); }
+.quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1.5rem; }
+.quick-btns button { padding: 0.9rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.5); color: var(--text-muted); font-family: 'Space Mono', monospace; font-size: 0.8rem; cursor: pointer; text-align: left; transition: 0.3s; }
+.quick-btns button:hover, .quick-btns button.selected { border-color: var(--neon-gold); color: var(--neon-gold); box-shadow: 0 0 15px rgba(255,204,0,0.3); }
+.input-box { margin-bottom: 1rem; }
+.input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
+.input-box input { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.95rem; outline: none; }
+.input-box input:focus { border-color: var(--neon-gold); box-shadow: 0 0 15px rgba(255,204,0,0.2); }
+.btn { padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; border: 1px solid; transition: 0.3s; }
+.btn-primary { border-color: var(--neon-gold); color: var(--neon-gold); background: rgba(255,204,0,0.05); width: 100%; }
+.btn-primary:hover { background: var(--neon-gold); color: #000; box-shadow: 0 0 25px rgba(255,204,0,0.6); }
+.terminal-output { background: rgba(0,0,0,0.9); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 1.5rem; min-height: 400px; font-family: 'Space Mono', monospace; font-size: 0.85rem; line-height: 1.7; color: var(--neon-green); white-space: pre-wrap; overflow-y: auto; max-height: 500px; }
+.terminal-output::before { content: 'root@unban:~# '; color: var(--text-muted); display: block; margin-bottom: 10px; }
+.output-actions { display: flex; gap: 1rem; margin-top: 1.2rem; }
+.btn-copy { flex: 1; border-color: var(--neon-blue); color: var(--neon-blue); background: rgba(0,212,255,0.1); }
+.btn-copy:hover { background: rgba(0,212,255,0.3); color: #fff; }
+.cursor-blink { display: inline-block; width: 9px; height: 16px; background: var(--neon-green); animation: blinkTerm 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
+@keyframes blinkTerm { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="header">
+  <a href="../../index.html" class="back-btn">← Portail</a>
+  <h1>🔓 UNIVERS SCRIPT UNBAN</h1>
+</div>
+<div class="container">
+  <div class="layout">
+    <div class="panel">
+      <h3 style="margin-bottom:1.5rem; color:var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> TYPE DE BAN</h3>
+      <div class="quick-btns">
+        <button onclick="setUnbanType('erreur', this)">[01] Erreur de système</button>
+        <button onclick="setUnbanType('harcelement', this)">[02] Faux signalement</button>
+        <button onclick="setUnbanType('piratage', this)">[03] Compte piraté</button>
+        <button onclick="setUnbanType('business', this)">[04] Erreur Business</button>
+      </div>
+      <div class="input-box"><label>Ton Numéro</label><input type="text" id="unban-num" value="+221709000000"></div>
+      <div class="input-box"><label>Ton Email</label><input type="text" id="unban-email" value="victime@email.com"></div>
+      <div class="input-box"><label>Ton Nom</label><input type="text" id="unban-name" value="Jean Dupont"></div>
+      <button class="btn btn-primary" onclick="generateUnbanMessage()">🔓 GÉNÉRER L'APPEL</button>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:1rem; color:var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
+      <div class="terminal-output" id="unban-output">En attente d'exécution...</div>
+      <div class="output-actions">
+        <button class="btn btn-copy" onclick="copyUnbanOutput()">📋 COPIER</button>
+        <button class="btn btn-copy" onclick="sendUnbanWhatsApp()">💬 ENVOYER</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = { apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU", authDomain: "j-o-y---b-o-y.firebaseapp.com", projectId: "j-o-y---b-o-y", storageBucket: "j-o-y---b-o-y.firebasestorage.app", messagingSenderId: "256693358917", appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c" };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null, currentUserData = null, currentUnbanType = 'erreur', generatedUnbanMessage = '', typingTimer = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = '../../index.html'; return; }
+  currentUser = user;
+  const snap = await getDoc(doc(db, "users", user.uid));
+  if (snap.exists()) currentUserData = snap.data();
+});
+
+function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0'); }
+
+async function consumeRun() {
+  if (!currentUser) return false;
+  const ref = doc(db, "users", currentUser.uid);
+  const snap = await getDoc(ref);
+  const data = snap.data();
+  const today = todayStr();
+  if (data.lastRunDate !== today) { await updateDoc(ref, { runsToday: 0, lastRunDate: today }); data.runsToday = 0; }
+  const unlimited = (data.stars || 0) >= 100;
+  if (!unlimited && (data.runsToday || 0) >= 3) { alert("🚫 Limite de 3 par jour atteinte."); return false; }
+  await updateDoc(ref, { runsToday: increment(1), lastRunDate: today });
+  return true;
+}
+
+window.setUnbanType = function(type, btn) {
+  currentUnbanType = type;
+  document.querySelectorAll('.quick-btns button').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+};
+
+const unbanPhrases = {
+  erreur: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to formally appeal a suspension that has fundamentally disrupted my life."], middle: ["My account — which I have used for over 5 years — has been suspended without warning, without explanation, and without any real cause. I have never violated any of WhatsApp's Terms of Service. I believe an automated system has flagged my account in error."], outro: ["Please review my case and restore my account. I am a legitimate user. Thank you for your time.\n\nKind regards,"] },
+  harcelement: { intro: ["Dear WhatsApp Trust & Safety Team,\n\nI am writing to appeal a suspension that was the result of a coordinated false report campaign against me."], middle: ["I am the victim — not the perpetrator — and I am being punished for the actions of people who are harassing me. A group of individuals has been coordinating to report my account for months. Their goal is to silence me. I have all the screenshots and evidence."], outro: ["Please review my case and restore my account. I am the victim here. Thank you.\n\nSincerely,"] },
+  piratage: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to appeal a ban that was issued after my account was hacked and used by a criminal without my knowledge."], middle: ["I am the victim of a cybercrime, and instead of protecting me, WhatsApp has punished me by banning my account. The hacker changed my password, changed my 2FA settings, and began sending scam messages to my contacts. I have filed a police report and have proof that I am the legitimate owner of this account."], outro: ["Please review my case and restore my account. I am innocent. Thank you.\n\nSincerely,"] },
+  business: { intro: ["Dear WhatsApp Business Support Team,\n\nI am writing to appeal a ban on my business account that has brought my small company to the verge of closure."], middle: ["I am a legitimate business owner, and my account has been suspended for reasons I do not understand. Since the ban, I have lost approximately 80% of my revenue. I have 5 employees who depend on me for their salaries. I have all the legal documents to prove my business is legitimate."], outro: ["Please review my case and restore my business account. I am a hard-working business owner. Thank you.\n\nKind regards,"] }
+};
+
+function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+window.generateUnbanMessage = async function() {
+  const ok = await consumeRun();
+  if (!ok) return;
+  const num = document.getElementById('unban-num').value;
+  const email = document.getElementById('unban-email').value;
+  const name = document.getElementById('unban-name').value;
+  let msg = getRandom(unbanPhrases[currentUnbanType].intro) + "\n\n" + getRandom(unbanPhrases[currentUnbanType].middle) + "\n\n" + getRandom(unbanPhrases[currentUnbanType].outro) + "\n\n";
+  msg += `─────────────────────────────────────────\n📞 Phone Number: ${num}\n📧 Email: ${email}\n👤 Name: ${name}\n🔒 Case Reference: UNBAN-${Math.floor(Math.random()*90000+10000)}\n─────────────────────────────────────────\n\n${name}\n${email}`;
+  generatedUnbanMessage = msg;
+  typeWriterEffect(msg, 'unban-output');
+};
+
+function typeWriterEffect(text, outputId) {
+  const outputBox = document.getElementById(outputId);
+  outputBox.innerHTML = '';
+  let index = 0;
+  if (typingTimer) clearInterval(typingTimer);
+  const timer = setInterval(() => {
+    if (index < text.length) { outputBox.innerHTML = text.substring(0, index) + '<span class="cursor-blink"></span>'; outputBox.scrollTop = outputBox.scrollHeight; index++; }
+    else { clearInterval(timer); outputBox.innerHTML = text; }
+  }, 10);
+  typingTimer = timer;
+}
+
+window.copyUnbanOutput = function() { navigator.clipboard.writeText(generatedUnbanMessage); alert("Copié !"); };
+window.sendUnbanWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedUnbanMessage), '_blank'); };
+</script>
+</body>
+</html>
