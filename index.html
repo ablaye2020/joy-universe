@@ -31,7 +31,7 @@ body{
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
 /* ============================================================
-   FOND — MUR DE TOUTES LES IMAGES, PLUS CLAIR
+   FOND — MUR DE TOUTES LES IMAGES, CLAIR
    ============================================================ */
 .bg-wall{
   position:fixed;inset:-6%;z-index:-3;
@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   grid-template-rows:repeat(2,1fr);
   gap:10px;
   transform:rotate(-3deg) scale(1.12);
-  opacity:1;                                   /* ← PLEINE VISIBILITÉ */
+  opacity:1;
   filter:saturate(1.25) contrast(1.02) brightness(1.08);
 }
 .bg-tile{
@@ -52,7 +52,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 }
 .bg-tile::after{
   content:"";position:absolute;inset:0;border-radius:16px;
-  background:linear-gradient(140deg,rgba(0,0,0,0) 55%,rgba(20,0,4,.35));  /* ← voile allégé */
+  background:linear-gradient(140deg,rgba(0,0,0,0) 55%,rgba(20,0,4,.35));
 }
 .t1{background-image:url("ssstik.io_1797690166405.webp");animation:f1 22s ease-in-out infinite alternate}
 .t2{background-image:url("ssstik.io_1797690183199.webp");animation:f2 26s ease-in-out infinite alternate}
@@ -67,7 +67,6 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 @keyframes f5{to{transform:translate(5%,3%) scale(1.19) rotate(2deg)}}
 @keyframes f6{to{transform:translate(-3%,4%) scale(1.14) rotate(-2deg)}}
 
-/* Voile très léger — juste ce qu'il faut pour la lisibilité */
 .bg-veil{
   position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
@@ -76,54 +75,32 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 }
 
 /* ============================================================
-   HACK — LIGNES ROUGES (MOINS INTRUSIVES)
+   HACK — LIGNES ROUGES
    ============================================================ */
 .hack-layer{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
   overflow:hidden;
   mix-blend-mode:screen;
-  opacity:.65;                                  /* ← moins agressif */
+  opacity:.65;
 }
 .scan-line{
-  position:absolute;
-  height:1.5px;
-  width:100%;
-  background:linear-gradient(90deg,
-    transparent 0%,
-    rgba(255,34,51,0) 25%,
-    var(--red) 50%,
-    rgba(255,34,51,0) 75%,
-    transparent 100%);
+  position:absolute;height:1.5px;width:100%;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,34,51,0) 25%,var(--red) 50%,rgba(255,34,51,0) 75%,transparent 100%);
   box-shadow:0 0 12px var(--red),0 0 28px var(--red-glow);
   animation:scanH linear infinite;
   opacity:.75;
 }
-@keyframes scanH{
-  0%{transform:translateY(-10vh)}
-  100%{transform:translateY(110vh)}
-}
+@keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
 .scan-v{
-  position:absolute;
-  width:1.5px;
-  height:100%;
-  background:linear-gradient(180deg,
-    transparent 0%,
-    rgba(255,34,51,0) 25%,
-    var(--red) 50%,
-    rgba(255,34,51,0) 75%,
-    transparent 100%);
+  position:absolute;width:1.5px;height:100%;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,34,51,0) 25%,var(--red) 50%,rgba(255,34,51,0) 75%,transparent 100%);
   box-shadow:0 0 12px var(--red),0 0 24px var(--red-glow);
   animation:scanV linear infinite;
   opacity:.5;
 }
-@keyframes scanV{
-  0%{transform:translateX(-10vw)}
-  100%{transform:translateX(110vw)}
-}
+@keyframes scanV{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
 .hack-particle{
-  position:absolute;
-  width:3px;height:3px;
-  border-radius:50%;
+  position:absolute;width:3px;height:3px;border-radius:50%;
   background:var(--red);
   box-shadow:0 0 10px var(--red),0 0 18px var(--red-glow);
   animation:hackP linear infinite;
@@ -135,10 +112,8 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   100%{transform:translate(var(--dx),var(--dy));opacity:0}
 }
 .glitch{
-  position:absolute;
-  height:1px;width:100%;
-  background:var(--red);
-  opacity:.4;
+  position:absolute;height:1px;width:100%;
+  background:var(--red);opacity:.4;
   animation:glitch linear infinite;
   box-shadow:0 0 6px var(--red);
 }
@@ -151,7 +126,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 }
 
 /* ============================================================
-   HEADER PREMIUM — ROUGE DOUX
+   HEADER
    ============================================================ */
 header{
   display:flex;align-items:center;justify-content:space-between;
@@ -160,83 +135,47 @@ header{
 }
 .logo{display:flex;align-items:center;gap:12px;position:relative}
 .logo-mark{
-  position:relative;
-  width:46px;height:46px;
-  display:grid;place-items:center;
+  position:relative;width:46px;height:46px;display:grid;place-items:center;
   border-radius:14px;
   background:linear-gradient(135deg,rgba(255,34,51,.18),rgba(255,85,102,.10));
   border:1px solid rgba(255,34,51,.55);
-  box-shadow:
-    0 0 18px rgba(255,34,51,.35),
-    0 0 32px rgba(255,34,51,.18),
-    inset 0 1px rgba(255,200,200,.3);
+  box-shadow:0 0 18px rgba(255,34,51,.35),0 0 32px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.3);
   animation:markPulse 3s ease-in-out infinite alternate;
   overflow:hidden;
 }
 .logo-mark::before{
-  content:"";
-  position:absolute;inset:-2px;
-  background:conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    #ff2233 60deg,
-    transparent 120deg,
-    #ff5566 240deg,
-    transparent 300deg
-  );
-  border-radius:14px;
-  animation:markSpin 4s linear infinite;
-  filter:blur(5px);
-  z-index:-1;
-  opacity:.8;
+  content:"";position:absolute;inset:-2px;
+  background:conic-gradient(from 0deg,transparent 0deg,#ff2233 60deg,transparent 120deg,#ff5566 240deg,transparent 300deg);
+  border-radius:14px;animation:markSpin 4s linear infinite;filter:blur(5px);z-index:-1;opacity:.8;
 }
 .logo-mark::after{
-  content:"";
-  position:absolute;inset:0;
+  content:"";position:absolute;inset:0;
   background:linear-gradient(120deg,transparent 30%,rgba(255,180,180,.4) 50%,transparent 70%);
-  border-radius:14px;
-  animation:markShine 3s linear infinite;
+  border-radius:14px;animation:markShine 3s linear infinite;
 }
 @keyframes markSpin{to{transform:rotate(360deg)}}
 @keyframes markPulse{
   0%{box-shadow:0 0 18px rgba(255,34,51,.35),0 0 32px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.3)}
   100%{box-shadow:0 0 26px rgba(255,34,51,.55),0 0 48px rgba(255,34,51,.28),inset 0 1px rgba(255,200,200,.4)}
 }
-@keyframes markShine{
-  0%{transform:translateX(-120%)}
-  100%{transform:translateX(120%)}
-}
+@keyframes markShine{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .logo-mark svg path{fill:#ff5566}
 .logo-mark svg circle{fill:#fff}
-
 .logo-text{display:flex;flex-direction:column;gap:2px;line-height:1}
 .logo-main{
-  font-family:"Space Mono",monospace;
-  font-weight:700;
-  font-size:1rem;
-  letter-spacing:3px;
+  font-family:"Space Mono",monospace;font-weight:700;font-size:1rem;letter-spacing:3px;
   background:linear-gradient(100deg,#ffffff 0%,#ff8899 30%,#ff2233 60%,#ffffff 100%);
-  background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:textShine 5s linear infinite;
   text-shadow:0 0 16px rgba(255,34,51,.35);
   position:relative;
 }
 .logo-main::after{
-  content:"JOY BOY";
-  position:absolute;left:0;top:0;
-  color:#ffffff;
-  -webkit-text-fill-color:#ffffff;
-  opacity:0;
-  clip-path:polygon(0 0,100% 0,100% 30%,0 30%);
-  animation:glitchText 4s infinite;
-  pointer-events:none;
+  content:"JOY BOY";position:absolute;left:0;top:0;color:#fff;-webkit-text-fill-color:#fff;
+  opacity:0;clip-path:polygon(0 0,100% 0,100% 30%,0 30%);
+  animation:glitchText 4s infinite;pointer-events:none;
 }
-@keyframes textShine{
-  0%{background-position:0% center}
-  100%{background-position:220% center}
-}
+@keyframes textShine{0%{background-position:0% center}100%{background-position:220% center}}
 @keyframes glitchText{
   0%,90%,100%{opacity:0;transform:translate(0)}
   91%{opacity:.9;transform:translate(-2px,1px)}
@@ -245,97 +184,64 @@ header{
   95%{opacity:.8;transform:translate(-1px,0)}
   96%{opacity:0}
 }
-.logo-sub{
-  font-family:"Space Mono",monospace;
-  font-size:.58rem;
-  letter-spacing:2.5px;
-  color:#ff9aa8;
-  text-transform:uppercase;
-}
+.logo-sub{font-family:"Space Mono",monospace;font-size:.58rem;letter-spacing:2.5px;color:#ff9aa8;text-transform:uppercase}
 .logo-live{
-  font-family:"Space Mono",monospace;
-  font-size:.58rem;
-  letter-spacing:1.5px;
-  padding:3px 8px;
-  border-radius:99px;
-  background:rgba(255,34,51,.15);
-  border:1px solid rgba(255,34,51,.6);
-  color:#ff6677;
+  font-family:"Space Mono",monospace;font-size:.58rem;letter-spacing:1.5px;
+  padding:3px 8px;border-radius:99px;
+  background:rgba(255,34,51,.15);border:1px solid rgba(255,34,51,.6);color:#ff6677;
   box-shadow:0 0 10px rgba(255,34,51,.35);
-  animation:liveBlink 1.4s ease-in-out infinite;
-  margin-left:4px;
+  animation:liveBlink 1.4s ease-in-out infinite;margin-left:4px;
 }
 @keyframes liveBlink{
   0%,100%{opacity:1;box-shadow:0 0 10px rgba(255,34,51,.35)}
   50%{opacity:.55;box-shadow:0 0 18px rgba(255,34,51,.6)}
 }
-
 .user{
   display:none;align-items:center;gap:9px;
   padding:6px 14px 6px 6px;border-radius:99px;
-  background:rgba(10,2,4,.78);
-  border:1px solid rgba(255,34,51,.4);
-  font-size:.78rem;
-  backdrop-filter:blur(12px);
-  transition:.25s;
-  box-shadow:0 6px 24px rgba(0,0,0,.4);
+  background:rgba(10,2,4,.78);border:1px solid rgba(255,34,51,.4);
+  font-size:.78rem;backdrop-filter:blur(12px);
+  transition:.25s;box-shadow:0 6px 24px rgba(0,0,0,.4);
 }
 .user:hover{
   border-color:var(--red);
   box-shadow:0 0 18px rgba(255,34,51,.4),0 6px 24px rgba(0,0,0,.5);
   transform:translateY(-2px);
 }
-.user img{
-  width:30px;height:30px;border-radius:50%;object-fit:cover;
-  border:1px solid var(--red);
-}
+.user img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--red)}
 .user b{font-weight:700;letter-spacing:.3px}
 
 /* ============================================================
-   HERO — ROUGE DOUX, PLUS LISIBLE
+   HERO
    ============================================================ */
 .hero{
   text-align:center;padding:40px 20px 30px;
-  max-width:720px;margin:auto;
-  position:relative;z-index:5;
+  max-width:720px;margin:auto;position:relative;z-index:5;
 }
 .hero h1{
-  font-size:clamp(2rem,6vw,3.4rem);
-  font-weight:900;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(2rem,6vw,3.4rem);font-weight:900;letter-spacing:-.03em;line-height:1;
   margin-bottom:12px;
   background:linear-gradient(100deg,#ffffff 0%,#ff8899 40%,#ff2233 70%,#ffffff 100%);
-  background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:textShine 6s linear infinite;
   text-shadow:0 4px 22px rgba(255,34,51,.28);
 }
-.hero p{
-  color:#f0d6da;font-size:.95rem;
-  text-shadow:0 2px 12px rgba(0,0,0,.9);
-}
+.hero p{color:#f0d6da;font-size:.95rem;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 
 /* ============================================================
-   GRILLE — IMAGES PLUS CLAIRES
+   GRILLE + MOUVEMENTS RAPIDES DES IMAGES
    ============================================================ */
 .grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  max-width:1000px;margin:0 auto;
-  padding:10px 24px 60px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  max-width:1000px;margin:0 auto;padding:10px 24px 60px;
   position:relative;z-index:5;
 }
 .card{
-  position:relative;
-  height:180px;
-  border-radius:18px;
-  overflow:hidden;
-  border:1px solid rgba(255,34,51,.28);
-  cursor:pointer;
+  position:relative;height:180px;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,34,51,.28);cursor:pointer;
   transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-  background:var(--card);
-  backdrop-filter:blur(6px);
+  background:var(--card);backdrop-filter:blur(6px);
+  will-change:transform;
 }
 .card:hover{
   transform:translateY(-5px);
@@ -345,47 +251,100 @@ header{
 .card img{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;
-  transition:transform .6s ease;
-  filter:brightness(1.08) saturate(1.1);      /* ← photo plus claire */
+  filter:brightness(1.08) saturate(1.1);
+  will-change:transform,filter;
+  transform-origin:center;
 }
-.card:hover img{transform:scale(1.08)}
+.card:hover img{filter:brightness(1.25) saturate(1.35) contrast(1.08)}
 .card::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(40,0,8,0) 45%,rgba(10,2,4,.88));  /* ← voile seulement en bas */
+  background:linear-gradient(180deg,rgba(40,0,8,0) 45%,rgba(10,2,4,.88));
+  z-index:1;pointer-events:none;
 }
 .card-body{
   position:absolute;left:0;right:0;bottom:0;
-  padding:14px 16px;
-  z-index:2;
+  padding:14px 16px;z-index:2;
 }
 .card-body h3{
-  font-size:.9rem;font-weight:700;
-  letter-spacing:.5px;
-  color:#ffb3bd;
+  font-size:.9rem;font-weight:700;letter-spacing:.5px;color:#ffb3bd;
   margin-bottom:4px;
   text-shadow:0 0 10px rgba(255,34,51,.5),0 2px 8px rgba(0,0,0,.9);
 }
-.card-body p{
-  font-size:.75rem;color:#f0d6da;
-  text-shadow:0 1px 6px rgba(0,0,0,.9);
-}
+.card-body p{font-size:.75rem;color:#f0d6da;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .tag{
-  position:absolute;top:12px;right:12px;
-  padding:3px 9px;border-radius:99px;
-  font-size:.6rem;font-family:"Space Mono",monospace;
-  letter-spacing:1px;
-  background:rgba(10,2,4,.75);
-  border:1px solid rgba(255,34,51,.7);
-  color:#ffb3bd;
-  z-index:2;
-  backdrop-filter:blur(6px);
+  position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:99px;
+  font-size:.6rem;font-family:"Space Mono",monospace;letter-spacing:1px;
+  background:rgba(10,2,4,.75);border:1px solid rgba(255,34,51,.7);color:#ffb3bd;
+  z-index:2;backdrop-filter:blur(6px);
 }
-.c1{--accent:#ff2233}
-.c2{--accent:#ff5566}
-.c3{--accent:#ff3355}
-.c4{--accent:#ff4455}
-.c5{--accent:#ff6677}
-.c6{--accent:#ff2233}
+
+/* ---------- 6 CHORÉGRAPHIES RAPIDES ET DIFFÉRENTES ---------- */
+
+/* 1) GÉNÉRATEUR — Zoom brutal qui pulse (2.4s) */
+.card:nth-child(1) img{
+  animation:anim1 2.4s ease-in-out infinite alternate;
+}
+@keyframes anim1{
+  0%  {transform:scale(1.02) translate(0,0)}
+  50% {transform:scale(1.22) translate(-2%,-1%)}
+  100%{transform:scale(1.08) translate(2%,1%)}
+}
+
+/* 2) UNBAN — Panoramique horizontal rapide (3s) */
+.card:nth-child(2) img{
+  animation:anim2 3s ease-in-out infinite alternate;
+}
+@keyframes anim2{
+  0%  {transform:scale(1.2) translateX(-6%)}
+  50% {transform:scale(1.25) translateX(0%)}
+  100%{transform:scale(1.2) translateX(6%)}
+}
+
+/* 3) DISCUSSIONS — Rotation légère + zoom (2.8s) */
+.card:nth-child(3) img{
+  animation:anim3 2.8s ease-in-out infinite alternate;
+}
+@keyframes anim3{
+  0%  {transform:scale(1.1) rotate(-2deg)}
+  50% {transform:scale(1.22) rotate(0deg)}
+  100%{transform:scale(1.12) rotate(2deg)}
+}
+
+/* 4) CRYPTAGE — Glissement vertical + zoom (2.6s) */
+.card:nth-child(4) img{
+  animation:anim4 2.6s cubic-bezier(.45,0,.55,1) infinite alternate;
+}
+@keyframes anim4{
+  0%  {transform:scale(1.15) translateY(-5%)}
+  50% {transform:scale(1.22) translateY(0%)}
+  100%{transform:scale(1.15) translateY(5%)}
+}
+
+/* 5) PROFIL — Respiration + diagonal (3.2s) */
+.card:nth-child(5) img{
+  animation:anim5 3.2s ease-in-out infinite alternate;
+}
+@keyframes anim5{
+  0%  {transform:scale(1.05) translate(-3%,-3%)}
+  50% {transform:scale(1.25) translate(3%,3%)}
+  100%{transform:scale(1.1) translate(-1%,1%)}
+}
+
+/* 6) PURGE — Flash zoom sec + retour (2.2s) */
+.card:nth-child(6) img{
+  animation:anim6 2.2s cubic-bezier(.3,0,.7,1) infinite alternate;
+}
+@keyframes anim6{
+  0%  {transform:scale(1.1) translateY(0)}
+  40% {transform:scale(1.3) translateY(-2%)}
+  100%{transform:scale(1.12) translateY(2%)}
+}
+
+/* ---------- AU SURVOL : ACCÉLÉRATION + ZOOM FORT ---------- */
+.card:hover img{
+  animation-duration:1.2s;
+  transform:scale(1.35)!important;
+}
 
 /* ============================================================
    FOOTER
@@ -393,139 +352,54 @@ header{
 footer{
   text-align:center;padding:20px;
   font-size:.7rem;color:#ff9aa8;
-  font-family:"Space Mono",monospace;
-  letter-spacing:1.5px;
+  font-family:"Space Mono",monospace;letter-spacing:1.5px;
   position:relative;z-index:5;
 }
 
 /* ============================================================
-   MODALES — ROUGE DOUX
+   MODALES
    ============================================================ */
 .modal{
-  position:fixed;inset:0;
-  display:none;align-items:center;justify-content:center;
-  background:rgba(10,2,4,.88);
-  backdrop-filter:blur(12px);
-  padding:20px;z-index:100;
+  position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(10,2,4,.88);backdrop-filter:blur(12px);padding:20px;z-index:100;
 }
 .modal.on{display:flex}
 .modal-card{
   width:100%;max-width:380px;
   background:linear-gradient(155deg,rgba(30,6,10,.96),rgba(10,2,4,.98));
-  border:1px solid rgba(255,34,51,.45);
-  border-radius:20px;
-  padding:28px 24px;
-  text-align:center;
+  border:1px solid rgba(255,34,51,.45);border-radius:20px;padding:28px 24px;text-align:center;
   box-shadow:0 0 40px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.12);
 }
 .modal-card h2{
-  font-size:1.1rem;font-weight:800;
-  margin-bottom:8px;
-  color:#ffb3bd;
+  font-size:1.1rem;font-weight:800;margin-bottom:8px;color:#ffb3bd;
   text-shadow:0 0 12px rgba(255,34,51,.5);
 }
-.modal-card p{
-  color:var(--muted);font-size:.8rem;
-  margin-bottom:20px;
-}
+.modal-card p{color:var(--muted);font-size:.8rem;margin-bottom:20px}
 .auth input{
-  width:100%;padding:13px 14px;margin-bottom:10px;
-  border-radius:10px;
-  border:1px solid rgba(255,34,51,.28);
-  background:rgba(255,255,255,.03);
-  color:var(--txt);
-  font-size:.85rem;
-  outline:none;
-  transition:.25s;
+  width:100%;padding:13px 14px;margin-bottom:10px;border-radius:10px;
+  border:1px solid rgba(255,34,51,.28);background:rgba(255,255,255,.03);
+  color:var(--txt);font-size:.85rem;outline:none;transition:.25s;
 }
-.auth input:focus{
-  border-color:var(--red);
-  box-shadow:0 0 0 3px rgba(255,34,51,.12);
-}
+.auth input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,34,51,.12)}
 .auth input::placeholder{color:#a06a75}
 .btn{
-  width:100%;padding:13px;border-radius:10px;
-  font-weight:700;font-size:.85rem;
-  letter-spacing:.5px;
-  transition:.2s;
+  width:100%;padding:13px;border-radius:10px;font-weight:700;font-size:.85rem;
+  letter-spacing:.5px;transition:.2s;
 }
 .btn-primary{
-  background:linear-gradient(135deg,var(--red),var(--red-glow));
-  color:#fff;
+  background:linear-gradient(135deg,var(--red),var(--red-glow));color:#fff;
   box-shadow:0 0 18px rgba(255,34,51,.4);
 }
-.btn-primary:hover{
-  box-shadow:0 0 30px rgba(255,34,51,.6);
-  transform:translateY(-1px);
-}
+.btn-primary:hover{box-shadow:0 0 30px rgba(255,34,51,.6);transform:translateY(-1px)}
 .btn-ghost{
-  background:rgba(255,34,51,.06);
-  border:1px solid rgba(255,34,51,.3);
-  color:var(--txt);
-  margin-top:8px;
+  background:rgba(255,34,51,.06);border:1px solid rgba(255,34,51,.3);
+  color:var(--txt);margin-top:8px;
 }
-.btn-ghost:hover{
-  background:rgba(255,34,51,.15);
-  border-color:var(--red);
-}
-.auth-switch{
-  margin-top:16px;font-size:.75rem;color:var(--muted);
-}
+.btn-ghost:hover{background:rgba(255,34,51,.15);border-color:var(--red)}
+.auth-switch{margin-top:16px;font-size:.75rem;color:var(--muted)}
 .auth-switch b{color:#ffb3bd;cursor:pointer}
 .auth-switch b:hover{color:#fff}
-.err{
-  color:#ff6677;font-size:.75rem;
-  min-height:16px;margin-top:8px;
-}
-
-/* ============================================================
-   PAGE UNIVERS (fallback si redirection bloquée) — ROUGE DOUX
-   ============================================================ */
-.univers-view{
-  position:fixed;inset:0;z-index:200;
-  background:rgba(10,2,4,.96);
-  backdrop-filter:blur(20px);
-  display:none;flex-direction:column;
-  padding:20px;
-  overflow-y:auto;
-}
-.univers-view.on{display:flex}
-.univers-top{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:30px;
-}
-.back{
-  display:flex;align-items:center;gap:8px;
-  padding:10px 16px;border-radius:99px;
-  background:rgba(255,34,51,.08);
-  border:1px solid rgba(255,34,51,.4);
-  font-size:.8rem;
-  color:#ffb3bd;
-  transition:.25s;
-}
-.back:hover{
-  background:rgba(255,34,51,.18);
-  border-color:var(--red);
-}
-.univers-content{
-  flex:1;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;
-  max-width:560px;margin:auto;
-}
-.univers-content h1{
-  font-size:2.5rem;font-weight:900;
-  margin-bottom:12px;
-  color:var(--accent);
-  text-shadow:0 0 20px var(--accent);
-}
-.univers-content p{
-  color:#f0d6da;font-size:.95rem;
-  line-height:1.6;
-}
-.univers-content .emoji{
-  font-size:4rem;margin-bottom:20px;
-}
+.err{color:#ff6677;font-size:.75rem;min-height:16px;margin-top:8px}
 
 /* ============================================================
    RESPONSIVE
@@ -552,11 +426,14 @@ footer{
   .card-body h3{font-size:.72rem}
   .card-body p{display:none}
 }
+@media(prefers-reduced-motion:reduce){
+  .card img,.bg-tile{animation:none!important}
+}
 </style>
 </head>
 <body>
 
-<!-- ============ AUDIO (tes fichiers) ============ -->
+<!-- ============ AUDIO ============ -->
 <audio id="bgMusic" loop preload="auto">
   <source src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" type="audio/mpeg">
 </audio>
@@ -564,7 +441,7 @@ footer{
   <source src="db109c5f1f3a4d7daa69dd646b864486.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ============ FOND : MUR DE TOUTES LES IMAGES ============ -->
+<!-- ============ FOND ============ -->
 <div class="bg-wall">
   <div class="bg-tile t1"></div>
   <div class="bg-tile t2"></div>
@@ -575,7 +452,7 @@ footer{
 </div>
 <div class="bg-veil"></div>
 
-<!-- ============ HACK : LIGNES ROUGES ============ -->
+<!-- ============ HACK ============ -->
 <div class="hack-layer" id="hackLayer"></div>
 
 <!-- ============ HEADER ============ -->
@@ -676,227 +553,4 @@ footer{
     <input type="password" id="authPass" placeholder="Mot de passe">
     <button class="btn btn-primary" onclick="submitAuth()" id="authBtn">ENTRER</button>
     <div class="err" id="authErr"></div>
-    <div class="auth-switch">
-      <span id="authSwitchTxt">Pas de compte ?</span>
-      <b onclick="toggleAuth()" id="authSwitchBtn">S'inscrire</b>
-    </div>
-  </div>
-</div>
-
-<!-- ============ MODAL PROFIL ============ -->
-<div class="modal" id="profileModal">
-  <div class="modal-card">
-    <img src="LOVE Luffy X Nami.jpeg" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 16px;display:block;border:2px solid #ff2233;box-shadow:0 0 14px rgba(255,34,51,.5)">
-    <h2 id="profileName">—</h2>
-    <p id="profileStars">⭐ 0 étoiles</p>
-    <button class="btn btn-primary" onclick="logout()">Se déconnecter</button>
-    <button class="btn btn-ghost" onclick="closeModal('profileModal')">Fermer</button>
-  </div>
-</div>
-
-<!-- ============ PAGE UNIVERS (fallback) ============ -->
-<div class="univers-view" id="universView">
-  <div class="univers-top">
-    <button class="back" onclick="closeUnivers()">← Retour</button>
-  </div>
-  <div class="univers-content" id="universContent"></div>
-</div>
-
-<script>
-/* ============================================================
-   HACK — GÉNÉRATION DYNAMIQUE DES LIGNES ROUGES
-   ============================================================ */
-(function(){
-  const layer = document.getElementById('hackLayer');
-  if(!layer) return;
-
-  for(let i=0; i<6; i++){                      // ← réduit
-    const line = document.createElement('div');
-    line.className = 'scan-line';
-    line.style.top = '0';
-    line.style.animationDuration = (Math.random()*4 + 3) + 's';
-    line.style.animationDelay = (-Math.random()*8) + 's';
-    layer.appendChild(line);
-  }
-  for(let i=0; i<3; i++){                      // ← réduit
-    const line = document.createElement('div');
-    line.className = 'scan-v';
-    line.style.left = '0';
-    line.style.animationDuration = (Math.random()*6 + 5) + 's';
-    line.style.animationDelay = (-Math.random()*10) + 's';
-    layer.appendChild(line);
-  }
-  for(let i=0; i<18; i++){                     // ← réduit
-    const p = document.createElement('div');
-    p.className = 'hack-particle';
-    p.style.left = Math.random()*100 + '%';
-    p.style.top = Math.random()*100 + '%';
-    p.style.setProperty('--dx', (Math.random()*400 - 200) + 'px');
-    p.style.setProperty('--dy', (Math.random()*400 - 200) + 'px');
-    p.style.animationDuration = (Math.random()*3 + 2) + 's';
-    p.style.animationDelay = (-Math.random()*5) + 's';
-    layer.appendChild(p);
-  }
-  for(let i=0; i<4; i++){                      // ← réduit
-    const g = document.createElement('div');
-    g.className = 'glitch';
-    g.style.top = Math.random()*100 + '%';
-    g.style.animationDuration = (Math.random()*2 + 1.5) + 's';
-    g.style.animationDelay = (-Math.random()*4) + 's';
-    layer.appendChild(g);
-  }
-})();
-
-/* ============================================================
-   SON — TES FICHIERS (sans bouton)
-   ============================================================ */
-(function(){
-  const music = document.getElementById('bgMusic');
-  const sfx   = document.getElementById('sfx');
-  let started = false;
-
-  function startMusic(){
-    if(started) return;
-    music.volume = 0.35;
-    const p = music.play();
-    if(p && p.then){
-      p.then(()=>{ started = true; }).catch(()=>{});
-    } else {
-      started = true;
-    }
-  }
-  function firstInteraction(){
-    startMusic();
-    window.removeEventListener('click', firstInteraction);
-    window.removeEventListener('keydown', firstInteraction);
-    window.removeEventListener('touchstart', firstInteraction);
-  }
-  window.addEventListener('click', firstInteraction);
-  window.addEventListener('keydown', firstInteraction);
-  window.addEventListener('touchstart', firstInteraction);
-
-  function playSfx(vol){
-    if(!sfx) return;
-    try{
-      sfx.currentTime = 0;
-      sfx.volume = vol || 0.5;
-      sfx.play().catch(()=>{});
-    }catch(e){}
-  }
-  document.querySelectorAll('.card').forEach(card=>{
-    card.addEventListener('mouseenter', ()=> playSfx(0.25));
-    card.addEventListener('click',      ()=> playSfx(0.6));
-  });
-  window.addEventListener('universOpen', ()=> playSfx(0.7));
-})();
-
-/* ============================================================
-   ÉTAT
-   ============================================================ */
-let currentUser = null;
-let isSignup = false;
-
-/* ============================================================
-   INIT
-   ============================================================ */
-window.addEventListener('DOMContentLoaded', ()=>{
-  const saved = localStorage.getItem('jbs_user');
-  if(saved){
-    currentUser = JSON.parse(saved);
-    showUser();
-  } else {
-    openModal('authModal');
-  }
-});
-
-/* ============================================================
-   AUTH
-   ============================================================ */
-function toggleAuth(){
-  isSignup = !isSignup;
-  document.getElementById('authTitle').textContent = isSignup ? 'Inscription' : 'Connexion';
-  document.getElementById('authSub').textContent = isSignup ? 'Crée ton compte' : 'Entre tes identifiants';
-  document.getElementById('authBtn').textContent = isSignup ? 'CRÉER' : 'ENTRER';
-  document.getElementById('authSwitchTxt').textContent = isSignup ? 'Déjà un compte ?' : 'Pas de compte ?';
-  document.getElementById('authSwitchBtn').textContent = isSignup ? 'Se connecter' : "S'inscrire";
-  document.getElementById('authErr').textContent = '';
-}
-
-function submitAuth(){
-  const u = document.getElementById('authUser').value.trim();
-  const p = document.getElementById('authPass').value.trim();
-  const err = document.getElementById('authErr');
-  err.textContent = '';
-
-  if(!u || !p){ err.textContent = 'Remplis tous les champs.'; return; }
-
-  if(isSignup){
-    if(p.length < 4){ err.textContent = 'Mot de passe : 4 caractères min.'; return; }
-    currentUser = {name:u, stars:0};
-    localStorage.setItem('jbs_user', JSON.stringify(currentUser));
-    showUser();
-    closeModal('authModal');
-  } else {
-    const saved = localStorage.getItem('jbs_user');
-    if(!saved){ err.textContent = "Aucun compte. Inscris-toi d'abord."; return; }
-    const data = JSON.parse(saved);
-    if(data.name !== u){ err.textContent = 'Nom incorrect.'; return; }
-    currentUser = data;
-    showUser();
-    closeModal('authModal');
-  }
-}
-
-function showUser(){
-  document.getElementById('userBtn').style.display = 'flex';
-  document.getElementById('userName').textContent = currentUser.name;
-}
-
-function openProfile(){
-  document.getElementById('profileName').textContent = currentUser.name;
-  document.getElementById('profileStars').textContent = '⭐ ' + (currentUser.stars||0) + ' étoiles';
-  openModal('profileModal');
-}
-
-function logout(){
-  localStorage.removeItem('jbs_user');
-  currentUser = null;
-  document.getElementById('userBtn').style.display = 'none';
-  closeModal('profileModal');
-  openModal('authModal');
-}
-
-/* ============================================================
-   MODALES
-   ============================================================ */
-function openModal(id){ document.getElementById(id).classList.add('on'); }
-function closeModal(id){ document.getElementById(id).classList.remove('on'); }
-
-/* ============================================================
-   UNIVERS — OPTION A : REDIRECTION VERS TES DOSSIERS
-   ============================================================ */
-const UNIVERS_PATHS = {
-  gen:     'univers/generateur/index.html',
-  unban:   'univers/unban/index.html',
-  chat:    'univers/discussions/index.html',
-  writer:  'univers/cryptage/index.html',
-  profil:  'univers/profil/index.html',
-  purge:   'univers/purge/index.html'
-};
-
-function openUnivers(id){
-  if(!currentUser){ openModal('authModal'); return; }
-  window.dispatchEvent(new Event('universOpen'));
-  const path = UNIVERS_PATHS[id];
-  if(!path) return;
-
-  // Petit délai pour laisser le son d'interface jouer
-  setTimeout(()=>{ window.location.href = path; }, 120);
-}
-
-function closeUnivers(){
-  document.getElementById('universView').classList.remove('on');
-}
-</script>
-</body>
-</html>
+    <div cl
