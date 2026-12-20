@@ -19,7 +19,7 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--txt);font-family:Outfit,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
-/* ===== FOND CLAIR + MOUVEMENT AMPLE ===== */
+/* ===== FOND CLAIR + MOUVEMENTS AMPLES ===== */
 .bg-wall{
   position:fixed;inset:-10%;z-index:-3;
   display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
@@ -27,6 +27,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   transform:rotate(-2deg) scale(1.15);
   opacity:1;
   filter:saturate(1.3) contrast(1.05) brightness(1.15);
+  pointer-events:none;
 }
 .bg-tile{
   position:relative;background-size:cover;background-position:center;
@@ -50,7 +51,6 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 @keyframes f5{0%{transform:translate(-6%,8%) scale(1.22) rotate(3deg)}100%{transform:translate(8%,-6%) scale(1.34)}}
 @keyframes f6{0%{transform:translate(6%,-6%) scale(1.15) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.32)}}
 
-/* Voile TRÈS léger */
 .bg-veil{
   position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
@@ -58,8 +58,11 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
     linear-gradient(180deg,rgba(10,2,4,.12),rgba(30,0,6,.16) 50%,rgba(10,2,4,.55) 100%);
 }
 
-/* HACK */
-.hack-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.55}
+/* ===== HACK ROUGE ===== */
+.hack-layer{
+  position:fixed;inset:0;z-index:-1;pointer-events:none !important;
+  overflow:hidden;mix-blend-mode:screen;opacity:.55;
+}
 .scan-line{position:absolute;height:1.5px;width:100%;background:linear-gradient(90deg,transparent 0%,rgba(255,34,51,0) 25%,var(--red) 50%,rgba(255,34,51,0) 75%,transparent 100%);box-shadow:0 0 12px var(--red),0 0 28px var(--red-glow);animation:scanH linear infinite;opacity:.7}
 @keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
 .scan-v{position:absolute;width:1.5px;height:100%;background:linear-gradient(180deg,transparent 0%,rgba(255,34,51,0) 25%,var(--red) 50%,rgba(255,34,51,0) 75%,transparent 100%);box-shadow:0 0 12px var(--red),0 0 24px var(--red-glow);animation:scanV linear infinite;opacity:.45}
@@ -69,55 +72,151 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .glitch{position:absolute;height:1px;width:100%;background:var(--red);opacity:.3;animation:glitch linear infinite;box-shadow:0 0 6px var(--red)}
 @keyframes glitch{0%,100%{opacity:0;transform:translateX(0)}5%{opacity:.5;transform:translateX(30px)}10%{opacity:0;transform:translateX(-30px)}50%{opacity:.4;transform:translateX(15px)}55%{opacity:0}}
 
-/* HEADER */
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;max-width:1200px;margin:auto;position:relative;z-index:5}
+/* ===== HEADER ===== */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 28px;max-width:1200px;margin:auto;
+  position:relative;z-index:10;
+}
 .logo{display:flex;align-items:center;gap:12px;position:relative}
-.logo-mark{position:relative;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,rgba(255,34,51,.22),rgba(255,85,102,.14));border:1px solid rgba(255,34,51,.7);box-shadow:0 0 22px rgba(255,34,51,.5),0 0 40px rgba(255,34,51,.25),inset 0 1px rgba(255,200,200,.3);animation:markPulse 3s ease-in-out infinite alternate;overflow:hidden}
-.logo-mark::before{content:"";position:absolute;inset:-2px;background:conic-gradient(from 0deg,transparent 0deg,#ff2233 60deg,transparent 120deg,#ff5566 240deg,transparent 300deg);border-radius:14px;animation:markSpin 4s linear infinite;filter:blur(5px);z-index:-1;opacity:.9}
-.logo-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,180,180,.5) 50%,transparent 70%);border-radius:14px;animation:markShine 3s linear infinite}
+.logo-mark{
+  position:relative;width:46px;height:46px;display:grid;place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,34,51,.22),rgba(255,85,102,.14));
+  border:1px solid rgba(255,34,51,.7);
+  box-shadow:0 0 22px rgba(255,34,51,.5),0 0 40px rgba(255,34,51,.25),inset 0 1px rgba(255,200,200,.3);
+  animation:markPulse 3s ease-in-out infinite alternate;overflow:hidden;
+}
+.logo-mark::before{
+  content:"";position:absolute;inset:-2px;
+  background:conic-gradient(from 0deg,transparent 0deg,#ff2233 60deg,transparent 120deg,#ff5566 240deg,transparent 300deg);
+  border-radius:14px;animation:markSpin 4s linear infinite;filter:blur(5px);z-index:-1;opacity:.9;
+}
+.logo-mark::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,180,180,.5) 50%,transparent 70%);
+  border-radius:14px;animation:markShine 3s linear infinite;
+}
 @keyframes markSpin{to{transform:rotate(360deg)}}
-@keyframes markPulse{0%{box-shadow:0 0 22px rgba(255,34,51,.5),0 0 40px rgba(255,34,51,.25),inset 0 1px rgba(255,200,200,.3)}100%{box-shadow:0 0 32px rgba(255,34,51,.75),0 0 60px rgba(255,34,51,.4),inset 0 1px rgba(255,200,200,.4)}}
+@keyframes markPulse{
+  0%{box-shadow:0 0 22px rgba(255,34,51,.5),0 0 40px rgba(255,34,51,.25),inset 0 1px rgba(255,200,200,.3)}
+  100%{box-shadow:0 0 32px rgba(255,34,51,.75),0 0 60px rgba(255,34,51,.4),inset 0 1px rgba(255,200,200,.4)}
+}
 @keyframes markShine{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .logo-mark svg path{fill:#ff5566}
 .logo-mark svg circle{fill:#fff}
 .logo-text{display:flex;flex-direction:column;gap:2px;line-height:1}
-.logo-main{font-family:"Space Mono",monospace;font-weight:700;font-size:1rem;letter-spacing:3px;background:linear-gradient(100deg,#ffffff 0%,#ff8899 30%,#ff2233 60%,#ffffff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:textShine 5s linear infinite;text-shadow:0 0 16px rgba(255,34,51,.35);position:relative}
-.logo-main::after{content:"JOY BOY";position:absolute;left:0;top:0;color:#fff;-webkit-text-fill-color:#fff;opacity:0;clip-path:polygon(0 0,100% 0,100% 30%,0 30%);animation:glitchText 4s infinite;pointer-events:none}
+.logo-main{
+  font-family:"Space Mono",monospace;font-weight:700;font-size:1rem;letter-spacing:3px;
+  background:linear-gradient(100deg,#ffffff 0%,#ff8899 30%,#ff2233 60%,#ffffff 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:textShine 5s linear infinite;
+  text-shadow:0 0 16px rgba(255,34,51,.35);position:relative;
+}
+.logo-main::after{
+  content:"JOY BOY";position:absolute;left:0;top:0;color:#fff;-webkit-text-fill-color:#fff;
+  opacity:0;clip-path:polygon(0 0,100% 0,100% 30%,0 30%);
+  animation:glitchText 4s infinite;pointer-events:none;
+}
 @keyframes textShine{0%{background-position:0% center}100%{background-position:220% center}}
-@keyframes glitchText{0%,90%,100%{opacity:0;transform:translate(0)}91%{opacity:.9;transform:translate(-2px,1px)}92%{opacity:.6;transform:translate(2px,-1px)}93%{opacity:0}95%{opacity:.8;transform:translate(-1px,0)}96%{opacity:0}}
+@keyframes glitchText{
+  0%,90%,100%{opacity:0;transform:translate(0)}
+  91%{opacity:.9;transform:translate(-2px,1px)}
+  92%{opacity:.6;transform:translate(2px,-1px)}
+  93%{opacity:0}
+  95%{opacity:.8;transform:translate(-1px,0)}
+  96%{opacity:0}
+}
 .logo-sub{font-family:"Space Mono",monospace;font-size:.58rem;letter-spacing:2.5px;color:#ff9aa8;text-transform:uppercase}
-.logo-live{font-family:"Space Mono",monospace;font-size:.58rem;letter-spacing:1.5px;padding:3px 8px;border-radius:99px;background:rgba(255,34,51,.15);border:1px solid rgba(255,34,51,.7);color:#ff6677;box-shadow:0 0 12px rgba(255,34,51,.4);animation:liveBlink 1.4s ease-in-out infinite;margin-left:4px}
+.logo-live{
+  font-family:"Space Mono",monospace;font-size:.58rem;letter-spacing:1.5px;
+  padding:3px 8px;border-radius:99px;
+  background:rgba(255,34,51,.15);border:1px solid rgba(255,34,51,.7);color:#ff6677;
+  box-shadow:0 0 12px rgba(255,34,51,.4);
+  animation:liveBlink 1.4s ease-in-out infinite;margin-left:4px;
+}
 @keyframes liveBlink{0%,100%{opacity:1;box-shadow:0 0 12px rgba(255,34,51,.4)}50%{opacity:.55;box-shadow:0 0 22px rgba(255,34,51,.75)}}
-.user{display:none;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(10,2,4,.78);border:1px solid rgba(255,34,51,.5);font-size:.78rem;backdrop-filter:blur(12px);transition:.25s;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+
+/* Nom du compte connecté à gauche */
+.logged-name{
+  margin-left:14px;padding:5px 12px;border-radius:99px;
+  font-family:"Space Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:1px;
+  background:rgba(255,34,51,.12);
+  border:1px solid rgba(255,34,51,.55);
+  color:#ffb3bd;
+  box-shadow:0 0 14px rgba(255,34,51,.35);
+  text-shadow:0 0 10px rgba(255,34,51,.5);
+  max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* Bouton utilisateur à droite */
+.user{
+  display:none;align-items:center;gap:9px;
+  padding:6px 14px 6px 6px;border-radius:99px;
+  background:rgba(10,2,4,.78);border:1px solid rgba(255,34,51,.5);
+  font-size:.78rem;backdrop-filter:blur(12px);
+  transition:.25s;box-shadow:0 6px 24px rgba(0,0,0,.4);
+}
 .user:hover{border-color:var(--red);box-shadow:0 0 20px rgba(255,34,51,.5),0 6px 24px rgba(0,0,0,.5);transform:translateY(-2px)}
 .user img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--red)}
 .user b{font-weight:700;letter-spacing:.3px}
 
-.hero{text-align:center;padding:40px 20px 30px;max-width:720px;margin:auto;position:relative;z-index:5}
-.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;letter-spacing:-.03em;line-height:1;margin-bottom:12px;background:linear-gradient(100deg,#ffffff 0%,#ff8899 40%,#ff2233 70%,#ffffff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:textShine 6s linear infinite;text-shadow:0 4px 22px rgba(255,34,51,.28)}
+/* ===== HERO ===== */
+.hero{text-align:center;padding:40px 20px 30px;max-width:720px;margin:auto;position:relative;z-index:10}
+.hero h1{
+  font-size:clamp(2rem,6vw,3.4rem);font-weight:900;letter-spacing:-.03em;line-height:1;
+  margin-bottom:12px;
+  background:linear-gradient(100deg,#ffffff 0%,#ff8899 40%,#ff2233 70%,#ffffff 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:textShine 6s linear infinite;
+  text-shadow:0 4px 22px rgba(255,34,51,.28);
+}
 .hero p{color:#ffe0e4;font-size:.95rem;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:0 auto;padding:10px 24px 60px;position:relative;z-index:5}
-.card{position:relative;height:180px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,34,51,.3);cursor:pointer;transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;background:var(--card);backdrop-filter:blur(4px);will-change:transform}
-.card:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 0 30px rgba(255,34,51,.55),0 0 60px rgba(255,34,51,.22)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.12) saturate(1.2);will-change:transform,filter;transform-origin:center}
+/* ===== GRILLE / CARTES ===== */
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  max-width:1000px;margin:0 auto;padding:10px 24px 60px;
+  position:relative;z-index:10;
+}
+.card{
+  position:relative;height:180px;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,34,51,.3);cursor:pointer;
+  transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  background:var(--card);backdrop-filter:blur(4px);
+  will-change:transform;
+  z-index:10;
+}
+.card:hover{
+  transform:translateY(-5px);border-color:var(--red);
+  box-shadow:0 0 30px rgba(255,34,51,.55),0 0 60px rgba(255,34,51,.22);
+}
+.card img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;filter:brightness(1.12) saturate(1.2);
+  will-change:transform,filter;transform-origin:center;
+}
 .card:hover img{filter:brightness(1.3) saturate(1.4) contrast(1.08)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,0,8,0) 50%,rgba(10,2,4,.85));z-index:1;pointer-events:none}
-.card-body{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;z-index:2}
+.card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(40,0,8,0) 50%,rgba(10,2,4,.85));
+  z-index:1;pointer-events:none;
+}
+.card-body{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;z-index:2;pointer-events:none}
 .card-body h3{font-size:.9rem;font-weight:700;letter-spacing:.5px;color:#ffb3bd;margin-bottom:4px;text-shadow:0 0 10px rgba(255,34,51,.5),0 2px 8px rgba(0,0,0,.9)}
 .card-body p{font-size:.75rem;color:#f0d6da;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.tag{position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:99px;font-size:.6rem;font-family:"Space Mono",monospace;letter-spacing:1px;background:rgba(10,2,4,.75);border:1px solid rgba(255,34,51,.7);color:#ffb3bd;z-index:2;backdrop-filter:blur(6px)}
+.tag{
+  position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:99px;
+  font-size:.6rem;font-family:"Space Mono",monospace;letter-spacing:1px;
+  background:rgba(10,2,4,.75);border:1px solid rgba(255,34,51,.7);color:#ffb3bd;
+  z-index:2;backdrop-filter:blur(6px);pointer-events:none;
+}
 
-/* 6 mouvements DIFFÉRENTS — SANS ROTATION 360° */
+/* 6 mouvements différents SANS rotation 360° */
 .card:nth-child(1) img{animation:mvBounce 2.4s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate}
 @keyframes mvBounce{0%{transform:scale(1.05) translateY(0)}25%{transform:scale(1.18) translateY(-6%)}50%{transform:scale(1.05) translateY(0)}75%{transform:scale(1.22) translateY(-4%)}100%{transform:scale(1.05) translateY(0)}}
 .card:nth-child(2) img{animation:mvFlipX 3.4s ease-in-out infinite}
-@keyframes mvFlipX{
-  0%{transform:scale(1.25) rotateY(0deg)}
-  45%{transform:scale(1.3) rotateY(180deg)}
-  55%{transform:scale(1.3) rotateY(180deg)}
-  100%{transform:scale(1.25) rotateY(360deg)}
-}
+@keyframes mvFlipX{0%{transform:scale(1.25) rotateY(0deg)}45%{transform:scale(1.3) rotateY(180deg)}55%{transform:scale(1.3) rotateY(180deg)}100%{transform:scale(1.25) rotateY(360deg)}}
 .card:nth-child(3) img{animation:mvWave 3.2s ease-in-out infinite alternate}
 @keyframes mvWave{0%{transform:scale(1.15) translateX(-10%) skewX(-6deg)}33%{transform:scale(1.2) translateX(0%) skewX(0deg)}66%{transform:scale(1.18) translateX(10%) skewX(6deg)}100%{transform:scale(1.15) translateX(-6%) skewX(-3deg)}}
 .card:nth-child(4) img{animation:mvGlitch 2.6s steps(10) infinite alternate}
@@ -135,15 +234,32 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 @keyframes mvZoomOut{0%{transform:scale(1.4) translateY(4%)}100%{transform:scale(1.05) translateY(-4%)}}
 .card:hover img{animation-duration:1.1s;transform:scale(1.4)!important}
 
-footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:"Space Mono",monospace;letter-spacing:1.5px;position:relative;z-index:5}
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;padding:20px;
+  font-size:.7rem;color:#ff9aa8;font-family:"Space Mono",monospace;
+  letter-spacing:1.5px;position:relative;z-index:10;
+}
 
-/* MODALES */
-.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,2,4,.85);backdrop-filter:blur(12px);padding:20px;z-index:100}
+/* ===== MODALES ===== */
+.modal{
+  position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(10,2,4,.85);backdrop-filter:blur(12px);padding:20px;z-index:100;
+}
 .modal.on{display:flex}
-.modal-card{width:100%;max-width:380px;background:linear-gradient(155deg,rgba(30,6,10,.96),rgba(10,2,4,.98));border:1px solid rgba(255,34,51,.5);border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 0 40px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.12)}
+.modal-card{
+  width:100%;max-width:380px;
+  background:linear-gradient(155deg,rgba(30,6,10,.96),rgba(10,2,4,.98));
+  border:1px solid rgba(255,34,51,.5);border-radius:20px;padding:28px 24px;text-align:center;
+  box-shadow:0 0 40px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.12);
+}
 .modal-card h2{font-size:1.1rem;font-weight:800;margin-bottom:8px;color:#ffb3bd;text-shadow:0 0 12px rgba(255,34,51,.5)}
 .modal-card p{color:var(--muted);font-size:.8rem;margin-bottom:20px}
-.auth input{width:100%;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid rgba(255,34,51,.3);background:rgba(255,255,255,.03);color:var(--txt);font-size:.85rem;outline:none;transition:.25s}
+.auth input{
+  width:100%;padding:13px 14px;margin-bottom:10px;border-radius:10px;
+  border:1px solid rgba(255,34,51,.3);background:rgba(255,255,255,.03);
+  color:var(--txt);font-size:.85rem;outline:none;transition:.25s;
+}
 .auth input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,34,51,.12)}
 .auth input::placeholder{color:#a06a75}
 .btn{width:100%;padding:13px;border-radius:10px;font-weight:700;font-size:.85rem;letter-spacing:.5px;transition:.2s}
@@ -156,19 +272,36 @@ footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:
 .auth-switch b:hover{color:#fff}
 .err{color:#ff6677;font-size:.75rem;min-height:16px;margin-top:8px}
 
-/* VUE UNIVERS */
-.univers-view{position:fixed;inset:0;z-index:200;background:rgba(10,2,4,.97);backdrop-filter:blur(20px);display:none;flex-direction:column;overflow:hidden}
+/* ===== VUE UNIVERS ===== */
+.univers-view{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(10,2,4,.97);backdrop-filter:blur(20px);
+  display:none;flex-direction:column;overflow:hidden;
+}
 .univers-view.on{display:flex}
-.univers-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(10,2,4,.85);border-bottom:1px solid rgba(255,34,51,.3);z-index:2;flex-shrink:0}
+.univers-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;background:rgba(10,2,4,.85);
+  border-bottom:1px solid rgba(255,34,51,.3);z-index:2;flex-shrink:0;
+}
 .univers-top .title{font-family:"Space Mono",monospace;color:#ffb3bd;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
-.back{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:rgba(255,34,51,.08);border:1px solid rgba(255,34,51,.4);font-size:.8rem;color:#ffb3bd;transition:.25s;cursor:pointer}
+.back{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:99px;
+  background:rgba(255,34,51,.08);border:1px solid rgba(255,34,51,.4);
+  font-size:.8rem;color:#ffb3bd;transition:.25s;cursor:pointer;
+}
 .back:hover{background:rgba(255,34,51,.2);border-color:var(--red);box-shadow:0 0 18px rgba(255,34,51,.35)}
 .univers-frame{flex:1;width:100%;border:none;background:#0a0204;display:block}
-.univers-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,2,4,.95);z-index:1;pointer-events:none;transition:opacity .3s}
+.univers-loading{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,2,4,.95);z-index:1;pointer-events:none;transition:opacity .3s;
+}
 .univers-loading.hide{opacity:0}
 .spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,34,51,.2);border-top-color:var(--red);animation:spin 0.8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ===== RESPONSIVE ===== */
 @media(max-width:760px){
   header{padding:14px 16px}
   .logo-mark{width:40px;height:40px;border-radius:12px}
@@ -176,6 +309,7 @@ footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:
   .logo-main{font-size:.85rem;letter-spacing:2px}
   .logo-sub{font-size:.52rem;letter-spacing:2px}
   .logo-live{display:none}
+  .logged-name{margin-left:8px;font-size:.6rem;padding:4px 8px;max-width:100px}
   .user{padding:5px 10px 5px 5px;font-size:.7rem}
   .user img{width:26px;height:26px}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px 14px 40px}
@@ -198,7 +332,7 @@ footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:
 </head>
 <body>
 
-<!-- ===== AUDIO : une seule musique ===== -->
+<!-- ===== AUDIO (une seule musique) ===== -->
 <audio id="bgMusic" loop preload="auto">
   <source src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" type="audio/mpeg">
 </audio>
@@ -212,6 +346,7 @@ footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:
 <div class="bg-veil"></div>
 <div class="hack-layer" id="hackLayer"></div>
 
+<!-- ===== HEADER ===== -->
 <header>
   <div class="logo">
     <div class="logo-mark">
@@ -225,6 +360,7 @@ footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:
       <span class="logo-sub">STUDIO · 2026</span>
     </div>
     <span class="logo-live">● LIVE</span>
+    <span class="logged-name" id="loggedName">Invité</span>
   </div>
 
   <button class="user" id="userBtn" onclick="openProfile()">
@@ -233,11 +369,13 @@ footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:
   </button>
 </header>
 
+<!-- ===== HERO ===== -->
 <section class="hero">
   <h1>Choisis ton univers</h1>
   <p>Clique sur une carte pour entrer.</p>
 </section>
 
+<!-- ===== GRILLE ===== -->
 <main class="grid">
 
   <div class="card" onclick="openUnivers('gen')">
@@ -270,35 +408,4 @@ footer{text-align:center;padding:20px;font-size:.7rem;color:#ff9aa8;font-family:
     <div class="card-body"><h3>PROFIL</h3><p>Ton identité</p></div>
   </div>
 
-  <div class="card" onclick="openUnivers('purge')">
-    <img src="IMG-20261213-WA0120.jpg" alt="">
-    <span class="tag">PURGE</span>
-    <div class="card-body"><h3>PURGE</h3><p>Nettoyer les données</p></div>
-  </div>
-
-</main>
-
-<footer>JOY BOY STUDIO © 2026</footer>
-
-<!-- ===== MODAL AUTH ===== -->
-<div class="modal" id="authModal">
-  <div class="modal-card auth">
-    <h2 id="authTitle">Connexion</h2>
-    <p id="authSub">Entre tes identifiants</p>
-    <input type="text" id="authUser" placeholder="Nom d'utilisateur">
-    <input type="password" id="authPass" placeholder="Mot de passe">
-    <button class="btn btn-primary" onclick="submitAuth()" id="authBtn">ENTRER</button>
-    <div class="err" id="authErr"></div>
-    <div class="auth-switch">
-      <span id="authSwitchTxt">Pas de compte ?</span>
-      <b onclick="toggleAuth()" id="authSwitchBtn">S'inscrire</b>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="profileModal">
-  <div class="modal-card">
-    <img src="LOVE Luffy X Nami.jpeg" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 16px;display:block;border:2px solid #ff2233;box-shadow:0 0 14px rgba(255,34,51,.5)">
-    <h2 id="profileName">—</h2>
-    <p id="profileStars">⭐ 0 étoiles</p>
-    <button class="btn btn-primary" onclick="logout()
+  <div class="card" onclick="o
