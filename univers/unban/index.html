@@ -4,147 +4,431 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🔓 Script Unban | JOY BOY</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root { --neon-gold: #ffcc00; --neon-blue: #00d4ff; --neon-green: #00ff41; --neon-red: #ff003c; --text-muted: #8892b0; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Outfit', sans-serif; background: #050508; color: #fff; min-height: 100vh; }
-.bg { position: fixed; inset: 0; z-index: -2; background: url('../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; filter: brightness(0.9) contrast(1.2) hue-rotate(-30deg) saturate(1.5); }
-.bg::after { content:''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.6), rgba(5,5,8,0.9)); }
-.header { padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(255,204,0,0.3); background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); }
-.back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.6rem 1.2rem; background: rgba(255,204,0,0.1); border: 1px solid var(--neon-gold); border-radius: 8px; color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
-.back-btn:hover { background: rgba(255,204,0,0.25); box-shadow: 0 0 20px rgba(255,204,0,0.4); }
-.header h1 { font-family: 'Space Mono', monospace; font-size: 1.5rem; color: var(--neon-gold); text-shadow: 0 0 20px rgba(255,204,0,0.6); }
-.container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
-.layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
-@media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
-.panel { background: rgba(10,15,25,0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; backdrop-filter: blur(20px); position: relative; }
-.panel::before { content:''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-gold), transparent); box-shadow: 0 0 15px var(--neon-gold); }
-.quick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1.5rem; }
-.quick-btns button { padding: 0.9rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.5); color: var(--text-muted); font-family: 'Space Mono', monospace; font-size: 0.8rem; cursor: pointer; text-align: left; transition: 0.3s; }
-.quick-btns button:hover, .quick-btns button.selected { border-color: var(--neon-gold); color: var(--neon-gold); box-shadow: 0 0 15px rgba(255,204,0,0.3); }
-.input-box { margin-bottom: 1rem; }
-.input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
-.input-box input { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: var(--neon-gold); font-family: 'Space Mono', monospace; font-size: 0.95rem; outline: none; }
-.input-box input:focus { border-color: var(--neon-gold); box-shadow: 0 0 15px rgba(255,204,0,0.2); }
-.btn { padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; border: 1px solid; transition: 0.3s; }
-.btn-primary { border-color: var(--neon-gold); color: var(--neon-gold); background: rgba(255,204,0,0.05); width: 100%; }
-.btn-primary:hover { background: var(--neon-gold); color: #000; box-shadow: 0 0 25px rgba(255,204,0,0.6); }
-.terminal-output { background: rgba(0,0,0,0.9); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 1.5rem; min-height: 400px; font-family: 'Space Mono', monospace; font-size: 0.85rem; line-height: 1.7; color: var(--neon-green); white-space: pre-wrap; overflow-y: auto; max-height: 500px; }
-.terminal-output::before { content: 'root@unban:~# '; color: var(--text-muted); display: block; margin-bottom: 10px; }
-.output-actions { display: flex; gap: 1rem; margin-top: 1.2rem; }
-.btn-copy { flex: 1; border-color: var(--neon-blue); color: var(--neon-blue); background: rgba(0,212,255,0.1); }
-.btn-copy:hover { background: rgba(0,212,255,0.3); color: #fff; }
-.cursor-blink { display: inline-block; width: 9px; height: 16px; background: var(--neon-green); animation: blinkTerm 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
-@keyframes blinkTerm { 50% { opacity: 0; } }
+:root{
+  --bg:#03070d;
+  --panel:#081120;
+  --panel-2:#0d1a2e;
+  --line:rgba(0,212,255,.22);
+  --cyan:#00d4ff;
+  --cyan-2:#7de8ff;
+  --cyan-deep:#007c99;
+  --txt:#eaf6ff;
+  --muted:#7fa3bd;
+  --green:#00ff9c;
+  --violet:#b48cff;
+  --red:#ff4d6d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);color:var(--txt);
+  min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== FOND ANIMÉ ===== */
+.bg-wall{
+  position:fixed;inset:-6%;z-index:-3;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
+  gap:10px;transform:rotate(-3deg) scale(1.12);
+  opacity:.95;
+  filter:saturate(1.3) contrast(1.05) brightness(1.05) hue-rotate(140deg);
+}
+.bg-tile{position:relative;background-size:cover;background-position:center;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.bg-tile::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(140deg,rgba(0,0,0,0) 55%,rgba(0,20,40,.55))}
+.t1{background-image:url("../../ssstik.io_1797690166405.webp");animation:f1 22s ease-in-out infinite alternate}
+.t2{background-image:url("../../ssstik.io_1797690183199.webp");animation:f2 26s ease-in-out infinite alternate}
+.t3{background-image:url("../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg");animation:f3 24s ease-in-out infinite alternate}
+.t4{background-image:url("../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg");animation:f4 28s ease-in-out infinite alternate}
+.t5{background-image:url("../../LOVE Luffy X Nami.jpeg");animation:f5 23s ease-in-out infinite alternate}
+.t6{background-image:url("../../IMG-20261213-WA0120.jpg");animation:f6 25s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(4%,-4%) scale(1.18) rotate(2deg)}}
+@keyframes f2{to{transform:translate(-5%,5%) scale(1.15) rotate(-2deg)}}
+@keyframes f3{to{transform:translate(3%,6%) scale(1.2) rotate(3deg)}}
+@keyframes f4{to{transform:translate(-4%,-5%) scale(1.16) rotate(-3deg)}}
+@keyframes f5{to{transform:translate(5%,3%) scale(1.19) rotate(2deg)}}
+@keyframes f6{to{transform:translate(-3%,4%) scale(1.14) rotate(-2deg)}}
+
+.bg-veil{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(3,7,13,0) 20%,rgba(3,7,13,.6) 80%),
+    linear-gradient(180deg,rgba(3,7,13,.4),rgba(0,25,45,.5) 50%,#03070d 100%);
+}
+
+/* ===== LIGNES CYAN ===== */
+.hack-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.55}
+.scan-line{
+  position:absolute;height:1.5px;width:100%;
+  background:linear-gradient(90deg,transparent 0%,rgba(0,212,255,0) 25%,var(--cyan) 50%,rgba(0,212,255,0) 75%,transparent 100%);
+  box-shadow:0 0 12px var(--cyan),0 0 26px var(--cyan-2);
+  animation:scanH linear infinite;
+}
+@keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
+.scan-v{
+  position:absolute;width:1.5px;height:100%;
+  background:linear-gradient(180deg,transparent 0%,rgba(0,212,255,0) 25%,var(--cyan) 50%,rgba(0,212,255,0) 75%,transparent 100%);
+  box-shadow:0 0 12px var(--cyan),0 0 22px var(--cyan-2);
+  animation:scanV linear infinite;
+}
+@keyframes scanV{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
+.cyan-particle{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--cyan-2);
+  box-shadow:0 0 10px var(--cyan),0 0 18px var(--cyan-2);
+  animation:cyanP linear infinite;
+}
+@keyframes cyanP{
+  0%{transform:translate(0,0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy));opacity:0}
+}
+
+/* ===== HEADER ===== */
+.header{
+  padding:16px 24px;
+  display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,17,32,.88);
+  backdrop-filter:blur(16px);
+  position:relative;z-index:5;
+  box-shadow:0 4px 24px rgba(0,0,0,.45);
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;
+  background:rgba(0,212,255,.08);
+  border:1px solid var(--line);
+  border-radius:10px;color:var(--cyan-2);
+  font-family:"Space Mono",monospace;font-size:.78rem;font-weight:700;
+  text-decoration:none;text-transform:uppercase;letter-spacing:1.5px;
+  transition:.25s;
+}
+.back-btn:hover{background:rgba(0,212,255,.2);border-color:var(--cyan);box-shadow:0 0 18px rgba(0,212,255,.45)}
+.header h1{
+  font-family:"Space Mono",monospace;font-size:1.25rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(100deg,#fff 0%,var(--cyan-2) 30%,var(--cyan) 60%,#fff 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:textShine 5s linear infinite;
+  text-shadow:0 0 18px rgba(0,212,255,.4);
+}
+@keyframes textShine{0%{background-position:0% center}100%{background-position:220% center}}
+
+/* ===== LAYOUT ===== */
+.container{max-width:1200px;margin:2rem auto;padding:0 22px;position:relative;z-index:5}
+.layout{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+@media(max-width:1024px){.layout{grid-template-columns:1fr}}
+
+.panel{
+  background:linear-gradient(155deg,rgba(13,26,46,.95),rgba(3,7,13,.98));
+  border:1px solid var(--line);
+  border-radius:20px;padding:26px;
+  backdrop-filter:blur(20px);
+  position:relative;
+  box-shadow:0 0 40px rgba(0,212,255,.08),inset 0 1px rgba(180,230,255,.08);
+}
+.panel::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  box-shadow:0 0 15px var(--cyan);
+  border-radius:20px 20px 0 0;
+}
+
+.panel-title{
+  margin-bottom:18px;
+  font-family:"Space Mono",monospace;font-size:.95rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--cyan-2);
+  text-shadow:0 0 14px rgba(0,212,255,.4);
+}
+.panel-title.muted{color:var(--muted);text-shadow:none}
+
+/* ===== BOUTONS TYPE ===== */
+.quick-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.quick-btns button{
+  padding:13px 14px;border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(0,212,255,.04);
+  color:var(--muted);
+  font-family:"Space Mono",monospace;font-size:.78rem;font-weight:600;
+  cursor:pointer;text-align:left;transition:.25s;
+  letter-spacing:.5px;
+}
+.quick-btns button:hover{
+  border-color:var(--cyan);
+  color:var(--cyan-2);
+  background:rgba(0,212,255,.1);
+  box-shadow:0 0 18px rgba(0,212,255,.35);
+  transform:translateY(-1px);
+}
+.quick-btns button.selected{
+  border-color:var(--cyan);
+  color:#02121e;
+  background:linear-gradient(135deg,var(--cyan),var(--cyan-deep));
+  box-shadow:0 0 22px rgba(0,212,255,.55);
+  font-weight:800;
+}
+
+/* ===== INPUTS ===== */
+.input-box{margin-bottom:14px}
+.input-box label{
+  display:block;margin-bottom:6px;
+  font-size:.72rem;color:var(--muted);font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;
+  font-family:"Space Mono",monospace;
+}
+.input-box input{
+  width:100%;padding:14px 16px;
+  border-radius:12px;
+  background:rgba(8,17,32,.9);
+  border:1px solid var(--line);
+  color:var(--cyan-2);
+  font-family:"Space Mono",monospace;font-size:.92rem;
+  outline:none;transition:.25s;
+}
+.input-box input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 18px rgba(0,212,255,.28);
+}
+.input-box input::placeholder{color:#4a6b85}
+
+/* ===== BOUTON PRINCIPAL ===== */
+.btn{
+  padding:14px 20px;border-radius:12px;
+  font-family:"Space Mono",monospace;font-weight:700;font-size:.85rem;
+  cursor:pointer;text-transform:uppercase;letter-spacing:1.2px;
+  border:1px solid;transition:.25s;
+}
+.btn-primary{
+  border-color:var(--cyan-2);
+  color:#02121e;
+  background:linear-gradient(135deg,var(--cyan),var(--cyan-deep));
+  width:100%;
+  box-shadow:0 0 20px rgba(0,212,255,.45);
+}
+.btn-primary:hover{
+  box-shadow:0 0 32px rgba(0,212,255,.8);
+  transform:translateY(-2px);
+}
+
+/* ===== TERMINAL ===== */
+.terminal-output{
+  background:rgba(0,8,16,.95);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  min-height:400px;
+  font-family:"Space Mono",monospace;
+  font-size:.85rem;line-height:1.75;
+  color:var(--green);
+  white-space:pre-wrap;
+  overflow-y:auto;
+  max-height:520px;
+  box-shadow:inset 0 0 30px rgba(0,212,255,.06);
+}
+.terminal-output::before{
+  content:'root@unban:~# ';
+  color:var(--cyan-2);
+  display:block;margin-bottom:10px;
+  font-weight:700;
+}
+.cursor-blink{
+  display:inline-block;width:9px;height:16px;
+  background:var(--green);
+  animation:blinkTerm 1s step-end infinite;
+  vertical-align:middle;margin-left:2px;
+}
+@keyframes blinkTerm{50%{opacity:0}}
+
+/* ===== BOUTONS OUTPUT ===== */
+.output-actions{display:flex;gap:10px;margin-top:16px}
+.btn-copy{
+  flex:1;
+  border-color:rgba(180,140,255,.55);
+  color:var(--violet);
+  background:rgba(180,140,255,.1);
+}
+.btn-copy:hover{
+  background:rgba(180,140,255,.25);
+  color:#fff;
+  border-color:var(--violet);
+  box-shadow:0 0 18px rgba(180,140,255,.5);
+  transform:translateY(-1px);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(0,212,255,.3);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(0,212,255,.55)}
+
+@media(max-width:760px){
+  .container{padding:0 14px;margin:1rem auto}
+  .panel{padding:18px;border-radius:16px}
+  .header{padding:12px 14px;gap:10px}
+  .header h1{font-size:.95rem;letter-spacing:1.5px}
+  .back-btn{padding:7px 12px;font-size:.7rem}
+  .quick-btns{grid-template-columns:1fr}
+  .terminal-output{min-height:280px;font-size:.78rem;padding:14px}
+  .btn{padding:12px 16px;font-size:.78rem}
+}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+
+<div class="bg-wall">
+  <div class="bg-tile t1"></div><div class="bg-tile t2"></div>
+  <div class="bg-tile t3"></div><div class="bg-tile t4"></div>
+  <div class="bg-tile t5"></div><div class="bg-tile t6"></div>
+</div>
+<div class="bg-veil"></div>
+<div class="hack-layer" id="hackLayer"></div>
+
 <div class="header">
   <a href="../../index.html" class="back-btn">← Portail</a>
-  <h1>🔓 UNIVERS SCRIPT UNBAN</h1>
+  <h1>🔓 Script Unban</h1>
 </div>
+
 <div class="container">
   <div class="layout">
     <div class="panel">
-      <h3 style="margin-bottom:1.5rem; color:var(--neon-gold); font-family:'Space Mono',monospace; font-size:1rem;">> TYPE DE BAN</h3>
+      <div class="panel-title">> Type de ban</div>
       <div class="quick-btns">
-        <button onclick="setUnbanType('erreur', this)">[01] Erreur de système</button>
-        <button onclick="setUnbanType('harcelement', this)">[02] Faux signalement</button>
+        <button onclick="setUnbanType('erreur', this)" class="selected">[01] Erreur système</button>
+        <button onclick="setUnbanType('faux', this)">[02] Faux signalement</button>
         <button onclick="setUnbanType('piratage', this)">[03] Compte piraté</button>
-        <button onclick="setUnbanType('business', this)">[04] Erreur Business</button>
+        <button onclick="setUnbanType('business', this)">[04] Compte Business</button>
       </div>
-      <div class="input-box"><label>Ton Numéro</label><input type="text" id="unban-num" value="+221709000000"></div>
-      <div class="input-box"><label>Ton Email</label><input type="text" id="unban-email" value="victime@email.com"></div>
-      <div class="input-box"><label>Ton Nom</label><input type="text" id="unban-name" value="Jean Dupont"></div>
-      <button class="btn btn-primary" onclick="generateUnbanMessage()">🔓 GÉNÉRER L'APPEL</button>
+      <div class="input-box"><label>Ton numéro</label><input type="text" id="unban-num" value="+221709000000"></div>
+      <div class="input-box"><label>Ton email</label><input type="text" id="unban-email" value="victime@email.com"></div>
+      <div class="input-box"><label>Ton nom</label><input type="text" id="unban-name" value="Jean Dupont"></div>
+      <button class="btn btn-primary" onclick="generateUnbanMessage()">🔓 Générer l'appel</button>
     </div>
+
     <div class="panel">
-      <h3 style="margin-bottom:1rem; color:var(--text-muted); font-family:'Space Mono',monospace; font-size:0.9rem;">> OUTPUT_DATA</h3>
+      <div class="panel-title muted">> Output_data</div>
       <div class="terminal-output" id="unban-output">En attente d'exécution...</div>
       <div class="output-actions">
-        <button class="btn btn-copy" onclick="copyUnbanOutput()">📋 COPIER</button>
-        <button class="btn btn-copy" onclick="sendUnbanWhatsApp()">💬 ENVOYER</button>
+        <button class="btn btn-copy" onclick="copyUnbanOutput()">📋 Copier</button>
+        <button class="btn btn-copy" onclick="sendUnbanWhatsApp()">💬 Envoyer</button>
       </div>
     </div>
   </div>
 </div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-const firebaseConfig = { apiKey: "AIzaSyCNfQBC_EJbFwj2ODtLtfpOdyU2cut1FpU", authDomain: "j-o-y---b-o-y.firebaseapp.com", projectId: "j-o-y---b-o-y", storageBucket: "j-o-y---b-o-y.firebasestorage.app", messagingSenderId: "256693358917", appId: "1:256693358917:web:ecf8c0c7c63c8ee3186e2c" };
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+<script>
+/* ===== LIGNES CYAN ===== */
+(function(){
+  const layer = document.getElementById('hackLayer');
+  for(let i=0; i<5; i++){
+    const line = document.createElement('div');
+    line.className = 'scan-line'; line.style.top = '0';
+    line.style.animationDuration = (Math.random()*4 + 3) + 's';
+    line.style.animationDelay = (-Math.random()*8) + 's';
+    layer.appendChild(line);
+  }
+  for(let i=0; i<3; i++){
+    const line = document.createElement('div');
+    line.className = 'scan-v'; line.style.left = '0';
+    line.style.animationDuration = (Math.random()*6 + 5) + 's';
+    line.style.animationDelay = (-Math.random()*10) + 's';
+    layer.appendChild(line);
+  }
+  for(let i=0; i<14; i++){
+    const p = document.createElement('div');
+    p.className = 'cyan-particle';
+    p.style.left = Math.random()*100 + '%';
+    p.style.top = Math.random()*100 + '%';
+    p.style.setProperty('--dx', (Math.random()*300 - 150) + 'px');
+    p.style.setProperty('--dy', (Math.random()*300 - 150) + 'px');
+    p.style.animationDuration = (Math.random()*3 + 2) + 's';
+    p.style.animationDelay = (-Math.random()*5) + 's';
+    layer.appendChild(p);
+  }
+})();
 
-let currentUser = null, currentUserData = null, currentUnbanType = 'erreur', generatedUnbanMessage = '', typingTimer = null;
+/* ===== ÉTAT ===== */
+let currentUnbanType = 'erreur';
+let generatedUnbanMessage = '';
+let typingTimer = null;
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) { window.location.href = '../../index.html'; return; }
-  currentUser = user;
-  const snap = await getDoc(doc(db, "users", user.uid));
-  if (snap.exists()) currentUserData = snap.data();
-});
-
-function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0'); }
-
-async function consumeRun() {
-  if (!currentUser) return false;
-  const ref = doc(db, "users", currentUser.uid);
-  const snap = await getDoc(ref);
-  const data = snap.data();
-  const today = todayStr();
-  if (data.lastRunDate !== today) { await updateDoc(ref, { runsToday: 0, lastRunDate: today }); data.runsToday = 0; }
-  const unlimited = (data.stars || 0) >= 100;
-  if (!unlimited && (data.runsToday || 0) >= 3) { alert("🚫 Limite de 3 par jour atteinte."); return false; }
-  await updateDoc(ref, { runsToday: increment(1), lastRunDate: today });
-  return true;
-}
-
-window.setUnbanType = function(type, btn) {
+function setUnbanType(type, btn){
   currentUnbanType = type;
   document.querySelectorAll('.quick-btns button').forEach(b => b.classList.remove('selected'));
-  if (btn) btn.classList.add('selected');
-};
+  if(btn) btn.classList.add('selected');
+}
 
+/* ===== TEXTES ===== */
 const unbanPhrases = {
-  erreur: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to formally appeal a suspension that has fundamentally disrupted my life."], middle: ["My account — which I have used for over 5 years — has been suspended without warning, without explanation, and without any real cause. I have never violated any of WhatsApp's Terms of Service. I believe an automated system has flagged my account in error."], outro: ["Please review my case and restore my account. I am a legitimate user. Thank you for your time.\n\nKind regards,"] },
-  harcelement: { intro: ["Dear WhatsApp Trust & Safety Team,\n\nI am writing to appeal a suspension that was the result of a coordinated false report campaign against me."], middle: ["I am the victim — not the perpetrator — and I am being punished for the actions of people who are harassing me. A group of individuals has been coordinating to report my account for months. Their goal is to silence me. I have all the screenshots and evidence."], outro: ["Please review my case and restore my account. I am the victim here. Thank you.\n\nSincerely,"] },
-  piratage: { intro: ["Dear WhatsApp Support Team,\n\nI am writing to appeal a ban that was issued after my account was hacked and used by a criminal without my knowledge."], middle: ["I am the victim of a cybercrime, and instead of protecting me, WhatsApp has punished me by banning my account. The hacker changed my password, changed my 2FA settings, and began sending scam messages to my contacts. I have filed a police report and have proof that I am the legitimate owner of this account."], outro: ["Please review my case and restore my account. I am innocent. Thank you.\n\nSincerely,"] },
-  business: { intro: ["Dear WhatsApp Business Support Team,\n\nI am writing to appeal a ban on my business account that has brought my small company to the verge of closure."], middle: ["I am a legitimate business owner, and my account has been suspended for reasons I do not understand. Since the ban, I have lost approximately 80% of my revenue. I have 5 employees who depend on me for their salaries. I have all the legal documents to prove my business is legitimate."], outro: ["Please review my case and restore my business account. I am a hard-working business owner. Thank you.\n\nKind regards,"] }
+  erreur: {
+    intro: ["Dear WhatsApp Support Team,\n\nI am writing to formally appeal a suspension that has disrupted my daily communication."],
+    middle: ["My account has been suspended without warning or explanation. I have always followed WhatsApp's Terms of Service. I believe an automated system flagged my account in error."],
+    outro: ["Please review my case and restore my account. Thank you for your time.\n\nKind regards,"]
+  },
+  faux: {
+    intro: ["Dear WhatsApp Trust & Safety Team,\n\nI am writing to appeal a suspension that appears to be the result of a false report."],
+    middle: ["I believe my account was reported by mistake, or by someone acting in bad faith. I have never used WhatsApp to harass, spam or harm anyone. I have always respected your Community Guidelines."],
+    outro: ["Please review my case and restore my account. Thank you.\n\nSincerely,"]
+  },
+  piratage: {
+    intro: ["Dear WhatsApp Support Team,\n\nI am writing to appeal a ban issued after my account was compromised."],
+    middle: ["My account was accessed without my permission. I have since changed my password and enabled two-factor authentication. I have also filed a report with local authorities. I believe the activity that led to the suspension was not mine."],
+    outro: ["Please review my case and restore access to my account. Thank you.\n\nSincerely,"]
+  },
+  business: {
+    intro: ["Dear WhatsApp Business Support Team,\n\nI am writing to appeal the suspension of my business account."],
+    middle: ["My business relies on WhatsApp to communicate with customers. The suspension has significantly impacted my activity. I have all legal documents proving my business is legitimate and I always follow your policies."],
+    outro: ["Please review my case and restore my business account. Thank you.\n\nKind regards,"]
+  }
 };
 
-function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-window.generateUnbanMessage = async function() {
-  const ok = await consumeRun();
-  if (!ok) return;
-  const num = document.getElementById('unban-num').value;
-  const email = document.getElementById('unban-email').value;
-  const name = document.getElementById('unban-name').value;
-  let msg = getRandom(unbanPhrases[currentUnbanType].intro) + "\n\n" + getRandom(unbanPhrases[currentUnbanType].middle) + "\n\n" + getRandom(unbanPhrases[currentUnbanType].outro) + "\n\n";
-  msg += `─────────────────────────────────────────\n📞 Phone Number: ${num}\n📧 Email: ${email}\n👤 Name: ${name}\n🔒 Case Reference: UNBAN-${Math.floor(Math.random()*90000+10000)}\n─────────────────────────────────────────\n\n${name}\n${email}`;
+function generateUnbanMessage(){
+  const num = document.getElementById('unban-num').value.trim();
+  const email = document.getElementById('unban-email').value.trim();
+  const name = document.getElementById('unban-name').value.trim();
+  if(!num || !email || !name){
+    alert("Remplis tous les champs.");
+    return;
+  }
+  const p = unbanPhrases[currentUnbanType];
+  let msg = p.intro[0] + "\n\n" + p.middle[0] + "\n\n" + p.outro[0] + "\n\n";
+  msg += `─────────────────────────────────────────\n📞 Phone Number: ${num}\n📧 Email: ${email}\n👤 Name: ${name}\n─────────────────────────────────────────\n\n${name}\n${email}`;
   generatedUnbanMessage = msg;
   typeWriterEffect(msg, 'unban-output');
-};
+}
 
-function typeWriterEffect(text, outputId) {
+function typeWriterEffect(text, outputId){
   const outputBox = document.getElementById(outputId);
   outputBox.innerHTML = '';
   let index = 0;
-  if (typingTimer) clearInterval(typingTimer);
+  if(typingTimer) clearInterval(typingTimer);
   const timer = setInterval(() => {
-    if (index < text.length) { outputBox.innerHTML = text.substring(0, index) + '<span class="cursor-blink"></span>'; outputBox.scrollTop = outputBox.scrollHeight; index++; }
-    else { clearInterval(timer); outputBox.innerHTML = text; }
+    if(index < text.length){
+      outputBox.innerHTML = text.substring(0, index) + '<span class="cursor-blink"></span>';
+      outputBox.scrollTop = outputBox.scrollHeight;
+      index++;
+    } else {
+      clearInterval(timer);
+      outputBox.innerHTML = text;
+    }
   }, 10);
   typingTimer = timer;
 }
 
-window.copyUnbanOutput = function() { navigator.clipboard.writeText(generatedUnbanMessage); alert("Copié !"); };
-window.sendUnbanWhatsApp = function() { window.open("https://wa.me/?text=" + encodeURIComponent(generatedUnbanMessage), '_blank'); };
+function copyUnbanOutput(){
+  if(!generatedUnbanMessage){ alert("Génère d'abord un message."); return; }
+  navigator.clipboard.writeText(generatedUnbanMessage);
+  alert("Copié !");
+}
+
+function sendUnbanWhatsApp(){
+  if(!generatedUnbanMessage){ alert("Génère d'abord un message."); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(generatedUnbanMessage), '_blank');
+}
 </script>
 </body>
 </html>
