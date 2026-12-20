@@ -10,23 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0204;
-  --card:#14050a;
-  --line:rgba(255,34,51,.18);
-  --txt:#f7eef0;
-  --muted:#c8a3aa;
-  --red:#ff2233;
-  --red-glow:#ff5566;
-  --red-soft:#ff8899;
+  --bg:#0a0204;--card:#14050a;--line:rgba(255,34,51,.18);
+  --txt:#f7eef0;--muted:#c8a3aa;
+  --red:#ff2233;--red-glow:#ff5566;--red-soft:#ff8899;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{
-  background:var(--bg);
-  color:var(--txt);
-  font-family:Outfit,sans-serif;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
+  background:var(--bg);color:var(--txt);font-family:Outfit,sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
@@ -35,19 +27,13 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
    ============================================================ */
 .bg-wall{
   position:fixed;inset:-6%;z-index:-3;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  grid-template-rows:repeat(2,1fr);
-  gap:10px;
-  transform:rotate(-3deg) scale(1.12);
-  opacity:1;
-  filter:saturate(1.25) contrast(1.02) brightness(1.08);
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
+  gap:10px;transform:rotate(-3deg) scale(1.12);
+  opacity:1;filter:saturate(1.25) contrast(1.02) brightness(1.08);
 }
 .bg-tile{
-  position:relative;
-  background-size:cover;background-position:center;
-  border-radius:16px;
-  will-change:transform;
+  position:relative;background-size:cover;background-position:center;
+  border-radius:16px;will-change:transform;
   box-shadow:0 20px 60px rgba(0,0,0,.5);
 }
 .bg-tile::after{
@@ -79,24 +65,20 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
    ============================================================ */
 .hack-layer{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
-  overflow:hidden;
-  mix-blend-mode:screen;
-  opacity:.65;
+  overflow:hidden;mix-blend-mode:screen;opacity:.65;
 }
 .scan-line{
   position:absolute;height:1.5px;width:100%;
   background:linear-gradient(90deg,transparent 0%,rgba(255,34,51,0) 25%,var(--red) 50%,rgba(255,34,51,0) 75%,transparent 100%);
   box-shadow:0 0 12px var(--red),0 0 28px var(--red-glow);
-  animation:scanH linear infinite;
-  opacity:.75;
+  animation:scanH linear infinite;opacity:.75;
 }
 @keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
 .scan-v{
   position:absolute;width:1.5px;height:100%;
   background:linear-gradient(180deg,transparent 0%,rgba(255,34,51,0) 25%,var(--red) 50%,rgba(255,34,51,0) 75%,transparent 100%);
   box-shadow:0 0 12px var(--red),0 0 24px var(--red-glow);
-  animation:scanV linear infinite;
-  opacity:.5;
+  animation:scanV linear infinite;opacity:.5;
 }
 @keyframes scanV{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
 .hack-particle{
@@ -140,8 +122,7 @@ header{
   background:linear-gradient(135deg,rgba(255,34,51,.18),rgba(255,85,102,.10));
   border:1px solid rgba(255,34,51,.55);
   box-shadow:0 0 18px rgba(255,34,51,.35),0 0 32px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.3);
-  animation:markPulse 3s ease-in-out infinite alternate;
-  overflow:hidden;
+  animation:markPulse 3s ease-in-out infinite alternate;overflow:hidden;
 }
 .logo-mark::before{
   content:"";position:absolute;inset:-2px;
@@ -167,8 +148,7 @@ header{
   background:linear-gradient(100deg,#ffffff 0%,#ff8899 30%,#ff2233 60%,#ffffff 100%);
   background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:textShine 5s linear infinite;
-  text-shadow:0 0 16px rgba(255,34,51,.35);
-  position:relative;
+  text-shadow:0 0 16px rgba(255,34,51,.35);position:relative;
 }
 .logo-main::after{
   content:"JOY BOY";position:absolute;left:0;top:0;color:#fff;-webkit-text-fill-color:#fff;
@@ -203,21 +183,14 @@ header{
   font-size:.78rem;backdrop-filter:blur(12px);
   transition:.25s;box-shadow:0 6px 24px rgba(0,0,0,.4);
 }
-.user:hover{
-  border-color:var(--red);
-  box-shadow:0 0 18px rgba(255,34,51,.4),0 6px 24px rgba(0,0,0,.5);
-  transform:translateY(-2px);
-}
+.user:hover{border-color:var(--red);box-shadow:0 0 18px rgba(255,34,51,.4),0 6px 24px rgba(0,0,0,.5);transform:translateY(-2px)}
 .user img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--red)}
 .user b{font-weight:700;letter-spacing:.3px}
 
 /* ============================================================
    HERO
    ============================================================ */
-.hero{
-  text-align:center;padding:40px 20px 30px;
-  max-width:720px;margin:auto;position:relative;z-index:5;
-}
+.hero{text-align:center;padding:40px 20px 30px;max-width:720px;margin:auto;position:relative;z-index:5}
 .hero h1{
   font-size:clamp(2rem,6vw,3.4rem);font-weight:900;letter-spacing:-.03em;line-height:1;
   margin-bottom:12px;
@@ -229,7 +202,7 @@ header{
 .hero p{color:#f0d6da;font-size:.95rem;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 
 /* ============================================================
-   GRILLE + MOUVEMENTS RAPIDES DES IMAGES
+   GRILLE + 6 MOUVEMENTS VRAIMENT DIFFÉRENTS
    ============================================================ */
 .grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
@@ -240,20 +213,16 @@ header{
   position:relative;height:180px;border-radius:18px;overflow:hidden;
   border:1px solid rgba(255,34,51,.28);cursor:pointer;
   transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-  background:var(--card);backdrop-filter:blur(6px);
-  will-change:transform;
+  background:var(--card);backdrop-filter:blur(6px);will-change:transform;
 }
 .card:hover{
-  transform:translateY(-5px);
-  border-color:var(--red);
+  transform:translateY(-5px);border-color:var(--red);
   box-shadow:0 0 26px rgba(255,34,51,.45),0 0 50px rgba(255,34,51,.18);
 }
 .card img{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;
-  filter:brightness(1.08) saturate(1.1);
-  will-change:transform,filter;
-  transform-origin:center;
+  object-fit:cover;filter:brightness(1.08) saturate(1.1);
+  will-change:transform,filter;transform-origin:center;
 }
 .card:hover img{filter:brightness(1.25) saturate(1.35) contrast(1.08)}
 .card::after{
@@ -261,13 +230,9 @@ header{
   background:linear-gradient(180deg,rgba(40,0,8,0) 45%,rgba(10,2,4,.88));
   z-index:1;pointer-events:none;
 }
-.card-body{
-  position:absolute;left:0;right:0;bottom:0;
-  padding:14px 16px;z-index:2;
-}
+.card-body{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;z-index:2}
 .card-body h3{
-  font-size:.9rem;font-weight:700;letter-spacing:.5px;color:#ffb3bd;
-  margin-bottom:4px;
+  font-size:.9rem;font-weight:700;letter-spacing:.5px;color:#ffb3bd;margin-bottom:4px;
   text-shadow:0 0 10px rgba(255,34,51,.5),0 2px 8px rgba(0,0,0,.9);
 }
 .card-body p{font-size:.75rem;color:#f0d6da;text-shadow:0 1px 6px rgba(0,0,0,.9)}
@@ -278,73 +243,74 @@ header{
   z-index:2;backdrop-filter:blur(6px);
 }
 
-/* ---------- 6 CHORÉGRAPHIES RAPIDES ET DIFFÉRENTES ---------- */
-
-/* 1) GÉNÉRATEUR — Zoom brutal qui pulse (2.4s) */
+/* ---------- 1) GÉNÉRATEUR : REBOND + ZOOM SEC ---------- */
 .card:nth-child(1) img{
-  animation:anim1 2.4s ease-in-out infinite alternate;
+  animation:mvBounce 2.6s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;
 }
-@keyframes anim1{
-  0%  {transform:scale(1.02) translate(0,0)}
-  50% {transform:scale(1.22) translate(-2%,-1%)}
-  100%{transform:scale(1.08) translate(2%,1%)}
+@keyframes mvBounce{
+  0%  {transform:scale(1.05) translateY(0)}
+  25% {transform:scale(1.18) translateY(-6%)}
+  50% {transform:scale(1.05) translateY(0)}
+  75% {transform:scale(1.22) translateY(-4%)}
+  100%{transform:scale(1.05) translateY(0)}
 }
 
-/* 2) UNBAN — Panoramique horizontal rapide (3s) */
+/* ---------- 2) UNBAN : ROTATION 360° LENTE ---------- */
 .card:nth-child(2) img{
-  animation:anim2 3s ease-in-out infinite alternate;
+  animation:mvRotate 9s linear infinite;
 }
-@keyframes anim2{
-  0%  {transform:scale(1.2) translateX(-6%)}
-  50% {transform:scale(1.25) translateX(0%)}
-  100%{transform:scale(1.2) translateX(6%)}
+@keyframes mvRotate{
+  0%  {transform:scale(1.35) rotate(0deg)}
+  100%{transform:scale(1.35) rotate(360deg)}
 }
 
-/* 3) DISCUSSIONS — Rotation légère + zoom (2.8s) */
+/* ---------- 3) DISCUSSIONS : VAGUE HORIZONTALE + MIROIR ---------- */
 .card:nth-child(3) img{
-  animation:anim3 2.8s ease-in-out infinite alternate;
+  animation:mvWave 3.4s ease-in-out infinite alternate;
 }
-@keyframes anim3{
-  0%  {transform:scale(1.1) rotate(-2deg)}
-  50% {transform:scale(1.22) rotate(0deg)}
-  100%{transform:scale(1.12) rotate(2deg)}
+@keyframes mvWave{
+  0%  {transform:scale(1.15) translateX(-8%) skewX(-4deg)}
+  33% {transform:scale(1.2) translateX(0%) skewX(0deg)}
+  66% {transform:scale(1.18) translateX(8%) skewX(4deg)}
+  100%{transform:scale(1.15) translateX(-4%) skewX(-2deg)}
 }
 
-/* 4) CRYPTAGE — Glissement vertical + zoom (2.6s) */
+/* ---------- 4) CRYPTAGE : MIROIR FLIP + ZOOM ---------- */
 .card:nth-child(4) img{
-  animation:anim4 2.6s cubic-bezier(.45,0,.55,1) infinite alternate;
+  animation:mvFlip 5s ease-in-out infinite;
 }
-@keyframes anim4{
-  0%  {transform:scale(1.15) translateY(-5%)}
-  50% {transform:scale(1.22) translateY(0%)}
-  100%{transform:scale(1.15) translateY(5%)}
+@keyframes mvFlip{
+  0%  {transform:scale(1.1) rotateY(0deg) rotateZ(0deg)}
+  45% {transform:scale(1.25) rotateY(180deg) rotateZ(8deg)}
+  55% {transform:scale(1.25) rotateY(180deg) rotateZ(-8deg)}
+  100%{transform:scale(1.1) rotateY(360deg) rotateZ(0deg)}
 }
 
-/* 5) PROFIL — Respiration + diagonal (3.2s) */
+/* ---------- 5) PROFIL : GLISSEMENT DIAGONAL + PULSE ---------- */
 .card:nth-child(5) img{
-  animation:anim5 3.2s ease-in-out infinite alternate;
+  animation:mvDiagonal 3.8s cubic-bezier(.45,0,.55,1) infinite alternate;
 }
-@keyframes anim5{
-  0%  {transform:scale(1.05) translate(-3%,-3%)}
-  50% {transform:scale(1.25) translate(3%,3%)}
-  100%{transform:scale(1.1) translate(-1%,1%)}
+@keyframes mvDiagonal{
+  0%  {transform:scale(1.1) translate(-6%,-6%)}
+  50% {transform:scale(1.3) translate(0%,0%)}
+  100%{transform:scale(1.1) translate(6%,6%)}
 }
 
-/* 6) PURGE — Flash zoom sec + retour (2.2s) */
+/* ---------- 6) PURGE : FLASH ZOOM BRUTAL + SHAKE ---------- */
 .card:nth-child(6) img{
-  animation:anim6 2.2s cubic-bezier(.3,0,.7,1) infinite alternate;
+  animation:mvFlash 2.2s steps(12) infinite alternate;
 }
-@keyframes anim6{
-  0%  {transform:scale(1.1) translateY(0)}
-  40% {transform:scale(1.3) translateY(-2%)}
-  100%{transform:scale(1.12) translateY(2%)}
+@keyframes mvFlash{
+  0%  {transform:scale(1.05) translate(0,0)}
+  20% {transform:scale(1.35) translate(-2%,1%)}
+  40% {transform:scale(1.1) translate(2%,-1%)}
+  60% {transform:scale(1.4) translate(-1%,-2%)}
+  80% {transform:scale(1.12) translate(1%,2%)}
+  100%{transform:scale(1.05) translate(0,0)}
 }
 
-/* ---------- AU SURVOL : ACCÉLÉRATION + ZOOM FORT ---------- */
-.card:hover img{
-  animation-duration:1.2s;
-  transform:scale(1.35)!important;
-}
+/* ---------- AU SURVOL : ZOOM FORT + ACCÉLÉRATION ---------- */
+.card:hover img{animation-duration:1.2s;transform:scale(1.35)!important}
 
 /* ============================================================
    FOOTER
@@ -370,10 +336,7 @@ footer{
   border:1px solid rgba(255,34,51,.45);border-radius:20px;padding:28px 24px;text-align:center;
   box-shadow:0 0 40px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.12);
 }
-.modal-card h2{
-  font-size:1.1rem;font-weight:800;margin-bottom:8px;color:#ffb3bd;
-  text-shadow:0 0 12px rgba(255,34,51,.5);
-}
+.modal-card h2{font-size:1.1rem;font-weight:800;margin-bottom:8px;color:#ffb3bd;text-shadow:0 0 12px rgba(255,34,51,.5)}
 .modal-card p{color:var(--muted);font-size:.8rem;margin-bottom:20px}
 .auth input{
   width:100%;padding:13px 14px;margin-bottom:10px;border-radius:10px;
@@ -382,24 +345,99 @@ footer{
 }
 .auth input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,34,51,.12)}
 .auth input::placeholder{color:#a06a75}
-.btn{
-  width:100%;padding:13px;border-radius:10px;font-weight:700;font-size:.85rem;
-  letter-spacing:.5px;transition:.2s;
-}
-.btn-primary{
-  background:linear-gradient(135deg,var(--red),var(--red-glow));color:#fff;
-  box-shadow:0 0 18px rgba(255,34,51,.4);
-}
+.btn{width:100%;padding:13px;border-radius:10px;font-weight:700;font-size:.85rem;letter-spacing:.5px;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--red),var(--red-glow));color:#fff;box-shadow:0 0 18px rgba(255,34,51,.4)}
 .btn-primary:hover{box-shadow:0 0 30px rgba(255,34,51,.6);transform:translateY(-1px)}
-.btn-ghost{
-  background:rgba(255,34,51,.06);border:1px solid rgba(255,34,51,.3);
-  color:var(--txt);margin-top:8px;
-}
+.btn-ghost{background:rgba(255,34,51,.06);border:1px solid rgba(255,34,51,.3);color:var(--txt);margin-top:8px}
 .btn-ghost:hover{background:rgba(255,34,51,.15);border-color:var(--red)}
 .auth-switch{margin-top:16px;font-size:.75rem;color:var(--muted)}
 .auth-switch b{color:#ffb3bd;cursor:pointer}
 .auth-switch b:hover{color:#fff}
 .err{color:#ff6677;font-size:.75rem;min-height:16px;margin-top:8px}
+
+/* ============================================================
+   VUE UNIVERS — IFRAME + FALLBACK
+   ============================================================ */
+.univers-view{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(10,2,4,.97);
+  backdrop-filter:blur(20px);
+  display:none;flex-direction:column;
+  overflow:hidden;
+}
+.univers-view.on{display:flex}
+.univers-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  background:rgba(10,2,4,.85);
+  border-bottom:1px solid rgba(255,34,51,.3);
+  z-index:2;
+  flex-shrink:0;
+}
+.univers-top .title{
+  font-family:"Space Mono",monospace;
+  color:#ffb3bd;
+  font-size:.85rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.back{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:99px;
+  background:rgba(255,34,51,.08);
+  border:1px solid rgba(255,34,51,.4);
+  font-size:.8rem;color:#ffb3bd;
+  transition:.25s;cursor:pointer;
+}
+.back:hover{background:rgba(255,34,51,.2);border-color:var(--red);box-shadow:0 0 18px rgba(255,34,51,.35)}
+.univers-frame{
+  flex:1;
+  width:100%;
+  border:none;
+  background:#0a0204;
+  display:block;
+}
+.univers-fallback{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+  gap:18px;
+}
+.univers-fallback .emoji{font-size:4rem;filter:drop-shadow(0 0 20px rgba(255,34,51,.6))}
+.univers-fallback h2{
+  font-size:1.4rem;font-weight:900;color:#ff5566;
+  text-shadow:0 0 20px rgba(255,34,51,.5);
+}
+.univers-fallback p{color:#f0d6da;font-size:.9rem;max-width:420px;line-height:1.6}
+.univers-fallback a{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:99px;
+  background:linear-gradient(135deg,var(--red),var(--red-glow));
+  color:#fff;font-weight:700;text-decoration:none;
+  font-size:.85rem;
+  box-shadow:0 0 22px rgba(255,34,51,.5);
+  transition:.2s;
+}
+.univers-fallback a:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(255,34,51,.8)}
+.univers-loading{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,2,4,.95);
+  z-index:1;pointer-events:none;
+  transition:opacity .3s;
+}
+.univers-loading.hide{opacity:0}
+.spinner{
+  width:44px;height:44px;border-radius:50%;
+  border:3px solid rgba(255,34,51,.2);
+  border-top-color:var(--red);
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ============================================================
    RESPONSIVE
@@ -420,6 +458,9 @@ footer{
   .hero{padding:24px 16px 20px}
   .bg-wall{gap:6px;transform:rotate(-2deg) scale(1.15)}
   .bg-tile{border-radius:10px}
+  .univers-top{padding:10px 14px}
+  .univers-top .title{font-size:.7rem;letter-spacing:1px}
+  .back{padding:7px 12px;font-size:.72rem}
 }
 @media(max-width:380px){
   .card{height:130px}
@@ -486,7 +527,7 @@ footer{
 <!-- ============ GRILLE ============ -->
 <main class="grid">
 
-  <div class="card c1" onclick="openUnivers('gen')">
+  <div class="card c1" onclick="openUnivers('gen','GÉNÉRATEUR','🎨')">
     <img src="ssstik.io_1797690166405.webp" alt="">
     <span class="tag">GEN</span>
     <div class="card-body">
@@ -495,7 +536,7 @@ footer{
     </div>
   </div>
 
-  <div class="card c2" onclick="openUnivers('unban')">
+  <div class="card c2" onclick="openUnivers('unban','UNBAN','🔓')">
     <img src="ssstik.io_1797690183199.webp" alt="">
     <span class="tag">UNBAN</span>
     <div class="card-body">
@@ -504,7 +545,7 @@ footer{
     </div>
   </div>
 
-  <div class="card c3" onclick="openUnivers('chat')">
+  <div class="card c3" onclick="openUnivers('chat','DISCUSSIONS','💬')">
     <img src="ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg" alt="">
     <span class="tag">CHAT</span>
     <div class="card-body">
@@ -513,7 +554,7 @@ footer{
     </div>
   </div>
 
-  <div class="card c4" onclick="openUnivers('writer')">
+  <div class="card c4" onclick="openUnivers('writer','CRYPTAGE','🔐')">
     <img src="321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg" alt="">
     <span class="tag">CRYPTAGE</span>
     <div class="card-body">
@@ -522,7 +563,7 @@ footer{
     </div>
   </div>
 
-  <div class="card c5" onclick="openUnivers('profil')">
+  <div class="card c5" onclick="openUnivers('profil','PROFIL','👤')">
     <img src="LOVE Luffy X Nami.jpeg" alt="">
     <span class="tag">PROFIL</span>
     <div class="card-body">
@@ -531,7 +572,7 @@ footer{
     </div>
   </div>
 
-  <div class="card c6" onclick="openUnivers('purge')">
+  <div class="card c6" onclick="openUnivers('purge','PURGE','🧹')">
     <img src="IMG-20261213-WA0120.jpg" alt="">
     <span class="tag">PURGE</span>
     <div class="card-body">
@@ -553,4 +594,311 @@ footer{
     <input type="password" id="authPass" placeholder="Mot de passe">
     <button class="btn btn-primary" onclick="submitAuth()" id="authBtn">ENTRER</button>
     <div class="err" id="authErr"></div>
-    <div cl
+    <div class="auth-switch">
+      <span id="authSwitchTxt">Pas de compte ?</span>
+      <b onclick="toggleAuth()" id="authSwitchBtn">S'inscrire</b>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL PROFIL ============ -->
+<div class="modal" id="profileModal">
+  <div class="modal-card">
+    <img src="LOVE Luffy X Nami.jpeg" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 16px;display:block;border:2px solid #ff2233;box-shadow:0 0 14px rgba(255,34,51,.5)">
+    <h2 id="profileName">—</h2>
+    <p id="profileStars">⭐ 0 étoiles</p>
+    <button class="btn btn-primary" onclick="logout()">Se déconnecter</button>
+    <button class="btn btn-ghost" onclick="closeModal('profileModal')">Fermer</button>
+  </div>
+</div>
+
+<!-- ============ VUE UNIVERS (iframe) ============ -->
+<div class="univers-view" id="universView">
+  <div class="univers-top">
+    <button class="back" onclick="closeUnivers()">← Retour</button>
+    <div class="title" id="universTitle">—</div>
+    <div style="width:80px"></div>
+  </div>
+  <div style="position:relative;flex:1;display:flex">
+    <div class="univers-loading" id="universLoading">
+      <div class="spinner"></div>
+    </div>
+    <iframe class="univers-frame" id="universFrame" style="display:none"></iframe>
+    <div class="univers-fallback" id="universFallback" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   HACK
+   ============================================================ */
+(function(){
+  const layer = document.getElementById('hackLayer');
+  if(!layer) return;
+  for(let i=0; i<6; i++){
+    const line = document.createElement('div');
+    line.className = 'scan-line'; line.style.top = '0';
+    line.style.animationDuration = (Math.random()*4 + 3) + 's';
+    line.style.animationDelay = (-Math.random()*8) + 's';
+    layer.appendChild(line);
+  }
+  for(let i=0; i<3; i++){
+    const line = document.createElement('div');
+    line.className = 'scan-v'; line.style.left = '0';
+    line.style.animationDuration = (Math.random()*6 + 5) + 's';
+    line.style.animationDelay = (-Math.random()*10) + 's';
+    layer.appendChild(line);
+  }
+  for(let i=0; i<18; i++){
+    const p = document.createElement('div');
+    p.className = 'hack-particle';
+    p.style.left = Math.random()*100 + '%';
+    p.style.top = Math.random()*100 + '%';
+    p.style.setProperty('--dx', (Math.random()*400 - 200) + 'px');
+    p.style.setProperty('--dy', (Math.random()*400 - 200) + 'px');
+    p.style.animationDuration = (Math.random()*3 + 2) + 's';
+    p.style.animationDelay = (-Math.random()*5) + 's';
+    layer.appendChild(p);
+  }
+  for(let i=0; i<4; i++){
+    const g = document.createElement('div');
+    g.className = 'glitch';
+    g.style.top = Math.random()*100 + '%';
+    g.style.animationDuration = (Math.random()*2 + 1.5) + 's';
+    g.style.animationDelay = (-Math.random()*4) + 's';
+    layer.appendChild(g);
+  }
+})();
+
+/* ============================================================
+   SON
+   ============================================================ */
+(function(){
+  const music = document.getElementById('bgMusic');
+  const sfx   = document.getElementById('sfx');
+  let started = false;
+
+  function startMusic(){
+    if(started) return;
+    music.volume = 0.35;
+    const p = music.play();
+    if(p && p.then) p.then(()=>{ started = true; }).catch(()=>{});
+    else started = true;
+  }
+  function firstInteraction(){
+    startMusic();
+    window.removeEventListener('click', firstInteraction);
+    window.removeEventListener('keydown', firstInteraction);
+    window.removeEventListener('touchstart', firstInteraction);
+  }
+  window.addEventListener('click', firstInteraction);
+  window.addEventListener('keydown', firstInteraction);
+  window.addEventListener('touchstart', firstInteraction);
+
+  function playSfx(vol){
+    if(!sfx) return;
+    try{
+      sfx.currentTime = 0;
+      sfx.volume = vol || 0.5;
+      sfx.play().catch(()=>{});
+    }catch(e){}
+  }
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('mouseenter', ()=> playSfx(0.25));
+    card.addEventListener('click',      ()=> playSfx(0.6));
+  });
+  window.addEventListener('universOpen', ()=> playSfx(0.7));
+})();
+
+/* ============================================================
+   ÉTAT / AUTH
+   ============================================================ */
+let currentUser = null;
+let isSignup = false;
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  const saved = localStorage.getItem('jbs_user');
+  if(saved){
+    currentUser = JSON.parse(saved);
+    showUser();
+  } else {
+    openModal('authModal');
+  }
+});
+
+function toggleAuth(){
+  isSignup = !isSignup;
+  document.getElementById('authTitle').textContent = isSignup ? 'Inscription' : 'Connexion';
+  document.getElementById('authSub').textContent = isSignup ? 'Crée ton compte' : 'Entre tes identifiants';
+  document.getElementById('authBtn').textContent = isSignup ? 'CRÉER' : 'ENTRER';
+  document.getElementById('authSwitchTxt').textContent = isSignup ? 'Déjà un compte ?' : 'Pas de compte ?';
+  document.getElementById('authSwitchBtn').textContent = isSignup ? 'Se connecter' : "S'inscrire";
+  document.getElementById('authErr').textContent = '';
+}
+
+function submitAuth(){
+  const u = document.getElementById('authUser').value.trim();
+  const p = document.getElementById('authPass').value.trim();
+  const err = document.getElementById('authErr');
+  err.textContent = '';
+  if(!u || !p){ err.textContent = 'Remplis tous les champs.'; return; }
+  if(isSignup){
+    if(p.length < 4){ err.textContent = 'Mot de passe : 4 caractères min.'; return; }
+    currentUser = {name:u, stars:0};
+    localStorage.setItem('jbs_user', JSON.stringify(currentUser));
+    showUser();
+    closeModal('authModal');
+  } else {
+    const saved = localStorage.getItem('jbs_user');
+    if(!saved){ err.textContent = "Aucun compte. Inscris-toi d'abord."; return; }
+    const data = JSON.parse(saved);
+    if(data.name !== u){ err.textContent = 'Nom incorrect.'; return; }
+    currentUser = data;
+    showUser();
+    closeModal('authModal');
+  }
+}
+
+function showUser(){
+  document.getElementById('userBtn').style.display = 'flex';
+  document.getElementById('userName').textContent = currentUser.name;
+}
+function openProfile(){
+  document.getElementById('profileName').textContent = currentUser.name;
+  document.getElementById('profileStars').textContent = '⭐ ' + (currentUser.stars||0) + ' étoiles';
+  openModal('profileModal');
+}
+function logout(){
+  localStorage.removeItem('jbs_user');
+  currentUser = null;
+  document.getElementById('userBtn').style.display = 'none';
+  closeModal('profileModal');
+  openModal('authModal');
+}
+function openModal(id){ document.getElementById(id).classList.add('on'); }
+function closeModal(id){ document.getElementById(id).classList.remove('on'); }
+
+/* ============================================================
+   UNIVERS — chargeur intelligent (iframe + fallback)
+   ============================================================ */
+const UNIVERS_CONFIG = {
+  gen:    {title:'GÉNÉRATEUR', emoji:'🎨', folder:'generateur', files:['index.html','generateur.html','gen.html']},
+  unban:  {title:'UNBAN',      emoji:'🔓', folder:'unban',      files:['index.html','unban.html']},
+  chat:   {title:'DISCUSSIONS',emoji:'💬', folder:'discussions',files:['index.html','discussions.html','chat.html']},
+  writer: {title:'CRYPTAGE',   emoji:'🔐', folder:'cryptage',   files:['index.html','cryptage.html','writer.html']},
+  profil: {title:'PROFIL',     emoji:'👤', folder:'profil',     files:['index.html','profil.html']},
+  purge:  {title:'PURGE',      emoji:'🧹', folder:'purge',      files:['index.html','purge.html']}
+};
+
+let currentUniv = null;
+let currentIframeLoadHandler = null;
+
+function openUnivers(id, title, emoji){
+  if(!currentUser){ openModal('authModal'); return; }
+  window.dispatchEvent(new Event('universOpen'));
+  const cfg = UNIVERS_CONFIG[id];
+  if(!cfg){ showFallback(id, title, emoji, null); return; }
+
+  currentUniv = id;
+  document.getElementById('universTitle').textContent = cfg.title;
+  const view = document.getElementById('universView');
+  view.classList.add('on');
+
+  const frame = document.getElementById('universFrame');
+  const fallback = document.getElementById('universFallback');
+  const loading = document.getElementById('universLoading');
+
+  // Reset
+  frame.style.display = 'none';
+  fallback.style.display = 'none';
+  loading.classList.remove('hide');
+  loading.style.display = 'flex';
+
+  // Nettoie l'ancien handler
+  if(currentIframeLoadHandler){
+    frame.removeEventListener('load', currentIframeLoadHandler);
+    currentIframeLoadHandler = null;
+  }
+
+  // Essaie chaque fichier possible dans le dossier
+  const candidates = cfg.files.map(f => `univers/${cfg.folder}/${f}`);
+  let idx = 0;
+
+  function tryNext(){
+    if(idx >= candidates.length){
+      // Aucun fichier chargé → fallback propre
+      loading.style.display = 'none';
+      showFallback(id, cfg.title, cfg.emoji, `univers/${cfg.folder}/`);
+      return;
+    }
+    const url = candidates[idx++];
+    let loaded = false;
+
+    // Vérifie d'abord avec fetch HEAD (rapide)
+    fetch(url, {method:'HEAD'})
+      .then(res => {
+        if(res.ok){
+          // Charge dans l'iframe
+          currentIframeLoadHandler = function(){
+            loaded = true;
+            loading.classList.add('hide');
+            setTimeout(()=>{ loading.style.display = 'none'; }, 300);
+            frame.style.display = 'block';
+          };
+          frame.addEventListener('load', currentIframeLoadHandler);
+          frame.src = url;
+
+          // Timeout de sécurité : si rien en 3s → fallback
+          setTimeout(()=>{
+            if(!loaded && frame.style.display === 'none'){
+              tryNext();
+            }
+          }, 3000);
+        } else {
+          tryNext();
+        }
+      })
+      .catch(()=> tryNext());
+  }
+
+  tryNext();
+}
+
+function showFallback(id, title, emoji, path){
+  const fallback = document.getElementById('universFallback');
+  const loading = document.getElementById('universLoading');
+  const frame = document.getElementById('universFrame');
+  frame.style.display = 'none';
+  loading.style.display = 'none';
+  fallback.style.display = 'flex';
+
+  const folder = UNIVERS_CONFIG[id] ? UNIVERS_CONFIG[id].folder : id;
+  const directUrl = path || `univers/${folder}/`;
+
+  fallback.innerHTML = `
+    <div class="emoji">${emoji}</div>
+    <h2>${title}</h2>
+    <p>Impossible de charger <code>univers/${folder}/</code>.<br>
+    Vérifie que le dossier contient bien un fichier <code>index.html</code> (en minuscules).</p>
+    <a href="${directUrl}" target="_blank">Ouvrir le dossier →</a>
+  `;
+}
+
+function closeUnivers(){
+  const view = document.getElementById('universView');
+  view.classList.remove('on');
+  const frame = document.getElementById('universFrame');
+  const loading = document.getElementById('universLoading');
+  if(currentIframeLoadHandler){
+    frame.removeEventListener('load', currentIframeLoadHandler);
+    currentIframeLoadHandler = null;
+  }
+  frame.src = 'about:blank';
+  frame.style.display = 'none';
+  loading.classList.remove('hide');
+  loading.style.display = 'flex';
+  currentUniv = null;
+}
+</script>
+</body>
+</html>
