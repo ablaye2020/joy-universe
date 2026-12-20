@@ -12,16 +12,12 @@
 :root{
   --bg:#0a0204;
   --card:#14050a;
-  --line:rgba(255,34,51,.22);
+  --line:rgba(255,34,51,.18);
   --txt:#f7eef0;
-  --muted:#b08890;
+  --muted:#c8a3aa;
   --red:#ff2233;
   --red-glow:#ff5566;
   --red-soft:#ff8899;
-  --cyan:#5fd8ff;
-  --violet:#a98bff;
-  --green:#5fe8a8;
-  --gold:#f5c66a;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
@@ -35,7 +31,7 @@ body{
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
 /* ============================================================
-   FOND — MUR DE TOUTES LES IMAGES, ANIMÉ
+   FOND — MUR DE TOUTES LES IMAGES, PLUS CLAIR
    ============================================================ */
 .bg-wall{
   position:fixed;inset:-6%;z-index:-3;
@@ -44,19 +40,19 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   grid-template-rows:repeat(2,1fr);
   gap:10px;
   transform:rotate(-3deg) scale(1.12);
-  opacity:.9;
-  filter:saturate(1.3) contrast(1.08) hue-rotate(-8deg);
+  opacity:1;                                   /* ← PLEINE VISIBILITÉ */
+  filter:saturate(1.25) contrast(1.02) brightness(1.08);
 }
 .bg-tile{
   position:relative;
   background-size:cover;background-position:center;
   border-radius:16px;
   will-change:transform;
-  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
 }
 .bg-tile::after{
   content:"";position:absolute;inset:0;border-radius:16px;
-  background:linear-gradient(140deg,rgba(0,0,0,0) 40%,rgba(80,0,10,.7));
+  background:linear-gradient(140deg,rgba(0,0,0,0) 55%,rgba(20,0,4,.35));  /* ← voile allégé */
 }
 .t1{background-image:url("ssstik.io_1797690166405.webp");animation:f1 22s ease-in-out infinite alternate}
 .t2{background-image:url("ssstik.io_1797690183199.webp");animation:f2 26s ease-in-out infinite alternate}
@@ -71,35 +67,36 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 @keyframes f5{to{transform:translate(5%,3%) scale(1.19) rotate(2deg)}}
 @keyframes f6{to{transform:translate(-3%,4%) scale(1.14) rotate(-2deg)}}
 
-/* Voile rouge sombre */
+/* Voile très léger — juste ce qu'il faut pour la lisibilité */
 .bg-veil{
   position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(ellipse at 50% 30%,rgba(40,0,8,.15),rgba(10,2,4,.85) 75%),
-    linear-gradient(180deg,rgba(10,2,4,.4),rgba(30,0,6,.55) 50%,#0a0204 100%);
+    radial-gradient(ellipse at 50% 30%,rgba(10,2,4,0) 20%,rgba(10,2,4,.42) 80%),
+    linear-gradient(180deg,rgba(10,2,4,.22),rgba(30,0,6,.28) 50%,rgba(10,2,4,.85) 100%);
 }
 
 /* ============================================================
-   HACK — LIGNES ROUGES QUI TRAVERSENT
+   HACK — LIGNES ROUGES (MOINS INTRUSIVES)
    ============================================================ */
 .hack-layer{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
   overflow:hidden;
   mix-blend-mode:screen;
+  opacity:.65;                                  /* ← moins agressif */
 }
 .scan-line{
   position:absolute;
-  height:2px;
+  height:1.5px;
   width:100%;
   background:linear-gradient(90deg,
     transparent 0%,
-    rgba(255,34,51,0) 20%,
+    rgba(255,34,51,0) 25%,
     var(--red) 50%,
-    rgba(255,34,51,0) 80%,
+    rgba(255,34,51,0) 75%,
     transparent 100%);
-  box-shadow:0 0 18px var(--red),0 0 40px var(--red-glow),0 0 80px rgba(255,34,51,.4);
+  box-shadow:0 0 12px var(--red),0 0 28px var(--red-glow);
   animation:scanH linear infinite;
-  opacity:.9;
+  opacity:.75;
 }
 @keyframes scanH{
   0%{transform:translateY(-10vh)}
@@ -107,17 +104,17 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 }
 .scan-v{
   position:absolute;
-  width:2px;
+  width:1.5px;
   height:100%;
   background:linear-gradient(180deg,
     transparent 0%,
-    rgba(255,34,51,0) 20%,
+    rgba(255,34,51,0) 25%,
     var(--red) 50%,
-    rgba(255,34,51,0) 80%,
+    rgba(255,34,51,0) 75%,
     transparent 100%);
-  box-shadow:0 0 18px var(--red),0 0 40px var(--red-glow);
+  box-shadow:0 0 12px var(--red),0 0 24px var(--red-glow);
   animation:scanV linear infinite;
-  opacity:.7;
+  opacity:.5;
 }
 @keyframes scanV{
   0%{transform:translateX(-10vw)}
@@ -125,10 +122,10 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 }
 .hack-particle{
   position:absolute;
-  width:4px;height:4px;
+  width:3px;height:3px;
   border-radius:50%;
   background:var(--red);
-  box-shadow:0 0 12px var(--red),0 0 24px var(--red-glow);
+  box-shadow:0 0 10px var(--red),0 0 18px var(--red-glow);
   animation:hackP linear infinite;
 }
 @keyframes hackP{
@@ -141,20 +138,20 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   position:absolute;
   height:1px;width:100%;
   background:var(--red);
-  opacity:.6;
+  opacity:.4;
   animation:glitch linear infinite;
-  box-shadow:0 0 8px var(--red);
+  box-shadow:0 0 6px var(--red);
 }
 @keyframes glitch{
   0%,100%{opacity:0;transform:translateX(0)}
-  5%{opacity:.8;transform:translateX(30px)}
+  5%{opacity:.6;transform:translateX(30px)}
   10%{opacity:0;transform:translateX(-30px)}
-  50%{opacity:.6;transform:translateX(15px)}
+  50%{opacity:.5;transform:translateX(15px)}
   55%{opacity:0}
 }
 
 /* ============================================================
-   HEADER PREMIUM — VERSION ROUGE
+   HEADER PREMIUM — ROUGE DOUX
    ============================================================ */
 header{
   display:flex;align-items:center;justify-content:space-between;
@@ -167,11 +164,11 @@ header{
   width:46px;height:46px;
   display:grid;place-items:center;
   border-radius:14px;
-  background:linear-gradient(135deg,rgba(255,34,51,.22),rgba(255,85,102,.14));
-  border:1px solid rgba(255,34,51,.6);
+  background:linear-gradient(135deg,rgba(255,34,51,.18),rgba(255,85,102,.10));
+  border:1px solid rgba(255,34,51,.55);
   box-shadow:
-    0 0 24px rgba(255,34,51,.45),
-    0 0 48px rgba(255,34,51,.25),
+    0 0 18px rgba(255,34,51,.35),
+    0 0 32px rgba(255,34,51,.18),
     inset 0 1px rgba(255,200,200,.3);
   animation:markPulse 3s ease-in-out infinite alternate;
   overflow:hidden;
@@ -189,20 +186,21 @@ header{
   );
   border-radius:14px;
   animation:markSpin 4s linear infinite;
-  filter:blur(6px);
+  filter:blur(5px);
   z-index:-1;
+  opacity:.8;
 }
 .logo-mark::after{
   content:"";
   position:absolute;inset:0;
-  background:linear-gradient(120deg,transparent 30%,rgba(255,180,180,.45) 50%,transparent 70%);
+  background:linear-gradient(120deg,transparent 30%,rgba(255,180,180,.4) 50%,transparent 70%);
   border-radius:14px;
   animation:markShine 3s linear infinite;
 }
 @keyframes markSpin{to{transform:rotate(360deg)}}
 @keyframes markPulse{
-  0%{box-shadow:0 0 24px rgba(255,34,51,.45),0 0 48px rgba(255,34,51,.25),inset 0 1px rgba(255,200,200,.3)}
-  100%{box-shadow:0 0 36px rgba(255,34,51,.7),0 0 72px rgba(255,34,51,.4),inset 0 1px rgba(255,200,200,.4)}
+  0%{box-shadow:0 0 18px rgba(255,34,51,.35),0 0 32px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.3)}
+  100%{box-shadow:0 0 26px rgba(255,34,51,.55),0 0 48px rgba(255,34,51,.28),inset 0 1px rgba(255,200,200,.4)}
 }
 @keyframes markShine{
   0%{transform:translateX(-120%)}
@@ -217,12 +215,12 @@ header{
   font-weight:700;
   font-size:1rem;
   letter-spacing:3px;
-  background:linear-gradient(100deg,#ffffff 0%,#ff5566 30%,#ff2233 60%,#ffffff 100%);
+  background:linear-gradient(100deg,#ffffff 0%,#ff8899 30%,#ff2233 60%,#ffffff 100%);
   background-size:220% auto;
   -webkit-background-clip:text;background-clip:text;
   color:transparent;
   animation:textShine 5s linear infinite;
-  text-shadow:0 0 22px rgba(255,34,51,.5);
+  text-shadow:0 0 16px rgba(255,34,51,.35);
   position:relative;
 }
 .logo-main::after{
@@ -251,9 +249,8 @@ header{
   font-family:"Space Mono",monospace;
   font-size:.58rem;
   letter-spacing:2.5px;
-  color:#ff8899;
+  color:#ff9aa8;
   text-transform:uppercase;
-  text-shadow:0 0 10px rgba(255,34,51,.4);
 }
 .logo-live{
   font-family:"Space Mono",monospace;
@@ -261,23 +258,23 @@ header{
   letter-spacing:1.5px;
   padding:3px 8px;
   border-radius:99px;
-  background:rgba(255,34,51,.18);
-  border:1px solid rgba(255,34,51,.7);
-  color:#ff5566;
-  box-shadow:0 0 14px rgba(255,34,51,.5);
+  background:rgba(255,34,51,.15);
+  border:1px solid rgba(255,34,51,.6);
+  color:#ff6677;
+  box-shadow:0 0 10px rgba(255,34,51,.35);
   animation:liveBlink 1.4s ease-in-out infinite;
   margin-left:4px;
 }
 @keyframes liveBlink{
-  0%,100%{opacity:1;box-shadow:0 0 14px rgba(255,34,51,.5)}
-  50%{opacity:.55;box-shadow:0 0 26px rgba(255,34,51,.9)}
+  0%,100%{opacity:1;box-shadow:0 0 10px rgba(255,34,51,.35)}
+  50%{opacity:.55;box-shadow:0 0 18px rgba(255,34,51,.6)}
 }
 
 .user{
   display:none;align-items:center;gap:9px;
   padding:6px 14px 6px 6px;border-radius:99px;
-  background:rgba(10,2,4,.8);
-  border:1px solid rgba(255,34,51,.5);
+  background:rgba(10,2,4,.78);
+  border:1px solid rgba(255,34,51,.4);
   font-size:.78rem;
   backdrop-filter:blur(12px);
   transition:.25s;
@@ -285,18 +282,17 @@ header{
 }
 .user:hover{
   border-color:var(--red);
-  box-shadow:0 0 24px rgba(255,34,51,.5),0 6px 24px rgba(0,0,0,.5);
+  box-shadow:0 0 18px rgba(255,34,51,.4),0 6px 24px rgba(0,0,0,.5);
   transform:translateY(-2px);
 }
 .user img{
   width:30px;height:30px;border-radius:50%;object-fit:cover;
   border:1px solid var(--red);
-  box-shadow:0 0 10px rgba(255,34,51,.5);
 }
 .user b{font-weight:700;letter-spacing:.3px}
 
 /* ============================================================
-   HERO — ROUGE
+   HERO — ROUGE DOUX, PLUS LISIBLE
    ============================================================ */
 .hero{
   text-align:center;padding:40px 20px 30px;
@@ -307,12 +303,12 @@ header{
   font-size:clamp(2rem,6vw,3.4rem);
   font-weight:900;letter-spacing:-.03em;line-height:1;
   margin-bottom:12px;
-  background:linear-gradient(100deg,#ffffff 0%,#ff5566 40%,#ff2233 70%,#ffffff 100%);
+  background:linear-gradient(100deg,#ffffff 0%,#ff8899 40%,#ff2233 70%,#ffffff 100%);
   background-size:220% auto;
   -webkit-background-clip:text;background-clip:text;
   color:transparent;
   animation:textShine 6s linear infinite;
-  text-shadow:0 4px 30px rgba(255,34,51,.4);
+  text-shadow:0 4px 22px rgba(255,34,51,.28);
 }
 .hero p{
   color:#f0d6da;font-size:.95rem;
@@ -320,7 +316,7 @@ header{
 }
 
 /* ============================================================
-   GRILLE — ROUGE
+   GRILLE — IMAGES PLUS CLAIRES
    ============================================================ */
 .grid{
   display:grid;
@@ -339,23 +335,23 @@ header{
   cursor:pointer;
   transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
   background:var(--card);
-  backdrop-filter:blur(8px);
+  backdrop-filter:blur(6px);
 }
 .card:hover{
   transform:translateY(-5px);
   border-color:var(--red);
-  box-shadow:0 0 34px rgba(255,34,51,.6),0 0 60px rgba(255,34,51,.25);
+  box-shadow:0 0 26px rgba(255,34,51,.45),0 0 50px rgba(255,34,51,.18);
 }
 .card img{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;
   transition:transform .6s ease;
-  filter:saturate(1.15);
+  filter:brightness(1.08) saturate(1.1);      /* ← photo plus claire */
 }
 .card:hover img{transform:scale(1.08)}
 .card::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(40,0,8,.1) 20%,rgba(10,2,4,.96));
+  background:linear-gradient(180deg,rgba(40,0,8,0) 45%,rgba(10,2,4,.88));  /* ← voile seulement en bas */
 }
 .card-body{
   position:absolute;left:0;right:0;bottom:0;
@@ -365,24 +361,24 @@ header{
 .card-body h3{
   font-size:.9rem;font-weight:700;
   letter-spacing:.5px;
-  color:var(--red-soft);
+  color:#ffb3bd;
   margin-bottom:4px;
-  text-shadow:0 0 14px rgba(255,34,51,.7);
+  text-shadow:0 0 10px rgba(255,34,51,.5),0 2px 8px rgba(0,0,0,.9);
 }
 .card-body p{
   font-size:.75rem;color:#f0d6da;
+  text-shadow:0 1px 6px rgba(0,0,0,.9);
 }
 .tag{
   position:absolute;top:12px;right:12px;
   padding:3px 9px;border-radius:99px;
   font-size:.6rem;font-family:"Space Mono",monospace;
   letter-spacing:1px;
-  background:rgba(10,2,4,.8);
-  border:1px solid var(--red);
-  color:var(--red-soft);
+  background:rgba(10,2,4,.75);
+  border:1px solid rgba(255,34,51,.7);
+  color:#ffb3bd;
   z-index:2;
   backdrop-filter:blur(6px);
-  box-shadow:0 0 14px rgba(255,34,51,.4);
 }
 .c1{--accent:#ff2233}
 .c2{--accent:#ff5566}
@@ -396,20 +392,19 @@ header{
    ============================================================ */
 footer{
   text-align:center;padding:20px;
-  font-size:.7rem;color:#ff8899;
+  font-size:.7rem;color:#ff9aa8;
   font-family:"Space Mono",monospace;
   letter-spacing:1.5px;
   position:relative;z-index:5;
-  text-shadow:0 0 12px rgba(255,34,51,.5);
 }
 
 /* ============================================================
-   MODALES — ROUGE
+   MODALES — ROUGE DOUX
    ============================================================ */
 .modal{
   position:fixed;inset:0;
   display:none;align-items:center;justify-content:center;
-  background:rgba(10,2,4,.9);
+  background:rgba(10,2,4,.88);
   backdrop-filter:blur(12px);
   padding:20px;z-index:100;
 }
@@ -417,27 +412,26 @@ footer{
 .modal-card{
   width:100%;max-width:380px;
   background:linear-gradient(155deg,rgba(30,6,10,.96),rgba(10,2,4,.98));
-  border:1px solid rgba(255,34,51,.5);
+  border:1px solid rgba(255,34,51,.45);
   border-radius:20px;
   padding:28px 24px;
   text-align:center;
-  box-shadow:0 0 60px rgba(255,34,51,.25),inset 0 1px rgba(255,200,200,.15);
+  box-shadow:0 0 40px rgba(255,34,51,.18),inset 0 1px rgba(255,200,200,.12);
 }
 .modal-card h2{
   font-size:1.1rem;font-weight:800;
   margin-bottom:8px;
-  color:var(--red-soft);
-  text-shadow:0 0 16px rgba(255,34,51,.6);
+  color:#ffb3bd;
+  text-shadow:0 0 12px rgba(255,34,51,.5);
 }
 .modal-card p{
   color:var(--muted);font-size:.8rem;
   margin-bottom:20px;
 }
-
 .auth input{
   width:100%;padding:13px 14px;margin-bottom:10px;
   border-radius:10px;
-  border:1px solid rgba(255,34,51,.3);
+  border:1px solid rgba(255,34,51,.28);
   background:rgba(255,255,255,.03);
   color:var(--txt);
   font-size:.85rem;
@@ -446,7 +440,7 @@ footer{
 }
 .auth input:focus{
   border-color:var(--red);
-  box-shadow:0 0 0 3px rgba(255,34,51,.15);
+  box-shadow:0 0 0 3px rgba(255,34,51,.12);
 }
 .auth input::placeholder{color:#a06a75}
 .btn{
@@ -458,10 +452,10 @@ footer{
 .btn-primary{
   background:linear-gradient(135deg,var(--red),var(--red-glow));
   color:#fff;
-  box-shadow:0 0 24px rgba(255,34,51,.5);
+  box-shadow:0 0 18px rgba(255,34,51,.4);
 }
 .btn-primary:hover{
-  box-shadow:0 0 40px rgba(255,34,51,.8);
+  box-shadow:0 0 30px rgba(255,34,51,.6);
   transform:translateY(-1px);
 }
 .btn-ghost{
@@ -477,16 +471,15 @@ footer{
 .auth-switch{
   margin-top:16px;font-size:.75rem;color:var(--muted);
 }
-.auth-switch b{color:var(--red-soft);cursor:pointer}
-.auth-switch b:hover{color:#fff;text-shadow:0 0 10px rgba(255,34,51,.7)}
+.auth-switch b{color:#ffb3bd;cursor:pointer}
+.auth-switch b:hover{color:#fff}
 .err{
-  color:#ff5566;font-size:.75rem;
+  color:#ff6677;font-size:.75rem;
   min-height:16px;margin-top:8px;
-  text-shadow:0 0 8px rgba(255,34,51,.5);
 }
 
 /* ============================================================
-   PAGE UNIVERS — ROUGE
+   PAGE UNIVERS (fallback si redirection bloquée) — ROUGE DOUX
    ============================================================ */
 .univers-view{
   position:fixed;inset:0;z-index:200;
@@ -507,13 +500,12 @@ footer{
   background:rgba(255,34,51,.08);
   border:1px solid rgba(255,34,51,.4);
   font-size:.8rem;
-  color:var(--red-soft);
+  color:#ffb3bd;
   transition:.25s;
 }
 .back:hover{
   background:rgba(255,34,51,.18);
   border-color:var(--red);
-  box-shadow:0 0 20px rgba(255,34,51,.4);
 }
 .univers-content{
   flex:1;display:flex;flex-direction:column;
@@ -525,7 +517,7 @@ footer{
   font-size:2.5rem;font-weight:900;
   margin-bottom:12px;
   color:var(--accent);
-  text-shadow:0 0 30px var(--accent);
+  text-shadow:0 0 20px var(--accent);
 }
 .univers-content p{
   color:#f0d6da;font-size:.95rem;
@@ -533,7 +525,6 @@ footer{
 }
 .univers-content .emoji{
   font-size:4rem;margin-bottom:20px;
-  filter:drop-shadow(0 0 20px rgba(255,34,51,.6));
 }
 
 /* ============================================================
@@ -618,7 +609,7 @@ footer{
 <!-- ============ GRILLE ============ -->
 <main class="grid">
 
-  <div class="card c1" onclick="openUnivers('gen','GÉNÉRATEUR','🎨','Crée des visuels et concepts à la volée.')">
+  <div class="card c1" onclick="openUnivers('gen')">
     <img src="ssstik.io_1797690166405.webp" alt="">
     <span class="tag">GEN</span>
     <div class="card-body">
@@ -627,7 +618,7 @@ footer{
     </div>
   </div>
 
-  <div class="card c2" onclick="openUnivers('unban','UNBAN','🔓','Récupère l\'accès à tes comptes bloqués.')">
+  <div class="card c2" onclick="openUnivers('unban')">
     <img src="ssstik.io_1797690183199.webp" alt="">
     <span class="tag">UNBAN</span>
     <div class="card-body">
@@ -636,25 +627,25 @@ footer{
     </div>
   </div>
 
-  <div class="card c3" onclick="openUnivers('chat','CHAT','💬','Discute en direct avec la communauté.')">
+  <div class="card c3" onclick="openUnivers('chat')">
     <img src="ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg" alt="">
     <span class="tag">CHAT</span>
     <div class="card-body">
-      <h3>CHAT</h3>
+      <h3>DISCUSSIONS</h3>
       <p>Discuter en direct</p>
     </div>
   </div>
 
-  <div class="card c4" onclick="openUnivers('writer','WRITER','✍️','Rédige et structure tes textes longs.')">
+  <div class="card c4" onclick="openUnivers('writer')">
     <img src="321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg" alt="">
-    <span class="tag">WRITER</span>
+    <span class="tag">CRYPTAGE</span>
     <div class="card-body">
-      <h3>WRITER</h3>
-      <p>Écrire des textes</p>
+      <h3>CRYPTAGE</h3>
+      <p>Chiffrer tes messages</p>
     </div>
   </div>
 
-  <div class="card c5" onclick="openUnivers('profil','PROFIL','👤','Personnalise ton identité.')">
+  <div class="card c5" onclick="openUnivers('profil')">
     <img src="LOVE Luffy X Nami.jpeg" alt="">
     <span class="tag">PROFIL</span>
     <div class="card-body">
@@ -663,7 +654,7 @@ footer{
     </div>
   </div>
 
-  <div class="card c6" onclick="openUnivers('purge','PURGE','🧹','Nettoie et réinitialise tes données.')">
+  <div class="card c6" onclick="openUnivers('purge')">
     <img src="IMG-20261213-WA0120.jpg" alt="">
     <span class="tag">PURGE</span>
     <div class="card-body">
@@ -695,7 +686,7 @@ footer{
 <!-- ============ MODAL PROFIL ============ -->
 <div class="modal" id="profileModal">
   <div class="modal-card">
-    <img src="LOVE Luffy X Nami.jpeg" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 16px;display:block;border:2px solid #ff2233;box-shadow:0 0 20px rgba(255,34,51,.6)">
+    <img src="LOVE Luffy X Nami.jpeg" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 16px;display:block;border:2px solid #ff2233;box-shadow:0 0 14px rgba(255,34,51,.5)">
     <h2 id="profileName">—</h2>
     <p id="profileStars">⭐ 0 étoiles</p>
     <button class="btn btn-primary" onclick="logout()">Se déconnecter</button>
@@ -703,7 +694,7 @@ footer{
   </div>
 </div>
 
-<!-- ============ PAGE UNIVERS ============ -->
+<!-- ============ PAGE UNIVERS (fallback) ============ -->
 <div class="univers-view" id="universView">
   <div class="univers-top">
     <button class="back" onclick="closeUnivers()">← Retour</button>
@@ -719,7 +710,7 @@ footer{
   const layer = document.getElementById('hackLayer');
   if(!layer) return;
 
-  for(let i=0; i<8; i++){
+  for(let i=0; i<6; i++){                      // ← réduit
     const line = document.createElement('div');
     line.className = 'scan-line';
     line.style.top = '0';
@@ -727,7 +718,7 @@ footer{
     line.style.animationDelay = (-Math.random()*8) + 's';
     layer.appendChild(line);
   }
-  for(let i=0; i<4; i++){
+  for(let i=0; i<3; i++){                      // ← réduit
     const line = document.createElement('div');
     line.className = 'scan-v';
     line.style.left = '0';
@@ -735,7 +726,7 @@ footer{
     line.style.animationDelay = (-Math.random()*10) + 's';
     layer.appendChild(line);
   }
-  for(let i=0; i<30; i++){
+  for(let i=0; i<18; i++){                     // ← réduit
     const p = document.createElement('div');
     p.className = 'hack-particle';
     p.style.left = Math.random()*100 + '%';
@@ -746,7 +737,7 @@ footer{
     p.style.animationDelay = (-Math.random()*5) + 's';
     layer.appendChild(p);
   }
-  for(let i=0; i<6; i++){
+  for(let i=0; i<4; i++){                      // ← réduit
     const g = document.createElement('div');
     g.className = 'glitch';
     g.style.top = Math.random()*100 + '%';
@@ -774,7 +765,6 @@ footer{
       started = true;
     }
   }
-
   function firstInteraction(){
     startMusic();
     window.removeEventListener('click', firstInteraction);
@@ -793,12 +783,10 @@ footer{
       sfx.play().catch(()=>{});
     }catch(e){}
   }
-
   document.querySelectorAll('.card').forEach(card=>{
     card.addEventListener('mouseenter', ()=> playSfx(0.25));
     card.addEventListener('click',      ()=> playSfx(0.6));
   });
-
   window.addEventListener('universOpen', ()=> playSfx(0.7));
 })();
 
@@ -885,22 +873,25 @@ function openModal(id){ document.getElementById(id).classList.add('on'); }
 function closeModal(id){ document.getElementById(id).classList.remove('on'); }
 
 /* ============================================================
-   UNIVERS
+   UNIVERS — OPTION A : REDIRECTION VERS TES DOSSIERS
    ============================================================ */
-function openUnivers(id, title, emoji, desc){
+const UNIVERS_PATHS = {
+  gen:     'univers/generateur/index.html',
+  unban:   'univers/unban/index.html',
+  chat:    'univers/discussions/index.html',
+  writer:  'univers/cryptage/index.html',
+  profil:  'univers/profil/index.html',
+  purge:   'univers/purge/index.html'
+};
+
+function openUnivers(id){
   if(!currentUser){ openModal('authModal'); return; }
   window.dispatchEvent(new Event('universOpen'));
-  const view = document.getElementById('universView');
-  const content = document.getElementById('universContent');
-  const accents = {gen:'#ff2233', unban:'#ff5566', chat:'#ff3355', writer:'#ff4455', profil:'#ff6677', purge:'#ff2233'};
-  content.style.setProperty('--accent', accents[id] || '#ff2233');
-  content.innerHTML = `
-    <div class="emoji">${emoji}</div>
-    <h1>${title}</h1>
-    <p>${desc}</p>
-    <p style="margin-top:30px;font-size:.8rem;color:#b08890">🚧 En construction — bientôt disponible</p>
-  `;
-  view.classList.add('on');
+  const path = UNIVERS_PATHS[id];
+  if(!path) return;
+
+  // Petit délai pour laisser le son d'interface jouer
+  setTimeout(()=>{ window.location.href = path; }, 120);
 }
 
 function closeUnivers(){
