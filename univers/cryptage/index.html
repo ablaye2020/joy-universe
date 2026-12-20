@@ -4,48 +4,302 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>✏️ Cryptage Texte | JOY BOY</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root { --neon-green: #00ff41; --neon-blue: #00d4ff; --text-muted: #8892b0; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Outfit', sans-serif; background: #050508; color: #fff; min-height: 100vh; }
-.bg { position: fixed; inset: 0; z-index: -2; background: url('../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg') center/cover; filter: brightness(0.9) contrast(1.3) hue-rotate(120deg) saturate(1.4); }
-.bg::after { content:''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,8,0.6), rgba(5,5,8,0.9)); }
-.header { padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(0,255,65,0.3); background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); }
-.back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.6rem 1.2rem; background: rgba(0,255,65,0.1); border: 1px solid var(--neon-green); border-radius: 8px; color: var(--neon-green); font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
-.back-btn:hover { background: rgba(0,255,65,0.25); box-shadow: 0 0 20px rgba(0,255,65,0.4); }
-.header h1 { font-family: 'Space Mono', monospace; font-size: 1.5rem; color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,65,0.6); }
-.container { max-width: 900px; margin: 2rem auto; padding: 0 2rem; }
-.panel { background: rgba(10,15,25,0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; backdrop-filter: blur(20px); position: relative; }
-.panel::before { content:''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-green), transparent); box-shadow: 0 0 15px var(--neon-green); }
-.input-box { margin-bottom: 1rem; }
-.input-box label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Space Mono', monospace; }
-.input-box textarea { width: 100%; padding: 1rem; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: var(--neon-green); font-family: 'Space Mono', monospace; font-size: 0.95rem; outline: none; resize: vertical; }
-.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.6rem; margin: 1.5rem 0; }
-.chip { padding: 0.6rem; border-radius: 8px; font-size: 0.75rem; font-family: 'Space Mono', monospace; font-weight: 600; cursor: pointer; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); text-align: center; transition: 0.3s; }
-.chip:hover { border-color: var(--neon-green); color: var(--neon-green); }
-.chip.active { background: rgba(0,255,65,0.15); color: var(--neon-green); border-color: var(--neon-green); }
-.output-area { background: rgba(0,0,0,0.8); border: 1px dashed rgba(255,255,255,0.2); border-radius: 10px; padding: 1.5rem; text-align: center; font-size: 1.4rem; min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; color: var(--neon-green); font-family: 'Space Mono', monospace; }
-.btn { padding: 0.9rem 1.8rem; border-radius: 10px; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; cursor: pointer; border: 1px solid var(--neon-blue); color: var(--neon-blue); background: rgba(0,212,255,0.1); text-transform: uppercase; }
-.btn:hover { background: rgba(0,212,255,0.3); color: #fff; }
+:root{
+  --bg:#07030d;
+  --panel:#120822;
+  --panel-2:#1a0d2e;
+  --line:rgba(177,110,255,.22);
+  --violet:#b16eff;
+  --violet-2:#d9b8ff;
+  --violet-deep:#6b2ea8;
+  --pink:#ff5fd2;
+  --txt:#f3ecff;
+  --muted:#a995c7;
+  --green:#5fe8a8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);color:var(--txt);
+  min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== FOND ANIMÉ ===== */
+.bg-wall{
+  position:fixed;inset:-6%;z-index:-3;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
+  gap:10px;transform:rotate(-3deg) scale(1.12);
+  opacity:.95;
+  filter:saturate(1.3) contrast(1.05) brightness(1.05) hue-rotate(250deg);
+}
+.bg-tile{position:relative;background-size:cover;background-position:center;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.bg-tile::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(140deg,rgba(0,0,0,0) 55%,rgba(30,0,50,.6))}
+.t1{background-image:url("../../ssstik.io_1797690166405.webp");animation:f1 22s ease-in-out infinite alternate}
+.t2{background-image:url("../../ssstik.io_1797690183199.webp");animation:f2 26s ease-in-out infinite alternate}
+.t3{background-image:url("../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg");animation:f3 24s ease-in-out infinite alternate}
+.t4{background-image:url("../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg");animation:f4 28s ease-in-out infinite alternate}
+.t5{background-image:url("../../LOVE Luffy X Nami.jpeg");animation:f5 23s ease-in-out infinite alternate}
+.t6{background-image:url("../../IMG-20261213-WA0120.jpg");animation:f6 25s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(4%,-4%) scale(1.18) rotate(2deg)}}
+@keyframes f2{to{transform:translate(-5%,5%) scale(1.15) rotate(-2deg)}}
+@keyframes f3{to{transform:translate(3%,6%) scale(1.2) rotate(3deg)}}
+@keyframes f4{to{transform:translate(-4%,-5%) scale(1.16) rotate(-3deg)}}
+@keyframes f5{to{transform:translate(5%,3%) scale(1.19) rotate(2deg)}}
+@keyframes f6{to{transform:translate(-3%,4%) scale(1.14) rotate(-2deg)}}
+
+.bg-veil{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(7,3,13,0) 20%,rgba(7,3,13,.62) 80%),
+    linear-gradient(180deg,rgba(7,3,13,.4),rgba(30,0,50,.55) 50%,#07030d 100%);
+}
+
+/* ===== LIGNES VIOLETTES ===== */
+.hack-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.6}
+.scan-line{
+  position:absolute;height:1.5px;width:100%;
+  background:linear-gradient(90deg,transparent 0%,rgba(177,110,255,0) 25%,var(--violet) 50%,rgba(177,110,255,0) 75%,transparent 100%);
+  box-shadow:0 0 12px var(--violet),0 0 26px var(--violet-2);
+  animation:scanH linear infinite;
+}
+@keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
+.scan-v{
+  position:absolute;width:1.5px;height:100%;
+  background:linear-gradient(180deg,transparent 0%,rgba(177,110,255,0) 25%,var(--violet) 50%,rgba(177,110,255,0) 75%,transparent 100%);
+  box-shadow:0 0 12px var(--violet),0 0 22px var(--violet-2);
+  animation:scanV linear infinite;
+}
+@keyframes scanV{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
+.violet-particle{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--violet-2);
+  box-shadow:0 0 10px var(--violet),0 0 18px var(--violet-2);
+  animation:violetP linear infinite;
+}
+@keyframes violetP{
+  0%{transform:translate(0,0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy));opacity:0}
+}
+
+/* ===== HEADER ===== */
+.header{
+  padding:16px 24px;
+  display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid var(--line);
+  background:rgba(18,8,34,.88);
+  backdrop-filter:blur(16px);
+  position:relative;z-index:5;
+  box-shadow:0 4px 24px rgba(0,0,0,.45);
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;
+  background:rgba(177,110,255,.1);
+  border:1px solid var(--line);
+  border-radius:10px;color:var(--violet-2);
+  font-family:"Space Mono",monospace;font-size:.78rem;font-weight:700;
+  text-decoration:none;text-transform:uppercase;letter-spacing:1.5px;
+  transition:.25s;
+}
+.back-btn:hover{background:rgba(177,110,255,.22);border-color:var(--violet);box-shadow:0 0 18px rgba(177,110,255,.45)}
+.header h1{
+  font-family:"Space Mono",monospace;font-size:1.25rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(100deg,#fff 0%,var(--violet-2) 30%,var(--violet) 60%,#fff 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:textShine 5s linear infinite;
+  text-shadow:0 0 18px rgba(177,110,255,.4);
+}
+@keyframes textShine{0%{background-position:0% center}100%{background-position:220% center}}
+
+/* ===== LAYOUT ===== */
+.container{max-width:900px;margin:2rem auto;padding:0 22px;position:relative;z-index:5}
+.panel{
+  background:linear-gradient(155deg,rgba(26,13,46,.95),rgba(7,3,13,.98));
+  border:1px solid var(--line);
+  border-radius:20px;padding:28px;
+  backdrop-filter:blur(20px);
+  position:relative;
+  box-shadow:0 0 40px rgba(177,110,255,.08),inset 0 1px rgba(230,200,255,.08);
+}
+.panel::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--violet),transparent);
+  box-shadow:0 0 15px var(--violet);
+  border-radius:20px 20px 0 0;
+}
+
+/* ===== INPUT ===== */
+.input-box{margin-bottom:16px}
+.input-box label{
+  display:block;margin-bottom:8px;
+  font-size:.72rem;color:var(--muted);font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;
+  font-family:"Space Mono",monospace;
+}
+.input-box textarea{
+  width:100%;padding:16px;
+  border-radius:12px;
+  background:rgba(15,6,28,.9);
+  border:1px solid var(--line);
+  color:var(--violet-2);
+  font-family:"Space Mono",monospace;font-size:.95rem;
+  outline:none;resize:vertical;
+  transition:.25s;
+}
+.input-box textarea:focus{
+  border-color:var(--violet);
+  box-shadow:0 0 18px rgba(177,110,255,.28);
+}
+
+/* ===== CHIPS ===== */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:18px 0}
+.chip{
+  padding:10px 12px;border-radius:10px;
+  font-size:.75rem;font-family:"Space Mono",monospace;font-weight:600;
+  cursor:pointer;
+  background:rgba(177,110,255,.05);
+  border:1px solid var(--line);
+  color:var(--muted);
+  text-align:center;transition:.25s;
+  letter-spacing:.5px;
+}
+.chip:hover{
+  border-color:var(--violet);
+  color:var(--violet-2);
+  background:rgba(177,110,255,.12);
+  box-shadow:0 0 14px rgba(177,110,255,.35);
+  transform:translateY(-1px);
+}
+.chip.active{
+  background:linear-gradient(135deg,var(--violet),var(--violet-deep));
+  color:#fff;
+  border-color:var(--violet-2);
+  box-shadow:0 0 20px rgba(177,110,255,.55);
+  font-weight:800;
+}
+
+/* ===== OUTPUT ===== */
+.output-area{
+  background:rgba(15,6,28,.92);
+  border:1px dashed var(--line);
+  border-radius:14px;
+  padding:24px;
+  text-align:center;
+  font-size:1.5rem;
+  min-height:120px;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  color:var(--violet-2);
+  font-family:"Space Mono",monospace;
+  word-break:break-word;
+  line-height:1.5;
+  text-shadow:0 0 18px rgba(177,110,255,.35);
+  box-shadow:inset 0 0 30px rgba(177,110,255,.06);
+}
+
+/* ===== BOUTON ===== */
+.btn{
+  padding:14px 22px;border-radius:12px;
+  font-family:"Space Mono",monospace;font-weight:700;font-size:.85rem;
+  cursor:pointer;
+  border:1px solid var(--violet-2);
+  color:#fff;
+  background:linear-gradient(135deg,var(--violet),var(--violet-deep));
+  text-transform:uppercase;letter-spacing:1.2px;
+  transition:.25s;
+  box-shadow:0 0 20px rgba(177,110,255,.45);
+}
+.btn:hover{
+  box-shadow:0 0 32px rgba(177,110,255,.85);
+  transform:translateY(-2px);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(177,110,255,.3);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(177,110,255,.55)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:760px){
+  .container{padding:0 14px;margin:1rem auto}
+  .panel{padding:20px;border-radius:16px}
+  .header{padding:12px 14px;gap:10px}
+  .header h1{font-size:.92rem;letter-spacing:1.5px}
+  .back-btn{padding:7px 12px;font-size:.7rem}
+  .chips{grid-template-columns:repeat(auto-fill,minmax(85px,1fr));gap:6px}
+  .chip{font-size:.68rem;padding:8px 6px}
+  .output-area{font-size:1.2rem;padding:18px}
+}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+
+<div class="bg-wall">
+  <div class="bg-tile t1"></div><div class="bg-tile t2"></div>
+  <div class="bg-tile t3"></div><div class="bg-tile t4"></div>
+  <div class="bg-tile t5"></div><div class="bg-tile t6"></div>
+</div>
+<div class="bg-veil"></div>
+<div class="hack-layer" id="hackLayer"></div>
+
 <div class="header">
   <a href="../../index.html" class="back-btn">← Portail</a>
-  <h1>✏️ UNIVERS CRYPTAGE TEXTE</h1>
+  <h1>✏️ Cryptage Texte</h1>
 </div>
+
 <div class="container">
   <div class="panel">
-    <div class="input-box"><label>Input Data</label><textarea id="text-input" rows="3">JOY BOY</textarea></div>
-    <label style="color:var(--text-muted); font-size:0.75rem; font-family:'Space Mono',monospace; margin-bottom:0.8rem; display:block;">> SELECT ENCODING</label>
+    <div class="input-box">
+      <label>Texte à styliser</label>
+      <textarea id="text-input" rows="3">JOY BOY</textarea>
+    </div>
+    <label style="color:var(--muted);font-size:.72rem;font-family:'Space Mono',monospace;letter-spacing:1.5px;margin-bottom:8px;display:block;">> Choisir le style</label>
     <div class="chips" id="chips-container"></div>
     <div class="output-area" id="style-output"></div>
-    <div style="margin-top:1.5rem; text-align:right;"><button class="btn" onclick="copyText('style-output')">📋 EXTRAIRE</button></div>
+    <div style="margin-top:20px;text-align:right;">
+      <button class="btn" onclick="copyText('style-output')">📋 Copier</button>
+    </div>
   </div>
 </div>
+
 <script>
+/* ===== LIGNES VIOLETTES ===== */
+(function(){
+  const layer = document.getElementById('hackLayer');
+  for(let i=0; i<5; i++){
+    const line = document.createElement('div');
+    line.className = 'scan-line'; line.style.top = '0';
+    line.style.animationDuration = (Math.random()*4 + 3) + 's';
+    line.style.animationDelay = (-Math.random()*8) + 's';
+    layer.appendChild(line);
+  }
+  for(let i=0; i<3; i++){
+    const line = document.createElement('div');
+    line.className = 'scan-v'; line.style.left = '0';
+    line.style.animationDuration = (Math.random()*6 + 5) + 's';
+    line.style.animationDelay = (-Math.random()*10) + 's';
+    layer.appendChild(line);
+  }
+  for(let i=0; i<14; i++){
+    const p = document.createElement('div');
+    p.className = 'violet-particle';
+    p.style.left = Math.random()*100 + '%';
+    p.style.top = Math.random()*100 + '%';
+    p.style.setProperty('--dx', (Math.random()*300 - 150) + 'px');
+    p.style.setProperty('--dy', (Math.random()*300 - 150) + 'px');
+    p.style.animationDuration = (Math.random()*3 + 2) + 's';
+    p.style.animationDelay = (-Math.random()*5) + 's';
+    layer.appendChild(p);
+  }
+})();
+
+/* ===== STYLES DE CARACTÈRES ===== */
 const styleMaps = {
   bold: { a:'𝐀',b:'𝐁',c:'𝐂',d:'𝐃',e:'𝐄',f:'𝐅',g:'𝐆',h:'𝐇',i:'𝐈',j:'𝐉',k:'𝐊',l:'𝐋',m:'𝐌',n:'𝐍',o:'𝐎',p:'𝐏',q:'𝐐',r:'𝐑',s:'𝐒',t:'𝐓',u:'𝐔',v:'𝐕',w:'𝐖',x:'𝐗',y:'𝐘',z:'𝐙' },
   italic: { a:'𝑎',b:'𝑏',c:'𝑐',d:'𝑑',e:'𝑒',f:'𝑓',g:'𝑔',h:'ℎ',i:'𝑖',j:'𝑗',k:'𝑘',l:'𝑙',m:'𝑚',n:'𝑛',o:'𝑜',p:'𝑝',q:'𝑞',r:'𝑟',s:'𝑠',t:'𝑡',u:'𝑢',v:'𝑣',w:'𝑤',x:'𝑥',y:'𝑦',z:'𝑧' },
@@ -60,8 +314,10 @@ const styleMaps = {
   smallCaps: { a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ' },
   cyber: { a:'Ａ',b:'Ｂ',c:'Ｃ',d:'Ｄ',e:'Ｅ',f:'Ｆ',g:'Ｇ',h:'Ｈ',i:'Ｉ',j:'Ｊ',k:'Ｋ',l:'Ｌ',m:'Ｍ',n:'Ｎ',o:'Ｏ',p:'Ｐ',q:'Ｑ',r:'Ｒ',s:'Ｓ',t:'Ｔ',u:'Ｕ',v:'Ｖ',w:'Ｗ',x:'Ｘ',y:'Ｙ',z:'Ｚ' }
 };
+
 let currentStyle = 'bold';
 const container = document.getElementById('chips-container');
+
 Object.keys(styleMaps).forEach((key, index) => {
   const div = document.createElement('div');
   div.className = 'chip' + (index === 0 ? ' active' : '');
@@ -74,14 +330,25 @@ Object.keys(styleMaps).forEach((key, index) => {
   };
   container.appendChild(div);
 });
+
 function applyStyle() {
   const text = document.getElementById('text-input').value;
-  const out = text.split('').map(c => styleMaps[currentStyle] && styleMaps[currentStyle][c.toLowerCase()] ? styleMaps[currentStyle][c.toLowerCase()] : c).join('');
+  const out = text.split('').map(c => {
+    const lower = c.toLowerCase();
+    return styleMaps[currentStyle] && styleMaps[currentStyle][lower]
+      ? styleMaps[currentStyle][lower]
+      : c;
+  }).join('');
   document.getElementById('style-output').innerText = out;
 }
+
 document.getElementById('text-input').onkeyup = applyStyle;
 applyStyle();
-window.copyText = (id) => { navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copié !"); };
+
+window.copyText = (id) => {
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  alert("Copié !");
+};
 </script>
 </body>
 </html>
