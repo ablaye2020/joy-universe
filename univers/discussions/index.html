@@ -21,36 +21,37 @@ body{
   overflow:hidden;height:100vh;display:flex;flex-direction:column;
 }
 
-/* FOND ANIMÉ */
+/* ===== FOND CLAIR + MOUVEMENT AMPLE ===== */
 .bg-wall{
-  position:fixed;inset:-6%;z-index:-3;
+  position:fixed;inset:-10%;z-index:-3;
   display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
-  gap:10px;transform:rotate(-3deg) scale(1.12);
-  opacity:.95;filter:saturate(1.25) contrast(1.04) brightness(1.05) hue-rotate(-18deg);
+  gap:8px;transform:rotate(-2deg) scale(1.15);
+  opacity:1;
+  filter:saturate(1.3) contrast(1.05) brightness(1.15) hue-rotate(-18deg);
 }
-.bg-tile{position:relative;background-size:cover;background-position:center;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
-.bg-tile::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(140deg,rgba(0,0,0,0) 55%,rgba(30,16,0,.45))}
-.t1{background-image:url("../../ssstik.io_1797690166405.webp");animation:f1 22s ease-in-out infinite alternate}
-.t2{background-image:url("../../ssstik.io_1797690183199.webp");animation:f2 26s ease-in-out infinite alternate}
-.t3{background-image:url("../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg");animation:f3 24s ease-in-out infinite alternate}
-.t4{background-image:url("../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg");animation:f4 28s ease-in-out infinite alternate}
-.t5{background-image:url("../../LOVE Luffy X Nami.jpeg");animation:f5 23s ease-in-out infinite alternate}
-.t6{background-image:url("../../IMG-20261213-WA0120.jpg");animation:f6 25s ease-in-out infinite alternate}
-@keyframes f1{to{transform:translate(4%,-4%) scale(1.18) rotate(2deg)}}
-@keyframes f2{to{transform:translate(-5%,5%) scale(1.15) rotate(-2deg)}}
-@keyframes f3{to{transform:translate(3%,6%) scale(1.2) rotate(3deg)}}
-@keyframes f4{to{transform:translate(-4%,-5%) scale(1.16) rotate(-3deg)}}
-@keyframes f5{to{transform:translate(5%,3%) scale(1.19) rotate(2deg)}}
-@keyframes f6{to{transform:translate(-3%,4%) scale(1.14) rotate(-2deg)}}
+.bg-tile{position:relative;background-size:cover;background-position:center;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.bg-tile::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(140deg,rgba(0,0,0,0) 70%,rgba(30,16,0,.2))}
+.t1{background-image:url("../../ssstik.io_1797690166405.webp");animation:f1 16s ease-in-out infinite alternate}
+.t2{background-image:url("../../ssstik.io_1797690183199.webp");animation:f2 19s ease-in-out infinite alternate}
+.t3{background-image:url("../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg");animation:f3 17s ease-in-out infinite alternate}
+.t4{background-image:url("../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg");animation:f4 20s ease-in-out infinite alternate}
+.t5{background-image:url("../../LOVE Luffy X Nami.jpeg");animation:f5 18s ease-in-out infinite alternate}
+.t6{background-image:url("../../IMG-20261213-WA0120.jpg");animation:f6 21s ease-in-out infinite alternate}
+@keyframes f1{0%{transform:translate(-6%,-6%) scale(1.15)}100%{transform:translate(8%,8%) scale(1.32) rotate(4deg)}}
+@keyframes f2{0%{transform:translate(8%,-8%) scale(1.28) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.15)}}
+@keyframes f3{0%{transform:translate(-8%,6%) scale(1.2) rotate(3deg)}100%{transform:translate(8%,-8%) scale(1.35)}}
+@keyframes f4{0%{transform:translate(8%,8%) scale(1.3) rotate(-4deg)}100%{transform:translate(-8%,-8%) scale(1.15)}}
+@keyframes f5{0%{transform:translate(-6%,8%) scale(1.22) rotate(3deg)}100%{transform:translate(8%,-6%) scale(1.34)}}
+@keyframes f6{0%{transform:translate(6%,-6%) scale(1.15) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.32)}}
 
 .bg-veil{
   position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(ellipse at 50% 30%,rgba(10,7,3,0) 20%,rgba(10,7,3,.55) 80%),
-    linear-gradient(180deg,rgba(10,7,3,.35),rgba(30,18,0,.45) 50%,#0a0703 100%);
+    radial-gradient(ellipse at 50% 30%,rgba(10,7,3,0) 30%,rgba(10,7,3,.28) 95%),
+    linear-gradient(180deg,rgba(10,7,3,.12),rgba(30,18,0,.16) 50%,rgba(10,7,3,.55) 100%);
 }
 
-/* LIGNES DORÉES */
+/* ===== LIGNES DORÉES ===== */
 .hack-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.55}
 .scan-line{
   position:absolute;height:1.5px;width:100%;
@@ -66,21 +67,30 @@ body{
   animation:scanV linear infinite;
 }
 @keyframes scanV{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
-.gold-particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 10px var(--gold),0 0 18px var(--gold-2);animation:goldP linear infinite}
-@keyframes goldP{0%{transform:translate(0,0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.gold-particle{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--gold-2);
+  box-shadow:0 0 10px var(--gold),0 0 18px var(--gold-2);
+  animation:goldP linear infinite;
+}
+@keyframes goldP{
+  0%{transform:translate(0,0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy));opacity:0}
+}
 
-/* VUES */
+/* ===== VUES ===== */
 .wa-view{display:none;flex-direction:column;height:100vh;position:relative;z-index:1}
 .wa-view.active{display:flex}
 
-/* HEADER */
+/* ===== HEADER ===== */
 .wa-header{
-  background:rgba(20,16,9,.88);
-  padding:14px 18px;
-  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(20,16,9,.85);
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
   flex-shrink:0;border-bottom:1px solid var(--line);
   backdrop-filter:blur(16px);
-  box-shadow:0 4px 24px rgba(0,0,0,.4);
+  box-shadow:0 4px 24px rgba(0,0,0,.35);
 }
 .wa-header-title{
   font-family:"Space Mono",monospace;font-size:1.05rem;font-weight:700;
@@ -106,8 +116,8 @@ body{
 }
 .wa-icon-btn.plus:hover{background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 0 26px rgba(255,196,74,.8)}
 
-/* TABS */
-.wa-tabs{display:flex;gap:6px;padding:10px 16px;background:rgba(10,7,3,.7);overflow-x:auto;flex-shrink:0;scrollbar-width:none;border-bottom:1px solid var(--line)}
+/* ===== TABS ===== */
+.wa-tabs{display:flex;gap:6px;padding:10px 16px;background:rgba(10,7,3,.65);overflow-x:auto;flex-shrink:0;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .wa-tabs::-webkit-scrollbar{display:none}
 .wa-tab{
   padding:7px 14px;background:rgba(255,196,74,.06);color:var(--muted);
@@ -117,8 +127,8 @@ body{
 .wa-tab:hover{background:rgba(255,196,74,.12);color:var(--gold-2)}
 .wa-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1206;border-color:var(--gold-2);box-shadow:0 0 16px rgba(255,196,74,.45)}
 
-/* LISTE */
-.wa-list{flex:1;overflow-y:auto;background:rgba(10,7,3,.72);backdrop-filter:blur(10px);padding-bottom:80px}
+/* ===== LISTE ===== */
+.wa-list{flex:1;overflow-y:auto;background:rgba(10,7,3,.5);backdrop-filter:blur(6px);padding-bottom:80px}
 .wa-chat-item{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;transition:.15s;border-bottom:1px solid rgba(255,196,74,.08)}
 .wa-chat-item:hover{background:rgba(255,196,74,.06)}
 .wa-avatar-wrap{position:relative;flex-shrink:0}
@@ -141,13 +151,13 @@ body{
 .wa-empty-list{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;text-align:center;color:var(--muted);gap:12px}
 .wa-empty-list .icon{font-size:3rem;opacity:.4}
 
-/* BOTTOM NAV */
+/* ===== BOTTOM NAV ===== */
 .wa-bottom-nav{
   position:fixed;bottom:0;left:0;right:0;
-  background:rgba(20,16,9,.92);backdrop-filter:blur(16px);
+  background:rgba(20,16,9,.9);backdrop-filter:blur(16px);
   display:flex;justify-content:space-around;padding:6px 0 8px;
   border-top:1px solid var(--line);z-index:50;
-  box-shadow:0 -4px 24px rgba(0,0,0,.5);
+  box-shadow:0 -4px 24px rgba(0,0,0,.45);
 }
 .wa-nav-item{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -158,9 +168,9 @@ body{
 .wa-nav-item.active{color:var(--gold);text-shadow:0 0 10px rgba(255,196,74,.5)}
 .wa-nav-item svg{width:24px;height:24px;fill:currentColor}
 
-/* CONVERSATION WHATSAPP-STYLE */
+/* ===== CONVERSATION ===== */
 .wa-conversation{
-  position:fixed;inset:0;background:rgba(10,7,3,.96);
+  position:fixed;inset:0;background:rgba(10,7,3,.94);
   backdrop-filter:blur(20px);z-index:100;
   display:flex;flex-direction:column;
   transform:translateX(100%);transition:transform .3s ease;
@@ -186,12 +196,12 @@ body{
 .wa-conv-status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
 .wa-conv-status.offline .dot{background:#555;box-shadow:none}
 
-/* MESSAGES STYLE WHATSAPP */
+/* ===== MESSAGES WHATSAPP ===== */
 .wa-messages{
   flex:1;overflow-y:auto;padding:14px 10px 8px;
   background-image:
-    radial-gradient(circle at 20% 30%,rgba(255,196,74,.03),transparent 40%),
-    radial-gradient(circle at 80% 70%,rgba(255,196,74,.03),transparent 40%);
+    radial-gradient(circle at 20% 30%,rgba(255,196,74,.04),transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(255,196,74,.04),transparent 40%);
 }
 .wa-date-sep{
   text-align:center;margin:10px 0 14px;
@@ -230,7 +240,6 @@ body{
   border:1px solid var(--line);
   border-top-left-radius:2px;
 }
-/* Queues (petites pointes) des bulles façon WhatsApp */
 .wa-msg-row.self .wa-msg-bubble::before{
   content:"";position:absolute;top:0;right:-8px;
   width:0;height:0;
@@ -251,7 +260,7 @@ body{
 .wa-msg-info .tick{color:var(--gold-2);font-size:.72rem}
 .wa-msg-row.other .wa-msg-info{color:var(--muted)}
 
-/* INPUT BAR */
+/* ===== INPUT BAR ===== */
 .wa-input-bar{
   display:flex;align-items:center;gap:8px;
   padding:8px 12px;
@@ -276,7 +285,7 @@ body{
 }
 .wa-send-btn:hover{box-shadow:0 0 28px rgba(255,196,74,.8);transform:scale(1.05)}
 
-/* MODALES */
+/* ===== MODALES ===== */
 .wa-modal{
   position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);
   z-index:200;display:none;align-items:center;justify-content:center;padding:20px;
@@ -319,13 +328,13 @@ body{
 .wa-btn-secondary{background:rgba(255,196,74,.08);border:1px solid var(--line);color:var(--txt)}
 .wa-btn-secondary:hover{background:rgba(255,196,74,.16);border-color:var(--gold)}
 
-/* VOUS / STATUS */
+/* ===== VOUS / STATUS ===== */
 .vous-container,.status-container{
   flex:1;overflow-y:auto;padding:20px 16px 90px;
-  background:rgba(10,7,3,.72);backdrop-filter:blur(10px);
+  background:rgba(10,7,3,.5);backdrop-filter:blur(6px);
 }
 .vous-card{
-  background:linear-gradient(155deg,rgba(28,22,12,.95),rgba(10,7,3,.98));
+  background:linear-gradient(155deg,rgba(28,22,12,.93),rgba(10,7,3,.97));
   border:1px solid var(--line);border-radius:16px;padding:24px;
   box-shadow:0 0 40px rgba(255,196,74,.08),inset 0 1px rgba(255,232,180,.08);
 }
@@ -355,7 +364,7 @@ body{
 .status-add-icon{width:54px;height:54px;border-radius:50%;background:rgba(255,196,74,.1);border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--gold);transition:.2s}
 .status-add:hover .status-add-icon{background:rgba(255,196,74,.2);box-shadow:0 0 16px rgba(255,196,74,.4)}
 
-/* STICKERS */
+/* ===== STICKERS ===== */
 .sticker-panel{position:absolute;bottom:60px;left:0;right:0;background:rgba(20,16,9,.97);border-top:1px solid var(--line);padding:12px;max-height:260px;overflow-y:auto;z-index:5;display:none;backdrop-filter:blur(16px)}
 .sticker-panel.active{display:block}
 .sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
@@ -455,7 +464,7 @@ body{
   </div>
 </div>
 
-<!-- ===== NAV BAS (Appels supprimé) ===== -->
+<!-- ===== NAV BAS ===== -->
 <div class="wa-bottom-nav">
   <div class="wa-nav-item" data-view="status" onclick="switchView('status', this)">
     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-13h-2v6l5.25 3.15.75-1.23-4-2.37V7z"/></svg>
@@ -566,62 +575,119 @@ body{
 })();
 
 /* ===== STOCKAGE ===== */
-const STORE_CONTACTS = 'jbs_wa_contacts';
 const STORE_MESSAGES = 'jbs_wa_messages';
 const STORE_STATUSES = 'jbs_wa_statuses';
+const STORE_GROUPS   = 'jbs_wa_groups';
+const STORE_USERS    = 'jbs_users';
+const STORE_ME       = 'jbs_user';
 
-const DEFAULT_CONTACTS = [
-  {id:1, name:'Luffy',  avatar:'https://ui-avatars.com/api/?name=Luffy&background=ffc44a&color=1a1206', online:true,  fav:true,  group:false, unread:0, time:'12:45'},
-  {id:2, name:'Nami',   avatar:'https://ui-avatars.com/api/?name=Nami&background=ffc44a&color=1a1206',  online:true,  fav:true,  group:false, unread:2, time:'11:20'},
-  {id:3, name:'Zoro',   avatar:'https://ui-avatars.com/api/?name=Zoro&background=ffc44a&color=1a1206',  online:false, fav:false, group:false, unread:0, time:'Hier'},
-  {id:4, name:'Sanji',  avatar:'https://ui-avatars.com/api/?name=Sanji&background=ffc44a&color=1a1206', online:true,  fav:false, group:false, unread:1, time:'Hier'},
-  {id:5, name:'Equipage', avatar:'https://ui-avatars.com/api/?name=Eq&background=ffc44a&color=1a1206', online:false, fav:false, group:true,  unread:0, time:'Lun'}
-];
-
-const DEFAULT_MESSAGES = {
-  1: [
-    {from:'other', text:'Salut ! Ça va ?', time:'12:40'},
-    {from:'self',  text:'Oui et toi ?', time:'12:42'},
-    {from:'other', text:'On se retrouve où ?', time:'12:45'}
-  ],
-  2: [{from:'other', text:'Tu as vu les photos ?', time:'11:20'}],
-  3: [{from:'self',  text:'Ok, à demain.', time:'Hier'}],
-  4: [{from:'other', text:'Le repas est prêt !', time:'Hier'}],
-  5: [{from:'other', sender:'Luffy', text:'On part !', time:'Lun'}]
-};
-
-const DEFAULT_STATUSES = [
-  {name:'Luffy', avatar:'https://ui-avatars.com/api/?name=Luffy&background=ffc44a&color=1a1206', time:'Il y a 2h'},
-  {name:'Nami',  avatar:'https://ui-avatars.com/api/?name=Nami&background=ffc44a&color=1a1206',  time:'Il y a 5h'}
-];
-
-let contacts = JSON.parse(localStorage.getItem(STORE_CONTACTS) || 'null') || DEFAULT_CONTACTS;
-let messages = JSON.parse(localStorage.getItem(STORE_MESSAGES) || 'null') || DEFAULT_MESSAGES;
-let statuses = JSON.parse(localStorage.getItem(STORE_STATUSES) || 'null') || DEFAULT_STATUSES;
+let messages = JSON.parse(localStorage.getItem(STORE_MESSAGES) || '{}');
+let customGroups = JSON.parse(localStorage.getItem(STORE_GROUPS) || '[]');
+let statuses = JSON.parse(localStorage.getItem(STORE_STATUSES) || 'null') || [];
 
 function saveAll(){
-  localStorage.setItem(STORE_CONTACTS, JSON.stringify(contacts));
   localStorage.setItem(STORE_MESSAGES, JSON.stringify(messages));
   localStorage.setItem(STORE_STATUSES, JSON.stringify(statuses));
+  localStorage.setItem(STORE_GROUPS, JSON.stringify(customGroups));
 }
 
+function getMyUser(){
+  try{ return JSON.parse(localStorage.getItem(STORE_ME) || '{}'); }
+  catch(e){ return {}; }
+}
+function getAllUsers(){
+  let list;
+  try{ list = JSON.parse(localStorage.getItem(STORE_USERS) || '[]'); }
+  catch(e){ list = []; }
+  if(!Array.isArray(list)) list = [];
+  const me = getMyUser();
+  if(me && me.name && !list.find(u => u.name === me.name)){
+    list.push({name:me.name, stars: me.stars || 0, createdAt: Date.now()});
+    localStorage.setItem(STORE_USERS, JSON.stringify(list));
+  }
+  return list;
+}
+function avatarFor(name){
+  return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ffc44a&color=1a1206`;
+}
+function getMyAvatar(){
+  const user = getMyUser();
+  if(user.avatar) return user.avatar;
+  return avatarFor(user.name || 'Me');
+}
+
+/* Reconstruit la liste : groupe Communauté + tous les inscrits + groupes perso */
+function buildContacts(){
+  const users = getAllUsers();
+  const me = getMyUser();
+  const list = [];
+
+  // Groupe Communauté avec tous les inscrits
+  list.push({
+    id: 'community',
+    name: 'Communauté JOY BOY',
+    avatar: avatarFor('JOY BOY'),
+    online: true,
+    fav: true,
+    group: true,
+    unread: 0,
+    time: '',
+    members: users.map(u => u.name)
+  });
+
+  // Groupes perso créés par l'utilisateur
+  customGroups.forEach(g => {
+    list.push({
+      id: g.id,
+      name: g.name,
+      avatar: avatarFor(g.name),
+      online: false,
+      fav: false,
+      group: true,
+      unread: 0,
+      time: '',
+      members: g.members
+    });
+  });
+
+  // Tous les inscrits (sauf moi)
+  users.forEach(u => {
+    if(me && u.name === me.name) return;
+    list.push({
+      id: 'u_' + u.name,
+      name: u.name,
+      avatar: avatarFor(u.name),
+      online: Math.random() > 0.5,
+      fav: false,
+      group: false,
+      unread: 0,
+      time: ''
+    });
+  });
+
+  return list;
+}
+
+let contacts = buildContacts();
 let activeTab = 'all';
 let activeContact = null;
 
-/* ===== RENDU LISTE ===== */
+/* ===== PREVIEW / HEURE ===== */
 function previewOf(c){
   const msgs = messages[c.id] || [];
-  if(msgs.length === 0) return 'Aucun message';
+  if(msgs.length === 0) return c.group ? `${(c.members||[]).length} membres` : 'Aucun message';
   const last = msgs[msgs.length - 1];
   return (last.from === 'self' ? 'Vous : ' : (last.sender ? last.sender + ' : ' : '')) + last.text;
 }
 function timeOf(c){
   const msgs = messages[c.id] || [];
-  if(msgs.length === 0) return c.time || '';
+  if(msgs.length === 0) return '';
   return msgs[msgs.length - 1].time;
 }
 
+/* ===== RENDU LISTE ===== */
 function renderList(){
+  contacts = buildContacts();
   const list = document.getElementById('wa-list');
   let items = contacts;
   if(activeTab === 'unread') items = contacts.filter(c => c.unread > 0);
@@ -633,7 +699,7 @@ function renderList(){
     return;
   }
   list.innerHTML = items.map(c => `
-    <div class="wa-chat-item" onclick="openConversation(${c.id})">
+    <div class="wa-chat-item" onclick="openConversation('${c.id}')">
       <div class="wa-avatar-wrap">
         <img class="wa-avatar" src="${c.avatar}" alt="">
         <div class="wa-online-dot ${c.online ? 'online' : 'offline'}"></div>
@@ -652,17 +718,18 @@ function renderList(){
   `).join('');
 }
 
-/* ===== RENDU STATUTS ===== */
 function renderStatuses(){
-  document.getElementById('status-list').innerHTML = statuses.map(s => `
-    <div class="status-item">
-      <img class="status-avatar" src="${s.avatar}" alt="">
-      <div>
-        <div class="status-name">${s.name}</div>
-        <div class="status-time">${s.time}</div>
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('status-list').innerHTML = statuses.length
+    ? statuses.map(s => `
+        <div class="status-item">
+          <img class="status-avatar" src="${s.avatar}" alt="">
+          <div>
+            <div class="status-name">${s.name}</div>
+            <div class="status-time">${s.time}</div>
+          </div>
+        </div>
+      `).join('')
+    : '<p style="color:var(--muted);text-align:center;padding:24px">Aucun statut pour le moment.</p>';
 }
 
 /* ===== NAVIGATION ===== */
@@ -681,6 +748,7 @@ function switchView(view, el){
 
 /* ===== CONVERSATION ===== */
 function openConversation(id){
+  contacts = buildContacts();
   activeContact = contacts.find(c => c.id === id);
   if(!activeContact) return;
   activeContact.unread = 0;
@@ -699,7 +767,6 @@ function openConversation(id){
   renderMessages();
   document.getElementById('wa-conversation').classList.add('active');
   document.getElementById('message-input').value = '';
-  saveAll();
   renderList();
 }
 
@@ -715,12 +782,15 @@ function renderMessages(){
   const msgs = messages[activeContact.id] || [];
 
   let html = '<div class="wa-date-sep">AUJOURD\'HUI</div>';
-  html += msgs.map((m, i) => {
+  html += msgs.map(m => {
     const isSelf = m.from === 'self';
-    const senderName = (!isSelf && activeContact.group && m.sender) ? `<div class="wa-msg-sender">${m.sender}</div>` : '';
+    const senderName = (!isSelf && activeContact.group && m.sender)
+      ? `<div class="wa-msg-sender">${escapeHtml(m.sender)}</div>` : '';
     const avatar = isSelf
       ? `<img class="msg-avatar" src="${getMyAvatar()}" alt="">`
-      : (activeContact.group ? `<img class="msg-avatar" src="${activeContact.avatar}" alt="">` : '');
+      : (activeContact.group
+          ? `<img class="msg-avatar" src="${avatarFor(m.sender || '?')}" alt="">`
+          : '');
     const tick = isSelf ? '<span class="tick">✓✓</span>' : '';
     return `
       <div class="wa-msg-row ${isSelf ? 'self' : 'other'}">
@@ -746,13 +816,6 @@ function escapeHtml(s){
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-function getMyAvatar(){
-  const user = JSON.parse(localStorage.getItem('jbs_user') || '{}');
-  if(user.avatar) return user.avatar;
-  const name = user.name || 'Me';
-  return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ffc44a&color=1a1206`;
-}
-
 function sendMessage(){
   const input = document.getElementById('message-input');
   const text = input.value.trim();
@@ -762,32 +825,17 @@ function sendMessage(){
   const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
 
   if(!messages[activeContact.id]) messages[activeContact.id] = [];
-  messages[activeContact.id].push({from:'self', text, time});
-  activeContact.time = time;
+  const myUser = getMyUser();
+  messages[activeContact.id].push({
+    from:'self',
+    sender: myUser.name || 'Moi',
+    text, time
+  });
 
   input.value = '';
   saveAll();
   renderMessages();
   renderList();
-
-  // Réponse automatique après 1.2s pour rendre le chat vivant
-  setTimeout(() => {
-    if(!activeContact) return;
-    const replies = ['Ok 👍', 'Haha 😂', 'Bien reçu !', 'Tu es sûr ?', 'Je vois', 'Top 🔥', 'À plus tard 👋'];
-    const reply = replies[Math.floor(Math.random() * replies.length)];
-    messages[activeContact.id].push({
-      from:'other',
-      sender: activeContact.group ? 'Luffy' : undefined,
-      text: reply,
-      time
-    });
-    saveAll();
-    if(document.getElementById('wa-conversation').classList.contains('active') &&
-       activeContact && messages[activeContact.id]){
-      renderMessages();
-    }
-    renderList();
-  }, 1200);
 }
 
 /* ===== STICKERS ===== */
@@ -805,10 +853,9 @@ function insertSticker(emoji){
 function addStatus(){
   const text = prompt('Ton statut :');
   if(!text) return;
-  const user = JSON.parse(localStorage.getItem('jbs_user') || '{}');
-  const name = user.name || 'Moi';
+  const user = getMyUser();
   statuses.unshift({
-    name,
+    name: user.name || 'Moi',
     avatar: getMyAvatar(),
     time: "À l'instant"
   });
@@ -819,7 +866,7 @@ function addStatus(){
 
 /* ===== VOUS ===== */
 function loadVous(){
-  const user = JSON.parse(localStorage.getItem('jbs_user') || '{}');
+  const user = getMyUser();
   const name = user.name || 'Invité';
   document.getElementById('vous-name').textContent = name;
   document.getElementById('vous-nom-value').textContent = name;
@@ -832,32 +879,38 @@ function uploadVousAvatar(e){
   if(!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    const user = JSON.parse(localStorage.getItem('jbs_user') || '{}');
+    const user = getMyUser();
     user.avatar = ev.target.result;
-    localStorage.setItem('jbs_user', JSON.stringify(user));
+    localStorage.setItem(STORE_ME, JSON.stringify(user));
     loadVous();
-    renderMessages();
   };
   reader.readAsDataURL(file);
 }
 function openEditNameModal(){
-  const user = JSON.parse(localStorage.getItem('jbs_user') || '{}');
+  const user = getMyUser();
   document.getElementById('new-name-input').value = user.name || '';
   document.getElementById('edit-name-modal').classList.add('active');
 }
 function saveNewName(){
   const v = document.getElementById('new-name-input').value.trim();
   if(!v) return alert('Nom requis');
-  const user = JSON.parse(localStorage.getItem('jbs_user') || '{}');
+  const user = getMyUser();
   user.name = v;
-  localStorage.setItem('jbs_user', JSON.stringify(user));
+  localStorage.setItem(STORE_ME, JSON.stringify(user));
+
+  // Met à jour dans la liste globale jbs_users
+  const users = JSON.parse(localStorage.getItem(STORE_USERS) || '[]');
+  const idx = users.findIndex(u => u.name === v);
+  if(idx === -1) users.push({name:v, stars:user.stars||0, createdAt:Date.now()});
+  localStorage.setItem(STORE_USERS, JSON.stringify(users));
+
   closeModal('edit-name-modal');
   loadVous();
   renderList();
 }
 function logoutFromWA(){
   if(!confirm('Se déconnecter ?')) return;
-  localStorage.removeItem('jbs_user');
+  localStorage.removeItem(STORE_ME);
   window.location.href = '../../index.html';
 }
 
@@ -865,31 +918,26 @@ function logoutFromWA(){
 function closeModal(id){ document.getElementById(id).classList.remove('active'); }
 function openNewGroupModal(){
   document.getElementById('group-name-input').value = '';
-  document.getElementById('member-list').innerHTML = contacts.filter(c => !c.group).map(c => `
-    <div class="wa-member-item" data-id="${c.id}" onclick="this.classList.toggle('selected')">
-      <img src="${c.avatar}" alt="">
-      <div class="name">${c.name}</div>
-      <div class="check">✓</div>
-    </div>
-  `).join('');
+  const users = getAllUsers();
+  const me = getMyUser();
+  document.getElementById('member-list').innerHTML = users
+    .filter(u => !me.name || u.name !== me.name)
+    .map(u => `
+      <div class="wa-member-item" data-name="${u.name}" onclick="this.classList.toggle('selected')">
+        <img src="${avatarFor(u.name)}" alt="">
+        <div class="name">${escapeHtml(u.name)}</div>
+        <div class="check">✓</div>
+      </div>
+    `).join('');
   document.getElementById('new-group-modal').classList.add('active');
 }
 function createGroup(){
   const name = document.getElementById('group-name-input').value.trim();
   if(!name) return alert('Nom requis');
-  const selected = Array.from(document.querySelectorAll('.wa-member-item.selected')).map(el => +el.dataset.id);
-  const id = Date.now();
-  contacts.unshift({
-    id,
-    name,
-    avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ffc44a&color=1a1206`,
-    online: false,
-    fav: false,
-    group: true,
-    unread: 0,
-    time: "À l'instant"
-  });
-  messages[id] = [{from:'other', sender:'Système', text:`Groupe "${name}" créé avec ${selected.length} membre(s)`, time:"À l'instant"}];
+  const selected = Array.from(document.querySelectorAll('.wa-member-item.selected')).map(el => el.dataset.name);
+  const id = 'g_' + Date.now();
+  customGroups.unshift({id, name, members: selected});
+  contacts = buildContacts();
   saveAll();
   closeModal('new-group-modal');
   renderList();
