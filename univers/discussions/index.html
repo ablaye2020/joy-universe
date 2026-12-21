@@ -24,6 +24,7 @@ body{
   background:var(--bg);color:var(--txt);
   overflow:hidden;height:100vh;display:flex;flex-direction:column;
 }
+
 .bg-wall{position:fixed;inset:-10%;z-index:-3;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px;transform:rotate(-2deg) scale(1.15);opacity:1;pointer-events:none !important;filter:saturate(1.3) contrast(1.05) brightness(1.15) hue-rotate(-18deg)}
 .bg-tile{position:relative;background-size:cover;background-position:center;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .bg-tile::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(140deg,rgba(0,0,0,0) 70%,rgba(30,16,0,.2))}
@@ -39,7 +40,9 @@ body{
 @keyframes f4{0%{transform:translate(8%,8%) scale(1.3) rotate(-4deg)}100%{transform:translate(-8%,-8%) scale(1.15)}}
 @keyframes f5{0%{transform:translate(-6%,8%) scale(1.22) rotate(3deg)}100%{transform:translate(8%,-6%) scale(1.34)}}
 @keyframes f6{0%{transform:translate(6%,-6%) scale(1.15) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.32)}}
+
 .bg-veil{position:fixed;inset:0;z-index:-2;pointer-events:none !important;background:radial-gradient(ellipse at 50% 30%,rgba(10,7,3,0) 30%,rgba(10,7,3,.28) 95%),linear-gradient(180deg,rgba(10,7,3,.12),rgba(30,18,0,.16) 50%,rgba(10,7,3,.55) 100%)}
+
 .hack-layer{position:fixed;inset:0;z-index:-1;pointer-events:none !important;overflow:hidden;mix-blend-mode:screen;opacity:.55}
 .scan-line{position:absolute;height:1.5px;width:100%;background:linear-gradient(90deg,transparent 0%,rgba(255,196,74,0) 25%,var(--gold) 50%,rgba(255,196,74,0) 75%,transparent 100%);box-shadow:0 0 12px var(--gold),0 0 26px var(--gold-2);animation:scanH linear infinite;pointer-events:none}
 @keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
@@ -168,7 +171,7 @@ body{
   </div>
 </nav>
 
-<!-- ========== FIREBASE ========== -->
+<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -176,6 +179,7 @@ body{
 <script src="../../js/firebase-init.js"></script>
 
 <script>
+/* ========== ÉTAT ========== */
 let ME = null;
 let allUsers = [];
 let currentChat = null;
@@ -186,7 +190,11 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const avatarFor = uid => `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(uid)}`;
 
-/* ---- PARTICULES ---- */
+/* ========== 1. DÉBLOQUE IMMÉDIATEMENT ========== */
+$('loading').classList.add('hide');
+renderList();
+
+/* ========== 2. PARTICULES ========== */
 (function(){
   const layer = document.createElement('div');
   layer.className = 'hack-layer';
@@ -207,27 +215,45 @@ const avatarFor = uid => `https://api.dicebear.com/7.x/avataaars/svg?seed=${enco
     v.style.animationDelay = (Math.random()*4) + 's';
     layer.appendChild(v);
   }
+  for (let i = 0; i < 15; i++) {
+    const p = document.createElement('div');
+    p.className = 'gold-particle';
+    p.style.left = (Math.random()*100) + 'vw';
+    p.style.top = (Math.random()*100) + 'vh';
+    p.style.setProperty('--dx', ((Math.random()-0.5)*200) + 'px');
+    p.style.setProperty('--dy', ((Math.random()-0.5)*200) + 'px');
+    p.style.animationDuration = (3 + Math.random()*4) + 's';
+    p.style.animationDelay = (Math.random()*3) + 's';
+    layer.appendChild(p);
+  }
 })();
 
-/* ---- AUTH : EMAIL/MOT DE PASSE UNIQUEMENT ---- */
-auth.onAuthStateChanged(async (user) => {
-  try {
-    if (!user) {
-      // PAS connecté → on redirige vers l'index pour se connecter
-      console.log("Pas connecté → redirection vers l'index");
-      window.location.href = '../../index.html';
-      return;
-    }
+/* ========== 3. ÉCOUTE UTILISATEURS (non bloquant) ========== */
+db.collection('users').onSnapshot(s => {
+  allUsers = s.docs.map(d => ({ uid: d.id, ...d.data() }))
+                   .sort((a,b) => (a.name||'').localeCompare(b.name||''));
+  renderList();
+}, err => {
+  console.error("Erreur users:", err);
+});
 
+/* ========== 4. AUTH EN ARRIÈRE-PLAN ========== */
+auth.onAuthStateChanged(async (user) => {
+  if (!user) {
+    try { await auth.signInAnonymously(); }
+    catch(e){ console.warn("Auth anonyme échouée:", e.code); }
+    return;
+  }
+
+  try {
     const ref = db.collection('users').doc(user.uid);
     let snap = await ref.get();
 
     if (!snap.exists) {
-      // Crée le profil si manquant
-      const name = user.displayName || user.email?.split('@')[0] || 'Utilisateur';
+      const name = user.displayName || user.email?.split('@')[0] || 'Utilisateur ' + user.uid.slice(0,4);
       await ref.set({
         name,
-        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`,
+        avatar: avatarFor(user.uid),
         email: user.email || '',
         stars: 0,
         online: true,
@@ -247,29 +273,16 @@ auth.onAuthStateChanged(async (user) => {
       });
     });
 
-    // ✅ AFFICHE LA PAGE
-    $('loading').classList.add('hide');
-
-    // Écoute des utilisateurs
-    db.collection('users').onSnapshot(s => {
-      allUsers = s.docs.map(d => ({ uid: d.id, ...d.data() }))
-                       .sort((a,b) => (a.name||'').localeCompare(b.name||''));
-      renderList();
-    });
-
+    renderList();
   } catch(e) {
-    console.error("Erreur Discussions:", e);
-    $('loading').innerHTML =
-      '❌ ' + esc(e.code || 'erreur') +
-      '<br><small>' + esc(e.message) + '</small>' +
-      '<br><small>Vérifiez la console F12</small>';
+    console.error("Erreur profil:", e);
   }
 });
 
-/* ---- RENDU LISTE ---- */
+/* ========== RENDU LISTE ========== */
 function renderList() {
-  if (!ME) return;
   const c = $('listContainer');
+  if (!c) return;
   const items = [];
 
   if (activeTab === 'all' || activeTab === 'public') {
@@ -277,21 +290,24 @@ function renderList() {
       key: 'public', type: 'public', id: 'public',
       name: '🌍 JOY BOY — Groupe public',
       avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=JOYBOY',
-      preview: 'Visible par tous les comptes', online: true, time: 'maintenant'
+      preview: 'Visible par tous les comptes',
+      online: true, time: 'maintenant'
     });
   }
 
   if (activeTab === 'all' || activeTab === 'users') {
-    allUsers.filter(u => u.uid !== ME.uid).forEach(u => {
-      items.push({
-        key: 'u_' + u.uid, type: 'user', id: u.uid,
-        name: u.name || 'Utilisateur',
-        avatar: u.avatar || avatarFor(u.uid),
-        preview: u.online ? 'En ligne' : 'Hors ligne',
-        online: !!u.online,
-        time: u.online ? 'en ligne' : ''
+    allUsers
+      .filter(u => !ME || u.uid !== ME.uid)
+      .forEach(u => {
+        items.push({
+          key: 'u_' + u.uid, type: 'user', id: u.uid,
+          name: u.name || 'Utilisateur',
+          avatar: u.avatar || avatarFor(u.uid),
+          preview: u.online ? 'En ligne' : 'Hors ligne',
+          online: !!u.online,
+          time: u.online ? 'en ligne' : ''
+        });
       });
-    });
   }
 
   if (!items.length) {
@@ -323,7 +339,7 @@ function renderList() {
   });
 }
 
-/* ---- ONGLETS ---- */
+/* ========== ONGLETS ========== */
 document.querySelectorAll('.wa-tab').forEach(t => {
   t.onclick = () => {
     document.querySelectorAll('.wa-tab').forEach(x => x.classList.remove('active'));
@@ -333,5 +349,96 @@ document.querySelectorAll('.wa-tab').forEach(t => {
   };
 });
 
-/* ---- CONVERSATION ---- */
-functio
+/* ========== CONVERSATION ========== */
+function openChat(item) {
+  currentChat = item;
+  $('convName').textContent = item.name;
+  $('convAvatar').src = item.avatar;
+  $('convAvatar').onerror = () => { $('convAvatar').src = avatarFor(item.id); };
+  $('convStatus').textContent = item.type === 'public' ? 'Groupe public'
+                              : (item.online ? 'En ligne' : 'Hors ligne');
+  $('convStatus').parentElement.classList.toggle('offline', item.type === 'user' && !item.online);
+  $('convView').classList.add('active');
+  listenMessages();
+}
+
+function closeConversation() {
+  $('convView').classList.remove('active');
+  if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+  currentChat = null;
+}
+
+function messagesRefFor(chat) {
+  if (chat.type === 'public') return db.collection('publicGroup').doc('main').collection('messages');
+  const ids = [ME.uid, chat.id].sort();
+  return db.collection('conversations').doc(ids.join('_')).collection('messages');
+}
+
+function listenMessages() {
+  if (!currentChat) return;
+  if (unsubMessages) unsubMessages();
+  unsubMessages = messagesRefFor(currentChat)
+    .orderBy('createdAt', 'asc')
+    .onSnapshot(s => {
+      const msgs = s.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderMessages(msgs);
+    }, err => {
+      $('messagesContainer').innerHTML =
+        `<div class="wa-empty-list"><div class="icon">⚠</div><div>${esc(err.message)}</div></div>`;
+    });
+}
+
+function renderMessages(msgs) {
+  const c = $('messagesContainer');
+  if (!msgs.length) {
+    c.innerHTML = `<div class="wa-empty-list"><div class="icon">💬</div><div>Aucun message. Soyez le premier !</div></div>`;
+    return;
+  }
+  c.innerHTML = msgs.map(m => {
+    const self = ME && m.from === ME.uid;
+    const time = m.createdAt?.toDate
+      ? m.createdAt.toDate().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
+      : '';
+    return `
+      <div class="wa-msg-row ${self ? 'self' : 'other'}">
+        ${!self ? `<img class="msg-avatar" src="${esc(m.fromAvatar || avatarFor(m.from))}" alt="" onerror="this.src='${avatarFor(m.from)}'">` : ''}
+        <div class="wa-msg-content">
+          ${!self ? `<div class="wa-msg-sender">${esc(m.fromName || 'Utilisateur')}</div>` : ''}
+          <div class="wa-msg-bubble">
+            ${esc(m.text)}
+            <span class="wa-msg-info">${time}${self ? '<span class="tick">✓✓</span>' : ''}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  c.scrollTop = c.scrollHeight;
+}
+
+/* ========== ENVOI ========== */
+async function sendMessage() {
+  const input = $('message-input');
+  const text = input.value.trim();
+  if (!text || !currentChat) return;
+  if (!ME) { alert('Connexion en cours, réessayez dans 1 seconde...'); return; }
+  input.value = '';
+  try {
+    await messagesRefFor(currentChat).add({
+      from: ME.uid,
+      fromName: ME.name || 'Utilisateur',
+      fromAvatar: ME.avatar || avatarFor(ME.uid),
+      text,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  } catch(e) {
+    console.error(e);
+    alert('Erreur envoi : ' + e.message);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = $('message-input');
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+});
+</script>
+</body>
+</html>
