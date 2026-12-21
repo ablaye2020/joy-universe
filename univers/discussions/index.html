@@ -2,525 +2,82 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>💬 Discussions | JOY BOY</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0a0703;--panel:#141009;--panel-2:#1c160c;
-  --line:rgba(255,196,74,.22);
-  --gold:#ffc44a;--gold-2:#ffe08a;--gold-deep:#c98a1e;
-  --txt:#f7f1e3;--muted:#b7a884;--green:#5fe8a8;
-  --bubble-out:#8f6a1e;--bubble-out-2:#6a4e14;
-  --bubble-in:#1f1a10;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
-  font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:var(--bg);color:var(--txt);
-  overflow:hidden;height:100vh;display:flex;flex-direction:column;
-}
-
-/* ===== FOND CLAIR + MOUVEMENT AMPLE ===== */
-.bg-wall{
-  position:fixed;inset:-10%;z-index:-3;
-  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
-  gap:8px;transform:rotate(-2deg) scale(1.15);
-  opacity:1;
-  filter:saturate(1.3) contrast(1.05) brightness(1.15) hue-rotate(-18deg);
-}
-.bg-tile{position:relative;background-size:cover;background-position:center;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.bg-tile::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(140deg,rgba(0,0,0,0) 70%,rgba(30,16,0,.2))}
-.t1{background-image:url("../../ssstik.io_1797690166405.webp");animation:f1 16s ease-in-out infinite alternate}
-.t2{background-image:url("../../ssstik.io_1797690183199.webp");animation:f2 19s ease-in-out infinite alternate}
-.t3{background-image:url("../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg");animation:f3 17s ease-in-out infinite alternate}
-.t4{background-image:url("../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg");animation:f4 20s ease-in-out infinite alternate}
-.t5{background-image:url("../../LOVE Luffy X Nami.jpeg");animation:f5 18s ease-in-out infinite alternate}
-.t6{background-image:url("../../IMG-20261213-WA0120.jpg");animation:f6 21s ease-in-out infinite alternate}
-@keyframes f1{0%{transform:translate(-6%,-6%) scale(1.15)}100%{transform:translate(8%,8%) scale(1.32) rotate(4deg)}}
-@keyframes f2{0%{transform:translate(8%,-8%) scale(1.28) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.15)}}
-@keyframes f3{0%{transform:translate(-8%,6%) scale(1.2) rotate(3deg)}100%{transform:translate(8%,-8%) scale(1.35)}}
-@keyframes f4{0%{transform:translate(8%,8%) scale(1.3) rotate(-4deg)}100%{transform:translate(-8%,-8%) scale(1.15)}}
-@keyframes f5{0%{transform:translate(-6%,8%) scale(1.22) rotate(3deg)}100%{transform:translate(8%,-6%) scale(1.34)}}
-@keyframes f6{0%{transform:translate(6%,-6%) scale(1.15) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.32)}}
-
-.bg-veil{
-  position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 30%,rgba(10,7,3,0) 30%,rgba(10,7,3,.28) 95%),
-    linear-gradient(180deg,rgba(10,7,3,.12),rgba(30,18,0,.16) 50%,rgba(10,7,3,.55) 100%);
-}
-
-/* ===== LIGNES DORÉES ===== */
-.hack-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.55}
-.scan-line{
-  position:absolute;height:1.5px;width:100%;
-  background:linear-gradient(90deg,transparent 0%,rgba(255,196,74,0) 25%,var(--gold) 50%,rgba(255,196,74,0) 75%,transparent 100%);
-  box-shadow:0 0 12px var(--gold),0 0 26px var(--gold-2);
-  animation:scanH linear infinite;
-}
-@keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
-.scan-v{
-  position:absolute;width:1.5px;height:100%;
-  background:linear-gradient(180deg,transparent 0%,rgba(255,196,74,0) 25%,var(--gold) 50%,rgba(255,196,74,0) 75%,transparent 100%);
-  box-shadow:0 0 12px var(--gold),0 0 22px var(--gold-2);
-  animation:scanV linear infinite;
-}
-@keyframes scanV{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
-.gold-particle{
-  position:absolute;width:3px;height:3px;border-radius:50%;
-  background:var(--gold-2);
-  box-shadow:0 0 10px var(--gold),0 0 18px var(--gold-2);
-  animation:goldP linear infinite;
-}
-@keyframes goldP{
-  0%{transform:translate(0,0);opacity:0}
-  10%{opacity:1}
-  90%{opacity:1}
-  100%{transform:translate(var(--dx),var(--dy));opacity:0}
-}
-
-/* ===== VUES ===== */
-.wa-view{display:none;flex-direction:column;height:100vh;position:relative;z-index:1}
-.wa-view.active{display:flex}
-
-/* ===== HEADER ===== */
-.wa-header{
-  background:rgba(20,16,9,.85);
-  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;border-bottom:1px solid var(--line);
-  backdrop-filter:blur(16px);
-  box-shadow:0 4px 24px rgba(0,0,0,.35);
-}
-.wa-header-title{
-  font-family:"Space Mono",monospace;font-size:1.05rem;font-weight:700;
-  letter-spacing:2px;text-transform:uppercase;
-  background:linear-gradient(100deg,#fff 0%,var(--gold-2) 30%,var(--gold) 60%,#fff 100%);
-  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:textShine 5s linear infinite;
-  text-shadow:0 0 18px rgba(255,196,74,.35);
-}
-@keyframes textShine{0%{background-position:0% center}100%{background-position:220% center}}
-.wa-header-actions{display:flex;gap:6px;align-items:center}
-.wa-icon-btn{
-  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
-  background:rgba(255,196,74,.06);border:1px solid var(--line);
-  color:var(--gold-2);cursor:pointer;border-radius:50%;
-  transition:.25s;text-decoration:none;
-}
-.wa-icon-btn:hover{background:rgba(255,196,74,.15);border-color:var(--gold);box-shadow:0 0 18px rgba(255,196,74,.35);transform:scale(1.05)}
-.wa-icon-btn.plus{
-  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
-  color:#1a1206;border-color:var(--gold-2);
-  box-shadow:0 0 18px rgba(255,196,74,.5);
-}
-.wa-icon-btn.plus:hover{background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 0 26px rgba(255,196,74,.8)}
-
-/* ===== TABS ===== */
-.wa-tabs{display:flex;gap:6px;padding:10px 16px;background:rgba(10,7,3,.65);overflow-x:auto;flex-shrink:0;scrollbar-width:none;border-bottom:1px solid var(--line)}
-.wa-tabs::-webkit-scrollbar{display:none}
-.wa-tab{
-  padding:7px 14px;background:rgba(255,196,74,.06);color:var(--muted);
-  border:1px solid var(--line);border-radius:16px;font-size:.82rem;font-weight:600;
-  cursor:pointer;white-space:nowrap;transition:.2s;
-}
-.wa-tab:hover{background:rgba(255,196,74,.12);color:var(--gold-2)}
-.wa-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1206;border-color:var(--gold-2);box-shadow:0 0 16px rgba(255,196,74,.45)}
-
-/* ===== LISTE ===== */
-.wa-list{flex:1;overflow-y:auto;background:rgba(10,7,3,.5);backdrop-filter:blur(6px);padding-bottom:80px}
-.wa-chat-item{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;transition:.15s;border-bottom:1px solid rgba(255,196,74,.08)}
-.wa-chat-item:hover{background:rgba(255,196,74,.06)}
-.wa-avatar-wrap{position:relative;flex-shrink:0}
-.wa-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
-.wa-online-dot{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;border:2px solid #0a0703}
-.wa-online-dot.online{background:var(--green);box-shadow:0 0 8px var(--green)}
-.wa-online-dot.offline{background:#555}
-.wa-chat-body{flex:1;min-width:0}
-.wa-chat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.wa-chat-name{font-weight:700;color:var(--txt);font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wa-chat-time{font-size:.75rem;color:var(--muted);flex-shrink:0;margin-left:8px}
-.wa-chat-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.wa-chat-preview{font-size:.88rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.wa-unread{
-  min-width:22px;height:22px;padding:0 7px;border-radius:11px;
-  background:var(--gold);color:#1a1206;font-weight:800;font-size:.72rem;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  box-shadow:0 0 10px rgba(255,196,74,.5);
-}
+/* --- COLLEZ ICI TOUT VOTRE CSS EXISTANT (celui du premier message) --- */
+/* Ajoutez juste ces règles si absentes : */
+.wa-msg-row.self{justify-content:flex-end}
 .wa-empty-list{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;text-align:center;color:var(--muted);gap:12px}
 .wa-empty-list .icon{font-size:3rem;opacity:.4}
-
-/* ===== BOTTOM NAV ===== */
-.wa-bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:rgba(20,16,9,.9);backdrop-filter:blur(16px);
-  display:flex;justify-content:space-around;padding:6px 0 8px;
-  border-top:1px solid var(--line);z-index:50;
-  box-shadow:0 -4px 24px rgba(0,0,0,.45);
-}
-.wa-nav-item{
-  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:4px;color:var(--muted);cursor:pointer;position:relative;
-  font-size:.68rem;font-weight:600;transition:.2s;
-}
-.wa-nav-item:hover{color:var(--gold-2)}
-.wa-nav-item.active{color:var(--gold);text-shadow:0 0 10px rgba(255,196,74,.5)}
-.wa-nav-item svg{width:24px;height:24px;fill:currentColor}
-
-/* ===== CONVERSATION ===== */
-.wa-conversation{
-  position:fixed;inset:0;background:rgba(10,7,3,.94);
-  backdrop-filter:blur(20px);z-index:100;
-  display:flex;flex-direction:column;
-  transform:translateX(100%);transition:transform .3s ease;
-}
-.wa-conversation.active{transform:translateX(0)}
-.wa-conv-header{
-  background:rgba(20,16,9,.95);
-  padding:10px 12px;display:flex;align-items:center;gap:10px;
-  flex-shrink:0;border-bottom:1px solid var(--line);
-}
-.wa-conv-back{
-  width:40px;height:40px;background:rgba(255,196,74,.06);
-  border:1px solid var(--line);color:var(--gold-2);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  border-radius:50%;transition:.2s;
-}
-.wa-conv-back:hover{background:rgba(255,196,74,.15);border-color:var(--gold);box-shadow:0 0 14px rgba(255,196,74,.35)}
-.wa-conv-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--gold)}
-.wa-conv-info{flex:1;min-width:0}
-.wa-conv-name{font-size:1rem;font-weight:700;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wa-conv-status{font-size:.78rem;color:var(--green);display:flex;align-items:center;gap:5px}
-.wa-conv-status.offline{color:var(--muted)}
-.wa-conv-status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
-.wa-conv-status.offline .dot{background:#555;box-shadow:none}
-
-/* ===== MESSAGES WHATSAPP ===== */
-.wa-messages{
-  flex:1;overflow-y:auto;padding:14px 10px 8px;
-  background-image:
-    radial-gradient(circle at 20% 30%,rgba(255,196,74,.04),transparent 40%),
-    radial-gradient(circle at 80% 70%,rgba(255,196,74,.04),transparent 40%);
-}
-.wa-date-sep{
-  text-align:center;margin:10px 0 14px;
-  font-size:.72rem;color:var(--muted);
-  background:rgba(20,16,9,.85);
-  border:1px solid var(--line);
-  padding:4px 12px;border-radius:99px;
-  display:inline-block;
-  position:relative;left:50%;transform:translateX(-50%);
-  font-family:"Space Mono",monospace;letter-spacing:1px;
-}
-.wa-msg-row{display:flex;align-items:flex-end;gap:6px;margin-bottom:4px;max-width:82%}
-.wa-msg-row.self{margin-left:auto;flex-direction:row-reverse}
-.wa-msg-row .msg-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0;margin-bottom:4px;border:1px solid var(--line)}
-.wa-msg-content{display:flex;flex-direction:column;max-width:100%;position:relative}
-.wa-msg-row.self .wa-msg-content{align-items:flex-end}
-.wa-msg-sender{font-size:.72rem;color:var(--gold-2);font-weight:600;margin-bottom:2px;margin-left:8px}
-.wa-msg-bubble{
-  position:relative;
-  padding:7px 10px 18px 10px;
-  border-radius:8px;
-  font-size:.94rem;line-height:1.35;
-  color:var(--txt);
-  word-wrap:break-word;
-  box-shadow:0 1px 1px rgba(0,0,0,.22);
-  min-width:70px;
-}
-.wa-msg-row.self .wa-msg-bubble{
-  background:linear-gradient(135deg,var(--bubble-out),var(--bubble-out-2));
-  border:1px solid rgba(255,196,74,.35);
-  border-top-right-radius:2px;
-  color:#fff8e6;
-}
-.wa-msg-row.other .wa-msg-bubble{
-  background:var(--bubble-in);
-  border:1px solid var(--line);
-  border-top-left-radius:2px;
-}
-.wa-msg-row.self .wa-msg-bubble::before{
-  content:"";position:absolute;top:0;right:-8px;
-  width:0;height:0;
-  border-top:10px solid var(--bubble-out);
-  border-right:8px solid transparent;
-}
-.wa-msg-row.other .wa-msg-bubble::before{
-  content:"";position:absolute;top:0;left:-8px;
-  width:0;height:0;
-  border-top:10px solid var(--bubble-in);
-  border-left:8px solid transparent;
-}
-.wa-msg-info{
-  position:absolute;right:8px;bottom:3px;
-  font-size:.65rem;color:rgba(255,245,220,.65);
-  display:flex;align-items:center;gap:3px;
-}
-.wa-msg-info .tick{color:var(--gold-2);font-size:.72rem}
-.wa-msg-row.other .wa-msg-info{color:var(--muted)}
-
-/* ===== INPUT BAR ===== */
-.wa-input-bar{
-  display:flex;align-items:center;gap:8px;
-  padding:8px 12px;
-  background:rgba(20,16,9,.95);
-  flex-shrink:0;border-top:1px solid var(--line);
-}
-.wa-input-bar input[type="text"]{
-  flex:1;padding:11px 16px;
-  background:rgba(28,22,12,.9);
-  border:1px solid var(--line);border-radius:24px;
-  color:var(--txt);font-size:.95rem;outline:none;font-family:inherit;
-  transition:.2s;
-}
-.wa-input-bar input[type="text"]:focus{border-color:var(--gold);box-shadow:0 0 16px rgba(255,196,74,.25)}
-.wa-send-btn{
-  width:46px;height:46px;
-  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
-  border:none;border-radius:50%;color:#1a1206;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  box-shadow:0 0 18px rgba(255,196,74,.45);
-  transition:.2s;
-}
-.wa-send-btn:hover{box-shadow:0 0 28px rgba(255,196,74,.8);transform:scale(1.05)}
-
-/* ===== MODALES ===== */
-.wa-modal{
-  position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);
-  z-index:200;display:none;align-items:center;justify-content:center;padding:20px;
-}
-.wa-modal.active{display:flex}
-.wa-modal-box{
-  background:linear-gradient(155deg,rgba(28,22,12,.97),rgba(10,7,3,.98));
-  border:1px solid var(--line);
-  border-radius:18px;padding:24px;width:100%;max-width:420px;
-  max-height:85vh;overflow-y:auto;
-  box-shadow:0 0 60px rgba(255,196,74,.2),inset 0 1px rgba(255,232,180,.1);
-}
-.wa-modal-box h3{
-  color:var(--gold-2);font-size:1.15rem;margin-bottom:18px;
-  font-family:"Space Mono",monospace;letter-spacing:1px;
-  text-shadow:0 0 14px rgba(255,196,74,.4);
-}
-.wa-modal-box label{
-  display:block;color:var(--muted);font-size:.72rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;margin-top:14px;
-}
-.wa-modal-box input[type="text"]{
-  width:100%;padding:11px 14px;
-  background:rgba(28,22,12,.9);border:1px solid var(--line);
-  border-radius:10px;color:var(--txt);font-size:.92rem;outline:none;font-family:inherit;
-}
-.wa-modal-box input[type="text"]:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(255,196,74,.2)}
-.wa-member-list{max-height:220px;overflow-y:auto;background:rgba(10,7,3,.9);border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:8px}
-.wa-member-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:.15s}
-.wa-member-item:hover{background:rgba(255,196,74,.08)}
-.wa-member-item.selected{background:rgba(255,196,74,.16)}
-.wa-member-item img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
-.wa-member-item .name{flex:1;font-size:.9rem;font-weight:500;color:var(--txt)}
-.wa-member-item .check{color:var(--gold);font-size:1.15rem;opacity:0;transition:.2s}
-.wa-member-item.selected .check{opacity:1}
-.wa-modal-actions{display:flex;gap:8px;margin-top:18px}
-.wa-btn{flex:1;padding:11px 16px;border-radius:10px;border:none;cursor:pointer;font-size:.88rem;font-weight:700;font-family:inherit;transition:.2s}
-.wa-btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1206;box-shadow:0 0 18px rgba(255,196,74,.4)}
-.wa-btn-primary:hover{box-shadow:0 0 26px rgba(255,196,74,.7);transform:translateY(-1px)}
-.wa-btn-secondary{background:rgba(255,196,74,.08);border:1px solid var(--line);color:var(--txt)}
-.wa-btn-secondary:hover{background:rgba(255,196,74,.16);border-color:var(--gold)}
-
-/* ===== VOUS / STATUS ===== */
-.vous-container,.status-container{
-  flex:1;overflow-y:auto;padding:20px 16px 90px;
-  background:rgba(10,7,3,.5);backdrop-filter:blur(6px);
-}
-.vous-card{
-  background:linear-gradient(155deg,rgba(28,22,12,.93),rgba(10,7,3,.97));
-  border:1px solid var(--line);border-radius:16px;padding:24px;
-  box-shadow:0 0 40px rgba(255,196,74,.08),inset 0 1px rgba(255,232,180,.08);
-}
-.vous-avatar-wrap{position:relative;width:120px;margin:0 auto 16px;cursor:pointer}
-.vous-avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:block;box-shadow:0 0 24px rgba(255,196,74,.4)}
-.vous-avatar-edit{position:absolute;bottom:0;right:0;width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #141009;cursor:pointer;box-shadow:0 0 16px rgba(255,196,74,.5)}
-.vous-name{text-align:center;font-size:1.3rem;font-weight:700;color:var(--txt);margin-bottom:6px}
-.vous-status{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:20px}
-.vous-field{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,196,74,.12)}
-.vous-field-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,196,74,.08);border:1px solid var(--line);border-radius:50%;color:var(--gold-2);flex-shrink:0;font-size:1.1rem}
-.vous-field-body{flex:1;min-width:0}
-.vous-field-label{font-size:.72rem;color:var(--muted);margin-bottom:2px}
-.vous-field-value{font-size:.95rem;color:var(--txt);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vous-btn{width:100%;padding:14px;background:rgba(255,196,74,.08);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:.95rem;font-weight:600;cursor:pointer;margin-top:10px;font-family:inherit;transition:.2s}
-.vous-btn:hover{background:rgba(255,196,74,.18);border-color:var(--gold);box-shadow:0 0 16px rgba(255,196,74,.25)}
-.vous-btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1206;border-color:var(--gold-2);box-shadow:0 0 18px rgba(255,196,74,.45)}
-.vous-btn.primary:hover{box-shadow:0 0 28px rgba(255,196,74,.75)}
-.vous-btn.danger{background:rgba(255,34,51,.12);color:#ff6677;border:1px solid rgba(255,34,51,.4)}
-.vous-btn.danger:hover{background:rgba(255,34,51,.22);border-color:#ff3344;box-shadow:0 0 14px rgba(255,34,51,.35)}
-
-.status-section-title{font-size:.78rem;color:var(--gold-2);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin:12px 0 10px;font-family:"Space Mono",monospace}
-.status-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,196,74,.12)}
-.status-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 16px rgba(255,196,74,.35)}
-.status-name{font-size:.95rem;color:var(--txt);font-weight:600;margin-bottom:2px}
-.status-time{font-size:.78rem;color:var(--muted)}
-.status-add{display:flex;align-items:center;gap:14px;padding:12px 0;cursor:pointer}
-.status-add-icon{width:54px;height:54px;border-radius:50%;background:rgba(255,196,74,.1);border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--gold);transition:.2s}
-.status-add:hover .status-add-icon{background:rgba(255,196,74,.2);box-shadow:0 0 16px rgba(255,196,74,.4)}
-
-/* ===== STICKERS ===== */
-.sticker-panel{position:absolute;bottom:60px;left:0;right:0;background:rgba(20,16,9,.97);border-top:1px solid var(--line);padding:12px;max-height:260px;overflow-y:auto;z-index:5;display:none;backdrop-filter:blur(16px)}
-.sticker-panel.active{display:block}
-.sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
-.sticker-item{width:70px;height:70px;object-fit:contain;cursor:pointer;padding:4px;border-radius:8px;transition:.15s;background:rgba(255,196,74,.06);border:1px solid var(--line);font-size:2.2rem;display:flex;align-items:center;justify-content:center}
-.sticker-item:hover{background:rgba(255,196,74,.16);transform:scale(1.1);border-color:var(--gold);box-shadow:0 0 14px rgba(255,196,74,.4)}
-.sticker-title{font-size:.72rem;color:var(--gold-2);font-weight:700;text-transform:uppercase;margin-bottom:8px;font-family:"Space Mono",monospace;letter-spacing:1.5px}
-
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(255,196,74,.3);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:rgba(255,196,74,.5)}
+#loading{position:fixed;inset:0;background:#0a0703;display:flex;align-items:center;justify-content:center;z-index:999;color:#ffc44a;font-family:"Space Mono",monospace;letter-spacing:2px}
 </style>
 </head>
 <body>
 
-<div class="bg-wall">
-  <div class="bg-tile t1"></div><div class="bg-tile t2"></div>
-  <div class="bg-tile t3"></div><div class="bg-tile t4"></div>
-  <div class="bg-tile t5"></div><div class="bg-tile t6"></div>
-</div>
-<div class="bg-veil"></div>
-<div class="hack-layer" id="hackLayer"></div>
+<div id="loading">CONNEXION FIREBASE...</div>
 
-<!-- ===== VUE DISCUSSIONS ===== -->
-<div id="view-discussions" class="wa-view active">
-  <div class="wa-header">
-    <div class="wa-header-title">Discussions</div>
-    <div class="wa-header-actions">
-      <a href="../../index.html" class="wa-icon-btn" title="Retour au portail">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-      </a>
-      <button class="wa-icon-btn plus" onclick="openNewGroupModal()" title="Nouveau groupe">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-      </button>
-    </div>
+<!-- HEADER -->
+<header class="wa-header">
+  <div class="wa-header-title">Discussions</div>
+  <div class="wa-header-actions">
+    <button class="wa-icon-btn" onclick="location.reload()">⟳</button>
+    <button class="wa-icon-btn plus" onclick="openNewGroupModal()">＋</button>
   </div>
-  <div class="wa-tabs">
-    <div class="wa-tab active" data-tab="all" onclick="switchTab('all', this)">Toutes</div>
-    <div class="wa-tab" data-tab="unread" onclick="switchTab('unread', this)">Non lues</div>
-    <div class="wa-tab" data-tab="fav" onclick="switchTab('fav', this)">Favoris</div>
-    <div class="wa-tab" data-tab="groups" onclick="switchTab('groups', this)">Groupes</div>
-  </div>
-  <div class="wa-list" id="wa-list"></div>
+</header>
+
+<!-- TABS -->
+<div class="wa-tabs">
+  <button class="wa-tab active" data-tab="all">Tous</button>
+  <button class="wa-tab" data-tab="unread">Non lus</button>
+  <button class="wa-tab" data-tab="groups">Groupes</button>
 </div>
 
-<!-- ===== VUE STATUTS ===== -->
-<div id="view-status" class="wa-view">
-  <div class="wa-header">
-    <div class="wa-header-title">Statuts</div>
-    <div class="wa-header-actions">
-      <a href="../../index.html" class="wa-icon-btn" title="Retour">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-      </a>
-    </div>
-  </div>
-  <div class="status-container">
-    <div class="status-add" onclick="addStatus()">
-      <div class="status-add-icon">+</div>
-      <div>
-        <div class="status-name">Mon statut</div>
-        <div class="status-time">Ajouter une mise à jour</div>
-      </div>
-    </div>
-    <div class="status-section-title">Récentes</div>
-    <div id="status-list"></div>
-  </div>
-</div>
+<!-- LISTE -->
+<div class="wa-list" id="listContainer"></div>
 
-<!-- ===== VUE VOUS ===== -->
-<div id="view-vous" class="wa-view">
-  <div class="wa-header">
-    <div class="wa-header-title">Vous</div>
-    <div class="wa-header-actions">
-      <a href="../../index.html" class="wa-icon-btn" title="Retour">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-      </a>
-    </div>
-  </div>
-  <div class="vous-container">
-    <div class="vous-card">
-      <div class="vous-avatar-wrap" onclick="document.getElementById('vous-avatar-input').click()">
-        <img id="vous-avatar-img" class="vous-avatar" src="https://ui-avatars.com/api/?name=?&background=ffc44a&color=1a1206">
-        <div class="vous-avatar-edit">
-          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#1a1206" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-        </div>
-      </div>
-      <input type="file" id="vous-avatar-input" accept="image/*" style="display:none" onchange="uploadVousAvatar(event)">
-      <div class="vous-name" id="vous-name">Chargement...</div>
-      <div class="vous-status" id="vous-status">Disponible</div>
-      <div class="vous-field"><div class="vous-field-icon">👤</div><div class="vous-field-body"><div class="vous-field-label">Nom</div><div class="vous-field-value" id="vous-nom-value">-</div></div></div>
-      <div class="vous-field"><div class="vous-field-icon">📧</div><div class="vous-field-body"><div class="vous-field-label">Email</div><div class="vous-field-value" id="vous-email-value">-</div></div></div>
-      <div class="vous-field"><div class="vous-field-icon">⭐</div><div class="vous-field-body"><div class="vous-field-label">Étoiles</div><div class="vous-field-value" id="vous-stars-value">0 ⭐</div></div></div>
-      <button class="vous-btn primary" onclick="openEditNameModal()">✏️ Modifier mon nom</button>
-      <button class="vous-btn" onclick="window.location.href='../../index.html'">🏠 Retour au portail</button>
-      <button class="vous-btn danger" onclick="logoutFromWA()">🚪 Se déconnecter</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===== NAV BAS ===== -->
-<div class="wa-bottom-nav">
-  <div class="wa-nav-item" data-view="status" onclick="switchView('status', this)">
-    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-13h-2v6l5.25 3.15.75-1.23-4-2.37V7z"/></svg>
-    Actus
-  </div>
-  <div class="wa-nav-item active" data-view="discussions" onclick="switchView('discussions', this)">
-    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-    Discussions
-  </div>
-  <div class="wa-nav-item" data-view="vous" onclick="switchView('vous', this)">
-    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-    Vous
-  </div>
-</div>
-
-<!-- ===== CONVERSATION ===== -->
-<div class="wa-conversation" id="wa-conversation">
+<!-- CONVERSATION -->
+<div class="wa-conversation" id="convView">
   <div class="wa-conv-header">
-    <button class="wa-conv-back" onclick="closeConversation()">
-      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-    </button>
-    <img id="conv-avatar" class="wa-conv-avatar" src="https://ui-avatars.com/api/?name=?" alt="">
+    <button class="wa-conv-back" onclick="closeConversation()">←</button>
+    <img class="wa-conv-avatar" id="convAvatar" alt="">
     <div class="wa-conv-info">
-      <div class="wa-conv-name" id="conv-name">-</div>
-      <div class="wa-conv-status" id="conv-status"><span class="dot"></span> en ligne</div>
+      <div class="wa-conv-name" id="convName"></div>
+      <div class="wa-conv-status"><span class="dot"></span><span id="convStatus">En ligne</span></div>
     </div>
   </div>
-  <div class="wa-messages" id="conv-messages"></div>
+  <div class="wa-messages" id="messagesContainer"></div>
   <div class="wa-input-bar">
-    <button class="wa-icon-btn" onclick="toggleStickerPanel()" title="Stickers">😀</button>
-    <input type="text" id="message-input" placeholder="Tapez un message..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <input type="text" id="message-input" placeholder="Écrire un message...">
     <button class="wa-send-btn" onclick="sendMessage()">
-      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
     </button>
-  </div>
-  <div class="sticker-panel" id="sticker-panel">
-    <div class="sticker-title">Mes stickers</div>
-    <div class="sticker-grid">
-      <div class="sticker-item" onclick="insertSticker('😊')">😊</div>
-      <div class="sticker-item" onclick="insertSticker('🔥')">🔥</div>
-      <div class="sticker-item" onclick="insertSticker('🤩')">🤩</div>
-      <div class="sticker-item" onclick="insertSticker('❤️')">❤️</div>
-      <div class="sticker-item" onclick="insertSticker('👑')">👑</div>
-      <div class="sticker-item" onclick="insertSticker('😢')">😢</div>
-      <div class="sticker-item" onclick="insertSticker('😂')">😂</div>
-      <div class="sticker-item" onclick="insertSticker('👍')">👍</div>
-    </div>
   </div>
 </div>
 
-<!-- ===== MODAL NOUVEAU GROUPE ===== -->
+<!-- BOTTOM NAV -->
+<nav class="wa-bottom-nav">
+  <div class="wa-nav-item active" data-nav="discussions">
+    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    <span>Discussions</span>
+  </div>
+  <div class="wa-nav-item" data-nav="status">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+    <span>Status</span>
+  </div>
+  <div class="wa-nav-item" data-nav="vous">
+    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    <span>Vous</span>
+  </div>
+</nav>
+
+<!-- MODALE NOUVEAU GROUPE -->
 <div class="wa-modal" id="new-group-modal">
   <div class="wa-modal-box">
-    <h3>➕ Nouveau groupe</h3>
+    <h3>Nouveau groupe</h3>
     <label>Nom du groupe</label>
-    <input type="text" id="group-name-input" placeholder="Ex: Les Warriors">
+    <input type="text" id="group-name-input" placeholder="Ex: Les amis">
     <label>Membres</label>
     <div class="wa-member-list" id="member-list"></div>
     <div class="wa-modal-actions">
@@ -530,424 +87,386 @@ body{
   </div>
 </div>
 
-<!-- ===== MODAL MODIFIER NOM ===== -->
-<div class="wa-modal" id="edit-name-modal">
-  <div class="wa-modal-box">
-    <h3>✏️ Modifier mon nom</h3>
-    <label>Nouveau nom</label>
-    <input type="text" id="new-name-input" placeholder="Ton nom">
-    <div class="wa-modal-actions">
-      <button class="wa-btn wa-btn-secondary" onclick="closeModal('edit-name-modal')">Annuler</button>
-      <button class="wa-btn wa-btn-primary" onclick="saveNewName()">Enregistrer</button>
-    </div>
-  </div>
-</div>
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-/* ===== LIGNES DORÉES ===== */
-(function(){
-  const layer = document.getElementById('hackLayer');
-  for(let i=0; i<5; i++){
-    const line = document.createElement('div');
-    line.className = 'scan-line'; line.style.top = '0';
-    line.style.animationDuration = (Math.random()*4 + 3) + 's';
-    line.style.animationDelay = (-Math.random()*8) + 's';
-    layer.appendChild(line);
-  }
-  for(let i=0; i<3; i++){
-    const line = document.createElement('div');
-    line.className = 'scan-v'; line.style.left = '0';
-    line.style.animationDuration = (Math.random()*6 + 5) + 's';
-    line.style.animationDelay = (-Math.random()*10) + 's';
-    layer.appendChild(line);
-  }
-  for(let i=0; i<14; i++){
-    const p = document.createElement('div');
-    p.className = 'gold-particle';
-    p.style.left = Math.random()*100 + '%';
-    p.style.top = Math.random()*100 + '%';
-    p.style.setProperty('--dx', (Math.random()*300 - 150) + 'px');
-    p.style.setProperty('--dy', (Math.random()*300 - 150) + 'px');
-    p.style.animationDuration = (Math.random()*3 + 2) + 's';
-    p.style.animationDelay = (-Math.random()*5) + 's';
-    layer.appendChild(p);
-  }
-})();
+/* ========== CONFIG ========== */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db   = firebase.firestore();
 
-/* ===== STOCKAGE ===== */
-const STORE_MESSAGES = 'jbs_wa_messages';
-const STORE_STATUSES = 'jbs_wa_statuses';
-const STORE_GROUPS   = 'jbs_wa_groups';
-const STORE_USERS    = 'jbs_users';
-const STORE_ME       = 'jbs_user';
-
-let messages = JSON.parse(localStorage.getItem(STORE_MESSAGES) || '{}');
-let customGroups = JSON.parse(localStorage.getItem(STORE_GROUPS) || '[]');
-let statuses = JSON.parse(localStorage.getItem(STORE_STATUSES) || 'null') || [];
-
-function saveAll(){
-  localStorage.setItem(STORE_MESSAGES, JSON.stringify(messages));
-  localStorage.setItem(STORE_STATUSES, JSON.stringify(statuses));
-  localStorage.setItem(STORE_GROUPS, JSON.stringify(customGroups));
-}
-
-function getMyUser(){
-  try{ return JSON.parse(localStorage.getItem(STORE_ME) || '{}'); }
-  catch(e){ return {}; }
-}
-function getAllUsers(){
-  let list;
-  try{ list = JSON.parse(localStorage.getItem(STORE_USERS) || '[]'); }
-  catch(e){ list = []; }
-  if(!Array.isArray(list)) list = [];
-  const me = getMyUser();
-  if(me && me.name && !list.find(u => u.name === me.name)){
-    list.push({name:me.name, stars: me.stars || 0, createdAt: Date.now()});
-    localStorage.setItem(STORE_USERS, JSON.stringify(list));
-  }
-  return list;
-}
-function avatarFor(name){
-  return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ffc44a&color=1a1206`;
-}
-function getMyAvatar(){
-  const user = getMyUser();
-  if(user.avatar) return user.avatar;
-  return avatarFor(user.name || 'Me');
-}
-
-/* Reconstruit la liste : groupe Communauté + tous les inscrits + groupes perso */
-function buildContacts(){
-  const users = getAllUsers();
-  const me = getMyUser();
-  const list = [];
-
-  // Groupe Communauté avec tous les inscrits
-  list.push({
-    id: 'community',
-    name: 'Communauté JOY BOY',
-    avatar: avatarFor('JOY BOY'),
-    online: true,
-    fav: true,
-    group: true,
-    unread: 0,
-    time: '',
-    members: users.map(u => u.name)
-  });
-
-  // Groupes perso créés par l'utilisateur
-  customGroups.forEach(g => {
-    list.push({
-      id: g.id,
-      name: g.name,
-      avatar: avatarFor(g.name),
-      online: false,
-      fav: false,
-      group: true,
-      unread: 0,
-      time: '',
-      members: g.members
-    });
-  });
-
-  // Tous les inscrits (sauf moi)
-  users.forEach(u => {
-    if(me && u.name === me.name) return;
-    list.push({
-      id: 'u_' + u.name,
-      name: u.name,
-      avatar: avatarFor(u.name),
-      online: Math.random() > 0.5,
-      fav: false,
-      group: false,
-      unread: 0,
-      time: ''
-    });
-  });
-
-  return list;
-}
-
-let contacts = buildContacts();
+/* ========== ÉTAT GLOBAL ========== */
+let me = null;                 // { uid, name, avatar, email, online }
+let allUsers = [];             // tous les comptes Firebase
+let groups = [];               // groupes créés
+let currentChat = null;        // { type:'group'|'user'|'public', id, name, avatar }
+let unsubMessages = null;
+let unsubUsers = null;
+let unsubGroups = null;
 let activeTab = 'all';
-let activeContact = null;
 
-/* ===== PREVIEW / HEURE ===== */
-function previewOf(c){
-  const msgs = messages[c.id] || [];
-  if(msgs.length === 0) return c.group ? `${(c.members||[]).length} membres` : 'Aucun message';
-  const last = msgs[msgs.length - 1];
-  return (last.from === 'self' ? 'Vous : ' : (last.sender ? last.sender + ' : ' : '')) + last.text;
-}
-function timeOf(c){
-  const msgs = messages[c.id] || [];
-  if(msgs.length === 0) return '';
-  return msgs[msgs.length - 1].time;
-}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avatarFor = uid => `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(uid)}`;
 
-/* ===== RENDU LISTE ===== */
-function renderList(){
-  contacts = buildContacts();
-  const list = document.getElementById('wa-list');
-  let items = contacts;
-  if(activeTab === 'unread') items = contacts.filter(c => c.unread > 0);
-  if(activeTab === 'fav') items = contacts.filter(c => c.fav);
-  if(activeTab === 'groups') items = contacts.filter(c => c.group);
-
-  if(items.length === 0){
-    list.innerHTML = '<div class="wa-empty-list"><div class="icon">📭</div><p>Aucune conversation ici.</p></div>';
+/* ========== AUTH ========== */
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    try { await auth.signInAnonymously(); }
+    catch(e) { $('loading').textContent = 'ERREUR : ' + e.message; }
     return;
   }
-  list.innerHTML = items.map(c => `
-    <div class="wa-chat-item" onclick="openConversation('${c.id}')">
+
+  // Charge ou crée le profil
+  const ref = db.collection('users').doc(user.uid);
+  const snap = await ref.get();
+  if (!snap.exists) {
+    const newProfile = {
+      name: 'Invité ' + user.uid.slice(0,4),
+      avatar: avatarFor(user.uid),
+      email: user.email || '',
+      stars: 0,
+      online: true,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    await ref.set(newProfile);
+    me = { uid: user.uid, ...newProfile };
+  } else {
+    const data = snap.data();
+    me = { uid: user.uid, ...data };
+    await ref.update({ online: true, lastSeen: firebase.firestore.FieldValue.serverTimestamp() });
+  }
+
+  // Présence
+  window.addEventListener('beforeunload', () => {
+    db.collection('users').doc(user.uid).update({
+      online: false, lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  });
+
+  $('loading').style.display = 'none';
+  listenUsers();
+  listenGroups();
+  renderList();
+  loadVous();
+});
+
+/* ========== TOUS LES COMPTES FIREBASE ========== */
+function listenUsers() {
+  unsubUsers = db.collection('users').onSnapshot(snap => {
+    allUsers = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    renderList();
+  });
+}
+
+/* ========== GROUPES ========== */
+function listenGroups() {
+  unsubGroups = db.collection('groups').onSnapshot(snap => {
+    groups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (activeTab === 'groups') renderList();
+  });
+}
+
+/* ========== LISTE ========== */
+function renderList() {
+  const c = $('listContainer');
+  let items = [];
+
+  // 1. GROUPE PUBLIC — toujours en tête
+  items.push({
+    key: 'public',
+    type: 'public',
+    id: 'public/main',
+    name: '🌍 JOY BOY — Groupe public',
+    avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=JOYBOY',
+    preview: 'Visible par tous les comptes',
+    online: true,
+    time: 'maintenant'
+  });
+
+  // 2. GROUPES personnalisés
+  if (activeTab !== 'groups' || true) {
+    groups.forEach(g => {
+      if (!g.members?.includes(me.uid) && g.owner !== me.uid) return;
+      items.push({
+        key: 'g_' + g.id,
+        type: 'group',
+        id: g.id,
+        name: g.name,
+        avatar: g.avatar || avatarFor(g.id),
+        preview: `${g.members?.length || 0} membre(s)`,
+        online: true,
+        time: ''
+      });
+    });
+  }
+
+  // 3. TOUS LES COMPTES Firebase (hors moi)
+  allUsers.filter(u => u.uid !== me.uid).forEach(u => {
+    if (activeTab === 'groups') return;
+    items.push({
+      key: 'u_' + u.uid,
+      type: 'user',
+      id: u.uid,
+      name: u.name || 'Utilisateur',
+      avatar: u.avatar || avatarFor(u.uid),
+      preview: u.online ? 'En ligne' : 'Hors ligne',
+      online: !!u.online,
+      time: u.online ? 'en ligne' : ''
+    });
+  });
+
+  if (!items.length) {
+    c.innerHTML = `<div class="wa-empty-list"><div class="icon">📇</div><div>Aucun compte pour l'instant</div></div>`;
+    return;
+  }
+
+  c.innerHTML = items.map(it => `
+    <div class="wa-chat-item" data-key="${esc(it.key)}">
       <div class="wa-avatar-wrap">
-        <img class="wa-avatar" src="${c.avatar}" alt="">
-        <div class="wa-online-dot ${c.online ? 'online' : 'offline'}"></div>
+        <img class="wa-avatar" src="${esc(it.avatar)}" alt="">
+        <span class="wa-online-dot ${it.online ? 'online' : 'offline'}"></span>
       </div>
       <div class="wa-chat-body">
         <div class="wa-chat-top">
-          <div class="wa-chat-name">${c.name}</div>
-          <div class="wa-chat-time">${timeOf(c)}</div>
+          <div class="wa-chat-name">${esc(it.name)}</div>
+          <div class="wa-chat-time">${esc(it.time)}</div>
         </div>
-        <div class="wa-chat-bottom">
-          <div class="wa-chat-preview">${previewOf(c)}</div>
-          ${c.unread > 0 ? `<div class="wa-unread">${c.unread}</div>` : ''}
-        </div>
+        <div class="wa-chat-preview">${esc(it.preview)}</div>
       </div>
     </div>
   `).join('');
-}
 
-function renderStatuses(){
-  document.getElementById('status-list').innerHTML = statuses.length
-    ? statuses.map(s => `
-        <div class="status-item">
-          <img class="status-avatar" src="${s.avatar}" alt="">
-          <div>
-            <div class="status-name">${s.name}</div>
-            <div class="status-time">${s.time}</div>
-          </div>
-        </div>
-      `).join('')
-    : '<p style="color:var(--muted);text-align:center;padding:24px">Aucun statut pour le moment.</p>';
-}
-
-/* ===== NAVIGATION ===== */
-function switchTab(tab, el){
-  activeTab = tab;
-  document.querySelectorAll('.wa-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  renderList();
-}
-function switchView(view, el){
-  document.querySelectorAll('.wa-view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + view).classList.add('active');
-  document.querySelectorAll('.wa-nav-item').forEach(n => n.classList.remove('active'));
-  if(el) el.classList.add('active');
-}
-
-/* ===== CONVERSATION ===== */
-function openConversation(id){
-  contacts = buildContacts();
-  activeContact = contacts.find(c => c.id === id);
-  if(!activeContact) return;
-  activeContact.unread = 0;
-
-  document.getElementById('conv-name').textContent = activeContact.name;
-  document.getElementById('conv-avatar').src = activeContact.avatar;
-  const status = document.getElementById('conv-status');
-  if(activeContact.online){
-    status.classList.remove('offline');
-    status.innerHTML = '<span class="dot"></span> en ligne';
-  } else {
-    status.classList.add('offline');
-    status.innerHTML = '<span class="dot"></span> hors ligne';
-  }
-
-  renderMessages();
-  document.getElementById('wa-conversation').classList.add('active');
-  document.getElementById('message-input').value = '';
-  renderList();
-}
-
-function closeConversation(){
-  document.getElementById('wa-conversation').classList.remove('active');
-  document.getElementById('sticker-panel').classList.remove('active');
-  activeContact = null;
-  renderList();
-}
-
-function renderMessages(){
-  const box = document.getElementById('conv-messages');
-  const msgs = messages[activeContact.id] || [];
-
-  let html = '<div class="wa-date-sep">AUJOURD\'HUI</div>';
-  html += msgs.map(m => {
-    const isSelf = m.from === 'self';
-    const senderName = (!isSelf && activeContact.group && m.sender)
-      ? `<div class="wa-msg-sender">${escapeHtml(m.sender)}</div>` : '';
-    const avatar = isSelf
-      ? `<img class="msg-avatar" src="${getMyAvatar()}" alt="">`
-      : (activeContact.group
-          ? `<img class="msg-avatar" src="${avatarFor(m.sender || '?')}" alt="">`
-          : '');
-    const tick = isSelf ? '<span class="tick">✓✓</span>' : '';
-    return `
-      <div class="wa-msg-row ${isSelf ? 'self' : 'other'}">
-        ${avatar}
-        <div class="wa-msg-content">
-          ${senderName}
-          <div class="wa-msg-bubble">
-            ${escapeHtml(m.text)}
-            <div class="wa-msg-info">${m.time} ${tick}</div>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  box.innerHTML = html;
-  box.scrollTop = box.scrollHeight;
-}
-
-function escapeHtml(s){
-  return String(s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
-
-function sendMessage(){
-  const input = document.getElementById('message-input');
-  const text = input.value.trim();
-  if(!text || !activeContact) return;
-
-  const now = new Date();
-  const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-
-  if(!messages[activeContact.id]) messages[activeContact.id] = [];
-  const myUser = getMyUser();
-  messages[activeContact.id].push({
-    from:'self',
-    sender: myUser.name || 'Moi',
-    text, time
+  c.querySelectorAll('.wa-chat-item').forEach(el => {
+    el.onclick = () => {
+      const item = items.find(i => i.key === el.dataset.key);
+      if (item) openChat(item);
+    };
   });
+}
 
+/* ========== ONGLETS ========== */
+document.querySelectorAll('.wa-tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.wa-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    activeTab = t.dataset.tab;
+    renderList();
+  };
+});
+
+/* ========== CONVERSATION ========== */
+function openChat(item) {
+  currentChat = item;
+  $('convName').textContent = item.name;
+  $('convAvatar').src = item.avatar;
+  $('convStatus').textContent = item.type === 'public' ? 'Groupe public'
+                              : item.type === 'group' ? 'Groupe'
+                              : (item.online ? 'En ligne' : 'Hors ligne');
+  $('convView').classList.add('active');
+  listenMessages();
+}
+
+function closeConversation() {
+  $('convView').classList.remove('active');
+  if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+  currentChat = null;
+}
+
+function messagesRefFor(chat) {
+  if (chat.type === 'public') return db.collection('publicGroup').doc('main').collection('messages');
+  if (chat.type === 'group')  return db.collection('groups').doc(chat.id).collection('messages');
+  const ids = [me.uid, chat.id].sort();
+  return db.collection('conversations').doc(ids.join('_')).collection('messages');
+}
+
+function listenMessages() {
+  if (!currentChat) return;
+  if (unsubMessages) unsubMessages();
+  unsubMessages = messagesRefFor(currentChat)
+    .orderBy('createdAt', 'asc')
+    .onSnapshot(snap => {
+      const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderMessages(msgs);
+    });
+}
+
+function renderMessages(msgs) {
+  const c = $('messagesContainer');
+  if (!msgs.length) {
+    c.innerHTML = `<div class="wa-empty-list"><div class="icon">💬</div><div>Aucun message. Soyez le premier !</div></div>`;
+    return;
+  }
+  c.innerHTML = msgs.map(m => {
+    const self = m.from === me.uid;
+    const time = m.createdAt?.toDate
+      ? m.createdAt.toDate().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
+      : '';
+    return `
+      <div class="wa-msg-row ${self ? 'self' : 'other'}">
+        ${!self ? `<img class="msg-avatar" src="${esc(m.fromAvatar || avatarFor(m.from))}" alt="">` : ''}
+        <div class="wa-msg-content">
+          ${!self ? `<div class="wa-msg-sender">${esc(m.fromName || 'Utilisateur')}</div>` : ''}
+          <div class="wa-msg-bubble">
+            ${esc(m.text)}
+            <span class="wa-msg-info">${time}${self ? '<span class="tick">✓✓</span>' : ''}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  c.scrollTop = c.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = $('message-input');
+  const text = input.value.trim();
+  if (!text || !currentChat) return;
   input.value = '';
-  saveAll();
-  renderMessages();
-  renderList();
+
+  const payload = {
+    from: me.uid,
+    fromName: me.name,
+    fromAvatar: me.avatar,
+    text,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  await messagesRefFor(currentChat).add(payload);
 }
 
-/* ===== STICKERS ===== */
-function toggleStickerPanel(){
-  document.getElementById('sticker-panel').classList.toggle('active');
-}
+/* ========== STICKERS ========== */
+function toggleStickerPanel(){ document.getElementById('sticker-panel')?.classList.toggle('active'); }
 function insertSticker(emoji){
   const input = document.getElementById('message-input');
   input.value += emoji;
   input.focus();
-  document.getElementById('sticker-panel').classList.remove('active');
+  document.getElementById('sticker-panel')?.classList.remove('active');
 }
 
-/* ===== STATUTS ===== */
-function addStatus(){
-  const text = prompt('Ton statut :');
-  if(!text) return;
-  const user = getMyUser();
-  statuses.unshift({
-    name: user.name || 'Moi',
-    avatar: getMyAvatar(),
-    time: "À l'instant"
+/* ========== GROUPES ========== */
+function openNewGroupModal(){
+  $('group-name-input').value = '';
+  $('member-list').innerHTML = allUsers
+    .filter(u => u.uid !== me.uid)
+    .map(u => `
+      <div class="wa-member-item" data-uid="${u.uid}" onclick="this.classList.toggle('selected')">
+        <img src="${esc(u.avatar || avatarFor(u.uid))}" alt="">
+        <div class="name">${esc(u.name)}</div>
+        <div class="check">✓</div>
+      </div>`).join('');
+  $('new-group-modal').classList.add('active');
+}
+
+async function createGroup(){
+  const name = $('group-name-input').value.trim();
+  if (!name) return alert('Nom requis');
+  const members = Array.from(document.querySelectorAll('.wa-member-item.selected')).map(el => el.dataset.uid);
+  members.push(me.uid); // le créateur est toujours membre
+
+  await db.collection('groups').add({
+    name,
+    owner: me.uid,
+    members,
+    avatar: avatarFor('g_' + Date.now()),
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
   });
-  saveAll();
-  renderStatuses();
+  closeModal('new-group-modal');
+}
+
+/* ========== STATUTS ========== */
+async function addStatus(){
+  const text = prompt('Ton statut :');
+  if (!text) return;
+  await db.collection('statuses').add({
+    from: me.uid,
+    fromName: me.name,
+    fromAvatar: me.avatar,
+    text,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
   alert('Statut publié ✅');
 }
 
-/* ===== VOUS ===== */
-function loadVous(){
-  const user = getMyUser();
-  const name = user.name || 'Invité';
-  document.getElementById('vous-name').textContent = name;
-  document.getElementById('vous-nom-value').textContent = name;
-  document.getElementById('vous-email-value').textContent = user.email || '—';
-  document.getElementById('vous-stars-value').textContent = (user.stars || 0) + ' ⭐';
-  document.getElementById('vous-avatar-img').src = getMyAvatar();
+function renderStatuses(){
+  db.collection('statuses').orderBy('createdAt','desc').limit(30).get().then(snap => {
+    // à brancher sur votre conteneur #status-list si vous l'avez
+    const el = document.getElementById('status-list');
+    if (!el) return;
+    el.innerHTML = snap.docs.map(d => {
+      const s = d.data();
+      return `<div class="status-item">
+        <img class="status-avatar" src="${esc(s.fromAvatar)}" alt="">
+        <div><div class="status-name">${esc(s.fromName)}</div>
+        <div class="status-time">${esc(s.text)}</div></div>
+      </div>`;
+    }).join('');
+  });
 }
+
+/* ========== VOUS ========== */
+function loadVous(){
+  if (!me) return;
+  document.getElementById('vous-name') && (document.getElementById('vous-name').textContent = me.name || 'Invité');
+  document.getElementById('vous-nom-value') && (document.getElementById('vous-nom-value').textContent = me.name || 'Invité');
+  document.getElementById('vous-email-value') && (document.getElementById('vous-email-value').textContent = me.email || '—');
+  document.getElementById('vous-stars-value') && (document.getElementById('vous-stars-value').textContent = (me.stars || 0) + ' ⭐');
+  document.getElementById('vous-avatar-img') && (document.getElementById('vous-avatar-img').src = me.avatar || avatarFor(me.uid));
+}
+
 function uploadVousAvatar(e){
   const file = e.target.files[0];
-  if(!file) return;
+  if (!file) return;
   const reader = new FileReader();
-  reader.onload = ev => {
-    const user = getMyUser();
-    user.avatar = ev.target.result;
-    localStorage.setItem(STORE_ME, JSON.stringify(user));
+  reader.onload = async ev => {
+    me.avatar = ev.target.result;
+    await db.collection('users').doc(me.uid).update({ avatar: me.avatar });
     loadVous();
   };
   reader.readAsDataURL(file);
 }
+
 function openEditNameModal(){
-  const user = getMyUser();
-  document.getElementById('new-name-input').value = user.name || '';
-  document.getElementById('edit-name-modal').classList.add('active');
+  const input = document.getElementById('new-name-input');
+  if (input) input.value = me.name || '';
+  document.getElementById('edit-name-modal')?.classList.add('active');
 }
-function saveNewName(){
+
+async function saveNewName(){
   const v = document.getElementById('new-name-input').value.trim();
-  if(!v) return alert('Nom requis');
-  const user = getMyUser();
-  user.name = v;
-  localStorage.setItem(STORE_ME, JSON.stringify(user));
-
-  // Met à jour dans la liste globale jbs_users
-  const users = JSON.parse(localStorage.getItem(STORE_USERS) || '[]');
-  const idx = users.findIndex(u => u.name === v);
-  if(idx === -1) users.push({name:v, stars:user.stars||0, createdAt:Date.now()});
-  localStorage.setItem(STORE_USERS, JSON.stringify(users));
-
+  if (!v) return alert('Nom requis');
+  me.name = v;
+  await db.collection('users').doc(me.uid).update({ name: v });
   closeModal('edit-name-modal');
   loadVous();
   renderList();
 }
+
 function logoutFromWA(){
-  if(!confirm('Se déconnecter ?')) return;
-  localStorage.removeItem(STORE_ME);
-  window.location.href = '../../index.html';
+  if (!confirm('Se déconnecter ?')) return;
+  auth.signOut().then(() => location.href = '../../index.html');
 }
 
-/* ===== MODALES ===== */
-function closeModal(id){ document.getElementById(id).classList.remove('active'); }
-function openNewGroupModal(){
-  document.getElementById('group-name-input').value = '';
-  const users = getAllUsers();
-  const me = getMyUser();
-  document.getElementById('member-list').innerHTML = users
-    .filter(u => !me.name || u.name !== me.name)
-    .map(u => `
-      <div class="wa-member-item" data-name="${u.name}" onclick="this.classList.toggle('selected')">
-        <img src="${avatarFor(u.name)}" alt="">
-        <div class="name">${escapeHtml(u.name)}</div>
-        <div class="check">✓</div>
-      </div>
-    `).join('');
-  document.getElementById('new-group-modal').classList.add('active');
-}
-function createGroup(){
-  const name = document.getElementById('group-name-input').value.trim();
-  if(!name) return alert('Nom requis');
-  const selected = Array.from(document.querySelectorAll('.wa-member-item.selected')).map(el => el.dataset.name);
-  const id = 'g_' + Date.now();
-  customGroups.unshift({id, name, members: selected});
-  contacts = buildContacts();
-  saveAll();
-  closeModal('new-group-modal');
-  renderList();
-}
+/* ========== MODALES ========== */
+function closeModal(id){ document.getElementById(id)?.classList.remove('active'); }
 
-/* ===== INIT ===== */
-document.addEventListener('DOMContentLoaded', () => {
-  renderList();
-  renderStatuses();
-  loadVous();
+/* ========== NAV BAS ========== */
+document.querySelectorAll('.wa-nav-item').forEach(n => {
+  n.onclick = () => {
+    document.querySelectorAll('.wa-nav-item').forEach(x => x.classList.remove('active'));
+    n.classList.add('active');
+    // Ici vous branchez vos vues Status / Vous
+  };
 });
 </script>
 </body>
