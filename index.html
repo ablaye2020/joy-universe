@@ -241,20 +241,14 @@ footer{text-align:center;padding:14px 20px 28px;font-size:.7rem;color:#ff9aa8;fo
 
 <footer>JOY BOY STUDIO © 2026 — Tous droits réservés</footer>
 
-<!-- MODALE NOM -->
+<!-- ========== MODALE AUTH (email + mot de passe) ========== -->
 <div class="modal" id="authModal">
   <div class="modal-card">
-    <h2>Bienvenue sur JOY BOY</h2>
-    <p>Choisis ton nom pour apparaître dans les discussions.</p>
+    <h2 id="authTitle">Bienvenue sur JOY BOY</h2>
+    <p id="authSub">Crée ton compte ou connecte-toi.</p>
     <div class="auth">
-      <input type="text" id="authName" placeholder="Ton nom (ex: Luffy)" maxlength="20" autocomplete="off">
-      <button class="btn btn-primary" onclick="submitAuth()">Entrer</button>
-      <div class="err" id="authErr"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ========== FIREBASE ========== -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src
+      <input type="text" id="authName" placeholder="Ton nom (ex: Luffy)" maxlength="20" autocomplete="off" style="display:none">
+      <input type="email" id="authEmail" placeholder="Email" autocomplete="off">
+      <input type="password" id="authPassword" placeholder="Mot de passe (min 6 caractères)" autocomplete="off">
+      <button class="btn btn-primary" id="authSubmit" onclick="submitAuth()">Créer mon compte</button>
+      <bu
