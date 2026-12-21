@@ -158,12 +158,10 @@ footer{text-align:center;padding:14px 20px 28px;font-size:.7rem;color:#ff9aa8;fo
 </head>
 <body>
 
-<!-- AUDIO -->
 <audio id="bgMusic" loop preload="auto">
   <source src="1bafaf76bf23fc8cf5e025c8c2ff7df5.mp3" type="audio/mpeg">
 </audio>
 
-<!-- FOND -->
 <div class="bg-wall">
   <div class="bg-tile t1"></div><div class="bg-tile t2"></div>
   <div class="bg-tile t3"></div><div class="bg-tile t4"></div>
@@ -172,7 +170,6 @@ footer{text-align:center;padding:14px 20px 28px;font-size:.7rem;color:#ff9aa8;fo
 <div class="bg-veil"></div>
 <div class="hack-layer" id="hackLayer"></div>
 
-<!-- HEADER -->
 <header>
   <div class="logo">
     <div class="logo-mark">
@@ -189,19 +186,17 @@ footer{text-align:center;padding:14px 20px 28px;font-size:.7rem;color:#ff9aa8;fo
     <span class="logged-name" id="loggedName">Connexion...</span>
   </div>
 
-  <button class="user" id="userBtn" onclick="openProfile()">
+  <button class="user" id="userBtn" onclick="location.href='univers/profil/index.html'">
     <img id="userAvatar" src="LOVE Luffy X Nami.jpeg" alt="">
     <b id="userName">—</b>
   </button>
 </header>
 
-<!-- HERO -->
 <section class="hero">
   <h1>Choisis ton univers</h1>
   <p>Clique sur une carte pour entrer.</p>
 </section>
 
-<!-- GRILLE -->
 <main class="grid">
   <a class="card" href="univers/generateur/index.html">
     <img src="ssstik.io_1797690166405.webp" alt="">
@@ -235,8 +230,7 @@ footer{text-align:center;padding:14px 20px 28px;font-size:.7rem;color:#ff9aa8;fo
   </a>
 </main>
 
-<!-- LIENS BAS -->
-<nav class="links-bar" aria-label="Accès direct aux univers">
+<nav class="links-bar">
   <a href="univers/generateur/index.html">🚀 Générateur</a>
   <a href="univers/unban/index.html">🔓 Unban</a>
   <a href="univers/discussions/index.html">💬 Discussions</a>
@@ -247,14 +241,20 @@ footer{text-align:center;padding:14px 20px 28px;font-size:.7rem;color:#ff9aa8;fo
 
 <footer>JOY BOY STUDIO © 2026 — Tous droits réservés</footer>
 
-<!-- ========== MODALE AUTH (nom au premier lancement) ========== -->
+<!-- MODALE NOM -->
 <div class="modal" id="authModal">
   <div class="modal-card">
     <h2>Bienvenue sur JOY BOY</h2>
     <p>Choisis ton nom pour apparaître dans les discussions.</p>
     <div class="auth">
       <input type="text" id="authName" placeholder="Ton nom (ex: Luffy)" maxlength="20" autocomplete="off">
-      <input type="text" id="authAvatar" placeholder="URL avatar (optionnel)" autocomplete="off">
       <button class="btn btn-primary" onclick="submitAuth()">Entrer</button>
       <div class="err" id="authErr"></div>
-    </di
+    </div>
+  </div>
+</div>
+
+<!-- ========== FIREBASE ========== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src
