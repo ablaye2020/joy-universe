@@ -1,177 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a0703">
-<title>💬 Discussions | JOY BOY</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090704">
+<title>Discussions | JOY BOY</title>
+
 <style>
 :root{
-  --bg:#0a0703;--panel:#141009;--panel-2:#1c160c;
-  --line:rgba(255,196,74,.22);
-  --gold:#ffc44a;--gold-2:#ffe08a;--gold-deep:#c98a1e;
-  --txt:#f7f1e3;--muted:#b7a884;--green:#5fe8a8;
-  --bubble-out:#8f6a1e;--bubble-out-2:#6a4e14;
-  --bubble-in:#1f1a10;
+  --gold:#e8b84e;
+  --gold2:#ffdf8b;
+  --bg:#090704;
+  --panel:rgba(18,14,8,.91);
+  --line:rgba(232,184,78,.22);
+  --muted:#a99b7e;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+*{box-sizing:border-box}
 body{
-  font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:var(--bg);color:var(--txt);
-  overflow:hidden;height:100vh;display:flex;flex-direction:column;
+  margin:0;background:var(--bg);color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;overflow-x:hidden;
 }
-
-.bg-wall{position:fixed;inset:-10%;z-index:-3;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px;transform:rotate(-2deg) scale(1.15);opacity:1;pointer-events:none !important;filter:saturate(1.3) contrast(1.05) brightness(1.15) hue-rotate(-18deg)}
-.bg-tile{position:relative;background-size:cover;background-position:center;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.bg-tile::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(140deg,rgba(0,0,0,0) 70%,rgba(30,16,0,.2))}
-.t1{background-image:url("../../ssstik.io_1797690166405.webp");animation:f1 16s ease-in-out infinite alternate}
-.t2{background-image:url("../../ssstik.io_1797690183199.webp");animation:f2 19s ease-in-out infinite alternate}
-.t3{background-image:url("../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg");animation:f3 17s ease-in-out infinite alternate}
-.t4{background-image:url("../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg");animation:f4 20s ease-in-out infinite alternate}
-.t5{background-image:url("../../LOVE Luffy X Nami.jpeg");animation:f5 18s ease-in-out infinite alternate}
-.t6{background-image:url("../../IMG-20261213-WA0120.jpg");animation:f6 21s ease-in-out infinite alternate}
-@keyframes f1{0%{transform:translate(-6%,-6%) scale(1.15)}100%{transform:translate(8%,8%) scale(1.32) rotate(4deg)}}
-@keyframes f2{0%{transform:translate(8%,-8%) scale(1.28) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.15)}}
-@keyframes f3{0%{transform:translate(-8%,6%) scale(1.2) rotate(3deg)}100%{transform:translate(8%,-8%) scale(1.35)}}
-@keyframes f4{0%{transform:translate(8%,8%) scale(1.3) rotate(-4deg)}100%{transform:translate(-8%,-8%) scale(1.15)}}
-@keyframes f5{0%{transform:translate(-6%,8%) scale(1.22) rotate(3deg)}100%{transform:translate(8%,-6%) scale(1.34)}}
-@keyframes f6{0%{transform:translate(6%,-6%) scale(1.15) rotate(-3deg)}100%{transform:translate(-8%,8%) scale(1.32)}}
-
-.bg-veil{position:fixed;inset:0;z-index:-2;pointer-events:none !important;background:radial-gradient(ellipse at 50% 30%,rgba(10,7,3,0) 30%,rgba(10,7,3,.28) 95%),linear-gradient(180deg,rgba(10,7,3,.12),rgba(30,18,0,.16) 50%,rgba(10,7,3,.55) 100%)}
-
-.hack-layer{position:fixed;inset:0;z-index:-1;pointer-events:none !important;overflow:hidden;mix-blend-mode:screen;opacity:.55}
-.scan-line{position:absolute;height:1.5px;width:100%;background:linear-gradient(90deg,transparent 0%,rgba(255,196,74,0) 25%,var(--gold) 50%,rgba(255,196,74,0) 75%,transparent 100%);box-shadow:0 0 12px var(--gold),0 0 26px var(--gold-2);animation:scanH linear infinite;pointer-events:none}
-@keyframes scanH{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
-.scan-v{position:absolute;width:1.5px;height:100%;background:linear-gradient(180deg,transparent 0%,rgba(255,196,74,0) 25%,var(--gold) 50%,rgba(255,196,74,0) 75%,transparent 100%);box-shadow:0 0 12px var(--gold),0 0 22px var(--gold-2);animation:scanV linear infinite;pointer-events:none}
-@keyframes scanV{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
-.gold-particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 10px var(--gold),0 0 18px var(--gold-2);animation:goldP linear infinite;pointer-events:none}
-@keyframes goldP{0%{transform:translate(0,0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
-
-.wa-header{background:rgba(20,16,9,.85);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 4px 24px rgba(0,0,0,.35);position:relative;z-index:5}
-.wa-header-title{font-family:"Space Mono",monospace;font-size:1.05rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(100deg,#fff 0%,var(--gold-2) 30%,var(--gold) 60%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:textShine 5s linear infinite;text-shadow:0 0 18px rgba(255,196,74,.35)}
-@keyframes textShine{0%{background-position:0% center}100%{background-position:220% center}}
-.wa-header-actions{display:flex;gap:6px;align-items:center}
-.wa-icon-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,196,74,.06);border:1px solid var(--line);color:var(--gold-2);cursor:pointer;border-radius:50%;transition:.25s;text-decoration:none;font-size:1rem}
-.wa-icon-btn:hover{background:rgba(255,196,74,.15);border-color:var(--gold);box-shadow:0 0 18px rgba(255,196,74,.35);transform:scale(1.05)}
-
-.wa-tabs{display:flex;gap:6px;padding:10px 16px;background:rgba(10,7,3,.65);overflow-x:auto;flex-shrink:0;scrollbar-width:none;border-bottom:1px solid var(--line);position:relative;z-index:4}
-.wa-tabs::-webkit-scrollbar{display:none}
-.wa-tab{padding:7px 14px;background:rgba(255,196,74,.06);color:var(--muted);border:1px solid var(--line);border-radius:16px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
-.wa-tab:hover{background:rgba(255,196,74,.12);color:var(--gold-2)}
-.wa-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1206;border-color:var(--gold-2);box-shadow:0 0 16px rgba(255,196,74,.45)}
-
-.wa-list{flex:1;overflow-y:auto;background:rgba(10,7,3,.5);backdrop-filter:blur(6px);padding-bottom:80px;position:relative;z-index:2}
-.wa-chat-item{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;transition:.15s;border-bottom:1px solid rgba(255,196,74,.08)}
-.wa-chat-item:hover{background:rgba(255,196,74,.06)}
+button,input{font:inherit}
+button{cursor:pointer}
+.bg-wall{
+  position:fixed;inset:0;z-index:-3;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);gap:4px;
+  opacity:.38;filter:saturate(.8);
+}
+.bg-tile{
+  background-size:cover;background-position:center;
+  animation:float 18s ease-in-out infinite alternate;
+}
+.t1{background-image:url("../../ssstik.io_1797690166405.webp")}
+.t2{background-image:url("../../ssstik.io_1797690183199.webp")}
+.t3{background-image:url("../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg")}
+.t4{background-image:url("../../321dc2b9-0b25-48ba-9f8e-4b23cc105c26.jpeg")}
+.t5{background-image:url("../../LOVE Luffy X Nami.jpeg")}
+.t6{background-image:url("../../IMG-20261213-WA0120.jpg")}
+@keyframes float{
+  from{transform:scale(1)}
+  to{transform:scale(1.09) translateY(-5px)}
+}
+.bg-veil{
+  position:fixed;inset:0;z-index:-2;
+  background:linear-gradient(130deg,rgba(5,4,2,.89),rgba(9,7,4,.75),rgba(5,4,2,.94));
+  backdrop-filter:blur(3px);
+}
+header{
+  height:70px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,6,3,.85);backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:5;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:39px;height:39px;border-radius:13px;
+  display:grid;place-items:center;
+  color:#171006;background:linear-gradient(135deg,#fff0b2,#bd8122);
+  font-size:21px;font-weight:900;
+  box-shadow:0 0 25px #d89b3040;
+}
+.brand-name{font-weight:900;letter-spacing:2px;color:var(--gold2)}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:2px}
+.home{
+  text-decoration:none;color:var(--gold2);
+  border:1px solid var(--line);padding:10px 13px;
+  border-radius:12px;font-size:12px;
+}
+main{max-width:1150px;margin:auto;padding:25px 16px}
+.hero{margin-bottom:22px}
+.hero h1{
+  font-size:clamp(27px,5vw,42px);margin:0;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,#fff0b4,#d99a2e);
+  color:transparent;background-clip:text;
+}
+.hero p{color:#c1b393;font-size:13px}
+.layout{
+  display:grid;grid-template-columns:350px 1fr;gap:17px;
+  min-height:650px;
+}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:21px;overflow:hidden;
+  box-shadow:0 20px 60px #0008;
+  backdrop-filter:blur(17px);
+}
+.side-head{padding:19px;border-bottom:1px solid var(--line)}
+.side-title{font-size:17px;font-weight:800;color:var(--gold2)}
+.search{
+  width:100%;margin-top:15px;padding:13px 15px;
+  border:1px solid #574321;border-radius:12px;
+  background:#0b0906;color:white;outline:none;
+}
+.search:focus,.message-input:focus{border-color:var(--gold)}
+.tabs{display:flex;gap:7px;margin-top:13px}
+.wa-tab{
+  flex:1;border:1px solid var(--line);background:#171108;
+  color:#c6b58f;padding:10px 5px;border-radius:10px;font-size:11px;
+}
+.wa-tab.active{
+  color:#160e03;background:linear-gradient(120deg,#ffe7a0,#c38a2b);
+  font-weight:800;
+}
+.list-container{max-height:540px;overflow-y:auto;padding:8px}
+.wa-chat-item{
+  display:flex;align-items:center;gap:12px;padding:12px 10px;
+  border-radius:14px;cursor:pointer;transition:.2s;
+  border:1px solid transparent;
+}
+.wa-chat-item:hover{
+  background:#d49a2515;border-color:var(--line);
+}
 .wa-avatar-wrap{position:relative;flex-shrink:0}
-.wa-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:#1c160c}
-.wa-online-dot{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;border:2px solid #0a0703}
-.wa-online-dot.online{background:var(--green);box-shadow:0 0 8px var(--green)}
-.wa-online-dot.offline{background:#555}
-.wa-chat-body{flex:1;min-width:0}
-.wa-chat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.wa-chat-name{font-weight:700;color:var(--txt);font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wa-chat-time{font-size:.75rem;color:var(--muted);flex-shrink:0;margin-left:8px}
-.wa-chat-preview{font-size:.88rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-.wa-empty-list{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;text-align:center;color:var(--muted);gap:12px}
-.wa-empty-list .icon{font-size:3rem;opacity:.4}
-
-.wa-bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(20,16,9,.9);backdrop-filter:blur(16px);display:flex;justify-content:space-around;padding:6px 0 8px;border-top:1px solid var(--line);z-index:50;box-shadow:0 -4px 24px rgba(0,0,0,.45)}
-.wa-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;color:var(--muted);cursor:pointer;position:relative;font-size:.68rem;font-weight:600;transition:.2s}
-.wa-nav-item:hover{color:var(--gold-2)}
-.wa-nav-item.active{color:var(--gold);text-shadow:0 0 10px rgba(255,196,74,.5)}
-.wa-nav-item svg{width:24px;height:24px;fill:currentColor}
-
-.wa-conversation{position:fixed;inset:0;background:rgba(10,7,3,.94);backdrop-filter:blur(20px);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease}
-.wa-conversation.active{transform:translateX(0)}
-.wa-conv-header{background:rgba(20,16,9,.95);padding:10px 12px;display:flex;align-items:center;gap:10px;flex-shrink:0;border-bottom:1px solid var(--line)}
-.wa-conv-back{width:40px;height:40px;background:rgba(255,196,74,.06);border:1px solid var(--line);color:var(--gold-2);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:.2s;font-size:1.2rem}
-.wa-conv-back:hover{background:rgba(255,196,74,.15);border-color:var(--gold);box-shadow:0 0 14px rgba(255,196,74,.35)}
-.wa-conv-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--gold);background:#1c160c}
-.wa-conv-info{flex:1;min-width:0}
-.wa-conv-name{font-size:1rem;font-weight:700;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wa-conv-status{font-size:.78rem;color:var(--green);display:flex;align-items:center;gap:5px}
-.wa-conv-status.offline{color:var(--muted)}
-.wa-conv-status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
-.wa-conv-status.offline .dot{background:#555;box-shadow:none}
-
-.wa-messages{flex:1;overflow-y:auto;padding:14px 10px 8px;background-image:radial-gradient(circle at 20% 30%,rgba(255,196,74,.04),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,196,74,.04),transparent 40%)}
-.wa-msg-row{display:flex;align-items:flex-end;gap:6px;margin-bottom:4px;max-width:82%}
-.wa-msg-row.self{margin-left:auto;flex-direction:row-reverse}
-.wa-msg-row .msg-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0;margin-bottom:4px;border:1px solid var(--line);background:#1c160c}
-.wa-msg-content{display:flex;flex-direction:column;max-width:100%;position:relative}
-.wa-msg-row.self .wa-msg-content{align-items:flex-end}
-.wa-msg-sender{font-size:.72rem;color:var(--gold-2);font-weight:600;margin-bottom:2px;margin-left:8px}
-.wa-msg-bubble{position:relative;padding:7px 10px 18px 10px;border-radius:8px;font-size:.94rem;line-height:1.35;color:var(--txt);word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.22);min-width:70px}
-.wa-msg-row.self .wa-msg-bubble{background:linear-gradient(135deg,var(--bubble-out),var(--bubble-out-2));border:1px solid rgba(255,196,74,.35);border-top-right-radius:2px;color:#fff8e6}
-.wa-msg-row.other .wa-msg-bubble{background:var(--bubble-in);border:1px solid var(--line);border-top-left-radius:2px}
-.wa-msg-row.self .wa-msg-bubble::before{content:"";position:absolute;top:0;right:-8px;width:0;height:0;border-top:10px solid var(--bubble-out);border-right:8px solid transparent}
-.wa-msg-row.other .wa-msg-bubble::before{content:"";position:absolute;top:0;left:-8px;width:0;height:0;border-top:10px solid var(--bubble-in);border-left:8px solid transparent}
-.wa-msg-info{position:absolute;right:8px;bottom:3px;font-size:.65rem;color:rgba(255,245,220,.65);display:flex;align-items:center;gap:3px}
-.wa-msg-info .tick{color:var(--gold-2);font-size:.72rem}
-.wa-msg-row.other .wa-msg-info{color:var(--muted)}
-
-.wa-input-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(20,16,9,.95);flex-shrink:0;border-top:1px solid var(--line)}
-.wa-input-bar input[type="text"]{flex:1;padding:11px 16px;background:rgba(28,22,12,.9);border:1px solid var(--line);border-radius:24px;color:var(--txt);font-size:.95rem;outline:none;font-family:inherit;transition:.2s}
-.wa-input-bar input[type="text"]:focus{border-color:var(--gold);box-shadow:0 0 16px rgba(255,196,74,.25)}
-.wa-send-btn{width:46px;height:46px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));border:none;border-radius:50%;color:#1a1206;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 18px rgba(255,196,74,.45);transition:.2s}
-.wa-send-btn:hover{box-shadow:0 0 28px rgba(255,196,74,.8);transform:scale(1.05)}
-
-#loading{position:fixed;inset:0;background:#0a0703;display:flex;align-items:center;justify-content:center;z-index:999;color:var(--gold);font-family:"Space Mono",monospace;letter-spacing:2px;font-size:.85rem;text-align:center;padding:20px;flex-direction:column;gap:10px}
-#loading.hide{display:none}
+.wa-avatar{
+  width:48px;height:48px;border-radius:50%;object-fit:cover;
+  border:1px solid #d6a642;
+}
+.wa-online-dot{
+  position:absolute;right:0;bottom:1px;width:11px;height:11px;
+  border-radius:50%;border:2px solid #171108;background:#777;
+}
+.wa-online-dot.online{background:#35d47b}
+.wa-chat-body{min-width:0;flex:1}
+.wa-chat-top{display:flex;justify-content:space-between;gap:8px}
+.wa-chat-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.wa-chat-time{font-size:10px;color:var(--gold)}
+.wa-chat-preview{font-size:11px;color:var(--muted);margin-top:6px}
+.conversation{
+  display:flex;flex-direction:column;min-height:650px;
+}
+.conv-head{
+  display:flex;align-items:center;gap:12px;padding:14px 17px;
+  border-bottom:1px solid var(--line);
+}
+.conv-avatar{width:43px;height:43px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.conv-info{flex:1;min-width:0}
+.conv-name{font-size:14px;font-weight:800;color:var(--gold2)}
+.conv-status{font-size:11px;color:#50d68a;margin-top:5px}
+.conv-status.offline{color:#aaa}
+.icon-btn{
+  background:#21190c;border:1px solid var(--line);
+  color:var(--gold2);border-radius:10px;padding:10px 12px;
+}
+.messages{
+  flex:1;min-height:450px;max-height:570px;overflow-y:auto;
+  padding:18px 15px;
+  background-image:linear-gradient(#080603b8,#080603d1),url("../../LOVE Luffy X Nami.jpeg");
+  background-size:cover;background-position:center;
+}
+.wa-empty-list{
+  height:100%;min-height:150px;display:flex;
+  align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;color:#b9a77f;font-size:13px;gap:12px;
+}
+.wa-empty-list .icon{font-size:32px}
+.wa-msg-row{display:flex;align-items:flex-end;gap:8px;margin:12px 0}
+.wa-msg-row.self{justify-content:flex-end}
+.msg-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.wa-msg-content{max-width:min(78%,470px)}
+.wa-msg-sender{font-size:10px;color:var(--gold2);margin:0 0 5px 8px}
+.wa-msg-bubble{
+  padding:11px 13px;border:1px solid #a77b3440;
+  background:rgba(31,25,16,.96);border-radius:15px 15px 15px 4px;
+  font-size:13px;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.self .wa-msg-bubble{
+  background:linear-gradient(135deg,#79541c,#49300e);
+  border-radius:15px 15px 4px 15px;
+}
+.wa-msg-bubble.mentioned{border-color:#ffd36a;box-shadow:0 0 15px #e8b84e30}
+.mention{color:#ffd56d;font-weight:800}
+.wa-msg-info{
+  display:block;text-align:right;font-size:9px;
+  color:#c7b58e;margin-top:5px;
+}
+.tick{color:#9ce5c3;margin-left:5px}
+.composer{
+  padding:13px;display:flex;gap:9px;
+  border-top:1px solid var(--line);position:relative;
+  background:#100c06;
+}
+.message-input{
+  flex:1;min-width:0;background:#080704;color:white;
+  border:1px solid #594323;border-radius:13px;
+  padding:13px;outline:none;
+}
+.send-btn{
+  border:0;border-radius:13px;padding:0 19px;
+  color:#1b1001;font-weight:900;
+  background:linear-gradient(130deg,#ffe9a4,#c58a2a);
+}
+.mention-suggest{
+  display:none;position:absolute;bottom:68px;left:13px;
+  width:min(300px,85%);background:#171108;
+  border:1px solid var(--line);border-radius:13px;
+  overflow:hidden;box-shadow:0 10px 30px #000a;z-index:4;
+}
+.mention-suggest.active{display:block}
+.mention-item{display:flex;align-items:center;gap:10px;padding:10px;cursor:pointer}
+.mention-item:hover{background:#d49a2520}
+.mention-item img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.mention-item .n{font-size:12px}
+.welcome{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:30px;
+  color:#c7b58e;
+}
+.welcome .symbol{font-size:60px;filter:drop-shadow(0 0 20px #e8b84e55)}
+.welcome h2{color:var(--gold2);font-size:23px}
+.welcome p{font-size:13px;line-height:1.7;max-width:350px}
+.user-card{
+  display:none;position:fixed;inset:0;z-index:10;
+  background:#000b;align-items:center;justify-content:center;padding:20px;
+}
+.user-card.active{display:flex}
+.user-card-box{
+  width:min(350px,100%);padding:25px;text-align:center;
+  background:#171108;border:1px solid var(--line);
+  border-radius:23px;box-shadow:0 20px 80px #000;
+}
+.uc-avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.uc-name{font-size:19px;color:var(--gold2);margin:15px 0 7px}
+.uc-status{font-size:12px;color:#aaa;margin-bottom:20px}
+.action-btn{
+  width:100%;padding:13px;border:0;border-radius:12px;
+  font-weight:800;background:linear-gradient(120deg,#ffe7a0,#c38a2b);
+  color:#160e03;margin-top:8px;
+}
+.close-btn{
+  width:100%;padding:12px;margin-top:8px;border:1px solid var(--line);
+  background:transparent;color:#d6c49c;border-radius:12px;
+}
+.loading{
+  position:fixed;inset:0;z-index:20;background:#090704;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:15px;color:var(--gold2);
+}
+.loading.hide{display:none}
+.loader{
+  width:38px;height:38px;border:3px solid #58431d;
+  border-top-color:#ffdb83;border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{font-size:12px;color:#e8b84e;text-align:center;padding:12px}
+@media(max-width:760px){
+  main{padding:18px 10px}
+  .layout{display:block;min-height:0}
+  .side-panel{margin-bottom:15px}
+  .list-container{max-height:310px}
+  .conversation{min-height:570px}
+  .messages{min-height:390px;max-height:470px}
+  .hero{margin-bottom:17px}
+}
 </style>
 </head>
+
 <body>
+<div class="bg-wall" aria-hidden="true">
+  <div class="bg-tile t1"></div><div class="bg-tile t2"></div>
+  <div class="bg-tile t3"></div><div class="bg-tile t4"></div>
+  <div class="bg-tile t5"></div><div class="bg-tile t6"></div>
+</div>
+<div class="bg-veil"></div>
 
-<div id="loading">CHARGEMENT...</div>
-
-<header class="wa-header">
-  <div class="wa-header-title">Discussions</div>
-  <div class="wa-header-actions">
-    <a class="wa-icon-btn" href="../../index.html" title="Accueil">⌂</a>
-    <button class="wa-icon-btn" onclick="location.reload()" title="Rafraîchir">⟳</button>
-  </div>
-</header>
-
-<div class="wa-tabs">
-  <button class="wa-tab active" data-tab="all">Tous</button>
-  <button class="wa-tab" data-tab="public">🌍 Groupe public</button>
-  <button class="wa-tab" data-tab="users">📇 Comptes</button>
+<div class="loading" id="loading">
+  <div class="loader"></div>
+  <strong>JOY BOY</strong>
+  <span>Connexion aux discussions...</span>
 </div>
 
-<div class="wa-list" id="listContainer"></div>
-
-<div class="wa-conversation" id="convView">
-  <div class="wa-conv-header">
-    <button class="wa-conv-back" onclick="closeConversation()">←</button>
-    <img class="wa-conv-avatar" id="convAvatar" alt="">
-    <div class="wa-conv-info">
-      <div class="wa-conv-name" id="convName"></div>
-      <div class="wa-conv-status"><span class="dot"></span><span id="convStatus">En ligne</span></div>
+<header>
+  <div class="brand">
+    <div class="brand-mark">J</div>
+    <div>
+      <div class="brand-name">JOY BOY</div>
+      <div class="brand-sub">ESPACE COMMUNAUTAIRE</div>
     </div>
   </div>
-  <div class="wa-messages" id="messagesContainer"></div>
-  <div class="wa-input-bar">
-    <input type="text" id="message-input" placeholder="Écrire un message...">
-    <button class="wa-send-btn" onclick="sendMessage()">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
-    </button>
+  <a class="home" href="../../index.html">⌂ Accueil</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Discussions</h1>
+    <p>Un espace pour échanger, partager et rester connectés.</p>
+  </section>
+
+  <section class="layout">
+    <aside class="panel side-panel">
+      <div class="side-head">
+        <div class="side-title">✦ Messagerie</div>
+        <input id="searchInput" class="search" placeholder="Rechercher un membre..." autocomplete="off">
+        <div class="tabs">
+          <button class="wa-tab active" data-tab="all">Tout</button>
+          <button class="wa-tab" data-tab="public">Public</button>
+          <button class="wa-tab" data-tab="users">Membres</button>
+        </div>
+      </div>
+      <div class="list-container" id="listContainer">
+        <div class="wa-empty-list">Chargement des membres...</div>
+      </div>
+    </aside>
+
+    <section class="panel conversation">
+      <div class="welcome" id="welcome">
+        <div class="symbol">✦</div>
+        <h2>Bienvenue dans JOY BOY</h2>
+        <p>Sélectionne le groupe public pour parler avec tout le monde, ou choisis un membre pour commencer une conversation privée.</p>
+      </div>
+
+      <div id="convView" style="display:none;flex-direction:column;flex:1">
+        <div class="conv-head">
+          <img class="conv-avatar" id="convAvatar" alt="">
+          <div class="conv-info">
+            <div class="conv-name" id="convName">Discussion</div>
+            <div class="conv-status" id="convStatus">Connecté</div>
+          </div>
+          <button class="icon-btn" id="profileBtn" title="Profil">♙</button>
+          <button class="icon-btn" id="closeConversation" title="Fermer">✕</button>
+        </div>
+        <div class="messages" id="messagesContainer">
+          <div class="wa-empty-list">Chargement...</div>
+        </div>
+        <div class="composer">
+          <div class="mention-suggest" id="mentionSuggest"></div>
+          <input id="message-input" class="message-input" maxlength="2000" placeholder="Écrire un message...">
+          <button id="sendBtn" class="send-btn">➤</button>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div class="user-card" id="userCard">
+  <div class="user-card-box">
+    <img class="uc-avatar" id="ucAvatar" alt="">
+    <div class="uc-name" id="ucName"></div>
+    <div class="uc-status" id="ucStatus"></div>
+    <button class="action-btn" id="dmBtn">Envoyer un message</button>
+    <button class="close-btn" id="closeCard">Fermer</button>
   </div>
 </div>
 
-<nav class="wa-bottom-nav">
-  <div class="wa-nav-item active" data-nav="discussions">
-    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-    <span>Discussions</span>
-  </div>
-</nav>
-
-<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -179,147 +356,238 @@ body{
 <script src="../../js/firebase-init.js"></script>
 
 <script>
-/* ========== ÉTAT ========== */
+'use strict';
+
+const GROUP_AVATAR = '../../ccc48ae2-cf34-4896-801b-f66514acbc6c.jpeg';
+const GROUP_BG = '../../LOVE Luffy X Nami.jpeg';
+
 let ME = null;
 let allUsers = [];
 let currentChat = null;
 let unsubMessages = null;
+let unsubUsers = null;
 let activeTab = 'all';
+let searchQuery = '';
+let cardUser = null;
+let presenceTimer = null;
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const avatarFor = uid => `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(uid)}`;
 
-/* ========== 1. DÉBLOQUE IMMÉDIATEMENT ========== */
-$('loading').classList.add('hide');
-renderList();
+function esc(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
 
-/* ========== 2. PARTICULES ========== */
-(function(){
-  const layer = document.createElement('div');
-  layer.className = 'hack-layer';
-  document.body.insertBefore(layer, document.body.firstChild);
-  for (let i = 0; i < 3; i++) {
-    const s = document.createElement('div');
-    s.className = 'scan-line';
-    s.style.top = (Math.random()*100) + 'vh';
-    s.style.animationDuration = (4 + Math.random()*4) + 's';
-    s.style.animationDelay = (Math.random()*3) + 's';
-    layer.appendChild(s);
-  }
-  for (let i = 0; i < 2; i++) {
-    const v = document.createElement('div');
-    v.className = 'scan-v';
-    v.style.left = (Math.random()*100) + 'vw';
-    v.style.animationDuration = (6 + Math.random()*5) + 's';
-    v.style.animationDelay = (Math.random()*4) + 's';
-    layer.appendChild(v);
-  }
-  for (let i = 0; i < 15; i++) {
-    const p = document.createElement('div');
-    p.className = 'gold-particle';
-    p.style.left = (Math.random()*100) + 'vw';
-    p.style.top = (Math.random()*100) + 'vh';
-    p.style.setProperty('--dx', ((Math.random()-0.5)*200) + 'px');
-    p.style.setProperty('--dy', ((Math.random()-0.5)*200) + 'px');
-    p.style.animationDuration = (3 + Math.random()*4) + 's';
-    p.style.animationDelay = (Math.random()*3) + 's';
-    layer.appendChild(p);
-  }
-})();
+function avatarFor(uid){
+  const initials = encodeURIComponent(String(uid || 'JB').slice(0,2).toUpperCase());
+  return `https://ui-avatars.com/api/?name=${initials}&background=33230c&color=ffe2a0&bold=true`;
+}
 
-/* ========== 3. ÉCOUTE UTILISATEURS (non bloquant) ========== */
-db.collection('users').onSnapshot(s => {
-  allUsers = s.docs.map(d => ({ uid: d.id, ...d.data() }))
-                   .sort((a,b) => (a.name||'').localeCompare(b.name||''));
-  renderList();
-}, err => {
-  console.error("Erreur users:", err);
-});
+function hideLoading(){
+  $('loading').classList.add('hide');
+}
 
-/* ========== 4. AUTH EN ARRIÈRE-PLAN ========== */
-auth.onAuthStateChanged(async (user) => {
-  if (!user) {
-    try { await auth.signInAnonymously(); }
-    catch(e){ console.warn("Auth anonyme échouée:", e.code); }
+function showNotice(message){
+  $('listContainer').innerHTML =
+    `<div class="wa-empty-list"><div class="icon">⚠</div><div>${esc(message)}</div></div>`;
+}
+
+function normalizeUser(uid,data={}){
+  const name = data.nom || data.name || data.displayName || data.pseudo ||
+    ('Utilisateur ' + String(uid).slice(0,4));
+  const avatar = data.photo || data.avatar || data.photoURL || avatarFor(uid);
+  return {
+    uid,
+    name,
+    avatar,
+    email:data.email || '',
+    online:!!data.online,
+    stars:Number(data.stars || 0),
+    createdAt:data.createdAt || null
+  };
+}
+
+/* AUTHENTIFICATION */
+function startApp(){
+  if(typeof firebase === 'undefined' || typeof db === 'undefined' || typeof auth === 'undefined'){
+    hideLoading();
+    showNotice('Firebase ne semble pas initialisé. Vérifie firebase-config.js et js/firebase-init.js.');
     return;
   }
 
-  try {
-    const ref = db.collection('users').doc(user.uid);
-    let snap = await ref.get();
-
-    if (!snap.exists) {
-      const name = user.displayName || user.email?.split('@')[0] || 'Utilisateur ' + user.uid.slice(0,4);
-      await ref.set({
-        name,
-        avatar: avatarFor(user.uid),
-        email: user.email || '',
-        stars: 0,
-        online: true,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      snap = await ref.get();
+  auth.onAuthStateChanged(async user => {
+    if(!user){
+      ME = null;
+      hideLoading();
+      showNotice('Connecte-toi à ton compte JOY BOY pour accéder aux discussions.');
+      return;
     }
 
-    const data = snap.data();
-    ME = { uid: user.uid, ...data };
-    await ref.update({ online: true, lastSeen: firebase.firestore.FieldValue.serverTimestamp() });
+    try{
+      const ref = db.collection('users').doc(user.uid);
+      let snap = await ref.get();
 
-    window.addEventListener('beforeunload', () => {
-      db.collection('users').doc(user.uid).update({
-        online: false,
-        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      if(!snap.exists){
+        const name = user.displayName || user.email?.split('@')[0] ||
+          ('Utilisateur ' + user.uid.slice(0,4));
+        const avatar = user.photoURL || avatarFor(user.uid);
+
+        await ref.set({
+          nom:name,
+          name:name,
+          photo:avatar,
+          avatar:avatar,
+          email:user.email || '',
+          stars:0,
+          online:true,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        snap = await ref.get();
+      }
+
+      ME = {
+        uid:user.uid,
+        ...normalizeUser(user.uid,snap.data() || {})
+      };
+
+      await ref.set({
+        online:true,
+        lastSeen:firebase.firestore.FieldValue.serverTimestamp()
+      },{merge:true});
+
+      subscribeUsers();
+      setupPresence();
+      renderList();
+      hideLoading();
+    }catch(error){
+      console.error('Erreur profil:',error);
+      hideLoading();
+      showNotice('Impossible de charger ton profil : ' + error.message);
+    }
+  });
+}
+
+/* PRÉSENCE */
+function setupPresence(){
+  if(presenceTimer) clearInterval(presenceTimer);
+
+  const updatePresence = () => {
+    if(!ME) return;
+    db.collection('users').doc(ME.uid).set({
+      online:true,
+      lastSeen:firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true}).catch(console.warn);
+  };
+
+  updatePresence();
+  presenceTimer = setInterval(updatePresence,60000);
+
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState === 'visible') updatePresence();
+  });
+
+  window.addEventListener('beforeunload',()=>{
+    if(ME){
+      db.collection('users').doc(ME.uid).update({
+        online:false,
+        lastSeen:firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(()=>{});
+    }
+  });
+}
+
+/* COMPTES FIRESTORE */
+function subscribeUsers(){
+  if(unsubUsers) unsubUsers();
+
+  unsubUsers = db.collection('users').onSnapshot(snapshot=>{
+    allUsers = snapshot.docs.map(doc=>
+      normalizeUser(doc.id,doc.data() || {})
+    ).sort((a,b)=>{
+      if(a.online !== b.online) return a.online ? -1 : 1;
+      return a.name.localeCompare(b.name,'fr');
     });
 
     renderList();
-  } catch(e) {
-    console.error("Erreur profil:", e);
-  }
-});
 
-/* ========== RENDU LISTE ========== */
-function renderList() {
+    if(currentChat && currentChat.type === 'user'){
+      const updated = allUsers.find(u=>u.uid === currentChat.id);
+      if(updated){
+        currentChat = {
+          ...currentChat,
+          name:updated.name,
+          avatar:updated.avatar,
+          online:updated.online
+        };
+        updateConversationHeader();
+      }
+    }
+  },error=>{
+    console.error('Comptes:',error);
+    showNotice('Erreur de chargement des membres : ' + error.message);
+  });
+}
+
+/* LISTE DES DISCUSSIONS */
+function renderList(){
   const c = $('listContainer');
-  if (!c) return;
-  const items = [];
+  if(!c) return;
 
-  if (activeTab === 'all' || activeTab === 'public') {
-    items.push({
-      key: 'public', type: 'public', id: 'public',
-      name: '🌍 JOY BOY — Groupe public',
-      avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=JOYBOY',
-      preview: 'Visible par tous les comptes',
-      online: true, time: 'maintenant'
-    });
-  }
-
-  if (activeTab === 'all' || activeTab === 'users') {
-    allUsers
-      .filter(u => !ME || u.uid !== ME.uid)
-      .forEach(u => {
-        items.push({
-          key: 'u_' + u.uid, type: 'user', id: u.uid,
-          name: u.name || 'Utilisateur',
-          avatar: u.avatar || avatarFor(u.uid),
-          preview: u.online ? 'En ligne' : 'Hors ligne',
-          online: !!u.online,
-          time: u.online ? 'en ligne' : ''
-        });
-      });
-  }
-
-  if (!items.length) {
-    c.innerHTML = `<div class="wa-empty-list"><div class="icon">📇</div><div>Aucun compte pour l'instant.</div></div>`;
+  if(!ME){
+    showNotice('Connecte-toi pour afficher les discussions.');
     return;
   }
 
-  c.innerHTML = items.map(it => `
+  const items = [];
+
+  if(activeTab === 'all' || activeTab === 'public'){
+    if(!searchQuery || 'groupe public joy boy'.includes(searchQuery)){
+      items.push({
+        key:'public',
+        type:'public',
+        id:'public',
+        name:'🌍 JOY BOY — Groupe public',
+        avatar:GROUP_AVATAR,
+        preview:'Messages visibles par tous les membres',
+        online:true,
+        time:'Public'
+      });
+    }
+  }
+
+  if(activeTab === 'all' || activeTab === 'users'){
+    allUsers.forEach(u=>{
+      if(
+        searchQuery &&
+        !u.name.toLowerCase().includes(searchQuery) &&
+        !u.email.toLowerCase().includes(searchQuery)
+      ) return;
+
+      const isMe = u.uid === ME.uid;
+      items.push({
+        key:'u_'+u.uid,
+        type:'user',
+        id:u.uid,
+        name:u.name + (isMe ? ' (toi)' : ''),
+        avatar:u.avatar,
+        preview:isMe ? 'Ton profil' : (u.online ? 'En ligne' : 'Hors ligne'),
+        online:u.online,
+        time:u.online ? 'En ligne' : ''
+      });
+    });
+  }
+
+  if(!items.length){
+    c.innerHTML='<div class="wa-empty-list"><div class="icon">📇</div><div>Aucun compte trouvé.</div></div>';
+    return;
+  }
+
+  c.innerHTML = items.map(it=>`
     <div class="wa-chat-item" data-key="${esc(it.key)}">
       <div class="wa-avatar-wrap">
-        <img class="wa-avatar" src="${esc(it.avatar)}" alt="" onerror="this.src='${avatarFor(it.id)}'">
-        <span class="wa-online-dot ${it.online ? 'online' : 'offline'}"></span>
+        <img class="wa-avatar" src="${esc(it.avatar)}" alt="">
+        <span class="wa-online-dot ${it.online?'online':'offline'}"></span>
       </div>
       <div class="wa-chat-body">
         <div class="wa-chat-top">
@@ -331,114 +599,29 @@ function renderList() {
     </div>
   `).join('');
 
-  c.querySelectorAll('.wa-chat-item').forEach(el => {
-    el.onclick = () => {
-      const item = items.find(i => i.key === el.dataset.key);
-      if (item) openChat(item);
-    };
+  c.querySelectorAll('.wa-chat-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const item = items.find(i=>i.key === el.dataset.key);
+      if(!item) return;
+
+      if(item.type === 'user' && item.id === ME.uid){
+        openUserCard({type:'user',id:ME.uid});
+        return;
+      }
+      openChat(item);
+    });
   });
 }
 
-/* ========== ONGLETS ========== */
-document.querySelectorAll('.wa-tab').forEach(t => {
-  t.onclick = () => {
-    document.querySelectorAll('.wa-tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    activeTab = t.dataset.tab;
-    renderList();
-  };
+/* ONGLET ET RECHERCHE */
+$('searchInput').addEventListener('input',e=>{
+  searchQuery = e.target.value.trim().toLowerCase();
+  renderList();
 });
 
-/* ========== CONVERSATION ========== */
-function openChat(item) {
-  currentChat = item;
-  $('convName').textContent = item.name;
-  $('convAvatar').src = item.avatar;
-  $('convAvatar').onerror = () => { $('convAvatar').src = avatarFor(item.id); };
-  $('convStatus').textContent = item.type === 'public' ? 'Groupe public'
-                              : (item.online ? 'En ligne' : 'Hors ligne');
-  $('convStatus').parentElement.classList.toggle('offline', item.type === 'user' && !item.online);
-  $('convView').classList.add('active');
-  listenMessages();
-}
-
-function closeConversation() {
-  $('convView').classList.remove('active');
-  if (unsubMessages) { unsubMessages(); unsubMessages = null; }
-  currentChat = null;
-}
-
-function messagesRefFor(chat) {
-  if (chat.type === 'public') return db.collection('publicGroup').doc('main').collection('messages');
-  const ids = [ME.uid, chat.id].sort();
-  return db.collection('conversations').doc(ids.join('_')).collection('messages');
-}
-
-function listenMessages() {
-  if (!currentChat) return;
-  if (unsubMessages) unsubMessages();
-  unsubMessages = messagesRefFor(currentChat)
-    .orderBy('createdAt', 'asc')
-    .onSnapshot(s => {
-      const msgs = s.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderMessages(msgs);
-    }, err => {
-      $('messagesContainer').innerHTML =
-        `<div class="wa-empty-list"><div class="icon">⚠</div><div>${esc(err.message)}</div></div>`;
-    });
-}
-
-function renderMessages(msgs) {
-  const c = $('messagesContainer');
-  if (!msgs.length) {
-    c.innerHTML = `<div class="wa-empty-list"><div class="icon">💬</div><div>Aucun message. Soyez le premier !</div></div>`;
-    return;
-  }
-  c.innerHTML = msgs.map(m => {
-    const self = ME && m.from === ME.uid;
-    const time = m.createdAt?.toDate
-      ? m.createdAt.toDate().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
-      : '';
-    return `
-      <div class="wa-msg-row ${self ? 'self' : 'other'}">
-        ${!self ? `<img class="msg-avatar" src="${esc(m.fromAvatar || avatarFor(m.from))}" alt="" onerror="this.src='${avatarFor(m.from)}'">` : ''}
-        <div class="wa-msg-content">
-          ${!self ? `<div class="wa-msg-sender">${esc(m.fromName || 'Utilisateur')}</div>` : ''}
-          <div class="wa-msg-bubble">
-            ${esc(m.text)}
-            <span class="wa-msg-info">${time}${self ? '<span class="tick">✓✓</span>' : ''}</span>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-  c.scrollTop = c.scrollHeight;
-}
-
-/* ========== ENVOI ========== */
-async function sendMessage() {
-  const input = $('message-input');
-  const text = input.value.trim();
-  if (!text || !currentChat) return;
-  if (!ME) { alert('Connexion en cours, réessayez dans 1 seconde...'); return; }
-  input.value = '';
-  try {
-    await messagesRefFor(currentChat).add({
-      from: ME.uid,
-      fromName: ME.name || 'Utilisateur',
-      fromAvatar: ME.avatar || avatarFor(ME.uid),
-      text,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  } catch(e) {
-    console.error(e);
-    alert('Erreur envoi : ' + e.message);
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const inp = $('message-input');
-  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
-});
-</script>
-</body>
-</html>
+document.querySelectorAll('.wa-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.wa-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    activeTab = tab.dataset.tab;
+ 
