@@ -251,4 +251,170 @@ footer{text-align:center;padding:14px 20px 28px;font-size:.7rem;color:#ff9aa8;fo
       <input type="email" id="authEmail" placeholder="Email" autocomplete="off">
       <input type="password" id="authPassword" placeholder="Mot de passe (min 6 caractères)" autocomplete="off">
       <button class="btn btn-primary" id="authSubmit" onclick="submitAuth()">Créer mon compte</button>
-      <bu
+      <button class="btn btn-ghost" id="authToggle" onclick="toggleAuthMode()">J'ai déjà un compte</button>
+      <div class="err" id="authErr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FIREBASE ========== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+
+<!-- ========== LOGIQUE INDEX ========== -->
+<script>
+/* ---- PARTICULES ---- */
+(function(){
+  const layer = document.getElementById('hackLayer');
+  if (!layer) return;
+  for (let i = 0; i < 4; i++) {
+    const l = document.createElement('div');
+    l.className = 'scan-line';
+    l.style.top = (Math.random()*100) + 'vh';
+    l.style.animationDuration = (4 + Math.random()*4) + 's';
+    l.style.animationDelay = (Math.random()*3) + 's';
+    layer.appendChild(l);
+  }
+  for (let i = 0; i < 3; i++) {
+    const v = document.createElement('div');
+    v.className = 'scan-v';
+    v.style.left = (Math.random()*100) + 'vw';
+    v.style.animationDuration = (6 + Math.random()*5) + 's';
+    v.style.animationDelay = (Math.random()*4) + 's';
+    layer.appendChild(v);
+  }
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'hack-particle';
+    p.style.left = (Math.random()*100) + 'vw';
+    p.style.top = (Math.random()*100) + 'vh';
+    p.style.setProperty('--dx', ((Math.random()-0.5)*200) + 'px');
+    p.style.setProperty('--dy', ((Math.random()-0.5)*200) + 'px');
+    p.style.animationDuration = (3 + Math.random()*4) + 's';
+    p.style.animationDelay = (Math.random()*3) + 's';
+    layer.appendChild(p);
+  }
+})();
+
+/* ---- AUDIO ---- */
+function tryPlayMusic(){
+  const m = document.getElementById('bgMusic');
+  if (!m) return;
+  m.volume = 0.35;
+  const p = m.play();
+  if (p && p.catch) p.catch(() => {});
+  document.removeEventListener('click', tryPlayMusic);
+  document.removeEventListener('touchstart', tryPlayMusic);
+}
+document.addEventListener('click', tryPlayMusic);
+document.addEventListener('touchstart', tryPlayMusic);
+
+/* ---- AUTH EMAIL / MOT DE PASSE ---- */
+let AUTH_MODE = 'signup';
+let ME = null;
+
+function toggleAuthMode(){
+  AUTH_MODE = AUTH_MODE === 'signup' ? 'login' : 'signup';
+  document.getElementById('authName').style.display = AUTH_MODE === 'signup' ? 'block' : 'none';
+  document.getElementById('authSubmit').textContent = AUTH_MODE === 'signup' ? 'Créer mon compte' : 'Se connecter';
+  document.getElementById('authToggle').textContent = AUTH_MODE === 'signup' ? "J'ai déjà un compte" : 'Créer un compte';
+  document.getElementById('authTitle').textContent = AUTH_MODE === 'signup' ? 'Bienvenue sur JOY BOY' : 'Connexion';
+  document.getElementById('authSub').textContent = AUTH_MODE === 'signup' ? 'Crée ton compte.' : 'Connecte-toi à ton compte.';
+  document.getElementById('authErr').textContent = '';
+}
+
+auth.onAuthStateChanged(async (user) => {
+  try {
+    if (!user) {
+      document.getElementById('loggedName').textContent = 'Non connecté';
+      document.getElementById('authModal').classList.add('on');
+      return;
+    }
+
+    const ref = db.collection('users').doc(user.uid);
+    let snap = await ref.get();
+
+    if (!snap.exists) {
+      document.getElementById('loggedName').textContent = 'Nouveau';
+      document.getElementById('authModal').classList.add('on');
+      return;
+    }
+
+    const data = snap.data();
+    ME = { uid: user.uid, ...data };
+    applyProfile(ME);
+
+    await ref.update({ online: true, lastSeen: firebase.firestore.FieldValue.serverTimestamp() });
+    window.addEventListener('beforeunload', () => {
+      db.collection('users').doc(user.uid).update({
+        online: false,
+        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    });
+  } catch(e) {
+    console.error("Auth error:", e);
+  }
+});
+
+function applyProfile(profile){
+  const name = profile.name || 'Invité';
+  document.getElementById('loggedName').textContent = name;
+  document.getElementById('userName').textContent = name;
+  document.getElementById('userAvatar').src = profile.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${profile.uid}`;
+  document.getElementById('userBtn').style.display = 'flex';
+  document.getElementById('authModal').classList.remove('on');
+}
+
+async function submitAuth(){
+  const name = document.getElementById('authName').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const err = document.getElementById('authErr');
+  err.textContent = '';
+
+  if (AUTH_MODE === 'signup' && !name) { err.textContent = 'Nom requis'; return; }
+  if (!email) { err.textContent = 'Email requis'; return; }
+  if (password.length < 6) { err.textContent = 'Mot de passe : 6 caractères minimum'; return; }
+
+  try {
+    if (AUTH_MODE === 'signup') {
+      const cred = await auth.createUserWithEmailAndPassword(email, password);
+      await cred.user.updateProfile({ displayName: name });
+      await db.collection('users').doc(cred.user.uid).set({
+        name,
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`,
+        email,
+        stars: 0,
+        online: true,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      ME = {
+        uid: cred.user.uid,
+        name,
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`,
+        email
+      };
+      applyProfile(ME);
+    } else {
+      await auth.signInWithEmailAndPassword(email, password);
+    }
+  } catch(e) {
+    console.error(e);
+    let msg = e.message;
+    if (e.code === 'auth/email-already-in-use') msg = 'Cet email est déjà utilisé.';
+    if (e.code === 'auth/invalid-email') msg = 'Email invalide.';
+    if (e.code === 'auth/weak-password') msg = 'Mot de passe trop faible.';
+    if (e.code === 'auth/user-not-found') msg = 'Compte introuvable.';
+    if (e.code === 'auth/wrong-password') msg = 'Mot de passe incorrect.';
+    if (e.code === 'auth/invalid-credential') msg = 'Email ou mot de passe incorrect.';
+    if (e.code === 'auth/operation-not-allowed') msg = 'Activez E-mail/Mot de passe dans Firebase.';
+    if (e.code === 'auth/network-request-failed') msg = 'Utilisez http://localhost:8000, pas file://';
+    err.textContent = msg;
+  }
+}
+</script>
+</body>
+</html>
